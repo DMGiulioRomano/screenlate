@@ -4,6 +4,7 @@
 
 - The shared client marks pronunciation requests before cancelling them for Forced Offline Mode. Audio lookup reports the offline reason and keeps the existing source failure count. A streaming loopback-server regression test covers the interrupted response between two genuine failures and verifies that the warning appears only after the second genuine failure.
 - Verification: 79 targeted JVM tests passed across the shared offline interceptor, audio lookup and errors, and popup playback.
+- Dev APK `testdata/local-research/builds/screenlate-dev-fcfc2090-min.apk` (`1.2.0-fcfc2090-min`, `com.vpr.screenlate.debug`, ARM64, R8-minified, debuggable with diagnostics) is 36,466,496 bytes. APK v2 signature matches the previous Dev build, ZIP alignment passed, and the largest DEX method was 27,219 code units (limit 32,768). SHA-256 `E3A6F71EAA692E2D0A60D0BBB5430A0BE4628F5ABE35CC482208523DFA79D689`.
 
 ## ML Kit telemetry research (2026-12-26)
 
