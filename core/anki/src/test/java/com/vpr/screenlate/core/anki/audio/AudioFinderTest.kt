@@ -4,13 +4,18 @@ import com.google.common.truth.Truth.assertThat
 import com.vpr.screenlate.core.anki.MemoryDataStore
 import com.vpr.screenlate.core.common.Language
 import com.vpr.screenlate.core.common.language.ArabicSupport
+import com.vpr.screenlate.core.common.network.NetworkModule
 import com.vpr.screenlate.core.common.network.OfflineModeException
+import com.vpr.screenlate.core.common.settings.AppSettingsRepository
 import java.net.ServerSocket
 import mockwebserver3.Dispatcher
 import mockwebserver3.MockResponse
 import mockwebserver3.MockWebServer
 import mockwebserver3.RecordedRequest
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.async
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import okhttp3.OkHttpClient
 import okio.Buffer
 import org.junit.After
@@ -896,6 +901,43 @@ class AudioFinderTest {
         routes["/first"] = { MockResponse.Builder().code(503).build() }
         assertThat(finder.find("木", "き", Language.JAPANESE)).isNull()
         assertThat(finder.recentFailures().single().source).isEqualTo(first)
+    }
+
+    @Test
+    fun `turning offline during a clip download leaves the source failure count unchanged`() = runBlocking<Unit> {
+        val appSettings = AppSettingsRepository(MemoryDataStore())
+        val responseStarted = CompletableDeferred<Unit>()
+        val localClient = NetworkModule.provideOkHttpClient(appSettings).newBuilder()
+            .addNetworkInterceptor { chain ->
+                chain.proceed(chain.request()).also { if (it.isSuccessful) responseStarted.complete(Unit) }
+            }
+            .build()
+        finder = AudioFinder(folder.newFolder("offline_interrupted_clip"), localClient, settings, sourceTimeoutMs = 10_000)
+        val source = AudioSource(AudioSourceType.URL, server.url("/clip").toString())
+        sources(source)
+        val candidate = finder.findCandidates("two", "", Language.JAPANESE).candidates.single()
+
+        routes["/clip"] = { MockResponse.Builder().code(503).build() }
+        assertThat(finder.find("one", "", Language.JAPANESE)).isNull()
+        assertThat(finder.recentFailures()).isEmpty()
+
+        routes["/clip"] = {
+            MockResponse.Builder().addHeader("Content-Type", "audio/mpeg").body("audio")
+                .bodyDelay(5, TimeUnit.SECONDS).build()
+        }
+        val pending = async { finder.downloadClip(candidate, "two", "") }
+        withTimeout(3_000) { responseStarted.await() }
+        appSettings.setOfflineMode(true)
+        val interrupted = withTimeout(3_000) { pending.await() }
+
+        assertThat(interrupted.clip).isNull()
+        assertThat(interrupted.failure?.error?.kind).isEqualTo(AudioError.Kind.OFFLINE_MODE)
+        assertThat(finder.recentFailures()).isEmpty()
+
+        appSettings.setOfflineMode(false)
+        routes["/clip"] = { MockResponse.Builder().code(503).build() }
+        assertThat(finder.find("three", "", Language.JAPANESE)).isNull()
+        assertThat(finder.recentFailures().single().error).isEqualTo(AudioError(AudioError.Kind.HTTP_STATUS, "HTTP 503"))
     }
 
     @Test

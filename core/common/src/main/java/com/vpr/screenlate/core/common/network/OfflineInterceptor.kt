@@ -10,7 +10,15 @@ import okhttp3.Response
 /** Thrown when an outbound network request is blocked because Forced Offline Mode is active. */
 class OfflineModeException(
     message: String = "Network requests are blocked in Forced Offline Mode",
-) : IOException(message)
+    cause: IOException? = null,
+) : IOException(message, cause)
+
+/** An optional request tag that preserves why the shared client stopped this call. */
+class OfflineCancellation {
+    @Volatile
+    var canceledByOfflineMode: Boolean = false
+        internal set
+}
 
 /** Checks the initial request and prevents automatic redirects from leaving loopback while offline. */
 class OfflineInterceptor(private val isOffline: () -> Boolean) : Interceptor {
@@ -23,7 +31,12 @@ class OfflineInterceptor(private val isOffline: () -> Boolean) : Interceptor {
     }
 
     internal fun cancelOnlineCalls() {
-        onlineCalls.forEach(Call::cancel)
+        onlineCalls.forEach { call ->
+            if (!call.isCanceled()) {
+                call.request().tag(OfflineCancellation::class.java)?.canceledByOfflineMode = true
+                call.cancel()
+            }
+        }
     }
 
     override fun intercept(chain: Interceptor.Chain): Response {

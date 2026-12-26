@@ -1,5 +1,10 @@
 # Status
 
+## Audio warnings when switching offline (2026-12-26)
+
+- The shared client marks pronunciation requests before cancelling them for Forced Offline Mode. Audio lookup reports the offline reason and keeps the existing source failure count. A streaming loopback-server regression test covers the interrupted response between two genuine failures and verifies that the warning appears only after the second genuine failure.
+- Verification: 79 targeted JVM tests passed across the shared offline interceptor, audio lookup and errors, and popup playback.
+
 ## ML Kit telemetry research (2026-12-26)
 
 - Documented the installed transport's 24-hour minimum scheduling delay, idle and unmetered-network requirements, the absence of a distinct roaming constraint, and the payload sizes from an existing emulator queue. No upload was triggered. Google publishes neither a byte budget nor an upload cadence. [OCR notes](notes/ocr-engines.md#metrics-transport-2026-12-26)

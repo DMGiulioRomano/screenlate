@@ -436,6 +436,7 @@ Columns: ID, the check (action → expected), category, coverage, the date of th
 | AUD53 | Re-importing an identical archive is rejected with "This audio collection is already imported." without duplicating storage; importing a different archive with the same filename prompts Replace / Add separately / Cancel (disambiguating `(2)` if added separately); re-importing after deleting a broken DB auto-repairs. | N | U OfflineAudioCollectionsTest, OfflineAudioOrderingTest, I OfflineAudioSortingDeviceTest, M | 2026-12-25 (API 30 instrumented + JVM; physical phone pending) |
 | AUD54 | Popup long-press audio menu labels offline clips as "Offline audio" when 1 pack is installed for the language, and "Offline audio · <name without archive/DB extension>" when 2+ packs are installed. | N | U OfflineAudioOrderingTest, M | 2026-12-25 (JVM; physical phone pending) |
 | AUD55 | With forced offline mode on, use an installed local voice even if the TTS engine's default is a network voice. With no installed local voice, decline both live speech and file synthesis rather than submitting text to a network voice. | E | U AndroidSpeechOutputTest, I AudioPlayerDeviceTest | 2026-12-26 (API 30) |
+| AUD56 | Enable forced offline mode while reading an online pronunciation response. The download reports the offline reason without adding to or clearing the source failure count. The next genuine failure still counts. | E | U AudioFinderTest | 2026-12-26 |
 
 ### REC: sentence audio recording
 

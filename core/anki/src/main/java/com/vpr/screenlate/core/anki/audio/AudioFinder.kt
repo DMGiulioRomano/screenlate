@@ -6,6 +6,7 @@ import com.vpr.screenlate.core.common.language.AudioRegion
 import com.vpr.screenlate.core.common.language.support
 import com.vpr.screenlate.core.common.log.Log
 import com.vpr.screenlate.core.common.network.LocalNetwork
+import com.vpr.screenlate.core.common.network.OfflineCancellation
 import com.vpr.screenlate.core.common.network.OfflineModeException
 import com.vpr.screenlate.core.common.redacted
 import com.vpr.screenlate.core.common.settings.AppSettingsRepository
@@ -781,7 +782,8 @@ class AudioFinder internal constructor(
     private suspend fun <T> execute(request: Request, deadline: Deadline, read: (Response) -> T): T {
         val left = deadline.leftMs()
         if (left <= 0) throw InterruptedIOException("timeout")
-        val call = httpClient.newCall(request)
+        val cancellation = OfflineCancellation()
+        val call = httpClient.newCall(request.newBuilder().tag(OfflineCancellation::class.java, cancellation).build())
         call.timeout().timeout(left, TimeUnit.MILLISECONDS)
         return withContext(Dispatchers.IO) {
             val canceller = launch(start = CoroutineStart.UNDISPATCHED) {
@@ -793,6 +795,11 @@ class AudioFinder internal constructor(
             }
             try {
                 call.execute().use(read)
+            } catch (failure: IOException) {
+                if (cancellation.canceledByOfflineMode && failure !is OfflineModeException) {
+                    throw OfflineModeException(cause = failure)
+                }
+                throw failure
             } finally {
                 canceller.cancel()
             }
