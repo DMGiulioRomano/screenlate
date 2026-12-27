@@ -205,6 +205,21 @@ class DeviceOcrTest {
     }
 
     @Test
+    fun `without a choice the recommended model reads, then paddle, then the first one`() {
+        val fast = LanguageModel("fast", "tesseract")
+        val best = LanguageModel("best", "tesseract", recommended = true)
+        val v6 = LanguageModel("v6", "paddle")
+        val latin = LanguageModel("latin", "paddle", recommended = true)
+        fun default(vararg models: LanguageModel) = selectDeviceModel(null, models.toList(), mlKitReads = false) { true }?.id
+
+        assertThat(default(fast, v6)).isEqualTo("v6")
+        assertThat(default(fast, best, v6)).isEqualTo("best")
+        // Some languages recommend every model as good as the best one.
+        assertThat(default(fast, best, v6, latin)).isEqualTo("latin")
+        assertThat(default(fast, fast.copy(id = "slow"))).isEqualTo("fast")
+    }
+
+    @Test
     fun `a model deleted before the scan holds it gives way to the next one`() = runTest {
         install("paddle-cyrillic", "paddle-detector", "tesseract-fast-rus")
         var refused = 0

@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.vpr.screenlate.core.common.Language
 import com.vpr.screenlate.core.common.settings.preferenceKey
+import com.vpr.screenlate.core.ocr.paddle.PaddleOcrEngine
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
@@ -58,8 +59,16 @@ class OcrModelChoices @Inject constructor(private val dataStore: DataStore<Prefe
 }
 
 /**
+ * How early a model comes among those a language could read with while the user has chosen none; the lowest is the
+ * default, the first listed of equal ones: a [recommended] PaddleOCR model, another recommended one, any PaddleOCR
+ * model, the rest. The rule stands here because the catalog, which only recommends, may be downloaded anew.
+ */
+fun defaultModelRank(recommended: Boolean, engine: String?): Int =
+    (if (recommended) 0 else 2) + (if (engine == PaddleOcrEngine.ID) 0 else 1)
+
+/**
  * What reads a language on the device: [chosen] when it can, else ML Kit where it reads the script, else the
- * recommended model, else the first listed model that can. A downloaded model replaces ML Kit only when chosen. A listed model can read when [usable] says so (it and the models
+ * default of the listed models that can ([defaultModelRank]). A downloaded model replaces ML Kit only when chosen. A listed model can read when [usable] says so (it and the models
  * it requires are installed and its engine is in the app). Null when nothing can.
  */
 fun selectDeviceModel(
@@ -72,7 +81,7 @@ fun selectDeviceModel(
     if (chosen == OcrModelChoices.ML_KIT && mlKitReads) return DeviceModel.MlKit
     candidates.firstOrNull { it.id == chosen }?.let { return DeviceModel.Listed(it) }
     if (mlKitReads) return DeviceModel.MlKit
-    return (candidates.firstOrNull { it.recommended } ?: candidates.firstOrNull())?.let(DeviceModel::Listed)
+    return candidates.minByOrNull { defaultModelRank(it.recommended, it.engine) }?.let(DeviceModel::Listed)
 }
 
 /** The model [selectDeviceModel] picked. */

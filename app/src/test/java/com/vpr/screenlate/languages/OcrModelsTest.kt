@@ -66,6 +66,8 @@ class OcrModelsTest {
         val all = mainModelCandidates(categories, mapOf("ru-fast" to true, "ru-best" to true), required)
         assertThat(all.map { it.model }).containsExactly("eslav", "tesseract-fast-rus", "tesseract-best-rus").inOrder()
         assertThat(mainModel(all, MainModelPick("tesseract-best-rus"), mlKitReads = false)).isEqualTo("tesseract-best-rus")
+        val paddle = mainModelCandidates(categories, mapOf("ru-fast" to true), required).map { it.copy(recommended = false) }.reversed()
+        assertThat(mainModel(paddle, pick = null, mlKitReads = false)).isEqualTo("eslav")
         // Without ML Kit one model stays main; a pick that is no longer ticked gives way to the default.
         assertThat(mainModel(all, MainModelPick(null), mlKitReads = false)).isEqualTo("eslav")
         val withoutRecommended = mainModelCandidates(categories, mapOf("ru-rec" to false, "ru-best" to true), required)
@@ -77,6 +79,23 @@ class OcrModelsTest {
         assertThat(mainModel(withoutRecommended, pick = null, mlKitReads = true)).isNull()
         assertThat(mainModel(withoutRecommended, pick = null, mlKitReads = true, ticked = setOf("ru-best"))).isEqualTo("tesseract-best-rus")
         assertThat(mainModel(all, pick = null, mlKitReads = true, ticked = setOf("ru-fast", "ru-rec"))).isEqualTo("eslav")
+    }
+
+    @Test
+    fun `one model is ticked by default, the recommended one, then paddle, then the first`() {
+        val fast = model("cy-fast", "cy", "tesseract-fast-cym").copy(engine = "tesseract")
+        val best = model("cy-best", "cy", "tesseract-best-cym").copy(engine = "tesseract")
+        val v6 = model("cy-v6", "cy", "v6")
+        val latin = model("cy-latin", "cy", "latin")
+        fun downloads(vararg models: CatalogEntry, ticks: Map<String, Boolean> = emptyMap()) =
+            setupDownloads(setupCategories(Catalog(models.toList()), Language.WELSH, listOf("en"), emptyList(), choices = ticks), ticks).map { it.id }
+        fun CatalogEntry.plain() = copy(recommended = false)
+
+        assertThat(downloads(fast, best, v6, latin)).containsExactly("cy-v6")
+        assertThat(downloads(fast, best.plain(), v6.plain(), latin.plain())).containsExactly("cy-fast")
+        assertThat(downloads(fast.plain(), best.plain(), v6.plain(), latin.plain())).containsExactly("cy-v6")
+        assertThat(downloads(fast.plain(), best.plain())).containsExactly("cy-fast")
+        assertThat(downloads(fast, v6, ticks = mapOf("cy-fast" to true, "cy-v6" to false))).containsExactly("cy-fast")
     }
 
     @Test
@@ -99,7 +118,8 @@ class OcrModelsTest {
 
     @Test
     fun `models are listed on the download screen and an installed one stays ticked`() {
-        val categories = setupCategories(Catalog(entries), Language.RUSSIAN, glosses = listOf("en"), installed = emptyList()) {
+        val catalog = Catalog(entries.map { it.copy(recommended = it.model != "det") })
+        val categories = setupCategories(catalog, Language.RUSSIAN, glosses = listOf("en"), installed = emptyList()) {
             it.model == "det"
         }
         val models = categories.single { it.category == CatalogCategory.OCR_MODEL }

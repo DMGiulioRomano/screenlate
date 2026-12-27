@@ -2,6 +2,7 @@ package com.vpr.screenlate.languages
 
 import com.vpr.screenlate.core.common.Language
 import com.vpr.screenlate.core.common.language.support
+import com.vpr.screenlate.core.ocr.model.defaultModelRank
 import com.vpr.screenlate.dictionary.api.catalog.BUILD_FORMS
 import com.vpr.screenlate.dictionary.api.catalog.Catalog
 import com.vpr.screenlate.dictionary.api.catalog.CatalogCategory
@@ -40,13 +41,22 @@ data class SetupCategory(
 ) {
     val fixed: Boolean get() = mandatory && !builtIn && items.count { !it.fallback } == 1
 
+    /** The entry id of the one model a language reads with by default ([defaultModelRank]); null in other categories. */
+    private val defaultModel: String? =
+        if (category == CatalogCategory.OCR_MODEL) items.map { it.entry }.defaultModel()?.id else null
+
     /**
      * Installed and fixed items always; the others as the user set them ([choices]) or as the catalog recommends,
-     * except beside ML Kit and for an [SetupItem.ownEdition] or a [SetupItem.fallback].
+     * except beside ML Kit and for an [SetupItem.ownEdition] or a [SetupItem.fallback]. Of the models only the
+     * default one, as one is enough to read.
      */
     fun ticked(item: SetupItem, choices: Map<String, Boolean>): Boolean =
-        item.installed || (fixed && !item.fallback) ||
-            (choices[item.entry.id] ?: (item.entry.recommended && !builtIn && !item.ownEdition && !item.fallback))
+        item.installed || (fixed && !item.fallback) || (choices[item.entry.id] ?: tickedByDefault(item))
+
+    private fun tickedByDefault(item: SetupItem): Boolean = when {
+        category == CatalogCategory.OCR_MODEL -> !builtIn && item.entry.id == defaultModel
+        else -> item.entry.recommended && !item.ownEdition && !item.fallback
+    }
 }
 
 /** Archive bytes to download, the typical bytes after import, and the space the downloads need at most. */
@@ -173,17 +183,19 @@ internal fun mainModelCandidates(categories: List<SetupCategory>, choices: Map<S
  * The model of [candidates] that becomes the language's on-device model: the user's [pick] (a model id, or null for
  * none) while it is still a candidate. Else, where ML Kit reads the language, a candidate the user ticked ([ticked],
  * entry ids; the recommended first), or none, which leaves ML Kit; a model ticked only because it is installed does not
- * count. Without ML Kit, the recommended candidate, else the first: one of them is always main.
+ * count. Without ML Kit, the default candidate ([defaultModelRank]): one of them is always main.
  */
 internal fun mainModel(candidates: List<CatalogEntry>, pick: MainModelPick?, mlKitReads: Boolean, ticked: Set<String> = emptySet()): String? {
     val ids = candidates.mapNotNull { it.model }
     if (pick != null && (pick.model in ids || (pick.model == null && mlKitReads))) return pick.model
     if (mlKitReads) {
         val chosen = candidates.filter { it.id in ticked }
-        return (chosen.firstOrNull { it.recommended } ?: chosen.firstOrNull())?.model
+        return chosen.defaultModel()?.model
     }
-    return candidates.firstOrNull { it.recommended }?.model ?: ids.firstOrNull()
+    return candidates.defaultModel()?.model
 }
+
+private fun List<CatalogEntry>.defaultModel(): CatalogEntry? = minByOrNull { defaultModelRank(it.recommended, it.engine) }
 
 /** The user's main model on the download screen: a model id, or null for none. */
 data class MainModelPick(val model: String?)
