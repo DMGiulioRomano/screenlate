@@ -5,6 +5,7 @@
 - Added Open in AnkiDroid as the first action for a newly saved note or a blocked duplicate, before Add anyway. The menu uses the book button's open path and releases the prepared add request.
 - Put Listen, Translate sentence or Hide translation, and Scan first in the corresponding hold menus. Listen uses the ordinary playback path, and the translation action uses the configured default or hides the current result. The floating bubble uses the normal tap scan, and the docked bubble keeps its shortcuts. The existing divider separates the quick-language flags from the action list.
 - Verification: 341 page tests and all four translation resource tests passed. Two Android WebView tests passed on API 30, covering the saved-note bridge callback and the external translator row. On the emulator, the floating bubble's Scan invoked the tap path, the docked menu omitted Scan, and the divider appeared below the two quick-language flags.
+- Dev APK `testdata/local-research/builds/screenlate-dev-946987df-min.apk` (`1.2.0-946987df-min`, `com.vpr.screenlate.debug`, ARM64, R8-minified, debuggable with diagnostics) is 36,471,696 bytes. The local Dev certificate, APK v2 signature, ZIP alignment, and DEX method size check passed. The largest DEX method is 27,219 code units. Saved R8 mappings as `mapping-946987df.txt` and `mapping-946987df.prt`. APK SHA-256 `564628A400452ECAEDC2029ECF332EBBE1500A0107C1A4A837E6D87355282500`.
 
 ## Yomitan import help and library licenses (2026-12-27)
 
