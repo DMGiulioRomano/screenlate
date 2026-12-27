@@ -13,8 +13,12 @@ object ScreenlateSdk {
     /** Used to build native code and to strip native libraries when packaging. */
     const val NDK = "29.0.14206865"
 
-    /** Phones and the x86_64 emulator; other ABIs are dropped from dependencies too. */
-    val ABIS = listOf("arm64-v8a", "x86_64", "armeabi-v7a")
+    /**
+     * Phones and the x86_64 emulator; other ABIs are dropped from dependencies too. The environment variable
+     * SCREENLATE_ABIS (comma-separated) builds fewer of them.
+     */
+    val ABIS: List<String> = System.getenv("SCREENLATE_ABIS")?.split(',')?.filter(String::isNotBlank)?.ifEmpty { null }
+        ?: listOf("arm64-v8a", "x86_64", "armeabi-v7a")
 }
 
 internal fun Project.configureAndroidCommon(extension: CommonExtension) {
