@@ -1,0 +1,139 @@
+# Piano di Screenlate Offline
+
+Aggiornato il 27/12/2026. Ogni passo è una pull request, o più d'una dove indicato. Si passa al successivo solo dopo il
+merge e la prova sul telefono.
+
+| Passo | Cosa | Stato |
+|---|---|---|
+| 0 | Fork, compilazione firmata, controllo privacy | in corso (`feat/fork-setup`) |
+| 1 | Prova sul telefono dell'app ancora com'è | da fare |
+| 2 | Togliere ML Kit, servizi online e `INTERNET` | da fare |
+| 3 | Schermata "frase intera" | da fare |
+| 4 | Traduzione della frase sul telefono | da fare |
+
+## Cosa vuole l'utente
+
+Leggere manhua, giochi, sottotitoli impressi nei video e foto come fa Dokuen per il giapponese: punta la parola e vede
+pinyin e significato. In più vuole **capire la frase intera**: il pinyin di tutte le parole insieme, il significato di
+ognuna, il senso complessivo e le espressioni idiomatiche, che tradotte alla lettera non dicono molto.
+
+Requisiti obbligatori: licenza libera, nessun tracker o account, testo e schermate elaborati solo sul telefono, nessuna
+dipendenza proprietaria.
+
+## Misure di partenza (Screenlate 1.2.0, PaddleOCR v6, Android 11 arm64)
+
+Servono da riferimento: dopo ogni passo il riconoscimento non deve peggiorare.
+
+| Prova | Caratteri giusti |
+|---|---|
+| 8 immagini generate: orizzontale, sottotitoli, gioco, corsivo, piccolo, verticale semplificato e tradizionale | 265 su 265 |
+| 6 schermate vere di video con sottotitoli impressi | 61 su 61 |
+| Verticale con colonne distanti quanto i caratteri | 0 su 22 |
+
+Tempi: prima parola in 1-1,5 secondi, schermo intero in 1-5 secondi. Memoria: circa 350 MB. Manhua e giochi veri non sono
+ancora stati provati.
+
+Con la modalità offline attiva e solo riconoscimento sul dispositivo, in due prove l'app ha comunque inviato 8 KB e 1 KB,
+di origine non accertata. L'APK contiene l'indirizzo della telemetria di Google. Togliere `INTERNET` chiude la questione.
+
+## Passo 1: l'app com'è
+
+Installare l'APK del passo 0 accanto a Screenlate e verificare che si comporti come l'originale. Nessuna modifica al
+codice. Serve a distinguere, dopo, i difetti nostri da quelli già presenti: `main` ha centinaia di commit in più della
+1.2.0 provata finora.
+
+## Passo 2: niente rete e niente componenti proprietari
+
+Conviene dividerlo in quattro pull request, in quest'ordine. Ognuna accorcia `known` in `privacy-rules.json`.
+
+**2a. ML Kit.** Sta in `core/ocr/.../mlkit/MlKitOcrEngine.kt` e in 5 dipendenze di `core/ocr/build.gradle.kts`. Lo usano
+`DeviceOcr.kt`, che lo sceglie come motore incluso, e `OcrModelChoices.kt`; nell'app, le schermate in `languages/`.
+PaddleOCR diventa il motore predefinito. Le foto già salvate possono citare il vecchio motore: la lettura
+dell'archivio (`core/photos`) non deve rompersi. Le lingue che leggeva solo ML Kit restano senza modello incluso: va bene.
+
+**2b. Riconoscimento nel cloud.** `core/ocr/.../lens/` (circa 600 righe), le modalità "Entrambi" e "Cloud" di
+`OcrOptions.kt`, `CompositeOcr.kt` e le impostazioni relative.
+
+**2c. Traduttori online e AI.** I moduli `core/translate` (circa 1.200 righe) e `core/ai` (circa 2.700), con le schermate
+`app/.../translate` e `app/.../ai` e gli usi in `overlay`. Conservare l'interfaccia che collega il popup a una traduzione
+della frase: serve al passo 4.
+
+**2d. Rete.** Aggiornamenti dell'app (`app/.../update`), audio online (`AudioFinder.kt`), catalogo e download
+(`DictionaryCatalog.kt`, `ResumableDownload.kt`, `DownloadRouting.kt`, `DictionaryUpdates.kt`), font del popup
+(`PopupFonts.kt`), modulo di rete (`core/common/.../network`), poi il permesso `INTERNET` e gli altri elencati in `known`.
+Attenzione alla pagina del popup, che è una WebView: deve continuare a caricare le sue risorse locali.
+
+Senza rete, dizionari e modelli devono arrivare in altro modo:
+
+- **Inclusi nell'APK**, scaricati durante la compilazione con checksum fissato: CC-CEDICT (7,7 MB), CC-CEDICT Hanzi
+  (4,4 MB), le frequenze `wordfreq` (1,8 MB) e PaddleOCR v6 con il suo rilevatore (26 MB). Il primo avvio li installa e
+  l'app legge subito il cinese. `build-logic` ha già `DownloadAssetsTask` e `DownloadCache`. Indirizzi e checksum dei
+  modelli sono in `dictionaries-v2.json`; quelli di CC-CEDICT puntano a `latest` e vanno fissati a una versione.
+- **Da file** per tutto il resto. L'importazione dei dizionari da file esiste già (`DictionaryImports.importFrom`). Per i
+  modelli OCR esistono installazione e controllo (`OcrModelStore.install`), manca la scelta del file.
+- Le licenze di dati e modelli vanno in `NOTICE`: CC BY-SA 4.0 per CC-CEDICT e wordfreq, Apache-2.0 per PaddleOCR.
+
+**Fatto quando:** `known` è vuoto; l'APK non ha `INTERNET`; su un telefono pulito l'app legge il cinese senza scaricare
+niente; l'importazione di un dizionario da file funziona; AnkiDroid funziona ancora.
+
+## Passo 3: la frase intera
+
+Dal popup, un pulsante (e una voce nel menu della bolla) apre la frase sotto il puntatore:
+
+1. in alto **la frase completa con il pinyin** sopra ogni carattere, con i colori dei toni se attivi;
+2. sotto, **le parole nell'ordine della frase**, ognuna con pinyin e primo significato; un tocco apre la voce completa;
+3. **le espressioni idiomatiche come blocco unico**, segnalate, con il loro significato e non la somma delle parole;
+4. lo spazio per la traduzione, che arriva con il passo 4 e fino ad allora non si mostra.
+
+Punti di partenza nel codice:
+
+- `PopupNotes.sentenceFurigana` divide già la frase nelle parole più lunghe del dizionario (`parseSentence`) e
+  `NoteData.sentenceFurigana` in `note.js` mette già ogni sillaba sul suo carattere. Oggi servono solo ad Anki: vanno
+  estratte in un componente comune, senza duplicarle.
+- I confini della frase li calcola già `Sentence.extract`; sui sottotitoli spezzati in due righe va unito il paragrafo.
+- CC-CEDICT segna le espressioni idiomatiche con `(idiom)` nella definizione, e altre come `(saying)`, `(proverb)` o
+  `(expr.)`. Verificarlo sui dati veri prima di contarci.
+
+Da decidere bene, con test su frasi vere:
+
+- La parola più lunga non è sempre la divisione giusta: 研究生命 è 研究 + 生命, non 研究生 + 命. Confrontare più divisioni
+  possibili usando le frequenze di `wordfreq`, e lasciare che l'utente veda l'alternativa.
+- I caratteri con più letture (行, 长, 得, 了) prendono quella della parola a cui appartengono.
+- Punteggiatura, numeri e testo latino restano nella frase ma senza pinyin.
+- La frase deve comparire entro circa un secondo sul telefono di prova.
+
+Testi dell'interfaccia: `TranslationsTest` pretende ogni stringa in 27 lingue. Le stringhe del fork stanno in
+`res/values/fork.xml` e `res/values-it/fork.xml`; il test va adattato perché per i soli `fork.xml` basti l'italiano, senza
+allentarlo per il resto, e il lint per le traduzioni mancanti va escluso solo in quei file.
+
+**Fatto quando:** le frasi delle schermate di prova mostrano pinyin e parole corretti; almeno dieci espressioni idiomatiche
+comuni risultano come blocco unico; la schermata si usa sopra le altre app in verticale e in orizzontale.
+
+## Passo 4: la traduzione sul telefono
+
+Prima versione: chiedere la traduzione a [Offline Translator](https://github.com/DavidVentura/offline-translator)
+(GPL-3.0, su F-Droid), che espone un servizio locale ad altre app: `ITranslationService.aidl`, con doppia licenza GPL e
+MIT, presente anche nella 0.8.8. Screenlate Offline resta senza `INTERNET`.
+
+- Usare `translateHtml` e indicare sempre la lingua di partenza. Nel codice attuale `translate` scrive il testo tradotto
+  nei log di sistema (`AidlTranslationService.kt`), `translateHtml` solo la lunghezza. Ricontrollarlo nella versione
+  installata.
+- Codifica l'HTML della frase prima di inviarla e decodifica il risultato.
+- Da Android 11 serve una voce `<queries>` nel manifest per vedere l'altra app.
+- Modelli da scaricare in Offline Translator: cinese-inglese 38 MB per i caratteri semplificati e 38 MB per i
+  tradizionali; inglese-italiano 27 MB. L'italiano passa dall'inglese, quindi è meno preciso.
+- Se l'app o il modello mancano, dirlo con parole chiare e continuare a mostrare parole e pinyin.
+- Un modello così piccolo può sbagliare proprio le espressioni idiomatiche: il significato del dizionario resta sempre
+  visibile accanto alla traduzione, e la traduzione è indicata come automatica.
+
+Dopo, se serve: includere il motore di traduzione nell'app, per non dipendere da un'altra app che ha accesso alla rete.
+
+**Fatto quando:** con entrambe le app installate la frase appare tradotta; senza Offline Translator tutto il resto
+funziona; nei log delle due app non compare testo della frase.
+
+## Idee per dopo
+
+- Pinyin sopra tutto il testo dello schermo, senza toccare le parole.
+- Colonne verticali molto vicine: oggi non vengono lette.
+- Ignorare la bolla stessa e i loghi nel testo riconosciuto.
+- Pubblicazione su F-Droid: tesseract4android arriva da JitPack e MNN si compila da sorgente, da verificare.
