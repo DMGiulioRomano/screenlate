@@ -138,14 +138,24 @@
     opacity: 0.95;
 }
 
-.sl-scroll-hint {
+.sl-scroll-hint,
+.sl-scroll-hint-top {
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 0;
-    height: 28px;
     pointer-events: none;
     z-index: 4;
+}
+
+.sl-scroll-hint-top {
+    top: 0;
+    height: 12px;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0));
+}
+
+.sl-scroll-hint {
+    bottom: 0;
+    height: 28px;
     background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.28));
 }
 
@@ -156,6 +166,15 @@
 
 :root[data-theme="dark"] .sl-scroll-hint {
     background: linear-gradient(to bottom, rgba(225, 222, 230, 0), rgba(225, 222, 230, 0.25));
+}
+
+:root[data-theme="dark"] .sl-scroll-hint-top {
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.38), rgba(0, 0, 0, 0));
+}
+
+:root[data-theme="eink"] .sl-scroll-hint-top {
+    height: 1px;
+    background: var(--fg);
 }
 
 :root[data-theme="eink"] .sl-scroll-hint {

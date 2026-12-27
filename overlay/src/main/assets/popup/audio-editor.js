@@ -306,15 +306,18 @@ var AudioEditor = (() => {
         const scrollbar = document.getElementById('sl-scrollbar');
         const thumb = document.getElementById('sl-scrollbar-thumb');
         const hint = document.getElementById('sl-scroll-hint');
-        if (!content || !scrollbar || !thumb || !hint) return;
+        const topHint = document.getElementById('sl-scroll-hint-top');
+        if (!content || !scrollbar || !thumb || !hint || !topHint) return;
         const maxScroll = content.scrollHeight - content.clientHeight;
         if (!state.isOpen || state.collapsed || maxScroll <= 2 || content.clientHeight <= 0) {
             scrollbar.hidden = true;
             hint.hidden = true;
+            topHint.hidden = true;
             return;
         }
         scrollbar.hidden = false;
         hint.hidden = (maxScroll - content.scrollTop) <= 2;
+        topHint.hidden = content.scrollTop <= 2;
         const trackHeight = scrollbar.clientHeight || Math.max(24, content.clientHeight - 8);
         const thumbHeight = clamp(Math.round((content.clientHeight / content.scrollHeight) * trackHeight), 24, trackHeight);
         const maxThumbTop = Math.max(0, trackHeight - thumbHeight);

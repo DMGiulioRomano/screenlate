@@ -196,6 +196,7 @@ class AudioEditorTouchTest {
             delay(150)
             assertThat(js("!document.getElementById('sl-scrollbar').hidden")).isEqualTo("true")
             assertThat(js("!document.getElementById('sl-scroll-hint').hidden")).isEqualTo("true")
+            assertThat(js("document.getElementById('sl-scroll-hint-top').hidden")).isEqualTo("true")
             assertThat(js("""
                 (() => {
                     const hint = document.getElementById('sl-scroll-hint');
@@ -205,10 +206,22 @@ class AudioEditorTouchTest {
                 })()
             """.trimIndent())).isEqualTo("true")
             snapshot("touch-compact-scroll.png")
+            js("(() => { const body = document.getElementById('sl-editor-content'); body.scrollTop = (body.scrollHeight - body.clientHeight) / 2; })()")
+            until("!document.getElementById('sl-scroll-hint-top').hidden && !document.getElementById('sl-scroll-hint').hidden")
+            assertThat(js("""
+                (() => {
+                    const topHint = document.getElementById('sl-scroll-hint-top');
+                    const bottomHint = document.getElementById('sl-scroll-hint');
+                    const style = getComputedStyle(topHint);
+                    return topHint.offsetHeight < bottomHint.offsetHeight && style.backgroundImage !== 'none' &&
+                        style.pointerEvents === 'none' && getComputedStyle(topHint, '::after').content === 'none';
+                })()
+            """.trimIndent())).isEqualTo("true")
+            snapshot("touch-compact-scroll-both-edges.png")
             js("(() => { const body = document.getElementById('sl-editor-content'); body.scrollTop = body.scrollHeight; })()")
-            until("document.getElementById('sl-scroll-hint').hidden")
+            until("document.getElementById('sl-scroll-hint').hidden && !document.getElementById('sl-scroll-hint-top').hidden")
             js("document.getElementById('sl-editor-content').scrollTop = 0; true")
-            until("!document.getElementById('sl-scroll-hint').hidden")
+            until("!document.getElementById('sl-scroll-hint').hidden && document.getElementById('sl-scroll-hint-top').hidden")
             js("document.getElementById('sl-action-accept-silence').scrollIntoView({block:'nearest'}); true")
             tap("sl-action-accept-silence")
             until("AudioEditor.state.cuts.length===1")

@@ -4,6 +4,7 @@
 
 - Added the popup menu's down chevron to the audio editor's existing scroll cue. It appears above the fixed playback controls while more content is below and keeps gestures available underneath the fade.
 - All 341 page tests passed. The Android 11 WebView touch test verified the chevron in the dark theme, checked that it disappears at the bottom, and scrolled back to verify that it returns.
+- Added a thinner upper fade without a chevron. The lower cue is unchanged. All 341 page tests passed again, and the Android 11 touch test verified both edges of the scroll area and the state with both fades visible.
 
 ## Primary actions in hold menus (2026-12-27)
 

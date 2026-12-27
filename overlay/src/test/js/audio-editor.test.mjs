@@ -821,16 +821,18 @@ test('long-pressing an icon button (including disabled undo) shows a tooltip wit
     assert.equal(tip.hidden, true);
 });
 
-test('custom draggable scrollbar and scroll hint track overflow and scroll position', () => {
+test('custom draggable scrollbar and both scroll hints track overflow and scroll position', () => {
     AudioEditor.open({ operation: 'scrollbar', totalFrames: 480000, selection: [100000, 300000] });
     const content = page.document.getElementById('sl-editor-content');
     const scrollbar = page.document.getElementById('sl-scrollbar');
     const thumb = page.document.getElementById('sl-scrollbar-thumb');
     const hint = page.document.getElementById('sl-scroll-hint');
+    const topHint = page.document.getElementById('sl-scroll-hint-top');
 
     let scrollTop = 0;
+    let scrollHeight = 400;
     Object.defineProperty(content, 'clientHeight', { configurable: true, get: () => 200 });
-    Object.defineProperty(content, 'scrollHeight', { configurable: true, get: () => 400 });
+    Object.defineProperty(content, 'scrollHeight', { configurable: true, get: () => scrollHeight });
     Object.defineProperty(content, 'scrollTop', { configurable: true, get: () => scrollTop, set: v => { scrollTop = v; } });
     Object.defineProperty(scrollbar, 'clientHeight', { configurable: true, get: () => 192 });
     scrollbar.getBoundingClientRect = () => ({ top: 0, height: 192 });
@@ -840,7 +842,15 @@ test('custom draggable scrollbar and scroll hint track overflow and scroll posit
     page.window.dispatchEvent(new page.window.Event('resize'));
     assert.equal(scrollbar.hidden, false);
     assert.equal(hint.hidden, false);
+    assert.equal(topHint.hidden, true);
     assert.equal(thumb.style.height, '96px');
+
+    scrollTop = 50;
+    content.dispatchEvent(new page.window.Event('scroll'));
+    assert.equal(topHint.hidden, false);
+    assert.equal(hint.hidden, false);
+    scrollTop = 0;
+    content.dispatchEvent(new page.window.Event('scroll'));
 
     const ptr = (target, type, y) => {
         const e = new page.window.Event(type, { bubbles: true });
@@ -852,6 +862,13 @@ test('custom draggable scrollbar and scroll hint track overflow and scroll posit
     ptr(scrollbar, 'pointerup', 106);
     assert.equal(scrollTop, 200);
     assert.equal(hint.hidden, true);
+    assert.equal(topHint.hidden, false);
+
+    scrollHeight = 200;
+    page.window.dispatchEvent(new page.window.Event('resize'));
+    assert.equal(scrollbar.hidden, true);
+    assert.equal(hint.hidden, true);
+    assert.equal(topHint.hidden, true);
 });
 
 test('waveform viewBox matches trimmed frame height and fit measurement never bumps command sequence', () => {
