@@ -5,8 +5,8 @@ merge e la prova sul telefono.
 
 | Passo | Cosa | Stato |
 |---|---|---|
-| 0 | Fork, compilazione firmata, controllo privacy | in corso (`feat/fork-setup`) |
-| 1 | Prova sul telefono dell'app ancora com'è | da fare |
+| 0 | Fork, compilazione firmata, controllo privacy | fatto |
+| 1 | Prova sul telefono dell'app ancora com'è | in corso |
 | 2 | Togliere ML Kit, servizi online e `INTERNET` | da fare |
 | 3 | Schermata "frase intera" | da fare |
 | 4 | Traduzione della frase sul telefono | da fare |
