@@ -119,7 +119,8 @@ class PhotoRegressionFixtureTest {
                     val photo = requireNotNull(access.documents().current.first())
                     check(photo.rawWidth == 2800 && photo.rawHeight == 2400) { "Owned generated page required" }
                     val engines = OcrEngines.valueOf(args.getString("photoEngines") ?: "DEVICE")
-                    val settings = PhotoOcrSettings(engines, if (engines == OcrEngines.CLOUD) null else "mlkit", tiled = true)
+                    // The device needs the Japanese PaddleOCR model downloaded.
+                    val settings = PhotoOcrSettings(engines, if (engines == OcrEngines.CLOUD) null else "paddle-v6", tiled = true)
                     access.jobs().recognize(photo, Language.JAPANESE, settings)
                     kotlinx.coroutines.withTimeout(10_000) {
                         access.jobs().work.first { it is PhotoWork.Running && it.documentId == photo.id && it.total == 4 }

@@ -1,8 +1,5 @@
 # R8 rules for the app. AGP combines all files in src/main/keepRules.
 
-# ML Kit and Firebase discover their component registrars by reflection from manifest metadata.
--keep class * implements com.google.firebase.components.ComponentRegistrar { <init>(); }
-
 # Methods called from the lookup page's JavaScript (overlay.web.LookupPage.Bridge).
 -keepclassmembers class * {
     @android.webkit.JavascriptInterface <methods>;

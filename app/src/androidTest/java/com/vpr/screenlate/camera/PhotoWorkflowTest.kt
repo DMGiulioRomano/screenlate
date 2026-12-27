@@ -51,7 +51,8 @@ class PhotoWorkflowTest {
         bitmap.recycle()
         val photo = documents.replaceCurrent(capture)
         val partialCloud = InstrumentationRegistry.getArguments().getString("photoFixture") == "partialCloud"
-        val settings = if (partialCloud) PhotoOcrSettings(OcrEngines.CLOUD) else PhotoOcrSettings(OcrEngines.DEVICE, "mlkit")
+        // The device needs the Japanese PaddleOCR model downloaded.
+        val settings = if (partialCloud) PhotoOcrSettings(OcrEngines.CLOUD) else PhotoOcrSettings(OcrEngines.DEVICE, "paddle-v6")
         access.jobs().recognize(photo, Language.JAPANESE, settings)
         // The work uses real engine threads and the process-owned scope, not this test's virtual-time scheduler.
         val stored = withTimeout(90_000) {

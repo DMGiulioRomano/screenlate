@@ -60,7 +60,7 @@ internal fun ocrModelLists(
 ): List<LanguageModelList> {
     val listed = turnedOn.associateWith { language -> languageModels(language.code, entries).filter { it.engine in engines } }
     val active = turnedOn.associateWith { language ->
-        selectDeviceModel(chosen[language], listed.getValue(language), mlKitReads = false) { model ->
+        selectDeviceModel(chosen[language], listed.getValue(language)) { model ->
             model.id in installed && model.requires.all { it in installed }
         }
     }

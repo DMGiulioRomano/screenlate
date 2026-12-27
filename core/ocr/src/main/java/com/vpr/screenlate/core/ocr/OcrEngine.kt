@@ -22,5 +22,5 @@ interface OcrEngine {
     fun release() = Unit
 }
 
-/** No on-device engine reads the language: ML Kit has no model for its script and no downloaded model does. */
+/** No on-device engine reads the language: no downloaded model does. */
 class NoDeviceOcrException : IllegalStateException("No on-device recognition for this language")
