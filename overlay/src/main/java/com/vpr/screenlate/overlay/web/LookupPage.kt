@@ -276,6 +276,9 @@ class LookupPage internal constructor(
     /** The answer to [Callbacks.onTranslate]: `{text, service, sentence}` or `{error}`. */
     fun showTranslation(request: Int, result: JsonElement) = run("Popup.showTranslation($request, $result)")
 
+    /** Markers used by the note fields and frequency dictionary modes (see `Popup.setNoteConfig`). */
+    fun setNoteConfig(config: JsonElement) = setPersistent("noteConfig", "Popup.setNoteConfig($config)")
+
     /** Fills the menu opened by holding 🔊 (see `Popup.showAudioMenu`); [items] is a JSON array. */
     fun showAudioMenu(request: Int, items: JsonElement, loading: Boolean) =
         run("Popup.showAudioMenu($request, $items, $loading)")
