@@ -1,11 +1,9 @@
 <resources>
-    <string name="overlay_service_description">Zeigt eine Blase zum Lesen von Bildschirmtext und Nachschlagen in installierten Wörterbüchern. Nimmt Screenshots nur beim Antippen oder Ziehen der Blase auf und sendet sie bei Aktivierung an die Cloud-Erkennung.</string>
+    <string name="overlay_service_description">Zeigt eine Blase zum Lesen von Bildschirmtext und Nachschlagen in installierten Wörterbüchern. Nimmt Screenshots nur beim Antippen oder Ziehen der Blase auf und erkennt ihren Text auf diesem Gerät.</string>
     <string name="overlay_tile_label">Screenlate-Blase</string>
     <string name="overlay_engine_lens">Mit Lens erkannt</string>
     <string name="overlay_engine_draft">Entwurf auf dem Gerät</string>
-    <string name="overlay_engine_device">Auf dem Gerät erkannt (Lens nicht verfügbar)</string>
     <string name="overlay_engine_device_only">Auf dem Gerät erkannt</string>
-    <string name="overlay_engine_offline">Auf dem Gerät erkannt (offline)</string>
 
     <string name="overlay_no_text">Kein Text auf dem Bildschirm gefunden.</string>
     <string name="overlay_no_text_photo">Kein Text im Foto gefunden.</string>
@@ -13,21 +11,8 @@
     <string name="overlay_error_secure">Screenshots von dieser App blockiert.</string>
     <string name="overlay_error_capture">Screenshot-Aufnahme fehlgeschlagen.</string>
     <string name="overlay_error_ocr">Texterkennung fehlgeschlagen.</string>
-    <string name="overlay_error_offline">Offline; Erkennung auf dem Gerät ist in den Einstellungen deaktiviert.</string>
-    <string name="overlay_error_no_device_ocr">Kein Modell auf dem Gerät für diese Sprache. Modell herunterladen oder unter „Texterkennung“ → „Engines“ auf „Beide“ oder „Cloud“ stellen.</string>
+    <string name="overlay_error_no_device_ocr">Kein Modell auf dem Gerät für diese Sprache. Lade eines in den Einstellungen unter „Texterkennung“ herunter.</string>
     <string name="overlay_open_ocr_models">Modell auf dem Gerät</string>
-    <string name="overlay_error_offline_no_device">Offline; Erkennung auf dem Gerät unterstützt diese Sprache nicht.</string>
-    <string name="overlay_ocr_error_title">Cloud-Erkennung</string>
-    <string name="overlay_ocr_error_offline">Keine Netzwerkverbindung.</string>
-    <string name="overlay_ocr_error_paused">Cloud-Erkennung hat letzte Anfragen abgelehnt; Cloud-Anfragen sind für einige Minuten pausiert.</string>
-    <string name="overlay_ocr_error_timeout">Zeitüberschreitung der Cloud-Erkennung (15 s).</string>
-    <string name="overlay_ocr_error_http">Die Cloud-Erkennung hat mit Fehler %1$d geantwortet.</string>
-    <string name="overlay_ocr_error_network">Cloud-Erkennung nicht erreichbar.</string>
-    <string name="overlay_ocr_error_too_many">Anfragelimit der Cloud-Erkennung erreicht; Cloud-Anfragen sind für einige Minuten pausiert.</string>
-    <string name="overlay_ocr_error_refused">Cloud-Erkennung hat die Anfrage abgelehnt; Cloud-Anfragen sind für einige Minuten pausiert.</string>
-    <string name="overlay_ocr_error_server">Serverfehler der Cloud-Erkennung (%1$d).</string>
-    <string name="overlay_ocr_error_other">Die Cloud-Erkennung ist fehlgeschlagen.</string>
-    <string name="overlay_ocr_error_fallback">Auf dem Gerät erkannt; geringere Genauigkeit.</string>
     <string name="overlay_no_results">Keine Wörterbucheinträge gefunden.</string>
     <string name="overlay_no_dictionaries">Wörterbücher werden noch installiert. In Kürze erneut versuchen.</string>
     <string name="overlay_no_dictionaries_on">Kein Definitionswörterbuch aktiviert. In Screenlate unter „Wörterbücher“ eines aktivieren oder hinzufügen.</string>
@@ -136,7 +121,7 @@
     <string name="crop_whole_photo">Ganzes Foto</string>
     <string name="crop_remember_area">Bereich merken</string>
     <string name="overlay_external_google_images">Google Bilder</string>
-    <string name="overlay_error_no_device_ocr_offline">Für diese Sprache gibt es kein Modell auf dem Gerät, und der erzwungene Offline-Modus deaktiviert die Cloud-Erkennung. Deaktiviere den erzwungenen Offline-Modus, um ein Modell herunterzuladen oder die Cloud-Erkennung zu verwenden.</string>
+    <string name="overlay_error_no_device_ocr_offline">Für diese Sprache gibt es kein Modell auf dem Gerät. Deaktiviere den erzwungenen Offline-Modus, um eines herunterzuladen.</string>
     <string name="overlay_freq_harmonic">Harm.</string>
     <string name="overlay_freq_average">Ø</string>
     <string name="translation_service_auto">Automatisch (Kaskade)</string>

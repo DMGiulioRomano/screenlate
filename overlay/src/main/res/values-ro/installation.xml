@@ -6,8 +6,7 @@
     <string name="installation_failed">Instalarea limbii a eșuat. Deschideți starea instalării pentru detalii sau reîncercare.</string>
     <string name="installation_open">Stare instalare</string>
     <string name="installation_device_ready">Recunoaștere pe dispozitiv: pregătită</string>
-    <string name="installation_device_missing">Recunoaștere pe dispozitiv: indisponibilă (recunoașterea în cloud este disponibilă dacă este activată)</string>
+    <string name="installation_device_missing">Recunoaștere pe dispozitiv: indisponibilă</string>
     <string name="installation_remaining">Instalări rămase: %1$d</string>
     <string name="installation_errors">Instalări eșuate: %1$d</string>
-    <string name="installation_device_missing_offline">Recunoaștere pe dispozitiv: indisponibilă; recunoașterea în cloud este dezactivată în modul offline forțat.</string>
 </resources>

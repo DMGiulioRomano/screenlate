@@ -6,8 +6,7 @@
     <string name="installation_failed">A nyelv telepítése sikertelen. Részletek és újrapróbálás a „Telepítési állapot” képernyőn.</string>
     <string name="installation_open">Telepítési állapot</string>
     <string name="installation_device_ready">Eszközön történő felismerés: kész</string>
-    <string name="installation_device_missing">Eszközön történő felismerés: nem érhető el (a felhőalapú felismerés engedélyezés esetén használható)</string>
+    <string name="installation_device_missing">Eszközön történő felismerés: nem érhető el</string>
     <string name="installation_remaining">Hátralévő telepítések: %1$d</string>
     <string name="installation_errors">Sikertelen telepítések: %1$d</string>
-    <string name="installation_device_missing_offline">Eszközön történő felismerés: nem érhető el; a felhőalapú felismerés kényszerített offline módban le van tiltva.</string>
 </resources>

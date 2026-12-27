@@ -1,11 +1,9 @@
 <resources>
-    <string name="overlay_service_description">Muestra una burbuja flotante para leer texto en pantalla y buscar palabras en los diccionarios instalados. Captura la pantalla únicamente al tocar o arrastrar la burbuja y envía la imagen al reconocimiento de texto en la nube cuando está activado.</string>
+    <string name="overlay_service_description">Muestra una burbuja flotante para leer texto en pantalla y buscar palabras en los diccionarios instalados. Captura la pantalla únicamente al tocar o arrastrar la burbuja y reconoce el texto en este dispositivo.</string>
     <string name="overlay_tile_label">Burbuja de Screenlate</string>
     <string name="overlay_engine_lens">Reconocido con Lens</string>
     <string name="overlay_engine_draft">Borrador en el dispositivo</string>
-    <string name="overlay_engine_device">Reconocido en el dispositivo (Lens no disponible)</string>
     <string name="overlay_engine_device_only">Reconocido en el dispositivo</string>
-    <string name="overlay_engine_offline">Reconocido en el dispositivo (sin conexión)</string>
 
     <string name="overlay_no_text">No se encontró texto en pantalla.</string>
     <string name="overlay_no_text_photo">No se encontró texto en la foto.</string>
@@ -13,21 +11,8 @@
     <string name="overlay_error_secure">Capturas de pantalla bloqueadas por esta app.</string>
     <string name="overlay_error_capture">Error al capturar la pantalla.</string>
     <string name="overlay_error_ocr">Falló el reconocimiento de texto.</string>
-    <string name="overlay_error_offline">Sin conexión; el reconocimiento en el dispositivo está desactivado en los ajustes.</string>
-    <string name="overlay_error_no_device_ocr">No hay modelo en el dispositivo para este idioma. Descargar uno o configurar «Motores» en «Ambos» o «Nube» en los ajustes de reconocimiento de texto.</string>
+    <string name="overlay_error_no_device_ocr">No hay modelo en el dispositivo para este idioma. Descarga uno en los ajustes de reconocimiento de texto.</string>
     <string name="overlay_open_ocr_models">Modelo en el dispositivo</string>
-    <string name="overlay_error_offline_no_device">Sin conexión; el reconocimiento en el dispositivo no admite este idioma.</string>
-    <string name="overlay_ocr_error_title">Reconocimiento en la nube</string>
-    <string name="overlay_ocr_error_offline">Sin conexión de red.</string>
-    <string name="overlay_ocr_error_paused">El reconocimiento en la nube rechazó solicitudes recientes; las solicitudes a la nube estarán en pausa unos minutos.</string>
-    <string name="overlay_ocr_error_timeout">Tiempo de espera agotado en el reconocimiento en la nube (15 s).</string>
-    <string name="overlay_ocr_error_http">El reconocimiento en la nube respondió con el error %1$d.</string>
-    <string name="overlay_ocr_error_network">Reconocimiento en la nube inaccesible.</string>
-    <string name="overlay_ocr_error_too_many">Límite de solicitudes alcanzado en el reconocimiento en la nube; las solicitudes a la nube estarán en pausa unos minutos.</string>
-    <string name="overlay_ocr_error_refused">El reconocimiento en la nube rechazó la solicitud; las solicitudes a la nube estarán en pausa unos minutos.</string>
-    <string name="overlay_ocr_error_server">Error del servidor de reconocimiento en la nube (%1$d).</string>
-    <string name="overlay_ocr_error_other">Falló el reconocimiento en la nube.</string>
-    <string name="overlay_ocr_error_fallback">Reconocido en el dispositivo; menor precisión.</string>
     <string name="overlay_no_results">No se encontraron entradas en los diccionarios.</string>
     <string name="overlay_no_dictionaries">Los diccionarios se están instalando. Volver a intentarlo en un momento.</string>
     <string name="overlay_no_dictionaries_on">No hay ningún diccionario de definiciones activado. Activar o añadir uno en «Diccionarios» de Screenlate.</string>
@@ -136,7 +121,7 @@
     <string name="crop_whole_photo">Foto completa</string>
     <string name="crop_remember_area">Recordar área</string>
     <string name="overlay_external_google_images">Google Imágenes</string>
-    <string name="overlay_error_no_device_ocr_offline">Este idioma no tiene modelo en el dispositivo y el modo sin conexión forzado desactiva el reconocimiento en la nube. Desactiva el modo sin conexión forzado para descargar un modelo o usar el reconocimiento en la nube.</string>
+    <string name="overlay_error_no_device_ocr_offline">Este idioma no tiene modelo en el dispositivo. Desactiva el modo sin conexión forzado para descargar uno.</string>
     <string name="overlay_freq_harmonic">Arm.</string>
     <string name="overlay_freq_average">Prom.</string>
     <string name="translation_service_auto">Automático (cascada)</string>

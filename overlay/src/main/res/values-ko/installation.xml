@@ -5,8 +5,7 @@
     <string name="installation_failed">언어 설치에 실패했습니다. 설치 상태를 열어 세부 정보를 확인하거나 다시 시도하세요.</string>
     <string name="installation_open">설치 상태</string>
     <string name="installation_device_ready">기기 내 인식: 준비 완료</string>
-    <string name="installation_device_missing">기기 내 인식: 사용 불가(활성화 시 클라우드 인식 사용 가능)</string>
+    <string name="installation_device_missing">기기 내 인식: 사용 불가</string>
     <string name="installation_remaining">남은 설치: %1$d</string>
     <string name="installation_errors">실패한 설치: %1$d</string>
-    <string name="installation_device_missing_offline">기기 내 인식: 사용할 수 없음. 강제 오프라인 모드에서는 클라우드 인식이 비활성화됩니다.</string>
 </resources>

@@ -39,7 +39,7 @@
     <string name="tips_more_other_apps_title">Diğer uygulamalardan</string>
     <string name="tips_more_other_apps_body">Android seçim menüsünden (“Screenlate’te ara”) seçili metni arayın veya herhangi bir görseli Kamera sekmesinde tarayıp kırpmak için Screenlate ile paylaşın.</string>
     <string name="tips_more_recognition_title">Metin tanıma</string>
-    <string name="tips_more_recognition_body">Küçük metinler, karmaşık arka planlar veya e-ink ekranlar kötü tanınıyorsa motorlar, küçük metin güçlendirme ve uygulama metni modları için Metin tanıma ayarlarına bakın.</string>
+    <string name="tips_more_recognition_body">Küçük metinler, karmaşık arka planlar veya e-ink ekranlar kötü tanınıyorsa cihazdaki modeller ve uygulama metni modları için Metin tanıma ayarlarına bakın.</string>
     <string name="tips_bubble_hold_body_audio">En fazla 3 yıldızlı dil arasında geçiş yapmak, hedef altındaki paragrafı kopyalamak, tanınan metni seçmek, cümle sesi kaydını başlatıp durdurmak ya da Screenlate’i açmak için baloncuğu basılı tutun.</string>
     <string name="tips_popup_anki_hold_body_audio">Görsel ve cümle sesi seçenekleri için ➕ simgesini basılı tutun. Mevcut notla ilgili işlemler için 📖 simgesini basılı tutun.</string>
     <string name="tips_more_sentence_audio_body">Varsayılan olarak kapalıdır. Cihazda çalınan sesi {sentence-audio} için açılır pencere içi dalga formu düzenleyicisiyle arabelleğe kaydeder.</string>

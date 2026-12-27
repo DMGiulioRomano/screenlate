@@ -39,7 +39,7 @@
     <string name="tips_more_other_apps_title">از برنامه‌های دیگر</string>
     <string name="tips_more_other_apps_body">متن انتخاب‌شده را از منوی انتخاب Android («جستجو در Screenlate») بیابید یا هر تصویر را با Screenlate هم‌رسانی کنید تا در زبانه دوربین اسکن و برش یابد.</string>
     <string name="tips_more_recognition_title">تشخیص متن</string>
-    <string name="tips_more_recognition_body">اگر متن ریز، پس‌زمینه شلوغ یا نمایشگر e-ink به‌خوبی تشخیص داده نمی‌شود، در تنظیمات تشخیص متن موتورها، تقویت متن ریز و حالت‌های متن برنامه را بررسی کنید.</string>
+    <string name="tips_more_recognition_body">اگر متن ریز، پس‌زمینه شلوغ یا نمایشگر e-ink به‌خوبی تشخیص داده نمی‌شود، در تنظیمات تشخیص متن مدل‌های روی دستگاه و حالت‌های متن برنامه را بررسی کنید.</string>
     <string name="tips_bubble_hold_body_audio">حباب را نگه دارید تا میان حداکثر ۳ زبان ستاره‌دار جابه‌جا شوید، بند زیر نشانه‌گیر را کپی کنید، متن شناسایی‌شده را انتخاب کنید، ضبط صدای جمله را شروع یا متوقف کنید، یا Screenlate را باز کنید.</string>
     <string name="tips_popup_anki_hold_body_audio">➕ را نگه دارید تا گزینه‌های تصویر و صدای جمله باز شوند. 📖 را نگه دارید تا کارهای مربوط به یادداشت موجود را ببینید.</string>
     <string name="tips_more_sentence_audio_body">به‌طور پیش‌فرض خاموش است. صدای پخش‌شده دستگاه را در بافر با ویرایشگر شکل‌موج درون پنجره بازشو برای {sentence-audio} ضبط می‌کند.</string>

@@ -1,33 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="overlay_service_description">Показує рухому кнопку для зчитування тексту з екрана й пошуку слів у встановлених словниках. Робить знімки екрана лише під час натискання або перетягування кнопки й надсилає їх на хмарне розпізнавання, якщо його ввімкнено.</string>
+    <string name="overlay_service_description">Показує рухому кнопку для зчитування тексту з екрана й пошуку слів у встановлених словниках. Робить знімки екрана лише під час натискання або перетягування кнопки й розпізнає їхній текст на цьому пристрої.</string>
     <string name="overlay_tile_label">Кнопка Screenlate</string>
     <string name="overlay_engine_lens">Розпізнано через Lens</string>
     <string name="overlay_engine_draft">Чернетка на пристрої</string>
-    <string name="overlay_engine_device">Розпізнано на пристрої (Lens недоступний)</string>
     <string name="overlay_engine_device_only">Розпізнано на пристрої</string>
-    <string name="overlay_engine_offline">Розпізнано на пристрої (офлайн)</string>
     <string name="overlay_no_text">Текст на екрані не знайдено.</string>
     <string name="overlay_no_text_photo">Текст на фото не знайдено.</string>
     <string name="overlay_no_app_text">Цей застосунок не передає текст службам спеціальних можливостей. Розпізнавання екрана вимкнено («Лише текст застосунків» у налаштуваннях розпізнавання тексту).</string>
     <string name="overlay_error_secure">Знімки екрана заблоковано цим застосунком.</string>
     <string name="overlay_error_capture">Не вдалося зробити знімок екрана.</string>
     <string name="overlay_error_ocr">Помилка розпізнавання тексту.</string>
-    <string name="overlay_error_offline">Немає мережі; розпізнавання на пристрої вимкнено в налаштуваннях.</string>
-    <string name="overlay_error_no_device_ocr">Немає моделі на пристрої для цієї мови. Завантажте модель або оберіть «Обидва» чи «Хмара» в полі «Рушії» налаштувань розпізнавання тексту.</string>
+    <string name="overlay_error_no_device_ocr">Немає моделі на пристрої для цієї мови. Завантажте модель у налаштуваннях розпізнавання тексту.</string>
     <string name="overlay_open_ocr_models">Модель на пристрої</string>
-    <string name="overlay_error_offline_no_device">Немає мережі; для цієї мови не підтримується розпізнавання на пристрої.</string>
-    <string name="overlay_ocr_error_title">Хмарне розпізнавання</string>
-    <string name="overlay_ocr_error_offline">Немає підключення до мережі.</string>
-    <string name="overlay_ocr_error_paused">Хмарне розпізнавання відхилило останні запити; запити до хмари призупинено на кілька хвилин.</string>
-    <string name="overlay_ocr_error_timeout">Час очікування хмарного розпізнавання вичерпано (15 с).</string>
-    <string name="overlay_ocr_error_http">Хмарне розпізнавання повернуло помилку %1$d.</string>
-    <string name="overlay_ocr_error_network">Хмарне розпізнавання недоступне.</string>
-    <string name="overlay_ocr_error_too_many">Перевищено ліміт запитів хмарного розпізнавання; запити до хмари призупинено на кілька хвилин.</string>
-    <string name="overlay_ocr_error_refused">Хмарне розпізнавання відхилило запит; запити до хмари призупинено на кілька хвилин.</string>
-    <string name="overlay_ocr_error_server">Помилка сервера хмарного розпізнавання (%1$d).</string>
-    <string name="overlay_ocr_error_other">Помилка хмарного розпізнавання.</string>
-    <string name="overlay_ocr_error_fallback">Розпізнано на пристрої; нижча точність.</string>
     <string name="overlay_no_results">Словникових статей не знайдено.</string>
     <string name="overlay_no_dictionaries">Триває встановлення словників. Повторіть спробу за мить.</string>
     <string name="overlay_no_dictionaries_on">Не увімкнено жодного словника з тлумаченнями. Увімкніть або додайте його в розділі «Словники» Screenlate.</string>
@@ -136,7 +121,7 @@
     <string name="crop_whole_photo">Усе фото</string>
     <string name="crop_remember_area">Запам’ятати ділянку</string>
     <string name="overlay_external_google_images">Google Зображення</string>
-    <string name="overlay_error_no_device_ocr_offline">Для цієї мови немає моделі на пристрої, а примусовий офлайн-режим вимикає хмарне розпізнавання. Вимкніть примусовий офлайн-режим, щоб завантажити модель або скористатися хмарним розпізнаванням.</string>
+    <string name="overlay_error_no_device_ocr_offline">Для цієї мови немає моделі на пристрої. Вимкніть примусовий офлайн-режим, щоб завантажити модель.</string>
     <string name="overlay_freq_harmonic">Гарм.</string>
     <string name="overlay_freq_average">Сер.</string>
     <string name="translation_service_auto">Автоматично (каскад)</string>

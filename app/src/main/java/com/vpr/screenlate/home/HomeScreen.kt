@@ -247,7 +247,6 @@ private fun LanguagesCard(
                 stringResource(
                     when {
                         status.deviceReady -> OverlayR.string.installation_device_ready
-                        status.offlineMode -> OverlayR.string.installation_device_missing_offline
                         else -> OverlayR.string.installation_device_missing
                     },
                 ),

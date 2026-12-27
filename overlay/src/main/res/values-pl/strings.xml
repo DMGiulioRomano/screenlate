@@ -1,11 +1,9 @@
 <resources>
-    <string name="overlay_service_description">Wyświetla pływający dymek do odczytywania tekstu z ekranu i wyszukiwania słów w zainstalowanych słownikach. Zrzuty ekranu są wykonywane wyłącznie po dotknięciu lub przeciągnięciu dymka i przesyłane do rozpoznawania tekstu w chmurze, jeśli jest włączone.</string>
+    <string name="overlay_service_description">Wyświetla pływający dymek do odczytywania tekstu z ekranu i wyszukiwania słów w zainstalowanych słownikach. Zrzuty ekranu są wykonywane wyłącznie po dotknięciu lub przeciągnięciu dymka, a ich tekst jest rozpoznawany na tym urządzeniu.</string>
     <string name="overlay_tile_label">Dymek Screenlate</string>
     <string name="overlay_engine_lens">Rozpoznano przez Lens</string>
     <string name="overlay_engine_draft">Wstępnie na urządzeniu</string>
-    <string name="overlay_engine_device">Rozpoznano na urządzeniu (Lens niedostępny)</string>
     <string name="overlay_engine_device_only">Rozpoznano na urządzeniu</string>
-    <string name="overlay_engine_offline">Rozpoznano na urządzeniu (offline)</string>
 
     <string name="overlay_no_text">Nie znaleziono tekstu na ekranie.</string>
     <string name="overlay_no_text_photo">Nie znaleziono tekstu na zdjęciu.</string>
@@ -13,21 +11,8 @@
     <string name="overlay_error_secure">Ta aplikacja blokuje zrzuty ekranu.</string>
     <string name="overlay_error_capture">Nie udało się wykonać zrzutu ekranu.</string>
     <string name="overlay_error_ocr">Rozpoznawanie tekstu nie powiodło się.</string>
-    <string name="overlay_error_offline">Brak połączenia; rozpoznawanie na urządzeniu jest wyłączone w ustawieniach.</string>
-    <string name="overlay_error_no_device_ocr">Brak modelu na urządzeniu dla tego języka. Pobierz model lub ustaw „Silniki” na „Oba” albo „Chmura” w ustawieniach rozpoznawania tekstu.</string>
+    <string name="overlay_error_no_device_ocr">Brak modelu na urządzeniu dla tego języka. Pobierz model w ustawieniach rozpoznawania tekstu.</string>
     <string name="overlay_open_ocr_models">Model na urządzeniu</string>
-    <string name="overlay_error_offline_no_device">Brak połączenia; brak obsługi rozpoznawania na urządzeniu dla tego języka.</string>
-    <string name="overlay_ocr_error_title">Rozpoznawanie w chmurze</string>
-    <string name="overlay_ocr_error_offline">Brak połączenia z siecią.</string>
-    <string name="overlay_ocr_error_paused">Rozpoznawanie w chmurze odrzuciło ostatnie żądania; żądania do chmury wstrzymano na kilka minut.</string>
-    <string name="overlay_ocr_error_timeout">Przekroczono limit czasu rozpoznawania w chmurze (15 s).</string>
-    <string name="overlay_ocr_error_http">Rozpoznawanie w chmurze odpowiedziało błędem %1$d.</string>
-    <string name="overlay_ocr_error_network">Rozpoznawanie w chmurze jest nieosiągalne.</string>
-    <string name="overlay_ocr_error_too_many">Przekroczono limit żądań rozpoznawania w chmurze; żądania do chmury wstrzymano na kilka minut.</string>
-    <string name="overlay_ocr_error_refused">Rozpoznawanie w chmurze odrzuciło żądanie; żądania do chmury wstrzymano na kilka minut.</string>
-    <string name="overlay_ocr_error_server">Błąd serwera rozpoznawania w chmurze (%1$d).</string>
-    <string name="overlay_ocr_error_other">Rozpoznawanie w chmurze nie powiodło się.</string>
-    <string name="overlay_ocr_error_fallback">Rozpoznano na urządzeniu; niższa dokładność.</string>
     <string name="overlay_no_results">Nie znaleziono haseł w słownikach.</string>
     <string name="overlay_no_dictionaries">Słowniki wciąż się instalują. Spróbuj ponownie za chwilę.</string>
     <string name="overlay_no_dictionaries_on">Brak włączonego słownika z definicjami. Włącz lub dodaj słownik w sekcji „Słowniki” w Screenlate.</string>
@@ -136,7 +121,7 @@
     <string name="crop_whole_photo">Całe zdjęcie</string>
     <string name="crop_remember_area">Zapamiętaj obszar</string>
     <string name="overlay_external_google_images">Grafika Google</string>
-    <string name="overlay_error_no_device_ocr_offline">Ten język nie ma modelu na urządzeniu, a wymuszony tryb offline wyłącza rozpoznawanie w chmurze. Wyłącz wymuszony tryb offline, aby pobrać model lub używać rozpoznawania w chmurze.</string>
+    <string name="overlay_error_no_device_ocr_offline">Ten język nie ma modelu na urządzeniu. Wyłącz wymuszony tryb offline, aby pobrać model.</string>
     <string name="overlay_freq_harmonic">Harm.</string>
     <string name="overlay_freq_average">Śr.</string>
     <string name="translation_service_auto">Automatycznie (kaskada)</string>

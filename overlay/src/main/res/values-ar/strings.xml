@@ -1,11 +1,9 @@
 <resources>
-    <string name="overlay_service_description">عرض فقاعة عائمة لقراءة النص على الشاشة والبحث عن الكلمات في القواميس المثبّتة. تُلتقط لقطات الشاشة فقط عند النقر على الفقاعة أو سحبها، وتُرسَل إلى التعرّف السحابي عند تفعيله.</string>
+    <string name="overlay_service_description">عرض فقاعة عائمة لقراءة النص على الشاشة والبحث عن الكلمات في القواميس المثبّتة. تُلتقط لقطات الشاشة فقط عند النقر على الفقاعة أو سحبها، ويجري التعرّف على نصها داخل هذا الجهاز.</string>
     <string name="overlay_tile_label">فقاعة Screenlate</string>
     <string name="overlay_engine_lens">تم التعرف عبر Lens</string>
     <string name="overlay_engine_draft">مسودة داخل الجهاز</string>
-    <string name="overlay_engine_device">تم التعرف داخل الجهاز (Lens غير متاح)</string>
     <string name="overlay_engine_device_only">تم التعرف داخل الجهاز</string>
-    <string name="overlay_engine_offline">تم التعرف داخل الجهاز (دون اتصال)</string>
 
     <string name="overlay_no_text">لم يُعثر على نص على الشاشة.</string>
     <string name="overlay_no_text_photo">لم يُعثر على نص في الصورة.</string>
@@ -13,21 +11,8 @@
     <string name="overlay_error_secure">التطبيق يمنع لقطات الشاشة.</string>
     <string name="overlay_error_capture">تعذّر التقاط لقطة شاشة.</string>
     <string name="overlay_error_ocr">تعذّر التعرّف على النص.</string>
-    <string name="overlay_error_offline">دون اتصال؛ التعرّف داخل الجهاز معطّل في الإعدادات.</string>
-    <string name="overlay_error_no_device_ocr">لا يوجد نموذج داخل الجهاز لهذه اللغة. نزّل نموذجًا أو اضبط «المحرّكات» على «كلاهما» أو «السحابة» في إعدادات «التعرّف على النص».</string>
+    <string name="overlay_error_no_device_ocr">لا يوجد نموذج داخل الجهاز لهذه اللغة. نزّل نموذجًا من إعدادات «التعرّف على النص».</string>
     <string name="overlay_open_ocr_models">النموذج داخل الجهاز</string>
-    <string name="overlay_error_offline_no_device">دون اتصال؛ لا يدعم التعرّف داخل الجهاز هذه اللغة.</string>
-    <string name="overlay_ocr_error_title">التعرّف السحابي</string>
-    <string name="overlay_ocr_error_offline">لا يوجد اتصال بالشبكة.</string>
-    <string name="overlay_ocr_error_paused">رفض التعرّف السحابي الطلبات الأخيرة؛ أُوقفت الطلبات السحابية مؤقتًا لبضع دقائق.</string>
-    <string name="overlay_ocr_error_timeout">انتهت مهلة التعرّف السحابي (15 ثانية).</string>
-    <string name="overlay_ocr_error_http">أرجع التعرّف السحابي الخطأ %1$d.</string>
-    <string name="overlay_ocr_error_network">تعذّر الوصول إلى التعرّف السحابي.</string>
-    <string name="overlay_ocr_error_too_many">تجاوز التعرّف السحابي حد الطلبات؛ أُوقفت الطلبات السحابية مؤقتًا لبضع دقائق.</string>
-    <string name="overlay_ocr_error_refused">رفض التعرّف السحابي الطلب؛ أُوقفت الطلبات السحابية مؤقتًا لبضع دقائق.</string>
-    <string name="overlay_ocr_error_server">خطأ في خادم التعرّف السحابي (%1$d).</string>
-    <string name="overlay_ocr_error_other">تعذّر التعرّف السحابي.</string>
-    <string name="overlay_ocr_error_fallback">تعرّف داخل الجهاز؛ دقة أقل.</string>
     <string name="overlay_no_results">لم يُعثر على مداخل في القواميس.</string>
     <string name="overlay_no_dictionaries">جارٍ تثبيت القواميس. أعد المحاولة بعد قليل.</string>
     <string name="overlay_no_dictionaries_on">لا يوجد قاموس تعريفات مفعّل. فعّل قاموسًا أو أضفه في «القواميس» ضمن Screenlate.</string>
@@ -136,7 +121,7 @@
     <string name="crop_whole_photo">الصورة كاملة</string>
     <string name="crop_remember_area">تذكّر المنطقة</string>
     <string name="overlay_external_google_images">صور Google</string>
-    <string name="overlay_error_no_device_ocr_offline">لا يوجد نموذج داخل الجهاز لهذه اللغة، كما يعطّل وضع عدم الاتصال الإجباري التعرّف السحابي. أوقف وضع عدم الاتصال الإجباري لتنزيل نموذج أو استخدام التعرّف السحابي.</string>
+    <string name="overlay_error_no_device_ocr_offline">لا يوجد نموذج داخل الجهاز لهذه اللغة. أوقف وضع عدم الاتصال الإجباري لتنزيل نموذج.</string>
     <string name="overlay_freq_harmonic">توافقي</string>
     <string name="overlay_freq_average">متوسط</string>
     <string name="translation_service_auto">تلقائي (تسلسلي)</string>

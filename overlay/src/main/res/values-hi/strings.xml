@@ -1,33 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="overlay_service_description">स्क्रीन पर टेक्स्ट पढ़ने और इंस्टॉल किए गए शब्दकोशों में शब्द खोजने के लिए फ़्लोटिंग बबल दिखाता है। स्क्रीनशॉट केवल बबल टैप करने या खींचने पर लिए जाते हैं और सक्षम होने पर क्लाउड टेक्स्ट पहचान को भेजे जाते हैं।</string>
+    <string name="overlay_service_description">स्क्रीन पर टेक्स्ट पढ़ने और इंस्टॉल किए गए शब्दकोशों में शब्द खोजने के लिए फ़्लोटिंग बबल दिखाता है। स्क्रीनशॉट केवल बबल टैप करने या खींचने पर लिए जाते हैं और उनका टेक्स्ट इसी डिवाइस पर पहचाना जाता है।</string>
     <string name="overlay_tile_label">Screenlate बबल</string>
     <string name="overlay_engine_lens">Lens द्वारा पहचाना गया</string>
     <string name="overlay_engine_draft">डिवाइस पर ड्राफ़्ट</string>
-    <string name="overlay_engine_device">डिवाइस पर पहचाना गया (Lens अनुपलब्ध)</string>
     <string name="overlay_engine_device_only">डिवाइस पर पहचाना गया</string>
-    <string name="overlay_engine_offline">डिवाइस पर पहचाना गया (ऑफ़लाइन)</string>
     <string name="overlay_no_text">स्क्रीन पर कोई टेक्स्ट नहीं मिला।</string>
     <string name="overlay_no_text_photo">फ़ोटो में कोई टेक्स्ट नहीं मिला।</string>
     <string name="overlay_no_app_text">यह ऐप एक्सेसिबिलिटी सेवाओं को टेक्स्ट उपलब्ध नहीं कराता। स्क्रीन पहचान अक्षम है (टेक्स्ट पहचान सेटिंग्स में “केवल ऐप टेक्स्ट” चयनित है)।</string>
     <string name="overlay_error_secure">इस ऐप ने स्क्रीनशॉट अवरुद्ध किए हैं।</string>
     <string name="overlay_error_capture">स्क्रीनशॉट लेना विफल रहा।</string>
     <string name="overlay_error_ocr">टेक्स्ट पहचान विफल रही।</string>
-    <string name="overlay_error_offline">ऑफ़लाइन; सेटिंग्स में डिवाइस पर पहचान अक्षम है।</string>
-    <string name="overlay_error_no_device_ocr">इस भाषा के लिए कोई डिवाइस पर मॉडल नहीं है। टेक्स्ट पहचान सेटिंग्स में मॉडल डाउनलोड करें या इंजन को “दोनों” अथवा “क्लाउड” पर सेट करें।</string>
+    <string name="overlay_error_no_device_ocr">इस भाषा के लिए कोई डिवाइस पर मॉडल नहीं है। टेक्स्ट पहचान सेटिंग्स में मॉडल डाउनलोड करें।</string>
     <string name="overlay_open_ocr_models">डिवाइस पर मॉडल</string>
-    <string name="overlay_error_offline_no_device">ऑफ़लाइन; इस भाषा के लिए डिवाइस पर पहचान समर्थित नहीं है।</string>
-    <string name="overlay_ocr_error_title">क्लाउड पहचान</string>
-    <string name="overlay_ocr_error_offline">नेटवर्क कनेक्शन नहीं है।</string>
-    <string name="overlay_ocr_error_paused">क्लाउड पहचान ने हाल के अनुरोध अस्वीकार किए; क्लाउड अनुरोध कुछ मिनटों के लिए रोके गए हैं।</string>
-    <string name="overlay_ocr_error_timeout">क्लाउड पहचान का समय समाप्त हुआ (15 सेकंड)।</string>
-    <string name="overlay_ocr_error_http">क्लाउड पहचान ने त्रुटि %1$d लौटाई।</string>
-    <string name="overlay_ocr_error_network">क्लाउड पहचान तक पहुँचा नहीं जा सका।</string>
-    <string name="overlay_ocr_error_too_many">क्लाउड पहचान दर-सीमित है; क्लाउड अनुरोध कुछ मिनटों के लिए रोके गए हैं।</string>
-    <string name="overlay_ocr_error_refused">क्लाउड पहचान ने अनुरोध अस्वीकार किया; क्लाउड अनुरोध कुछ मिनटों के लिए रोके गए हैं।</string>
-    <string name="overlay_ocr_error_server">क्लाउड पहचान सर्वर त्रुटि (%1$d)।</string>
-    <string name="overlay_ocr_error_other">क्लाउड पहचान विफल रही।</string>
-    <string name="overlay_ocr_error_fallback">डिवाइस पर पहचाना गया; सटीकता कम है।</string>
     <string name="overlay_no_results">कोई शब्दकोश प्रविष्टि नहीं मिली।</string>
     <string name="overlay_no_dictionaries">शब्दकोश इंस्टॉल हो रहे हैं। थोड़ी देर बाद पुनः प्रयास करें।</string>
     <string name="overlay_no_dictionaries_on">कोई परिभाषा शब्दकोश सक्षम नहीं है। Screenlate के “शब्दकोश” में एक शब्दकोश सक्षम करें या जोड़ें।</string>
@@ -136,7 +121,7 @@
     <string name="crop_whole_photo">पूरा फ़ोटो</string>
     <string name="crop_remember_area">क्षेत्र याद रखें</string>
     <string name="overlay_external_google_images">Google Images</string>
-    <string name="overlay_error_no_device_ocr_offline">इस भाषा के लिए डिवाइस पर कोई मॉडल नहीं है, और बाध्यकारी ऑफ़लाइन मोड क्लाउड पहचान को बंद रखता है। मॉडल डाउनलोड करने या क्लाउड पहचान का उपयोग करने के लिए बाध्यकारी ऑफ़लाइन मोड बंद करें।</string>
+    <string name="overlay_error_no_device_ocr_offline">इस भाषा के लिए डिवाइस पर कोई मॉडल नहीं है। मॉडल डाउनलोड करने के लिए बाध्यकारी ऑफ़लाइन मोड बंद करें।</string>
     <string name="overlay_freq_harmonic">हरा.</string>
     <string name="overlay_freq_average">औसत</string>
     <string name="translation_service_auto">स्वचालित (कैस्केड)</string>

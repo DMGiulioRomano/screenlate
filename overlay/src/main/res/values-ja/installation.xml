@@ -5,8 +5,7 @@
     <string name="installation_failed">言語のインストールに失敗しました。インストール状況を開いて詳細を確認するか再試行してください。</string>
     <string name="installation_open">インストール状況</string>
     <string name="installation_device_ready">端末上の認識：準備完了</string>
-    <string name="installation_device_missing">端末上の認識：利用不可（有効時はクラウド認識を利用可能）</string>
+    <string name="installation_device_missing">端末上の認識：利用不可</string>
     <string name="installation_remaining">残りのインストール：%1$d</string>
     <string name="installation_errors">失敗したインストール：%1$d</string>
-    <string name="installation_device_missing_offline">端末上の認識：利用不可。強制オフラインモードではクラウド認識が無効です。</string>
 </resources>

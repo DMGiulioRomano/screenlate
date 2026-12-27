@@ -39,7 +39,7 @@
     <string name="tips_more_other_apps_title">จากแอปอื่น</string>
     <string name="tips_more_other_apps_body">ค้นหาข้อความที่เลือกผ่านเมนูเลือกของ Android (“ค้นหาใน Screenlate”) หรือแชร์รูปภาพใดๆ มายัง Screenlate เพื่อสแกนและครอปในแท็บกล้อง</string>
     <string name="tips_more_recognition_title">การรู้จำข้อความ</string>
-    <string name="tips_more_recognition_body">หากข้อความขนาดเล็ก พื้นหลังซับซ้อน หรือหน้าจอ e-ink รู้จำได้ไม่ดี ให้ตรวจสอบตัวเลือกเอนจิน การเสริมตัวอักษรเล็ก และโหมดข้อความแอปในการตั้งค่าการรู้จำข้อความ</string>
+    <string name="tips_more_recognition_body">หากข้อความขนาดเล็ก พื้นหลังซับซ้อน หรือหน้าจอ e-ink รู้จำได้ไม่ดี ให้ตรวจสอบโมเดลบนอุปกรณ์และโหมดข้อความแอปในการตั้งค่าการรู้จำข้อความ</string>
     <string name="tips_bubble_hold_body_audio">กดลูกบอลค้างไว้เพื่อสลับภาษาที่ติดดาวได้สูงสุด 3 ภาษา คัดลอกย่อหน้าใต้จุดเล็ง เลือกข้อความที่รู้จำได้ เริ่มหรือหยุดบันทึกเสียงประโยค หรือเปิด Screenlate</string>
     <string name="tips_popup_anki_hold_body_audio">กด ➕ ค้างไว้เพื่อดูตัวเลือกภาพและเสียงประโยค กด 📖 ค้างไว้เพื่อดูการดำเนินการกับโน้ตที่มีอยู่</string>
     <string name="tips_more_sentence_audio_body">ปิดไว้โดยค่าเริ่มต้น บันทึกเสียงที่เล่นบนอุปกรณ์ลงบัฟเฟอร์พร้อมตัวแก้ไขคลื่นเสียงในป๊อปอัปสำหรับ {sentence-audio}</string>

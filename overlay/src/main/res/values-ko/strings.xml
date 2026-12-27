@@ -1,11 +1,9 @@
 <resources>
-    <string name="overlay_service_description">화면 텍스트를 읽고 설치된 사전에서 단어를 검색하는 플로팅 버블을 표시합니다. 버블을 탭하거나 드래그할 때만 스크린샷을 캡처하며, 활성화된 경우 클라우드 텍스트 인식으로 전송합니다.</string>
+    <string name="overlay_service_description">화면 텍스트를 읽고 설치된 사전에서 단어를 검색하는 플로팅 버블을 표시합니다. 버블을 탭하거나 드래그할 때만 스크린샷을 캡처하며, 텍스트는 이 기기에서 인식합니다.</string>
     <string name="overlay_tile_label">Screenlate 버블</string>
     <string name="overlay_engine_lens">Lens로 인식됨</string>
     <string name="overlay_engine_draft">기기에서 임시 인식</string>
-    <string name="overlay_engine_device">기기에서 인식됨(Lens 사용 불가)</string>
     <string name="overlay_engine_device_only">기기에서 인식됨</string>
-    <string name="overlay_engine_offline">기기에서 인식됨(오프라인)</string>
 
     <string name="overlay_no_text">화면에서 텍스트를 찾지 못했습니다.</string>
     <string name="overlay_no_text_photo">사진에서 텍스트를 찾지 못했습니다.</string>
@@ -13,21 +11,8 @@
     <string name="overlay_error_secure">이 앱에서 스크린샷이 차단되어 있습니다.</string>
     <string name="overlay_error_capture">스크린샷 캡처 실패.</string>
     <string name="overlay_error_ocr">텍스트 인식에 실패했습니다.</string>
-    <string name="overlay_error_offline">오프라인 상태이며 설정에서 기기 내 인식이 비활성화되어 있습니다.</string>
-    <string name="overlay_error_no_device_ocr">이 언어의 기기 내 모델이 없습니다. 모델을 다운로드하거나 텍스트 인식 설정에서 엔진을 ‘둘 다’ 또는 ‘클라우드’로 설정하세요.</string>
+    <string name="overlay_error_no_device_ocr">이 언어의 기기 내 모델이 없습니다. 텍스트 인식 설정에서 모델을 다운로드하세요.</string>
     <string name="overlay_open_ocr_models">기기 내 모델</string>
-    <string name="overlay_error_offline_no_device">오프라인 상태이며 이 언어는 기기 내 인식을 지원하지 않습니다.</string>
-    <string name="overlay_ocr_error_title">클라우드 인식</string>
-    <string name="overlay_ocr_error_offline">네트워크 연결 없음.</string>
-    <string name="overlay_ocr_error_paused">클라우드 인식이 최근 요청을 거부하여 클라우드 요청이 몇 분간 일시 중지됩니다.</string>
-    <string name="overlay_ocr_error_timeout">클라우드 인식 시간 초과(15초).</string>
-    <string name="overlay_ocr_error_http">클라우드 인식이 오류(%1$d)로 응답했습니다.</string>
-    <string name="overlay_ocr_error_network">클라우드 인식에 연결할 수 없습니다.</string>
-    <string name="overlay_ocr_error_too_many">클라우드 인식 요청 한도를 초과하여 클라우드 요청이 몇 분간 일시 중지됩니다.</string>
-    <string name="overlay_ocr_error_refused">클라우드 인식이 요청을 거부하여 클라우드 요청이 몇 분간 일시 중지됩니다.</string>
-    <string name="overlay_ocr_error_server">클라우드 인식 서버 오류(%1$d).</string>
-    <string name="overlay_ocr_error_other">클라우드 인식에 실패했습니다.</string>
-    <string name="overlay_ocr_error_fallback">기기 내 인식 사용됨. 정확도가 낮습니다.</string>
     <string name="overlay_no_results">사전 항목을 찾지 못했습니다.</string>
     <string name="overlay_no_dictionaries">사전을 아직 설치하는 중입니다. 잠시 후 다시 시도하세요.</string>
     <string name="overlay_no_dictionaries_on">활성화된 뜻풀이 사전이 없습니다. Screenlate의 ‘사전’에서 활성화하거나 추가하세요.</string>
@@ -136,7 +121,7 @@
     <string name="crop_whole_photo">사진 전체</string>
     <string name="crop_remember_area">영역 기억</string>
     <string name="overlay_external_google_images">Google 이미지</string>
-    <string name="overlay_error_no_device_ocr_offline">이 언어에는 기기 내 모델이 없으며, 강제 오프라인 모드에서는 클라우드 인식이 비활성화됩니다. 모델을 다운로드하거나 클라우드 인식을 사용하려면 강제 오프라인 모드를 끄세요.</string>
+    <string name="overlay_error_no_device_ocr_offline">이 언어에는 기기 내 모델이 없습니다. 모델을 다운로드하려면 강제 오프라인 모드를 끄세요.</string>
     <string name="overlay_freq_harmonic">조화</string>
     <string name="overlay_freq_average">평균</string>
     <string name="translation_service_auto">자동 (연쇄)</string>

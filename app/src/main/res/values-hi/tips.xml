@@ -39,7 +39,7 @@
     <string name="tips_more_other_apps_title">अन्य ऐप्स से</string>
     <string name="tips_more_other_apps_body">Android चयन मेनू (“Screenlate में खोजें”) से चयनित टेक्स्ट खोजें, या कैमरा टैब पर स्कैन और क्रॉप करने के लिए कोई भी छवि Screenlate पर साझा करें।</string>
     <string name="tips_more_recognition_title">टेक्स्ट पहचान</string>
-    <string name="tips_more_recognition_body">यदि छोटा टेक्स्ट, व्यस्त पृष्ठभूमि या ई-इंक स्क्रीन ठीक से नहीं पहचाने जाते, तो इंजन, छोटे टेक्स्ट बूस्ट और ऐप टेक्स्ट मोड के लिए टेक्स्ट पहचान सेटिंग्स देखें।</string>
+    <string name="tips_more_recognition_body">यदि छोटा टेक्स्ट, व्यस्त पृष्ठभूमि या ई-इंक स्क्रीन ठीक से नहीं पहचाने जाते, तो डिवाइस पर मॉडल और ऐप टेक्स्ट मोड के लिए टेक्स्ट पहचान सेटिंग्स देखें।</string>
     <string name="tips_bubble_hold_body_audio">अधिकतम 3 पसंदीदा भाषाओं के बीच स्विच करने, निशाने के नीचे का पैराग्राफ़ कॉपी करने, पहचाना गया टेक्स्ट चुनने, वाक्य ऑडियो रिकॉर्डिंग शुरू/बंद करने, या Screenlate खोलने के लिए बबल दबाए रखें।</string>
     <string name="tips_popup_anki_hold_body_audio">चित्र और वाक्य के ऑडियो के विकल्पों के लिए ➕ दबाकर रखें। मौजूदा नोट की कार्रवाइयों के लिए 📖 दबाकर रखें।</string>
     <string name="tips_more_sentence_audio_body">डिफ़ॉल्ट रूप से बंद। {sentence-audio} के लिए पॉप-अप वेवफ़ॉर्म एडिटर के साथ डिवाइस प्लेबैक को रोलिंग बफ़र में रिकॉर्ड करता है।</string>

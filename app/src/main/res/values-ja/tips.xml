@@ -39,7 +39,7 @@
     <string name="tips_more_other_apps_title">他のアプリから</string>
     <string name="tips_more_other_apps_body">Android の選択メニュー（「Screenlate で検索」）で選択テキストを検索したり、画像を Screenlate に共有してカメラタブで認識・切り抜きできます。</string>
     <string name="tips_more_recognition_title">文字認識</string>
-    <string name="tips_more_recognition_body">小さい文字や背景が複雑な画面、電子ペーパー端末で認識しにくい場合は、文字認識設定でエンジン、文字強調、アプリテキストモードを確認してください。</string>
+    <string name="tips_more_recognition_body">小さい文字や背景が複雑な画面、電子ペーパー端末で認識しにくい場合は、文字認識設定で端末上のモデルとアプリテキストモードを確認してください。</string>
     <string name="tips_bubble_hold_body_audio">バブルを長押しすると、お気に入り言語（最大 3 つ）の切替、照準下の段落のコピー、認識したテキストの選択、文音声の録音開始/停止、Screenlate を開くメニューが出ます。</string>
     <string name="tips_popup_anki_hold_body_audio">➕ を長押しすると画像と文の音声の設定が開きます。📖 を長押しすると既存のノートの操作メニューが開きます。</string>
     <string name="tips_more_sentence_audio_body">初期設定ではオフです。端末の再生音声をバッファに録音し、ポップアップ内の波形エディタで編集して {sentence-audio} に添付できます。</string>

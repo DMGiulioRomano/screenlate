@@ -396,11 +396,9 @@ private fun PopupIconGuide() {
         PopupIconLine(R.drawable.ic_translate, R.string.tips_more_translation_title)
         PopupIconLine(R.drawable.ic_ai, R.string.tips_popup_ai_title)
         PopupIconLine(R.drawable.ic_engine_device, R.string.tips_engine_device_short)
-        PopupIconLine(R.drawable.ic_engine_cloud, R.string.tips_engine_cloud_short)
         PopupIconLine(R.drawable.ic_engine_app_text, R.string.tips_engine_app_text_short)
         PopupIconLine(R.drawable.ic_arrow_back, R.string.action_back)
         PopupIconLine(R.drawable.ic_close, OverlayR.string.overlay_close)
-        PopupIconLine(R.drawable.ic_warning, OverlayR.string.overlay_ocr_error_title)
         PopupIconLine(R.drawable.ic_popup_copy, OverlayR.string.overlay_copy_sentence)
         PopupIconLine(R.drawable.ic_popup_copy, OverlayR.string.overlay_copy_definition)
         PopupIconLine(R.drawable.ic_search, R.string.tips_more_external_title)
@@ -415,7 +413,6 @@ private fun EngineBadgeLegend() {
     ) {
         EngineBadgeLegendLine(R.drawable.ic_engine_device, dashed = false, label = R.string.tips_engine_device_detail)
         EngineBadgeLegendLine(R.drawable.ic_engine_device, dashed = true, label = R.string.tips_engine_draft_detail)
-        EngineBadgeLegendLine(R.drawable.ic_engine_cloud, dashed = false, label = R.string.tips_engine_cloud_detail)
         EngineBadgeLegendLine(R.drawable.ic_engine_app_text, dashed = false, label = R.string.tips_engine_app_text_detail)
     }
 }

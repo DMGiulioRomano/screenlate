@@ -1,11 +1,9 @@
 <resources>
-    <string name="overlay_service_description">מציג בועה צפה לקריאת טקסט על המסך ולחיפוש מילים במילונים מותקנים. מצלם את המסך רק בעת הקשה על הבועה או גרירתה, ושולח לזיהוי טקסט בענן כאשר הוא מופעל.</string>
+    <string name="overlay_service_description">מציג בועה צפה לקריאת טקסט על המסך ולחיפוש מילים במילונים מותקנים. מצלם את המסך רק בעת הקשה על הבועה או גרירתה, ומזהה את הטקסט במכשיר הזה.</string>
     <string name="overlay_tile_label">בועת Screenlate</string>
     <string name="overlay_engine_lens">זוהה באמצעות Lens</string>
     <string name="overlay_engine_draft">טיוטה מהמכשיר</string>
-    <string name="overlay_engine_device">זוהה במכשיר (Lens לא זמין)</string>
     <string name="overlay_engine_device_only">זוהה במכשיר</string>
-    <string name="overlay_engine_offline">זוהה במכשיר (לא מקוון)</string>
 
     <string name="overlay_no_text">לא נמצא טקסט על המסך.</string>
     <string name="overlay_no_text_photo">לא נמצא טקסט בתמונה.</string>
@@ -13,21 +11,8 @@
     <string name="overlay_error_secure">צילומי מסך חסומים באפליקציה זו.</string>
     <string name="overlay_error_capture">צילום המסך נכשל.</string>
     <string name="overlay_error_ocr">זיהוי הטקסט נכשל.</string>
-    <string name="overlay_error_offline">לא מקוון; זיהוי במכשיר מושבת בהגדרות.</string>
-    <string name="overlay_error_no_device_ocr">אין מודל במכשיר לשפה זו. יש להוריד מודל או להגדיר \"מנועים\" ל-\"שניהם\" או \"ענן\" בהגדרות זיהוי הטקסט.</string>
+    <string name="overlay_error_no_device_ocr">אין מודל במכשיר לשפה זו. יש להוריד מודל בהגדרות זיהוי הטקסט.</string>
     <string name="overlay_open_ocr_models">מודל במכשיר</string>
-    <string name="overlay_error_offline_no_device">לא מקוון; אין תמיכה בזיהוי במכשיר לשפה זו.</string>
-    <string name="overlay_ocr_error_title">זיהוי בענן</string>
-    <string name="overlay_ocr_error_offline">אין חיבור לרשת.</string>
-    <string name="overlay_ocr_error_paused">הזיהוי בענן דחה בקשות אחרונות; הבקשות לענן מושהות לכמה דקות.</string>
-    <string name="overlay_ocr_error_timeout">תם הזמן הקצוב לזיהוי בענן (15 שניות).</string>
-    <string name="overlay_ocr_error_http">הזיהוי בענן החזיר שגיאה %1$d.</string>
-    <string name="overlay_ocr_error_network">הזיהוי בענן אינו נגיש.</string>
-    <string name="overlay_ocr_error_too_many">מגבלת קצב בזיהוי בענן; הבקשות לענן מושהות לכמה דקות.</string>
-    <string name="overlay_ocr_error_refused">הזיהוי בענן דחה את הבקשה; הבקשות לענן מושהות לכמה דקות.</string>
-    <string name="overlay_ocr_error_server">שגיאת שרת בזיהוי בענן (%1$d).</string>
-    <string name="overlay_ocr_error_other">הזיהוי בענן נכשל.</string>
-    <string name="overlay_ocr_error_fallback">זוהה במכשיר; דיוק נמוך יותר.</string>
     <string name="overlay_no_results">לא נמצאו ערכים במילון.</string>
     <string name="overlay_no_dictionaries">המילונים בתהליך התקנה. יש לנסות שוב בעוד רגע.</string>
     <string name="overlay_no_dictionaries_on">אין מילון פירושים מופעל. יש להפעיל או להוסיף מילון במסך \"מילונים\" ב-Screenlate.</string>
@@ -136,7 +121,7 @@
     <string name="crop_whole_photo">כל התמונה</string>
     <string name="crop_remember_area">זכירת אזור</string>
     <string name="overlay_external_google_images">תמונות Google</string>
-    <string name="overlay_error_no_device_ocr_offline">לשפה הזו אין מודל במכשיר, ומצב לא מקוון מאולץ משבית את הזיהוי בענן. יש לכבות את המצב הלא מקוון המאולץ כדי להוריד מודל או להשתמש בזיהוי בענן.</string>
+    <string name="overlay_error_no_device_ocr_offline">לשפה הזו אין מודל במכשיר. יש לכבות את המצב הלא מקוון המאולץ כדי להוריד מודל.</string>
     <string name="overlay_freq_harmonic">הרמ.</string>
     <string name="overlay_freq_average">ממוצע</string>
     <string name="translation_service_auto">אוטומטי (מדורג)</string>

@@ -5,8 +5,7 @@
     <string name="installation_failed">התקנת השפה נכשלה. יש לפתוח את מצב ההתקנה לפרטים או לניסיון חוזר.</string>
     <string name="installation_open">מצב ההתקנה</string>
     <string name="installation_device_ready">זיהוי במכשיר: מוכן</string>
-    <string name="installation_device_missing">זיהוי במכשיר: לא זמין (זיהוי בענן זמין כאשר הוא מופעל)</string>
+    <string name="installation_device_missing">זיהוי במכשיר: לא זמין</string>
     <string name="installation_remaining">התקנות שנותרו: %1$d</string>
     <string name="installation_errors">התקנות שנכשלו: %1$d</string>
-    <string name="installation_device_missing_offline">זיהוי במכשיר: לא זמין; הזיהוי בענן מושבת במצב לא מקוון מאולץ.</string>
 </resources>

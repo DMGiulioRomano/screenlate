@@ -39,7 +39,7 @@
     <string name="tips_more_other_apps_title">Từ ứng dụng khác</string>
     <string name="tips_more_other_apps_body">Tra văn bản đã chọn qua menu chọn của Android (“Tra trong Screenlate”) hoặc chia sẻ ảnh bất kỳ tới Screenlate để quét và cắt trên thẻ Máy ảnh.</string>
     <string name="tips_more_recognition_title">Nhận dạng văn bản</string>
-    <string name="tips_more_recognition_body">Nếu chữ nhỏ, nền phức tạp hoặc màn hình e-ink nhận dạng kém, hãy kiểm tra cài đặt Nhận dạng văn bản để chỉnh bộ máy, tăng cường chữ nhỏ và chế độ văn bản ứng dụng.</string>
+    <string name="tips_more_recognition_body">Nếu chữ nhỏ, nền phức tạp hoặc màn hình e-ink nhận dạng kém, hãy kiểm tra cài đặt Nhận dạng văn bản để chọn mô hình trên thiết bị và chế độ văn bản ứng dụng.</string>
     <string name="tips_bubble_hold_body_audio">Nhấn giữ bong bóng để chuyển tối đa 3 ngôn ngữ gắn sao, sao chép đoạn văn dưới điểm ngắm, chọn văn bản đã nhận dạng, bật/tắt ghi âm thanh câu, hoặc mở Screenlate.</string>
     <string name="tips_popup_anki_hold_body_audio">Nhấn giữ ➕ để mở tùy chọn hình ảnh và âm thanh câu. Nhấn giữ 📖 để xem thao tác với ghi chú hiện có.</string>
     <string name="tips_more_sentence_audio_body">Mặc định tắt. Ghi lại âm thanh phát trên thiết bị vào bộ đệm với trình chỉnh sửa dạng sóng ngay trong cửa sổ bật lên cho {sentence-audio}.</string>

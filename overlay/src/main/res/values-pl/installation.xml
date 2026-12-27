@@ -5,8 +5,7 @@
     <string name="installation_failed">Instalacja języka nie powiodła się. Otwórz stan instalacji, aby sprawdzić szczegóły lub ponowić próbę.</string>
     <string name="installation_open">Stan instalacji</string>
     <string name="installation_device_ready">Rozpoznawanie na urządzeniu: gotowe</string>
-    <string name="installation_device_missing">Rozpoznawanie na urządzeniu: niedostępne (rozpoznawanie w chmurze jest dostępne po włączeniu)</string>
+    <string name="installation_device_missing">Rozpoznawanie na urządzeniu: niedostępne</string>
     <string name="installation_remaining">Pozostałe instalacje: %1$d</string>
     <string name="installation_errors">Nieudane instalacje: %1$d</string>
-    <string name="installation_device_missing_offline">Rozpoznawanie na urządzeniu: niedostępne; rozpoznawanie w chmurze jest wyłączone w wymuszonym trybie offline.</string>
 </resources>

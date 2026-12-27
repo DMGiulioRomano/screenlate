@@ -1,33 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="overlay_service_description">اسکرین پر موجود متن پڑھنے اور انسٹال کردہ لغات میں الفاظ تلاش کرنے کے لیے فلوٹنگ ببل دکھاتا ہے۔ صرف ببل پر ٹیپ یا گھسیٹنے پر اسکرین شاٹ لیتا ہے اور فعال ہونے پر کلاؤڈ شناخت کو بھیجتا ہے۔</string>
+    <string name="overlay_service_description">اسکرین پر موجود متن پڑھنے اور انسٹال کردہ لغات میں الفاظ تلاش کرنے کے لیے فلوٹنگ ببل دکھاتا ہے۔ صرف ببل پر ٹیپ یا گھسیٹنے پر اسکرین شاٹ لیتا ہے اور اس کا متن اسی ڈیوائس پر پہچانتا ہے۔</string>
     <string name="overlay_tile_label">Screenlate ببل</string>
     <string name="overlay_engine_lens">Lens کے ذریعے پہچانا گیا</string>
     <string name="overlay_engine_draft">ڈیوائس پر مسودہ</string>
-    <string name="overlay_engine_device">ڈیوائس پر پہچانا گیا (Lens دستیاب نہیں)</string>
     <string name="overlay_engine_device_only">ڈیوائس پر پہچانا گیا</string>
-    <string name="overlay_engine_offline">ڈیوائس پر پہچانا گیا (آف لائن)</string>
     <string name="overlay_no_text">اسکرین پر کوئی متن نہیں ملا۔</string>
     <string name="overlay_no_text_photo">تصویر میں کوئی متن نہیں ملا۔</string>
     <string name="overlay_no_app_text">یہ ایپ رسائی سروسز کو متن فراہم نہیں کرتی۔ اسکرین شناخت غیر فعال ہے (“متن کی شناخت” کی ترتیبات میں “صرف ایپ کا متن”)۔</string>
     <string name="overlay_error_secure">اس ایپ نے اسکرین شاٹ مسدود کر رکھے ہیں۔</string>
     <string name="overlay_error_capture">اسکرین شاٹ لینے میں ناکامی۔</string>
     <string name="overlay_error_ocr">متن کی شناخت ناکام۔</string>
-    <string name="overlay_error_offline">آف لائن؛ ترتیبات میں ڈیوائس پر شناخت غیر فعال ہے۔</string>
-    <string name="overlay_error_no_device_ocr">اس زبان کے لیے کوئی ڈیوائس ماڈل نہیں۔ “متن کی شناخت” ترتیبات میں ماڈل ڈاؤن لوڈ کریں یا انجن کو “دونوں” یا “کلاؤڈ” پر مقرر کریں۔</string>
+    <string name="overlay_error_no_device_ocr">اس زبان کے لیے کوئی ڈیوائس ماڈل نہیں۔ “متن کی شناخت” ترتیبات میں ماڈل ڈاؤن لوڈ کریں۔</string>
     <string name="overlay_open_ocr_models">ڈیوائس پر ماڈل</string>
-    <string name="overlay_error_offline_no_device">آف لائن؛ اس زبان کے لیے ڈیوائس پر شناخت کی معاونت دستیاب نہیں۔</string>
-    <string name="overlay_ocr_error_title">کلاؤڈ شناخت</string>
-    <string name="overlay_ocr_error_offline">نیٹ ورک رابطہ نہیں ہے۔</string>
-    <string name="overlay_ocr_error_paused">کلاؤڈ شناخت نے حالیہ درخواستیں مسترد کر دیں؛ کلاؤڈ درخواستیں چند منٹ کے لیے موقوف ہیں۔</string>
-    <string name="overlay_ocr_error_timeout">کلاؤڈ شناخت کا وقت ختم (15 سیکنڈ)۔</string>
-    <string name="overlay_ocr_error_http">کلاؤڈ شناخت سے خرابی %1$d موصول ہوئی۔</string>
-    <string name="overlay_ocr_error_network">کلاؤڈ شناخت تک رسائی نہیں۔</string>
-    <string name="overlay_ocr_error_too_many">کلاؤڈ شناخت کی درخواستوں کی حد پوری؛ کلاؤڈ درخواستیں چند منٹ کے لیے موقوف ہیں۔</string>
-    <string name="overlay_ocr_error_refused">کلاؤڈ شناخت نے درخواست مسترد کر دی؛ کلاؤڈ درخواستیں چند منٹ کے لیے موقوف ہیں۔</string>
-    <string name="overlay_ocr_error_server">کلاؤڈ شناخت سرور کی خرابی (%1$d)۔</string>
-    <string name="overlay_ocr_error_other">کلاؤڈ شناخت ناکام۔</string>
-    <string name="overlay_ocr_error_fallback">ڈیوائس پر شناخت شدہ؛ درستگی قدرے کم۔</string>
     <string name="overlay_no_results">لغت میں کوئی اندراج نہیں ملا۔</string>
     <string name="overlay_no_dictionaries">لغات انسٹال ہو رہی ہیں۔ تھوڑی دیر بعد کوشش کریں۔</string>
     <string name="overlay_no_dictionaries_on">کوئی تعریفی لغت فعال نہیں۔ Screenlate کی “لغات” میں کوئی لغت فعال یا شامل کریں۔</string>
@@ -136,7 +121,7 @@
     <string name="crop_whole_photo">پوری تصویر</string>
     <string name="crop_remember_area">حصہ یاد رکھیں</string>
     <string name="overlay_external_google_images">Google Images</string>
-    <string name="overlay_error_no_device_ocr_offline">اس زبان کے لیے ڈیوائس پر کوئی ماڈل موجود نہیں ہے، اور لازمی آف لائن موڈ کلاؤڈ شناخت کو غیر فعال کر دیتا ہے۔ ماڈل ڈاؤن لوڈ کرنے یا کلاؤڈ شناخت استعمال کرنے کے لیے لازمی آف لائن موڈ بند کریں۔</string>
+    <string name="overlay_error_no_device_ocr_offline">اس زبان کے لیے ڈیوائس پر کوئی ماڈل موجود نہیں ہے۔ ماڈل ڈاؤن لوڈ کرنے کے لیے لازمی آف لائن موڈ بند کریں۔</string>
     <string name="overlay_freq_harmonic">ہارمونک</string>
     <string name="overlay_freq_average">اوسط</string>
     <string name="translation_service_auto">خودکار (کیسکیڈ)</string>
