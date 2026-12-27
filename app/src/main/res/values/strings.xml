@@ -932,15 +932,12 @@
     <string name="accessibility_disclosure_later">Not now</string>
     <string name="about_accessibility_disclosure">Accessibility data usage</string>
     <string name="ocr_models_heading">On-device model</string>
-    <string name="ocr_models_info">On-device recognition uses per-language models. ML Kit is bundled; other models require download and selection in the language list. Cloud recognition does not use local models.</string>
+    <string name="ocr_models_info">On-device recognition uses per-language models. Models require download and selection in the language list. Cloud recognition does not use local models.</string>
     <string name="ocr_models_none">None</string>
     <string name="ocr_models_dialog_title">%1$s: on-device model</string>
     <string name="ocr_models_empty">No on-device model supports this language.</string>
     <string name="ocr_models_dialog_hint">Downloaded models activate upon selection. Switch to another model before deleting an active one.</string>
-    <string name="ocr_models_mlkit">ML Kit (built in)</string>
-    <string name="ocr_models_mlkit_info">Bundled; no download required. Supports Chinese, Japanese, Korean, Devanagari, Bengali, and Latin scripts.</string>
     <string name="ocr_models_recommended">Recommended</string>
-    <string name="ocr_models_more_accurate">More accurate</string>
     <string name="ocr_models_busy_screens">Lower accuracy on complex backgrounds; cloud recognition is recommended.</string>
     <string name="ocr_models_installed_size">Installed · %1$s</string>
     <string name="ocr_models_in_use">Used by: %1$s</string>
@@ -948,7 +945,7 @@
     <string name="ocr_models_delete_text">Model “%1$s” (%2$s) will be deleted.</string>
     <string name="ocr_models_delete_shared">Also removed for: %1$s.</string>
     <string name="language_setup_main_model">Main model</string>
-    <string name="language_setup_models_info">The main model handles on-device recognition. Other checked models are downloaded for later selection in Text recognition settings. Bundled ML Kit supports Chinese, Japanese, Korean, Devanagari, Bengali, and Latin scripts as the default when no other main model is selected.</string>
+    <string name="language_setup_models_info">The main model handles on-device recognition. Other checked models are downloaded for later selection in Text recognition settings.</string>
     <string name="nav_home">Home</string>
     <string name="nav_search">Search</string>
     <string name="list_separator">,\u0020</string>
@@ -1297,5 +1294,5 @@
     <string name="audio_pack_help_general">Other formats: select a language Forvo archive (.zip, .tar.xz, .tar.gz, .tar.bz2, or .tar — for example, from the multilingual torrent linked in the instructions) or a ready-made SQLite database (android.db) as a single file without unpacking, on the tab of the matching language. Ready-made downloadable packs are currently available inside the app for Russian and French; other languages require manual import.</string>
     <string name="dictionaries_catalog_third_party">Catalog dictionaries are third-party works created by their respective authors under their own licenses, not by Screenlate.</string>
     <string name="language_setup_third_party">All dictionaries and recognition models shown here are third-party works distributed under their respective authors\' licenses.</string>
-    <string name="ocr_models_third_party">On-device recognition models are third-party works (such as ML Kit, PaddleOCR, and Tesseract) distributed under their respective licenses.</string>
+    <string name="ocr_models_third_party">On-device recognition models are third-party works (such as PaddleOCR and Tesseract) distributed under their respective licenses.</string>
 </resources>

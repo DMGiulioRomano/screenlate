@@ -945,15 +945,12 @@
     <string name="accessibility_disclosure_later">Не сейчас</string>
     <string name="about_accessibility_disclosure">Использование данных службой</string>
     <string name="ocr_models_heading">Модель на устройстве</string>
-    <string name="ocr_models_info">Распознавание на устройстве использует отдельные модели для каждого языка. ML Kit встроен в приложение; остальные модели требуют загрузки и выбора в списке языка. Облачное распознавание локальные модели не использует.</string>
+    <string name="ocr_models_info">Распознавание на устройстве использует отдельные модели для каждого языка. Модели требуют загрузки и выбора в списке языка. Облачное распознавание локальные модели не использует.</string>
     <string name="ocr_models_none">Нет</string>
     <string name="ocr_models_dialog_title">%1$s: модель на устройстве</string>
     <string name="ocr_models_empty">Ни одна модель на устройстве не поддерживает этот язык.</string>
     <string name="ocr_models_dialog_hint">Скачанные модели активируются после выбора. Перед удалением активной модели переключитесь на другую.</string>
-    <string name="ocr_models_mlkit">ML Kit (встроенная)</string>
-    <string name="ocr_models_mlkit_info">Встроен в приложение; загрузка не требуется. Поддерживает китайский, японский, корейский, деванагари, бенгальское письмо и латиницу.</string>
     <string name="ocr_models_recommended">Рекомендуется</string>
-    <string name="ocr_models_more_accurate">Точнее</string>
     <string name="ocr_models_busy_screens">Пониженная точность на сложном фоне; рекомендуется облачное распознавание.</string>
     <string name="ocr_models_installed_size">Установлена · %1$s</string>
     <string name="ocr_models_in_use">Используется: %1$s</string>
@@ -961,7 +958,7 @@
     <string name="ocr_models_delete_text">Модель «%1$s» (%2$s) будет удалена.</string>
     <string name="ocr_models_delete_shared">Также будет удалена для языков: %1$s.</string>
     <string name="language_setup_main_model">Основная модель</string>
-    <string name="language_setup_models_info">Основная модель отвечает за распознавание на устройстве. Остальные отмеченные модели скачиваются для последующего выбора в настройках распознавания текста. Встроенный ML Kit поддерживает китайский, японский, корейский, деванагари, бенгальское письмо и латиницу по умолчанию, пока не выбрана другая основная модель.</string>
+    <string name="language_setup_models_info">Основная модель отвечает за распознавание на устройстве. Остальные отмеченные модели скачиваются для последующего выбора в настройках распознавания текста.</string>
     <string name="nav_home">Главная</string>
     <string name="nav_search">Поиск</string>
     <string name="list_separator">,\u0020</string>
@@ -1320,5 +1317,5 @@
     <string name="audio_pack_help_general">Другие форматы: на вкладке нужного языка выберите целиком без распаковки языковой архив Forvo (.zip, .tar.xz, .tar.gz, .tar.bz2 или .tar — например, из мультиязычного торрента по ссылке в инструкции) или готовую базу SQLite (android.db). Готовые коллекции для скачивания прямо в приложении сейчас доступны для русского и французского языков; для остальных нужен ручной импорт.</string>
     <string name="dictionaries_catalog_third_party">Словари в каталоге — сторонние проекты, созданные их авторами под собственными лицензиями; Screenlate не является их автором.</string>
     <string name="language_setup_third_party">Все словари и модели распознавания в этом списке — сторонние проекты, распространяемые под лицензиями их авторов.</string>
-    <string name="ocr_models_third_party">Модели распознавания на устройстве — сторонние проекты (ML Kit, PaddleOCR, Tesseract и др.), распространяемые под собственными лицензиями.</string>
+    <string name="ocr_models_third_party">Модели распознавания на устройстве — сторонние проекты (PaddleOCR, Tesseract и др.), распространяемые под собственными лицензиями.</string>
 </resources>

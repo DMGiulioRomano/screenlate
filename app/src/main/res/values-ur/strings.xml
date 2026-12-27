@@ -905,15 +905,12 @@
     <string name="accessibility_disclosure_later">ابھی نہیں</string>
     <string name="about_accessibility_disclosure">رسائی ڈیٹا کا استعمال</string>
     <string name="ocr_models_heading">ڈیوائس پر ماڈل</string>
-    <string name="ocr_models_info">ڈیوائس پر شناخت فی زبان ماڈلز استعمال کرتی ہے۔ ML Kit شامل ہے؛ دیگر ماڈلز کو ڈاؤن لوڈ کر کے زبانوں کی فہرست میں منتخب کرنا پڑتا ہے۔ کلاؤڈ شناخت مقامی ماڈلز استعمال نہیں کرتی۔</string>
+    <string name="ocr_models_info">ڈیوائس پر شناخت فی زبان ماڈلز استعمال کرتی ہے۔ ماڈلز کو ڈاؤن لوڈ کر کے زبانوں کی فہرست میں منتخب کرنا پڑتا ہے۔ کلاؤڈ شناخت مقامی ماڈلز استعمال نہیں کرتی۔</string>
     <string name="ocr_models_none">کوئی نہیں</string>
     <string name="ocr_models_dialog_title">%1$s: ڈیوائس پر ماڈل</string>
     <string name="ocr_models_empty">کوئی ڈیوائس ماڈل اس زبان کی معاونت نہیں کرتا۔</string>
     <string name="ocr_models_dialog_hint">ڈاؤن لوڈ کردہ ماڈلز منتخب کرتے ہی فعال ہو جاتے ہیں۔ فعال ماڈل حذف کرنے سے پہلے دوسرا ماڈل منتخب کریں۔</string>
-    <string name="ocr_models_mlkit">ML Kit (اندرونِ ایپ)</string>
-    <string name="ocr_models_mlkit_info">شامل کردہ؛ ڈاؤن لوڈ کی ضرورت نہیں۔ چینی، جاپانی، کوریائی، دیوناگری، بنگالی اور لاطینی رسم الخط کی معاونت کرتا ہے۔</string>
     <string name="ocr_models_recommended">تجویز کردہ</string>
-    <string name="ocr_models_more_accurate">زیادہ درست</string>
     <string name="ocr_models_busy_screens">پیچیدہ پس منظر پر درستگی کم؛ کلاؤڈ شناخت تجویز کی جاتی ہے۔</string>
     <string name="ocr_models_installed_size">انسٹال کردہ · %1$s</string>
     <string name="ocr_models_in_use">زیرِ استعمال: %1$s</string>
@@ -921,7 +918,7 @@
     <string name="ocr_models_delete_text">ماڈل “%1$s” (%2$s) حذف ہو جائے گا۔</string>
     <string name="ocr_models_delete_shared">ان کے لیے بھی ہٹا دیا جائے گا: %1$s۔</string>
     <string name="language_setup_main_model">بنیادی ماڈل</string>
-    <string name="language_setup_models_info">بنیادی ماڈل ڈیوائس پر شناخت انجام دیتا ہے۔ دیگر منتخب ماڈلز بعد میں “متن کی شناخت” ترتیبات میں انتخاب کے لیے ڈاؤن لوڈ ہوتے ہیں۔ کوئی دوسرا بنیادی ماڈل منتخب نہ ہونے پر شامل کردہ ML Kit چینی، جاپانی، کوریائی، دیوناگری، بنگالی اور لاطینی رسم الخط کے لیے طے شدہ کام کرتا ہے۔</string>
+    <string name="language_setup_models_info">بنیادی ماڈل ڈیوائس پر شناخت انجام دیتا ہے۔ دیگر منتخب ماڈلز بعد میں “متن کی شناخت” ترتیبات میں انتخاب کے لیے ڈاؤن لوڈ ہوتے ہیں۔</string>
     <string name="nav_home">ہوم</string>
     <string name="nav_search">تلاش</string>
     <string name="list_separator">،\u0020</string>
@@ -1285,5 +1282,5 @@
     <string name="audio_pack_help_general">دیگر فارمیٹس: متعلقہ زبان کے ٹیب پر بغیر ان پیک کیے Forvo آرکائیو (.zip, .tar.xz, .tar.gz, .tar.bz2 یا .tar — مثلاً ہدایات میں موجود کثیر لسانی ٹورنٹ سے) یا تیار SQLite ڈیٹابیس (android.db) منتخب کریں۔ ایپ کے اندر ڈاؤن لوڈ کے قابل پیک فی الحال روسی اور فرانسیسی کے لیے دستیاب ہیں؛ دیگر زبانوں کے لیے دستی درآمد درکار ہے۔</string>
     <string name="dictionaries_catalog_third_party">کیٹلاگ کی لغات تیسرے فریق کے کام ہیں جو ان کے متعلقہ مصنفین نے اپنے لائسنس کے تحت بنائے ہیں، Screenlate نے نہیں۔</string>
     <string name="language_setup_third_party">یہاں دکھائے گئے تمام لغات اور شناختی ماڈلز تیسرے فریق کے کام ہیں جو ان کے مصنفین کے لائسنس کے تحت تقسیم کیے جاتے ہیں۔</string>
-    <string name="ocr_models_third_party">ڈیوائس پر شناختی ماڈلز تیسرے فریق کے کام ہیں (جیسے ML Kit، PaddleOCR اور Tesseract) جو اپنے متعلقہ لائسنس کے تحت تقسیم کیے جاتے ہیں۔</string>
+    <string name="ocr_models_third_party">ڈیوائس پر شناختی ماڈلز تیسرے فریق کے کام ہیں (جیسے PaddleOCR اور Tesseract) جو اپنے متعلقہ لائسنس کے تحت تقسیم کیے جاتے ہیں۔</string>
 </resources>

@@ -921,15 +921,12 @@
     <string name="accessibility_disclosure_later">Plus tard</string>
     <string name="about_accessibility_disclosure">Données d’accessibilité</string>
     <string name="ocr_models_heading">Modèle sur l’appareil</string>
-    <string name="ocr_models_info">La reconnaissance sur l’appareil utilise des modèles par langue. ML Kit est intégré ; les autres modèles nécessitent un téléchargement et une sélection dans la liste des langues. La reconnaissance dans le cloud n’utilise pas de modèles locaux.</string>
+    <string name="ocr_models_info">La reconnaissance sur l’appareil utilise des modèles par langue. Les modèles nécessitent un téléchargement et une sélection dans la liste des langues. La reconnaissance dans le cloud n’utilise pas de modèles locaux.</string>
     <string name="ocr_models_none">Aucun</string>
     <string name="ocr_models_dialog_title">%1$s : modèle sur l’appareil</string>
     <string name="ocr_models_empty">Aucun modèle sur l’appareil ne prend en charge cette langue.</string>
     <string name="ocr_models_dialog_hint">Les modèles téléchargés s’activent dès leur sélection. Sélectionnez un autre modèle avant de supprimer le modèle actif.</string>
-    <string name="ocr_models_mlkit">ML Kit (intégré)</string>
-    <string name="ocr_models_mlkit_info">Intégré ; aucun téléchargement requis. Prend en charge le chinois, le japonais, le coréen ainsi que les écritures devanagari, bengalie et latine.</string>
     <string name="ocr_models_recommended">Recommandé</string>
-    <string name="ocr_models_more_accurate">Plus précis</string>
     <string name="ocr_models_busy_screens">Précision moindre sur les arrière-plans complexes ; reconnaissance dans le cloud recommandée.</string>
     <string name="ocr_models_installed_size">Installé · %1$s</string>
     <string name="ocr_models_in_use">Utilisé par : %1$s</string>
@@ -937,7 +934,7 @@
     <string name="ocr_models_delete_text">Le modèle « %1$s » (%2$s) sera supprimé.</string>
     <string name="ocr_models_delete_shared">Également supprimé pour : %1$s.</string>
     <string name="language_setup_main_model">Modèle principal</string>
-    <string name="language_setup_models_info">Le modèle principal assure la reconnaissance sur l’appareil. Les autres modèles cochés sont téléchargés pour une sélection ultérieure dans les paramètres de reconnaissance du texte. Le modèle intégré ML Kit prend en charge le chinois, le japonais, le coréen ainsi que les écritures devanagari, bengalie et latine par défaut lorsqu’aucun autre modèle principal n’est sélectionné.</string>
+    <string name="language_setup_models_info">Le modèle principal assure la reconnaissance sur l’appareil. Les autres modèles cochés sont téléchargés pour une sélection ultérieure dans les paramètres de reconnaissance du texte.</string>
     <string name="nav_home">Accueil</string>
     <string name="nav_search">Rechercher</string>
     <string name="list_separator">,\u0020</string>
@@ -1306,5 +1303,5 @@
     <string name="audio_pack_help_general">Autres formats : dans l’onglet de la langue voulue, choisissez une archive Forvo (.zip, .tar.xz, .tar.gz, .tar.bz2 ou .tar — par exemple depuis le torrent multilingue indiqué dans les instructions) ou une base SQLite prête à l’emploi (android.db) sans décompresser. Des packs téléchargeables dans l’appli sont disponibles pour le russe et le français ; les autres langues nécessitent un import manuel.</string>
     <string name="dictionaries_catalog_third_party">Les dictionnaires du catalogue sont des œuvres tierces créées par leurs auteurs respectifs sous leurs propres licences, et non par Screenlate.</string>
     <string name="language_setup_third_party">Tous les dictionnaires et modèles de reconnaissance présentés ici sont des œuvres tierces distribuées sous les licences de leurs auteurs.</string>
-    <string name="ocr_models_third_party">Les modèles de reconnaissance sur l’appareil sont des œuvres tierces (telles que ML Kit, PaddleOCR et Tesseract) distribuées sous leurs propres licences.</string>
+    <string name="ocr_models_third_party">Les modèles de reconnaissance sur l’appareil sont des œuvres tierces (telles que PaddleOCR et Tesseract) distribuées sous leurs propres licences.</string>
 </resources>

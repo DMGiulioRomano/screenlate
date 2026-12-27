@@ -905,15 +905,12 @@
     <string name="accessibility_disclosure_later">暂不</string>
     <string name="about_accessibility_disclosure">无障碍数据使用说明</string>
     <string name="ocr_models_heading">设备端模型</string>
-    <string name="ocr_models_info">设备端识别按语言使用独立模型。ML Kit 为内置模型，其余模型需下载并在语言列表中选中。云端识别不使用本地模型。</string>
+    <string name="ocr_models_info">设备端识别按语言使用独立模型。模型需下载并在语言列表中选中。云端识别不使用本地模型。</string>
     <string name="ocr_models_none">无</string>
     <string name="ocr_models_dialog_title">%1$s：设备端模型</string>
     <string name="ocr_models_empty">暂无支持该语言的设备端模型。</string>
     <string name="ocr_models_dialog_hint">已下载模型选中后即生效。删除当前使用中的模型前需先切换至其他模型。</string>
-    <string name="ocr_models_mlkit">ML Kit（内置）</string>
-    <string name="ocr_models_mlkit_info">应用内置，无需下载。支持中文、日文、韩文、天城文、孟加拉文和拉丁字母。</string>
     <string name="ocr_models_recommended">推荐</string>
-    <string name="ocr_models_more_accurate">更准确</string>
     <string name="ocr_models_busy_screens">复杂背景下准确度较低，建议使用云端识别。</string>
     <string name="ocr_models_installed_size">已安装 · %1$s</string>
     <string name="ocr_models_in_use">使用中：%1$s</string>
@@ -921,7 +918,7 @@
     <string name="ocr_models_delete_text">将删除模型“%1$s”（%2$s）。</string>
     <string name="ocr_models_delete_shared">同时从以下语言移除：%1$s。</string>
     <string name="language_setup_main_model">主模型</string>
-    <string name="language_setup_models_info">主模型负责设备端识别。其他勾选模型将一并下载，后续可在文字识别设置中切换。未选定其他主模型时，默认使用内置 ML Kit（支持中文、日文、韩文、天城文、孟加拉文和拉丁字母）。</string>
+    <string name="language_setup_models_info">主模型负责设备端识别。其他勾选模型将一并下载，后续可在文字识别设置中切换。</string>
     <string name="nav_home">首页</string>
     <string name="nav_search">搜索</string>
     <string name="list_separator">、</string>
@@ -1280,5 +1277,5 @@
     <string name="audio_pack_help_general">其他格式：在对应语言的标签页中直接选择整个 Forvo 压缩包（.zip、.tar.xz、.tar.gz、.tar.bz2 或 .tar，例如说明中链接的多语言种子）或现成的 SQLite 数据库（android.db），无需解压。目前应用内提供俄语和法语的可下载音频包；其他语言需手动导入。</string>
     <string name="dictionaries_catalog_third_party">目录中的词典均为第三方作品，由各自作者按其许可证发布，并非 Screenlate 原创。</string>
     <string name="language_setup_third_party">此处列出的所有词典和识别模型均为第三方作品，遵循各自作者的许可证。</string>
-    <string name="ocr_models_third_party">设备端识别模型均为第三方作品（如 ML Kit、PaddleOCR 和 Tesseract），按各自许可证分发。</string>
+    <string name="ocr_models_third_party">设备端识别模型均为第三方作品（如 PaddleOCR 和 Tesseract），按各自许可证分发。</string>
 </resources>

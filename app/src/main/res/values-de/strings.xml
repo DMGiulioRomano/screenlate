@@ -913,15 +913,12 @@
     <string name="accessibility_disclosure_later">Nicht jetzt</string>
     <string name="about_accessibility_disclosure">Datennutzung der Bedienungshilfe</string>
     <string name="ocr_models_heading">Modell auf dem Gerät</string>
-    <string name="ocr_models_info">Die Erkennung auf dem Gerät nutzt sprachspezifische Modelle. ML Kit ist enthalten; weitere Modelle erfordern Download und Auswahl in der Sprachliste. Die Cloud-Erkennung nutzt keine lokalen Modelle.</string>
+    <string name="ocr_models_info">Die Erkennung auf dem Gerät nutzt sprachspezifische Modelle. Die Modelle erfordern Download und Auswahl in der Sprachliste. Die Cloud-Erkennung nutzt keine lokalen Modelle.</string>
     <string name="ocr_models_none">Keins</string>
     <string name="ocr_models_dialog_title">%1$s: Modell auf dem Gerät</string>
     <string name="ocr_models_empty">Kein Modell auf dem Gerät unterstützt diese Sprache.</string>
     <string name="ocr_models_dialog_hint">Heruntergeladene Modelle werden mit der Auswahl aktiv. Zum Löschen eines aktiven Modells zuerst auf ein anderes wechseln.</string>
-    <string name="ocr_models_mlkit">ML Kit (integriert)</string>
-    <string name="ocr_models_mlkit_info">Enthalten; kein Download erforderlich. Unterstützt Chinesisch, Japanisch, Koreanisch, Devanagari, Bengalisch und lateinische Schrift.</string>
     <string name="ocr_models_recommended">Empfohlen</string>
-    <string name="ocr_models_more_accurate">Genauer</string>
     <string name="ocr_models_busy_screens">Geringere Genauigkeit bei komplexen Hintergründen; Cloud-Erkennung wird empfohlen.</string>
     <string name="ocr_models_installed_size">Installiert · %1$s</string>
     <string name="ocr_models_in_use">Verwendet von: %1$s</string>
@@ -929,7 +926,7 @@
     <string name="ocr_models_delete_text">Modell „%1$s“ (%2$s) wird gelöscht.</string>
     <string name="ocr_models_delete_shared">Ebenfalls entfernt für: %1$s.</string>
     <string name="language_setup_main_model">Hauptmodell</string>
-    <string name="language_setup_models_info">Das Hauptmodell übernimmt die Erkennung auf dem Gerät. Weitere markierte Modelle werden zur späteren Auswahl in den Texterkennungs-Einstellungen heruntergeladen. Das enthaltene ML Kit unterstützt Chinesisch, Japanisch, Koreanisch, Devanagari, Bengalisch und lateinische Schrift standardmäßig, wenn kein anderes Hauptmodell gewählt ist.</string>
+    <string name="language_setup_models_info">Das Hauptmodell übernimmt die Erkennung auf dem Gerät. Weitere markierte Modelle werden zur späteren Auswahl in den Texterkennungs-Einstellungen heruntergeladen.</string>
     <string name="nav_home">Start</string>
     <string name="nav_search">Suche</string>
     <string name="list_separator">,\u0020</string>
@@ -1293,5 +1290,5 @@
     <string name="audio_pack_help_general">Weitere Formate: Wähle auf dem Tab der passenden Sprache ein Forvo-Archiv (.zip, .tar.xz, .tar.gz, .tar.bz2 oder .tar — z. B. aus dem mehrsprachigen Torrent in der Anleitung) oder eine fertige SQLite-Datenbank (android.db) als einzelne Datei ohne Entpacken. Fertige Pakete zum Herunterladen in der App gibt es derzeit für Russisch und Französisch; andere Sprachen erfordern einen manuellen Import.</string>
     <string name="dictionaries_catalog_third_party">Katalog-Wörterbücher sind Werke Dritter, die von ihren jeweiligen Autoren unter eigenen Lizenzen erstellt wurden, nicht von Screenlate.</string>
     <string name="language_setup_third_party">Alle hier angezeigten Wörterbücher und Erkennungsmodelle sind Werke Dritter und unterliegen den Lizenzen ihrer Autoren.</string>
-    <string name="ocr_models_third_party">Lokale Erkennungsmodelle sind Werke Dritter (z. B. ML Kit, PaddleOCR und Tesseract) unter ihren jeweiligen Lizenzen.</string>
+    <string name="ocr_models_third_party">Lokale Erkennungsmodelle sind Werke Dritter (z. B. PaddleOCR und Tesseract) unter ihren jeweiligen Lizenzen.</string>
 </resources>

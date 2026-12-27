@@ -98,7 +98,7 @@ object SettingsIndex {
             summaryRes = R.string.bubble_ocr_engines_info,
             sectionRes = R.string.recognition_title,
             iconRes = R.drawable.ic_document_scanner,
-            keywords = listOf("lens", "ml kit", "ocr", "engines", "cloud"),
+            keywords = listOf("lens", "paddleocr", "tesseract", "ocr", "engines", "cloud"),
         ),
         SettingsIndexItem(
             page = SettingsPage.RECOGNITION,

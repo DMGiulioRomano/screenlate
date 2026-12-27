@@ -905,15 +905,12 @@
     <string name="accessibility_disclosure_later">अभी नहीं</string>
     <string name="about_accessibility_disclosure">एक्सेसिबिलिटी डेटा उपयोग</string>
     <string name="ocr_models_heading">डिवाइस पर मॉडल</string>
-    <string name="ocr_models_info">डिवाइस पर पहचान प्रति-भाषा मॉडल का उपयोग करती है। ML Kit पहले से शामिल है; अन्य मॉडलों को भाषा सूची में डाउनलोड करके चुनना आवश्यक है। क्लाउड पहचान स्थानीय मॉडल उपयोग नहीं करती।</string>
+    <string name="ocr_models_info">डिवाइस पर पहचान प्रति-भाषा मॉडल का उपयोग करती है। मॉडलों को भाषा सूची में डाउनलोड करके चुनना आवश्यक है। क्लाउड पहचान स्थानीय मॉडल उपयोग नहीं करती।</string>
     <string name="ocr_models_none">कोई नहीं</string>
     <string name="ocr_models_dialog_title">%1$s: डिवाइस पर मॉडल</string>
     <string name="ocr_models_empty">इस भाषा के लिए कोई डिवाइस पर मॉडल उपलब्ध नहीं है।</string>
     <string name="ocr_models_dialog_hint">डाउनलोड किए गए मॉडल चुनते ही सक्रिय हो जाते हैं। सक्रिय मॉडल हटाने से पहले दूसरे मॉडल पर स्विच करें।</string>
-    <string name="ocr_models_mlkit">ML Kit (अंतर्निहित)</string>
-    <string name="ocr_models_mlkit_info">पहले से शामिल; डाउनलोड आवश्यक नहीं। चीनी, जापानी, कोरियाई, देवनागरी, बंगाली और लैटिन लिपियों का समर्थन करता है।</string>
     <string name="ocr_models_recommended">अनुशंसित</string>
-    <string name="ocr_models_more_accurate">अधिक सटीक</string>
     <string name="ocr_models_busy_screens">जटिल पृष्ठभूमि पर कम सटीकता; क्लाउड पहचान अनुशंसित है।</string>
     <string name="ocr_models_installed_size">इंस्टॉल · %1$s</string>
     <string name="ocr_models_in_use">उपयोग में: %1$s</string>
@@ -921,7 +918,7 @@
     <string name="ocr_models_delete_text">मॉडल “%1$s” (%2$s) हटा दिया जाएगा।</string>
     <string name="ocr_models_delete_shared">इनके लिए भी हटाया जाएगा: %1$s।</string>
     <string name="language_setup_main_model">मुख्य मॉडल</string>
-    <string name="language_setup_models_info">मुख्य मॉडल डिवाइस पर पहचान संभालता है। अन्य चयनित मॉडल बाद में टेक्स्ट पहचान सेटिंग्स में चयन के लिए डाउनलोड होते हैं। अन्य मुख्य मॉडल न चुनने पर अंतर्निहित ML Kit डिफ़ॉल्ट रूप से चीनी, जापानी, कोरियाई, देवनागरी, बंगाली और लैटिन लिपियों का समर्थन करता है।</string>
+    <string name="language_setup_models_info">मुख्य मॉडल डिवाइस पर पहचान संभालता है। अन्य चयनित मॉडल बाद में टेक्स्ट पहचान सेटिंग्स में चयन के लिए डाउनलोड होते हैं।</string>
     <string name="nav_home">होम</string>
     <string name="nav_search">खोज</string>
     <string name="list_separator">,\u0020</string>
@@ -1285,5 +1282,5 @@
     <string name="audio_pack_help_general">अन्य प्रारूप: संबंधित भाषा के टैब पर बिना अनपैक किए Forvo आर्काइव (.zip, .tar.xz, .tar.gz, .tar.bz2 या .tar — जैसे निर्देशों में दिए गए बहुभाषी टोरेंट से) या तैयार SQLite डेटाबेस (android.db) चुनें। ऐप में डाउनलोड करने योग्य पैक अभी रूसी और फ़्रेंच के लिए उपलब्ध हैं; अन्य भाषाओं के लिए मैन्युअल आयात आवश्यक है।</string>
     <string name="dictionaries_catalog_third_party">कैटलॉग के शब्दकोश तृतीय-पक्ष के कार्य हैं जिन्हें उनके संबंधित लेखकों ने अपने लाइसेंस के तहत बनाया है, न कि Screenlate ने।</string>
     <string name="language_setup_third_party">यहाँ दिखाए गए सभी शब्दकोश और पहचान मॉडल तृतीय-पक्ष के कार्य हैं जो उनके लेखकों के लाइसेंस के तहत वितरित किए जाते हैं।</string>
-    <string name="ocr_models_third_party">डिवाइस पर पहचान मॉडल तृतीय-पक्ष के कार्य हैं (जैसे ML Kit, PaddleOCR और Tesseract) जो अपने-अपने लाइसेंस के तहत वितरित हैं।</string>
+    <string name="ocr_models_third_party">डिवाइस पर पहचान मॉडल तृतीय-पक्ष के कार्य हैं (जैसे PaddleOCR और Tesseract) जो अपने-अपने लाइसेंस के तहत वितरित हैं।</string>
 </resources>

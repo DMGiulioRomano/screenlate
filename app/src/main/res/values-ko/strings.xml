@@ -905,15 +905,12 @@
     <string name="accessibility_disclosure_later">나중에</string>
     <string name="about_accessibility_disclosure">접근성 데이터 사용</string>
     <string name="ocr_models_heading">기기 내 모델</string>
-    <string name="ocr_models_info">기기 내 인식은 언어별 모델을 사용합니다. ML Kit는 기본 포함되며 다른 모델은 다운로드 후 언어 목록에서 선택해야 합니다. 클라우드 인식은 로컬 모델을 사용하지 않습니다.</string>
+    <string name="ocr_models_info">기기 내 인식은 언어별 모델을 사용합니다. 모델은 다운로드 후 언어 목록에서 선택해야 합니다. 클라우드 인식은 로컬 모델을 사용하지 않습니다.</string>
     <string name="ocr_models_none">없음</string>
     <string name="ocr_models_dialog_title">%1$s: 기기 내 모델</string>
     <string name="ocr_models_empty">이 언어를 지원하는 기기 내 모델이 없습니다.</string>
     <string name="ocr_models_dialog_hint">다운로드한 모델은 선택 시 활성화됩니다. 사용 중인 모델을 삭제하려면 먼저 다른 모델로 전환하세요.</string>
-    <string name="ocr_models_mlkit">ML Kit (내장)</string>
-    <string name="ocr_models_mlkit_info">기본 포함되며 다운로드가 필요하지 않습니다. 중국어, 일본어, 한국어, 데바나가리, 벵골, 라틴 문자를 지원합니다.</string>
     <string name="ocr_models_recommended">권장</string>
-    <string name="ocr_models_more_accurate">더 정확함</string>
     <string name="ocr_models_busy_screens">복잡한 배경에서는 정확도가 낮습니다. 클라우드 인식을 권장합니다.</string>
     <string name="ocr_models_installed_size">설치됨 · %1$s</string>
     <string name="ocr_models_in_use">사용 중: %1$s</string>
@@ -921,7 +918,7 @@
     <string name="ocr_models_delete_text">“%1$s” 모델(%2$s)이 삭제됩니다.</string>
     <string name="ocr_models_delete_shared">함께 제거되는 언어: %1$s.</string>
     <string name="language_setup_main_model">기본 모델</string>
-    <string name="language_setup_models_info">기본 모델이 기기 내 인식을 처리합니다. 선택한 다른 모델도 다운로드되어 추후 텍스트 인식 설정에서 선택할 수 있습니다. 기본 포함된 ML Kit는 중국어, 일본어, 한국어, 데바나가리, 벵골, 라틴 문자를 지원하며 다른 기본 모델이 선택되지 않은 경우 기본값으로 사용됩니다.</string>
+    <string name="language_setup_models_info">기본 모델이 기기 내 인식을 처리합니다. 선택한 다른 모델도 다운로드되어 추후 텍스트 인식 설정에서 선택할 수 있습니다.</string>
     <string name="nav_home">홈</string>
     <string name="nav_search">검색</string>
     <string name="list_separator">,\u0020</string>
@@ -1280,5 +1277,5 @@
     <string name="audio_pack_help_general">기타 형식: 해당 언어 탭에서 압축을 풀지 말고 Forvo 아카이브(.zip, .tar.xz, .tar.gz, .tar.bz2, .tar — 안내 링크의 다국어 토렌트 등)나 준비된 SQLite 데이터베이스(android.db)를 선택하세요. 앱 내 다운로드 팩은 현재 러시아어와 프랑스어만 제공되며 다른 언어는 수동으로 가져와야 합니다.</string>
     <string name="dictionaries_catalog_third_party">카탈로그의 사전은 Screenlate가 제작한 것이 아니라 각 작성자가 자체 라이선스로 배포하는 제3자 저작물입니다.</string>
     <string name="language_setup_third_party">여기에 표시된 모든 사전과 인식 모델은 각 작성자의 라이선스로 배포되는 제3자 저작물입니다.</string>
-    <string name="ocr_models_third_party">기기 내 인식 모델(ML Kit, PaddleOCR, Tesseract 등)은 각자의 라이선스로 배포되는 제3자 저작물입니다.</string>
+    <string name="ocr_models_third_party">기기 내 인식 모델(PaddleOCR, Tesseract 등)은 각자의 라이선스로 배포되는 제3자 저작물입니다.</string>
 </resources>
