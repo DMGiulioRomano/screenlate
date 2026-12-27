@@ -43,15 +43,6 @@ class SettingsKeysTest {
             "popup_collapsed_dictionaries", "popup_video_auto_pause", "popup_video_auto_resume",
             OverlaySettingsRepository.VIDEO_AUTO_RESUME_TOUCHED_KEY,
         ),
-        SettingsSection.TRANSLATION to listOf(
-            "translation_button", "translation_anki", "translation_services", "translation_language",
-            "translation_favorites", "translation_external_app",
-        ),
-        SettingsSection.AI to listOf(
-            "ai_profiles", "ai_active_profile", "ai_external_apps", "ai_default_target",
-            "ai_answer_language", "ai_scenarios",
-            "ai_translation_default", "ai_anki_auto_translate", "ai_anki_timeout_sec",
-        ),
         SettingsSection.APPEARANCE to listOf(
             "theme_mode", "theme_colors", "theme_color_mode", "theme_color_preset", "theme_color_custom", "e_ink",
         ),

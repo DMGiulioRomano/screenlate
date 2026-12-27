@@ -61,8 +61,6 @@ class TipsCatalogTest {
         assertThat(withoutAudio).containsExactly(
             TipTarget.BUBBLE,
             TipTarget.POPUP,
-            TipTarget.TRANSLATION,
-            TipTarget.AI,
             TipTarget.RECOGNITION,
             TipTarget.BACKGROUND,
             TipTarget.ANKI,
@@ -78,8 +76,6 @@ class TipsCatalogTest {
         assertThat(withAudio).containsExactly(
             TipTarget.BUBBLE,
             TipTarget.POPUP,
-            TipTarget.TRANSLATION,
-            TipTarget.AI,
             TipTarget.RECOGNITION,
             TipTarget.BACKGROUND,
             TipTarget.ANKI,

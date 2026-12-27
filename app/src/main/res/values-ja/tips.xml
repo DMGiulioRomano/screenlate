@@ -18,8 +18,6 @@
     <string name="tips_popup_anki_hold_body">➕ を長押しすると画像の設定が開きます。📖 を長押しすると既存のノートの操作メニューが開きます。</string>
     <string name="tips_popup_audio_hold_title">🔊 を長押し（音声）</string>
     <string name="tips_popup_audio_hold_body">設定済みの音声ソースから見つかった録音を一覧表示し、再生する音声を選べます。</string>
-    <string name="tips_popup_translate_hold_title">翻訳ボタンを長押し</string>
-    <string name="tips_popup_translate_hold_body">翻訳サービスか、インストール済みの翻訳アプリを選びます。</string>
     <string name="tips_popup_collapse_title">辞書の折りたたみ</string>
     <string name="tips_popup_collapse_body">辞書名のチップをタップすると、すべての項目でその辞書の定義を折りたたみ/展開します。状態は記憶されます。</string>
     <string name="tips_popup_freq_title">頻度と +N</string>
@@ -32,8 +30,6 @@
     <string name="tips_popup_selection_body">項目内のテキストを長押しするとふりがななしで選択・コピーできます（{popup-selection-text} にも使用）。ヘッダーのコピーボタンで文全体をコピーします。</string>
     <string name="tips_more_external_title">外部リンクのアイコンボタン</string>
     <string name="tips_more_external_body">初期設定ではオフです。Google 画像検索、日本語では JPDB、Nadeshiko、Immersion Kit で単語を調べるアイコンボタンをポップアップに追加します。</string>
-    <string name="tips_more_translation_title">文の翻訳</string>
-    <string name="tips_more_translation_body">ポップアップで文の翻訳を有効にできます。Anki のテンプレートでは {sentence-translation} を使います。</string>
     <string name="tips_more_popup_options_title">ポップアップ設定</string>
     <string name="tips_more_popup_options_body">初期設定ではオフです。定義コピーボタン、自動非表示（追加後・単語外・外側タップ）、ピッチアクセントや声調の色分けを有効にできます。</string>
     <string name="tips_more_other_apps_title">他のアプリから</string>

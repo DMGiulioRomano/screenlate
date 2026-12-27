@@ -18,8 +18,6 @@
     <string name="tips_popup_anki_hold_body">Nhấn giữ ➕ để mở tùy chọn hình ảnh. Nhấn giữ 📖 để xem thao tác với ghi chú hiện có.</string>
     <string name="tips_popup_audio_hold_title">Nhấn giữ 🔊 (Âm thanh)</string>
     <string name="tips_popup_audio_hold_body">Hiển thị danh sách bản ghi tìm được từ các nguồn âm thanh đã cấu hình để chọn bản phát.</string>
-    <string name="tips_popup_translate_hold_title">Nhấn giữ nút dịch</string>
-    <string name="tips_popup_translate_hold_body">Chọn một dịch vụ dịch hoặc ứng dụng dịch đã cài đặt.</string>
     <string name="tips_popup_collapse_title">Thu gọn từ điển</string>
     <string name="tips_popup_collapse_body">Chạm vào thẻ tên từ điển để thu gọn hoặc mở rộng định nghĩa ở mọi mục từ. Trạng thái được ghi nhớ.</string>
     <string name="tips_popup_freq_title">Tần suất và +N</string>
@@ -32,8 +30,6 @@
     <string name="tips_popup_selection_body">Nhấn giữ văn bản trong mục từ để chọn và sao chép không kèm furigana (cũng điền vào {popup-selection-text}). Biểu tượng sao chép ở đầu trang sao chép cả câu.</string>
     <string name="tips_more_external_title">Nút biểu tượng liên kết ngoài</string>
     <string name="tips_more_external_body">Mặc định tắt. Thêm các nút biểu tượng trong cửa sổ bật lên để tìm từ trên Google Hình ảnh và với tiếng Nhật còn có JPDB, Nadeshiko và Immersion Kit.</string>
-    <string name="tips_more_translation_title">Dịch câu</string>
-    <string name="tips_more_translation_body">Bật dịch câu trong cửa sổ bật lên. Dùng {sentence-translation} trong mẫu Anki.</string>
     <string name="tips_more_popup_options_title">Tùy chọn cửa sổ bật lên</string>
     <string name="tips_more_popup_options_body">Mặc định tắt. Nút sao chép định nghĩa, tự ẩn (sau khi thêm, rời khỏi từ, chạm ra ngoài) và màu trọng âm cao độ hoặc thanh điệu.</string>
     <string name="tips_more_other_apps_title">Từ ứng dụng khác</string>

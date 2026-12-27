@@ -54,7 +54,7 @@ import com.vpr.screenlate.ui.theme.AccentDefaults
 
 /** Destinations of the settings list. */
 enum class SettingsPage {
-    BUBBLE, RECOGNITION, LOOKUP, DICTIONARIES, ANKI, AUDIO, POPUP, TRANSLATION, AI, CAMERA, APPEARANCE, BACKGROUND, BACKUP, ABOUT,
+    BUBBLE, RECOGNITION, LOOKUP, DICTIONARIES, ANKI, AUDIO, POPUP, CAMERA, APPEARANCE, BACKGROUND, BACKUP, ABOUT,
 }
 
 /**
@@ -246,12 +246,6 @@ fun SettingsScreen(
                 }
                 SettingsEntry(R.drawable.ic_web_asset, stringResource(R.string.popup_settings_title), stringResource(R.string.settings_popup_summary)) {
                     onOpen(SettingsPage.POPUP)
-                }
-                SettingsEntry(R.drawable.ic_translate, stringResource(R.string.translation_title), stringResource(R.string.settings_translation_summary)) {
-                    onOpen(SettingsPage.TRANSLATION)
-                }
-                SettingsEntry(R.drawable.ic_ai, stringResource(R.string.ai_title), stringResource(R.string.settings_ai_summary)) {
-                    onOpen(SettingsPage.AI)
                 }
                 SettingsEntry(R.drawable.ic_photo_camera, stringResource(R.string.camera_title), stringResource(R.string.settings_camera_summary)) {
                     onOpen(SettingsPage.CAMERA)

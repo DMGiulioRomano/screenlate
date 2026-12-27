@@ -18,8 +18,6 @@
     <string name="tips_popup_anki_hold_body">กด ➕ ค้างไว้เพื่อดูตัวเลือกภาพ กด 📖 ค้างไว้เพื่อดูการดำเนินการกับโน้ตที่มีอยู่</string>
     <string name="tips_popup_audio_hold_title">กดค้าง 🔊 (เสียง)</string>
     <string name="tips_popup_audio_hold_body">แสดงรายการไฟล์เสียงที่พบจากแหล่งเสียงที่ตั้งค่าไว้เพื่อเลือกเล่นรายการที่ต้องการ</string>
-    <string name="tips_popup_translate_hold_title">กดค้างปุ่มแปล</string>
-    <string name="tips_popup_translate_hold_body">เลือกบริการแปลหรือแอปแปลภาษาที่ติดตั้งไว้</string>
     <string name="tips_popup_collapse_title">ย่อพจนานุกรม</string>
     <string name="tips_popup_collapse_body">แตะป้ายชื่อพจนานุกรมเพื่อย่อหรือขยายคำนิยามในทุกรายการ โดยระบบจะจำสถานะไว้</string>
     <string name="tips_popup_freq_title">ความถี่และ +N</string>
@@ -32,8 +30,6 @@
     <string name="tips_popup_selection_body">กดค้างข้อความในรายการเพื่อเลือกและคัดลอกโดยไม่มีฟุริกานะ (และใช้เติม {popup-selection-text}) ปุ่มคัดลอกบนส่วนหัวจะคัดลอกทั้งประโยค</string>
     <string name="tips_more_external_title">ปุ่มไอคอนลิงก์ภายนอก</string>
     <string name="tips_more_external_body">ปิดไว้โดยค่าเริ่มต้น เพิ่มปุ่มไอคอนในป๊อปอัปเพื่อค้นหาคำใน Google ค้นรูป และสำหรับภาษาญี่ปุ่นยังมี JPDB, Nadeshiko และ Immersion Kit</string>
-    <string name="tips_more_translation_title">การแปลประโยค</string>
-    <string name="tips_more_translation_body">เปิดการแปลประโยคในป๊อปอัป ใช้ {sentence-translation} ในเทมเพลต Anki</string>
     <string name="tips_more_popup_options_title">ตัวเลือกป๊อปอัป</string>
     <string name="tips_more_popup_options_body">ปิดไว้โดยค่าเริ่มต้น ปุ่มคัดลอกคำนิยาม การซ่อนอัตโนมัติ (หลังเพิ่ม ออกนอกคำ แตะด้านนอก) และสีระดับเสียงหรือวรรณยุกต์</string>
     <string name="tips_more_other_apps_title">จากแอปอื่น</string>

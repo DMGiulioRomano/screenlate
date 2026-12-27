@@ -18,8 +18,6 @@
     <string name="tips_popup_anki_hold_body">Halte ➕ für Optionen zu Bildern. Halte 📖 für Aktionen zur vorhandenen Notiz.</string>
     <string name="tips_popup_audio_hold_title">🔊 gedrückt halten (Audio)</string>
     <string name="tips_popup_audio_hold_body">Listet gefundene Aufnahmen aus den konfigurierten Audioquellen auf, damit du eine Aufnahme auswählen kannst.</string>
-    <string name="tips_popup_translate_hold_title">Übersetzen-Taste gedrückt halten</string>
-    <string name="tips_popup_translate_hold_body">Wähle einen Übersetzungsdienst oder eine installierte Übersetzungs-App.</string>
     <string name="tips_popup_collapse_title">Wörterbücher einklappen</string>
     <string name="tips_popup_collapse_body">Tippe auf den Namen eines Wörterbuchs, um dessen Definitionen in allen Einträgen ein- oder auszuklappen. Der Zustand wird gespeichert.</string>
     <string name="tips_popup_freq_title">Häufigkeiten &amp; +N</string>
@@ -32,8 +30,6 @@
     <string name="tips_popup_selection_body">Halte Text in einem Eintrag gedrückt, um ihn ohne Furigana zu markieren und zu kopieren (füllt auch {popup-selection-text}). Das Kopiersymbol im Kopf kopiert den ganzen Satz.</string>
     <string name="tips_more_external_title">Symbol-Schaltflächen für externe Links</string>
     <string name="tips_more_external_body">Standardmäßig aus. Fügt Symbol-Schaltflächen im Popup hinzu, um das Wort in Google Bilder sowie bei Japanisch in JPDB, Nadeshiko und Immersion Kit zu suchen.</string>
-    <string name="tips_more_translation_title">Satzübersetzung</string>
-    <string name="tips_more_translation_body">Aktiviere die Satzübersetzung im Popup. Verwende {sentence-translation} in Anki-Vorlagen.</string>
     <string name="tips_more_popup_options_title">Popup-Optionen</string>
     <string name="tips_more_popup_options_body">Standardmäßig aus. Schaltflächen zum Kopieren von Definitionen, automatisches Ausblenden (nach Hinzufügen, außerhalb des Worts, Tippen außerhalb) sowie Tonhöhen- oder Tonfarben.</string>
     <string name="tips_more_other_apps_title">Aus anderen Apps</string>

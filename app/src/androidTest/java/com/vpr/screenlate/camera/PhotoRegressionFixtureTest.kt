@@ -100,7 +100,6 @@ class PhotoRegressionFixtureTest {
                             args.getString(arg)?.let { preferences[stringPreferencesKey(key)] = it }
                         }
                         args.getString("hideOffWord")?.let { preferences[booleanPreferencesKey("popup_hide_off_word")] = it.toBooleanStrict() }
-                        args.getString("translationButton")?.let { preferences[booleanPreferencesKey("translation_button")] = it.toBooleanStrict() }
                         args.getString("tipSeen")?.let { preferences[booleanPreferencesKey("background_tip_seen")] = it.toBooleanStrict() }
                     }
                 }

@@ -18,8 +18,6 @@
     <string name="tips_popup_anki_hold_body">اضغط مطولًا على ➕ لعرض خيارات الصور. اضغط مطولًا على 📖 لعرض إجراءات الملاحظة الحالية.</string>
     <string name="tips_popup_audio_hold_title">الضغط المطوّل على 🔊 (الصوت)</string>
     <string name="tips_popup_audio_hold_body">يعرض قائمة التسجيلات التي عُثر عليها في مصادر الصوت المُعدّة لاختيار التسجيل المراد تشغيله.</string>
-    <string name="tips_popup_translate_hold_title">الضغط المطوّل على زر الترجمة</string>
-    <string name="tips_popup_translate_hold_body">اختر خدمة ترجمة أو تطبيق ترجمة مثبّتًا.</string>
     <string name="tips_popup_collapse_title">طيّ القواميس</string>
     <string name="tips_popup_collapse_body">اضغط على اسم القاموس لطيّ تعريفاته أو توسيعها في جميع المداخل. يتم حفظ الحالة.</string>
     <string name="tips_popup_freq_title">التكرارات و +N</string>
@@ -32,8 +30,6 @@
     <string name="tips_popup_selection_body">اضغط مطولاً على النص في المدخل لتحديده ونسخه بدون فوريغانا (يملأ أيضاً {popup-selection-text}). زر النسخ في الرأس ينسخ الجملة كاملة.</string>
     <string name="tips_more_external_title">أزرار أيقونات الروابط الخارجية</string>
     <string name="tips_more_external_body">معطّلة افتراضياً. تضيف أزرار أيقونات في النافذة المنبثقة للبحث عن الكلمة في صور Google، ولليابانية أيضاً في JPDB وNadeshiko وImmersion Kit.</string>
-    <string name="tips_more_translation_title">ترجمة الجمل</string>
-    <string name="tips_more_translation_body">فعّل ترجمة الجمل في النافذة المنبثقة. استخدم {sentence-translation} في قوالب Anki.</string>
     <string name="tips_more_popup_options_title">خيارات النافذة المنبثقة</string>
     <string name="tips_more_popup_options_body">معطّلة افتراضياً. أزرار نسخ التعريفات، والإخفاء التلقائي (بعد الإضافة، عند مغادرة الكلمة، بالضغط خارجها)، وألوان النبرة أو النغمات.</string>
     <string name="tips_more_other_apps_title">من تطبيقات أخرى</string>

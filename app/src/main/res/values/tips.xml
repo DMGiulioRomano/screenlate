@@ -18,8 +18,6 @@
     <string name="tips_popup_anki_hold_body">Hold Add for picture options. Hold Open note for actions on the existing note.</string>
     <string name="tips_popup_audio_hold_title">Hold Audio button</string>
     <string name="tips_popup_audio_hold_body">Lists recordings found across configured audio sources so you can choose which one to play.</string>
-    <string name="tips_popup_translate_hold_title">Hold translation button</string>
-    <string name="tips_popup_translate_hold_body">Choose a translation service or an installed translator app.</string>
     <string name="tips_popup_collapse_title">Collapse dictionaries</string>
     <string name="tips_popup_collapse_body">Tap a dictionary name chip to collapse or expand its definitions across entries. The collapsed state is remembered.</string>
     <string name="tips_popup_freq_title">Frequencies &amp; +N</string>
@@ -32,8 +30,6 @@
     <string name="tips_popup_selection_body">Hold text in an entry to select and copy without furigana (also fills {popup-selection-text}). Tap the header copy icon to copy the full sentence.</string>
     <string name="tips_more_external_title">External link icon buttons</string>
     <string name="tips_more_external_body">Off by default. Adds icon buttons in the popup to look up the word in Google Images, and for Japanese also JPDB, Nadeshiko, and Immersion Kit.</string>
-    <string name="tips_more_translation_title">Sentence translation</string>
-    <string name="tips_more_translation_body">Enable sentence translation in the popup. Use {sentence-translation} in Anki templates.</string>
     <string name="tips_more_popup_options_title">Popup options</string>
     <string name="tips_more_popup_options_body">Off by default. Definition copy buttons, auto-hide triggers (after adding, off word, tap outside), and pitch accent or tone colors.</string>
     <string name="tips_more_other_apps_title">From other apps</string>

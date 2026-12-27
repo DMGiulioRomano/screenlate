@@ -18,8 +18,6 @@
     <string name="tips_popup_anki_hold_body">Mantén pulsado ➕ para ver las opciones de imagen. Mantén pulsado 📖 para ver las acciones de la nota existente.</string>
     <string name="tips_popup_audio_hold_title">Mantener 🔊 (Audio)</string>
     <string name="tips_popup_audio_hold_body">Muestra la lista de grabaciones encontradas en las fuentes de audio configuradas para elegir cuál reproducir.</string>
-    <string name="tips_popup_translate_hold_title">Mantener botón de traducción</string>
-    <string name="tips_popup_translate_hold_body">Elige un servicio de traducción o una aplicación de traducción instalada.</string>
     <string name="tips_popup_collapse_title">Contraer diccionarios</string>
     <string name="tips_popup_collapse_body">Toca la etiqueta con el nombre de un diccionario para contraer o expandir sus definiciones en todas las entradas. El estado se recuerda.</string>
     <string name="tips_popup_freq_title">Frecuencias y +N</string>
@@ -32,8 +30,6 @@
     <string name="tips_popup_selection_body">Mantén pulsado el texto de una entrada para seleccionarlo y copiarlo sin furigana (también rellena {popup-selection-text}). El botón de copia de la cabecera copia la frase completa.</string>
     <string name="tips_more_external_title">Botones de icono de enlaces externos</string>
     <string name="tips_more_external_body">Desactivados por defecto. Añaden botones de icono en la ventana emergente para buscar la palabra en Google Imágenes y, en japonés, también en JPDB, Nadeshiko e Immersion Kit.</string>
-    <string name="tips_more_translation_title">Traducción de frases</string>
-    <string name="tips_more_translation_body">Activa la traducción de frases en la ventana emergente. Usa {sentence-translation} en las plantillas de Anki.</string>
     <string name="tips_more_popup_options_title">Opciones de la ventana emergente</string>
     <string name="tips_more_popup_options_body">Desactivado por defecto. Botones para copiar definiciones, ocultado automático (tras añadir, al salir de la palabra, al tocar fuera) y colores de acento tonal o tonos.</string>
     <string name="tips_more_other_apps_title">Desde otras aplicaciones</string>

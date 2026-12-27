@@ -18,8 +18,6 @@
     <string name="tips_popup_anki_hold_body">长按 ➕ 查看图片选项。长按 📖 查看已有笔记的操作。</string>
     <string name="tips_popup_audio_hold_title">长按 🔊（音频）</string>
     <string name="tips_popup_audio_hold_body">列出所有已配置音频源找到的录音，供您选择播放。</string>
-    <string name="tips_popup_translate_hold_title">长按翻译按钮</string>
-    <string name="tips_popup_translate_hold_body">选择翻译服务或已安装的翻译应用。</string>
     <string name="tips_popup_collapse_title">折叠词典</string>
     <string name="tips_popup_collapse_body">点击词典名称标签可在所有词条中折叠或展开其释义，折叠状态会被记住。</string>
     <string name="tips_popup_freq_title">词频与 +N</string>
@@ -32,8 +30,6 @@
     <string name="tips_popup_selection_body">长按词条中的文字可选中并复制（不含假名注音，同时填充 {popup-selection-text}）。点击顶部复制图标可复制整句。</string>
     <string name="tips_more_external_title">外部链接图标按钮</string>
     <string name="tips_more_external_body">默认关闭。在弹窗中添加图标按钮，用于在 Google 图片中搜索单词，日语还可添加到 JPDB、Nadeshiko 和 Immersion Kit。</string>
-    <string name="tips_more_translation_title">句子翻译</string>
-    <string name="tips_more_translation_body">在弹窗中启用句子翻译。在 Anki 模板中使用 {sentence-translation}。</string>
     <string name="tips_more_popup_options_title">弹窗选项</string>
     <string name="tips_more_popup_options_body">默认关闭。可开启释义复制按钮、自动隐藏（添加后、离开词条、点击外部）以及音调或声调着色。</string>
     <string name="tips_more_other_apps_title">从其他应用使用</string>

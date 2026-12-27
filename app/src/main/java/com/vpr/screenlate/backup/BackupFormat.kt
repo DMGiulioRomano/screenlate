@@ -10,14 +10,12 @@ import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.mutablePreferencesOf
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
-import com.vpr.screenlate.core.ai.AiSettingsRepository
 import com.vpr.screenlate.core.anki.audio.SharedAudioSettings
 import com.vpr.screenlate.core.anki.settings.CropAreaRepository
 import com.vpr.screenlate.core.common.Language
 import com.vpr.screenlate.core.common.settings.LanguageProfiles
 import com.vpr.screenlate.core.media.RecordingSettingsRepository
 import com.vpr.screenlate.core.ocr.model.OcrModelChoices
-import com.vpr.screenlate.core.translate.TranslationSettingsRepository
 import com.vpr.screenlate.dictionary.api.imports.DownloadRouteKind
 import com.vpr.screenlate.dictionary.api.registry.DictionaryEntity
 import com.vpr.screenlate.dictionary.api.registry.DictionaryKind
@@ -54,12 +52,6 @@ enum class BackupSection {
     FONTS,
     ANKI,
     AUDIO,
-
-    /** The translation button, notes, services, language and favorites. */
-    TRANSLATION,
-
-    /** AI profiles (without API keys), answer language, and prompt scenarios. */
-    AI,
 
     /** Order, switches and languages of the dictionaries, and the one used for sorting. */
     DICTIONARY_LIST,
@@ -187,8 +179,6 @@ object BackupPreferences {
         key == CropAreaRepository.REMEMBER_AREA_KEY || (key.startsWith("anki_settings") && SettingsKeys.languageOf(key) != null) -> BackupSection.ANKI
         key == RecordingSettingsRepository.RECORDING_ENABLED_KEY -> null
         key.startsWith("audio_") || key.startsWith("sentence_") -> BackupSection.AUDIO
-        key.startsWith(TranslationSettingsRepository.KEY_PREFIX) -> BackupSection.TRANSLATION
-        key.startsWith(AiSettingsRepository.KEY_PREFIX) -> BackupSection.AI
         else -> null
     }
 
@@ -265,8 +255,7 @@ object BackupPreferences {
      * Replaces the keys of [sections] that are shared or [languages]' own: the app's own values go, the backup's come
      * in; other languages keep theirs. Without Japanese, only the shared values of its audio settings come in. The
      * General section turns [languages] on and takes the backup's active language, stars and flags for them
-     * ([BackupLanguages.merged]); no language is turned off. A backup of an older version without the translation
-     * button keeps it on, as that version had it.
+     * ([BackupLanguages.merged]); no language is turned off.
      */
     @Suppress("UNCHECKED_CAST")
     fun restore(
@@ -301,7 +290,6 @@ object BackupPreferences {
             preferences.remove(LanguageProfiles.FIRST_RUN)
             LanguageProfiles.write(preferences, BackupLanguages.merged(current, saved, languages))
         }
-        if (BackupSection.TRANSLATION in sections) TranslationSettingsRepository.keepButtonOn(preferences)
     }
 
     private const val TYPE = "type"

@@ -18,8 +18,6 @@
     <string name="tips_popup_anki_hold_body">Удерживайте кнопку добавления для выбора изображения, а кнопку открытия карточки — для действий с существующей карточкой.</string>
     <string name="tips_popup_audio_hold_title">Удержание кнопки аудио</string>
     <string name="tips_popup_audio_hold_body">Показывает список записей, найденных в настроенных источниках аудио, чтобы выбрать нужную.</string>
-    <string name="tips_popup_translate_hold_title">Удержание кнопки перевода</string>
-    <string name="tips_popup_translate_hold_body">Выберите сервис перевода или установленное приложение-переводчик.</string>
     <string name="tips_popup_collapse_title">Сворачивание словарей</string>
     <string name="tips_popup_collapse_body">Нажатие на плашку с названием словаря сворачивает или разворачивает его определения во всех статьях. Состояние запоминается.</string>
     <string name="tips_popup_freq_title">Частотность и +N</string>
@@ -32,8 +30,6 @@
     <string name="tips_popup_selection_body">Удержание текста в статье позволяет выделить и скопировать фрагмент без фуриганы (а также подставить его в {popup-selection-text}). Кнопка копирования в шапке копирует всё предложение.</string>
     <string name="tips_more_external_title">Кнопки-иконки внешних ссылок</string>
     <string name="tips_more_external_body">Отключены по умолчанию. Добавляют в попап компактные кнопки-иконки для поиска слова в Google Картинках, а для японского — ещё в JPDB, Nadeshiko и Immersion Kit.</string>
-    <string name="tips_more_translation_title">Перевод предложений</string>
-    <string name="tips_more_translation_body">Включите перевод предложений в попапе. Для шаблонов Anki используйте {sentence-translation}.</string>
     <string name="tips_more_popup_options_title">Опции попапа</string>
     <string name="tips_more_popup_options_body">Отключены по умолчанию. Кнопки копирования определений, автоскрытие (после добавления, при уходе со слова, при нажатии вне попапа) и цвета питч-акцента или тонов.</string>
     <string name="tips_more_other_apps_title">Из других приложений</string>

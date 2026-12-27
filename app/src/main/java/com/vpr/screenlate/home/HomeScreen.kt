@@ -79,8 +79,6 @@ fun HomeScreen(
     onOpenLanguages: () -> Unit,
     onOpenOcrModels: (Language) -> Unit = {},
     onOpenTips: () -> Unit = {},
-    onOpenAi: () -> Unit = {},
-    onOpenTranslation: () -> Unit = {},
     viewModel: HomeViewModel = hiltViewModel(),
     updates: UpdateViewModel = hiltViewModel(),
 ) {
@@ -158,8 +156,6 @@ fun HomeScreen(
                     onOpenDictionaries = onOpenDictionaries,
                     onOpenAnki = onOpenAnki,
                     onOpenAudio = onOpenAudio,
-                    onOpenAi = onOpenAi,
-                    onOpenTranslation = onOpenTranslation,
                     onRequestNotifications = notificationsPermission.request,
                 )
             }
@@ -336,8 +332,6 @@ private fun ProblemsCard(
     onOpenDictionaries: () -> Unit,
     onOpenAnki: (Language?) -> Unit,
     onOpenAudio: (Language?) -> Unit,
-    onOpenAi: () -> Unit,
-    onOpenTranslation: () -> Unit,
     onRequestNotifications: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -504,17 +498,6 @@ private fun ProblemsCard(
                             TextButton(onClick = onRequestNotifications) {
                                 Text(stringResource(R.string.background_keep_alive_notifications_allow))
                             }
-                        }
-                        is HomeProblem.MissingExternalAiApps -> {
-                            Text(stringResource(R.string.problems_ai_external_apps_missing))
-                            problem.labels.forEach { label ->
-                                Text("• $label", style = MaterialTheme.typography.bodyMedium)
-                            }
-                            TextButton(onClick = onOpenAi) { Text(stringResource(R.string.problems_open_ai)) }
-                        }
-                        is HomeProblem.MissingExternalTranslator -> {
-                            Text(stringResource(R.string.problems_translator_app_missing, problem.label))
-                            TextButton(onClick = onOpenTranslation) { Text(stringResource(R.string.problems_open_translation)) }
                         }
                     }
                 }

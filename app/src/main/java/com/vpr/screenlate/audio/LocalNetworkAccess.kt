@@ -28,7 +28,6 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import com.vpr.screenlate.R
-import com.vpr.screenlate.core.ai.AiSettingsRepository
 import com.vpr.screenlate.core.anki.audio.AudioSettingsRepository
 import com.vpr.screenlate.core.common.network.LocalNetwork
 import com.vpr.screenlate.core.common.network.LocalNetwork.LOCAL_NETWORK_SDK
@@ -36,7 +35,6 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.stateIn
 
@@ -49,13 +47,9 @@ fun localNetworkMissing(context: Context, url: String): Boolean = LocalNetwork.i
 @HiltViewModel
 class LocalNetworkViewModel @Inject constructor(
     repository: AudioSettingsRepository,
-    aiSettings: AiSettingsRepository,
 ) : ViewModel() {
-    /** URL templates of every language's audio sources and AI profiles on the local network. */
-    val localSources: StateFlow<List<String>?> = combine(repository.localAudioUrls(), aiSettings.settings) { audioUrls, ai ->
-        val aiUrls = ai.profiles.map { it.baseUrl }.filter { LocalNetwork.isLocalUrl(it) }
-        (audioUrls + aiUrls).distinct()
-    }
+    /** URL templates of every language's audio sources on the local network. */
+    val localSources: StateFlow<List<String>?> = repository.localAudioUrls()
         .distinctUntilChanged()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 }

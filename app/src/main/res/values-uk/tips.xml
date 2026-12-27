@@ -18,8 +18,6 @@
     <string name="tips_popup_anki_hold_body">Утримуйте ➕, щоб відкрити параметри зображення. Утримуйте 📖, щоб відкрити дії з наявною нотаткою.</string>
     <string name="tips_popup_audio_hold_title">Утримання 🔊 (Аудіо)</string>
     <string name="tips_popup_audio_hold_body">Показує список записів, знайдених у налаштованих джерелах аудіо, щоб вибрати потрібний.</string>
-    <string name="tips_popup_translate_hold_title">Утримання кнопки перекладу</string>
-    <string name="tips_popup_translate_hold_body">Виберіть сервіс перекладу або встановлений застосунок-перекладач.</string>
     <string name="tips_popup_collapse_title">Згортання словників</string>
     <string name="tips_popup_collapse_body">Натискання на плашку з назвою словника згортає або розгортає його визначення в усіх статтях. Стан запам’ятовується.</string>
     <string name="tips_popup_freq_title">Частотність і +N</string>
@@ -32,8 +30,6 @@
     <string name="tips_popup_selection_body">Утримання тексту у статті дозволяє виділити й скопіювати фрагмент без фуріґани (а також підставити його в {popup-selection-text}). Кнопка копіювання в шапці копіює все речення.</string>
     <string name="tips_more_external_title">Кнопки-іконки зовнішніх посилань</string>
     <string name="tips_more_external_body">Вимкнені за замовчуванням. Додають у спливне вікно компактні кнопки-іконки пошуку слова в Google Картинках, а для японської — ще в JPDB, Nadeshiko та Immersion Kit.</string>
-    <string name="tips_more_translation_title">Переклад речень</string>
-    <string name="tips_more_translation_body">Увімкніть переклад речень у спливному вікні. У шаблонах Anki використовуйте {sentence-translation}.</string>
     <string name="tips_more_popup_options_title">Опції спливного вікна</string>
     <string name="tips_more_popup_options_body">Вимкнені за замовчуванням. Кнопки копіювання визначень, автоприховування (після додавання, при виході зі слова, дотик поза вікном) та кольори наголосів чи тонів.</string>
     <string name="tips_more_other_apps_title">З інших додатків</string>

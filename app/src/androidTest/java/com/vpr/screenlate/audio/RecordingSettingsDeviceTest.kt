@@ -10,9 +10,6 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.google.common.truth.Truth.assertThat
 import com.vpr.screenlate.backup.BackupPreferences
 import com.vpr.screenlate.backup.BackupSection
-import com.vpr.screenlate.core.ai.AiService
-import com.vpr.screenlate.core.ai.AiSettingsRepository
-import com.vpr.screenlate.core.ai.InMemoryAiSecretStore
 import com.vpr.screenlate.core.anki.audio.AudioSettingsRepository
 import com.vpr.screenlate.core.anki.audio.OfflineAudioCollections
 import com.vpr.screenlate.core.common.audio.PlaybackCoordinator
@@ -182,15 +179,7 @@ class RecordingSettingsDeviceTest {
         fun recorder() = SentenceRecorder(isolatedContext, repository, PlaybackCoordinator())
 
         fun reset(): SettingsReset {
-            val secrets = InMemoryAiSecretStore()
             val appSettings = AppSettingsRepository(preferences)
-            val aiService = AiService(
-                settingsRepository = AiSettingsRepository(preferences),
-                secretStore = secrets,
-                baseOkHttpClient = okhttp3.OkHttpClient(),
-                isOffline = AiService.offlineCheck(appSettings),
-                isLocalNetworkPermissionMissing = { false },
-            )
             return SettingsReset(
                 isolatedContext,
                 preferences,
@@ -200,8 +189,6 @@ class RecordingSettingsDeviceTest {
                     PopupAppearanceRepository(preferences),
                 ),
                 AudioSettingsRepository(preferences, OfflineAudioCollections(isolatedContext)),
-                secrets,
-                aiService,
             )
         }
 
