@@ -3,6 +3,8 @@ package com.vpr.screenlate
 import android.app.Application
 import android.content.res.Configuration as ResourcesConfiguration
 import android.content.res.Resources
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
 import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.Configuration
 import com.vpr.screenlate.audio.OfflineAudioWork
@@ -16,12 +18,12 @@ import com.vpr.screenlate.core.common.locale.AppLanguageResources
 import com.vpr.screenlate.core.common.log.Log
 import com.vpr.screenlate.core.common.settings.LanguageProfiles
 import com.vpr.screenlate.core.media.SentenceRecorder
-import com.vpr.screenlate.core.translate.TranslationSettingsRepository
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImports
 import com.vpr.screenlate.dictionary.api.imports.DictionaryRepair
 import com.vpr.screenlate.dictionary.api.imports.DictionaryReset
 import com.vpr.screenlate.dictionary.api.registry.DictionaryRepository
 import com.vpr.screenlate.logs.AppLogs
+import com.vpr.screenlate.settings.RemovedSettings
 import dagger.hilt.android.HiltAndroidApp
 import javax.inject.Inject
 import javax.inject.Provider
@@ -48,6 +50,9 @@ class ScreenlateApplication : Application(), Configuration.Provider {
 
     @Inject
     lateinit var dictionaryRepository: DictionaryRepository
+
+    @Inject
+    lateinit var preferences: DataStore<Preferences>
 
     // Ordinary application startup must not initialize recording just to handle a future memory callback.
     @Inject
@@ -94,12 +99,14 @@ class ScreenlateApplication : Application(), Configuration.Provider {
         applicationScope.launch(Dispatchers.IO) {
             // Before anything writes the settings: an install without any is a first run.
             runCatching {
-                languageProfiles.settleFirstRun(onUpgrade = TranslationSettingsRepository::keepButtonOn) {
-                    dictionaryRepository.getAll().isNotEmpty()
-                }
+                languageProfiles.settleFirstRun { dictionaryRepository.getAll().isNotEmpty() }
             }
                 .onFailure { Log.w(TAG, "Settling the first run failed: ${it.javaClass.simpleName}") }
             dictionaryImports.installBundled()
+            launch {
+                runCatching { RemovedSettings.clear(preferences, noBackupFilesDir) }
+                    .onFailure { Log.w(TAG, "Deleting removed settings failed: ${it.javaClass.simpleName}") }
+            }
             launch {
                 // The user confirmed it; a reset the process died in is run once more, and reported when that dies too.
                 runCatching { dictionaryReset.resumeInterrupted() }
