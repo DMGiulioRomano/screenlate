@@ -10,9 +10,7 @@ android {
 dependencies {
     api(project(":core:common"))
     implementation(libs.androidx.core.ktx)
-    implementation(libs.okhttp)
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.tesseract4android)
     implementation(project(":core:ocr-mnn"))
-    testImplementation(libs.mockwebserver)
 }

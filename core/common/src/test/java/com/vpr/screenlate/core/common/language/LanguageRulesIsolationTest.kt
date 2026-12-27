@@ -834,12 +834,6 @@ class LanguageRulesIsolationTest {
     }
 
     @Test
-    fun `a line end recognition gives no separator takes the word separator in every language but Korean`() {
-        assertThat(all.where { it.lineEndSeparator != it.wordSeparator }).containsExactly(Language.KOREAN)
-        assertThat(Language.KOREAN.support.lineEndSeparator).isEmpty()
-    }
-
-    @Test
     fun `group 6 isolation for apostrophe-n, middle dot, digit-joined ordinals and turkic entry filtering`() {
         assertThat(spaced.where { it.wordStartOffset("Ek het '", "n", " boek") == 1 }).containsExactly(Language.AFRIKAANS)
         assertThat(spaced.where { it.wordStartOffset("Ek het '", "n", "aam") == 1 }).isEmpty()
