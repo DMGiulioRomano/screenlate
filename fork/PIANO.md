@@ -6,8 +6,8 @@ merge e la prova sul telefono.
 | Passo | Cosa | Stato |
 |---|---|---|
 | 0 | Fork, compilazione firmata, controllo privacy | fatto |
-| 1 | Prova sul telefono dell'app ancora com'è | in corso |
-| 2 | Togliere ML Kit, servizi online e `INTERNET` | in corso: 2a fatto |
+| 1 | Prova sul telefono dell'app ancora com'è | in corso: provate le immagini generate, vedi sotto cosa resta |
+| 2 | Togliere ML Kit, servizi online e `INTERNET` | in corso: 2a e 2b fatti |
 | 3 | Schermata "frase intera" | da fare |
 | 4 | Traduzione della frase sul telefono | da fare |
 
@@ -42,6 +42,8 @@ Installare l'APK del passo 0 accanto a Screenlate e verificare che si comporti c
 codice. Serve a distinguere, dopo, i difetti nostri da quelli già presenti: `main` ha centinaia di commit in più della
 1.2.0 provata finora.
 
+Provato con le immagini generate. **Restano da provare:** video veri, manhua, giochi, Anki e fotocamera.
+
 ## Passo 2: niente rete e niente componenti proprietari
 
 Conviene dividerlo in quattro pull request, in quest'ordine. Ognuna accorcia `known` in `privacy-rules.json`.
@@ -51,8 +53,11 @@ consigliato dal catalogo, poi con PaddleOCR, poi con il primo installato (`defau
 nome `ML_KIT` resta solo per aprire le foto già salvate (`MlKitPhotosTest`): non toglierlo da `OcrEngineType`. Fino al
 passo 2d nessun modello è incluso: va scaricato dalla schermata della lingua o dalle impostazioni di riconoscimento.
 
-**2b. Riconoscimento nel cloud.** `core/ocr/.../lens/` (circa 600 righe), le modalità "Entrambi" e "Cloud" di
-`OcrOptions.kt`, `CompositeOcr.kt` e le impostazioni relative.
+**2b. Riconoscimento nel cloud (fatto).** Tolti Google Lens, le scelte "Entrambi" e "Cloud" e le impostazioni che
+servivano solo al cloud (potenziamento OCR, riduzione del carico). `CompositeOcr` legge prima la fascia attorno al
+puntatore, poi tutto lo schermo. Le scelte salvate, anche nei vecchi backup, non si leggono più: chi usava solo il cloud
+deve scaricare un modello. I nomi `LENS`, `BOTH` e `CLOUD` restano solo per aprire le foto già salvate (`LensPhotosTest`):
+non toglierli da `OcrEngineType` e `OcrEngines`.
 
 **2c. Traduttori online e AI.** I moduli `core/translate` (circa 1.200 righe) e `core/ai` (circa 2.700), con le schermate
 `app/.../translate` e `app/.../ai` e gli usi in `overlay`. Conservare l'interfaccia che collega il popup a una traduzione
