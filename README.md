@@ -28,7 +28,7 @@ A pop-up dictionary for Android with lookup in 70 languages. Pull the bubble out
 ## Features
 
 - **On-screen lookup.** Look up horizontal or vertical text in portrait or landscape. Hold the bubble to copy a paragraph or the full recognized text.
-- **Text recognition.** Use cloud recognition, on-device recognition, or both. Choose from the PaddleOCR and Tesseract models available for each language. Screenlate can also use text exposed by the app on screen, including an app-text-only mode for e-ink readers.
+- **Text recognition.** Text is recognized on the device only. Choose from the PaddleOCR and Tesseract models available for each language. Screenlate can also use text exposed by the app on screen, including an app-text-only mode for e-ink readers.
 - **Camera and images.** Take a photo, pick an image, or share one to Screenlate. Pan and zoom while looking up words on the image, reread small text with high-accuracy recognition, and save images with their recognized text in a private history.
 - **Language profiles.** Switch between favorite languages from Home or the bubble's hold menu. Each language has its own dictionaries and lookup, popup, Anki and audio settings.
 - **Dictionaries.** Download dictionaries from the built-in catalog, including Japanese dictionaries such as JMdict, Jitendex and KANJIDIC. Choose the languages of definitions and add word forms, frequencies, pronunciation or character dictionaries where available. Import Yomitan `.zip` archives, whole dictionary collections or settings exports.
@@ -70,11 +70,11 @@ This README describes the current source tree. See the release notes for the cha
 
 - Android 11 or newer.
 - AnkiDroid, for Anki cards.
-- A network connection for cloud recognition, sentence translation, online audio and downloads. Installed dictionaries, on-device recognition where a model is available, and text exposed by apps work offline.
+- A network connection for sentence translation, online audio and downloads. Installed dictionaries, on-device recognition where a model is available, and text exposed by apps work offline.
 
 ## Limitations
 
-- Cloud recognition uses an unofficial service that may change or stop working. On-device recognition accuracy varies with the model, script and text size.
+- Recognition accuracy varies with the model, script and text size.
 - Screens that block screenshots (some banking apps, protected video) cannot be scanned. "Read app text" and "App text only" can still read apps that expose their text.
 - The bubble runs in an accessibility service; some phones stop such services in the background (see Install). The start screen then reports it and links to the switch; an optional persistent notification reduces how often this happens.
 - Developed and tested on a small number of devices.
@@ -82,7 +82,7 @@ This README describes the current source tree. See the release notes for the cha
 ## Privacy
 
 - No accounts, ads or analytics.
-- Cloud recognition sends a screen capture when you scan or image data when you recognize a photo. On-device recognition and text exposed by apps are processed locally.
+- Screen captures and photos are recognized on the device and never sent. Text exposed by apps is processed locally too.
 - Camera history stores photos and their recognized text in Screenlate's private storage. Saving a photo to the gallery makes a separate copy.
 - Sentence translation sends the sentence to an online translator when you ask for it in the popup or a note template uses it.
 - Audio sources receive the word being played. Dictionary downloads and update checks contact the dictionary hosts and GitHub.
@@ -95,7 +95,7 @@ Screenlate is free software under the GPL-3.0 ([LICENSE](LICENSE)). [NOTICE](NOT
 
 Dictionaries, on-device recognition models, and offline audio packs offered in the catalog or imported manually are third-party works created and maintained by their respective authors under their own licenses, not by Screenlate.
 
-Screenlate is an independent project, not affiliated with the dictionary, model, or audio authors, Anki, AnkiDroid, Yomitan or the cloud recognition provider.
+Screenlate is an independent project, not affiliated with the dictionary, model, or audio authors, Anki, AnkiDroid or Yomitan.
 
 ## Building from source
 

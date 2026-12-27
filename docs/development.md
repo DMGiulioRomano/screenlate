@@ -47,8 +47,8 @@ Photo recognition tests are independent of screen scans: `PhotoTilesTest`/`Photo
 for all EXIF transforms, and `PhotoDatabaseTest` verifies Room migration and progress restoration. `PhotoViewerGestureTest`
 checks real Compose pan/zoom, unchanged source identity and fit on reopen on API 30 (API 37's Espresso input injector
 is not supported). `PhotoWorkflowTest` replaces the current photo with a synthetic page only on emulators and runs
-real local recognition; its opt-in `-e photoFixture partialCloud` uses cloud recognition and leaves one missing region
-for manual warning/retry checks. It sends only that generated page. Neither workflow touches Anki.
+real local recognition; its opt-in `-e photoFixture partial` leaves one missing region for manual warning/retry checks.
+Neither workflow touches Anki.
 
 `PhotoStoreTest` covers image pins through replacement/deletion and cleanup after restart. `PhotoImageTest` checks
 fractional original-pixel crops for all eight EXIF orientations and crops larger than the sampled preview.
@@ -339,7 +339,7 @@ them.
 | `app` | Application, Compose screens |
 | `overlay` | Accessibility service, bubble, popup window |
 | `core:common` | Shared models and settings, per-language behavior |
-| `core:ocr` | Cloud and on-device OCR, hit testing |
+| `core:ocr` | On-device OCR, hit testing |
 | `core:photos` | Stored photos with their recognized text, the bubble's lookup source |
 | `core:anki` | AnkiDroid integration, note templates, audio sources |
 | `core:translate` | Sentence translation through free online services |
