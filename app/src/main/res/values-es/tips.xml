@@ -39,7 +39,7 @@
     <string name="tips_more_other_apps_title">Desde otras aplicaciones</string>
     <string name="tips_more_other_apps_body">Busca texto seleccionado desde el menú de Android («Buscar en Screenlate») o comparte cualquier imagen con Screenlate para analizarla y recortarla en la pestaña Cámara.</string>
     <string name="tips_more_recognition_title">Reconocimiento de texto</string>
-    <string name="tips_more_recognition_body">Si el texto pequeño, los fondos complejos o las pantallas e-ink se reconocen mal, revisa en los ajustes de Reconocimiento de texto los motores, el refuerzo de texto pequeño y los modos de texto de aplicaciones.</string>
+    <string name="tips_more_recognition_body">Si el texto pequeño, los fondos complejos o las pantallas e-ink se reconocen mal, revisa en los ajustes de Reconocimiento de texto los modelos en el dispositivo y los modos de texto de aplicaciones.</string>
     <string name="tips_bubble_hold_body_audio">Mantén pulsada la burbuja para cambiar entre hasta 3 idiomas favoritos, copiar el párrafo bajo la mira, seleccionar texto reconocido, iniciar o detener la grabación de audio de frases o abrir Screenlate.</string>
     <string name="tips_popup_anki_hold_body_audio">Mantén pulsado ➕ para ver las opciones de imagen y audio de la frase. Mantén pulsado 📖 para ver las acciones de la nota existente.</string>
     <string name="tips_more_sentence_audio_body">Desactivada por defecto. Graba la reproducción del dispositivo en un búfer con editor de forma de onda en la ventana emergente para {sentence-audio}.</string>

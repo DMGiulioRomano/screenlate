@@ -46,7 +46,7 @@ class PhotoLoadingUiTest {
         val context = instrumentation.targetContext
         val mode = InstrumentationRegistry.getArguments().getString("photoLoading")
         assumeTrue("Explicit emulator-only fixture required", context.packageName == "com.vpr.screenlate.verification" &&
-            Build.HARDWARE in listOf("ranchu", "goldfish") && mode in listOf("success", "failure", "stored"))
+            Build.HARDWARE in listOf("ranchu", "goldfish") && mode in listOf("success", "stored"))
         val access = EntryPointAccessors.fromApplication(context.applicationContext, PhotoTestAccess::class.java)
         val documents = access.documents()
         val photo = requireNotNull(documents.current.first())
@@ -68,10 +68,8 @@ class PhotoLoadingUiTest {
         val resolver = context.contentResolver
         val servicesKey = Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES
         val enabledKey = Settings.Secure.ACCESSIBILITY_ENABLED
-        val proxyKey = Settings.Global.HTTP_PROXY
         val originalServices = Settings.Secure.getString(resolver, servicesKey)
         val originalEnabled = Settings.Secure.getString(resolver, enabledKey)
-        val originalProxy = Settings.Global.getString(resolver, proxyKey)
         val component = "${context.packageName}/com.vpr.screenlate.overlay.ScreenlateAccessibilityService"
         assumeTrue(originalServices.orEmpty().split(':').none { it.startsWith(context.packageName + "/") })
         var scenario: ActivityScenario<MainActivity>? = null
@@ -90,11 +88,8 @@ class PhotoLoadingUiTest {
             SystemClock.sleep(1500)
             screenshot(context, automation, "cam59-$mode-before.png")
 
-            if (mode != "success") Settings.Global.putString(resolver, proxyKey, "10.0.2.2:8899")
-            val engines = if (mode == "success") OcrEngines.DEVICE else OcrEngines.CLOUD
             // The device needs the Japanese PaddleOCR model downloaded.
-            access.jobs().recognize(photo, Language.JAPANESE,
-                PhotoOcrSettings(engines, if (engines == OcrEngines.DEVICE) "paddle-v6" else null, tiled = true))
+            access.jobs().recognize(photo, Language.JAPANESE, PhotoOcrSettings(OcrEngines.DEVICE, "paddle-v6", tiled = true))
             await {
                 val work = access.jobs().work.value
                 work is PhotoWork.Running && work.documentId == photo.id && work.total == 4
@@ -125,22 +120,10 @@ class PhotoLoadingUiTest {
                 SystemClock.sleep(50)
             }
             check(access.jobs().work.value == null) { "Photo recognition did not finish" }
-            check(progress || mode == "failure") { "No intermediate photo progress observed" }
-            when (mode) {
-                "success" -> {
-                    await { access.sources().source.value is LookupSource.Photo }
-                    assertThat(documents.current.first()?.text).isInstanceOf(PhotoText.Recognized::class.java)
-                }
-                "failure" -> {
-                    await { (access.sources().source.value as? LookupSource.NoText)?.recognizing == false }
-                    assertThat(documents.current.first()?.text).isNotInstanceOf(PhotoText.Recognized::class.java)
-                }
-                "stored" -> {
-                    val current = documents.current.first()
-                    assertThat((current?.text as? PhotoText.Recognized)?.recognition).isEqualTo(stored?.recognition)
-                    assertThat((access.sources().source.value as? LookupSource.Photo)?.revision).isEqualTo(photo.revision)
-                }
-            }
+            check(progress) { "No intermediate photo progress observed" }
+            // The stored text stays until the new one is complete; both ways the photo ends with new text.
+            await { (access.sources().source.value as? LookupSource.Photo)?.let { it.revision > photo.revision } == true }
+            assertThat(documents.current.first()?.text).isInstanceOf(PhotoText.Recognized::class.java)
             SystemClock.sleep(250)
             screenshot(context, automation, "cam59-$mode-after.png")
         } finally {
@@ -148,12 +131,10 @@ class PhotoLoadingUiTest {
             scenario?.close()
             Settings.Secure.putString(resolver, servicesKey, originalServices)
             Settings.Secure.putString(resolver, enabledKey, originalEnabled)
-            Settings.Global.putString(resolver, proxyKey, originalProxy)
             automation.dropShellPermissionIdentity()
             access.dictionaries().delete(dictionary.id)
             assertThat(Settings.Secure.getString(resolver, servicesKey)).isEqualTo(originalServices)
             assertThat(Settings.Secure.getString(resolver, enabledKey)).isEqualTo(originalEnabled)
-            assertThat(Settings.Global.getString(resolver, proxyKey)).isEqualTo(originalProxy)
         }
     }
 

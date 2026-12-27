@@ -41,15 +41,4 @@ class PageMergeTest {
 
         assertThat(page.withMissingFrom(page)).isSameInstanceAs(page)
     }
-
-    @Test
-    fun `bands cover the screen with half overlaps`() {
-        val bands = ScreenBands.of(1153, 2560)
-
-        assertThat(bands.first().top).isEqualTo(0f)
-        assertThat(bands.last().bottom).isEqualTo(2560f)
-        bands.zipWithNext().forEach { (a, b) -> assertThat(b.top).isLessThan(a.bottom) }
-        assertThat(bands.size).isIn(4..6)
-        assertThat(ScreenBands.nearest(bands, 1280f)).isNotEqualTo(0)
-    }
 }

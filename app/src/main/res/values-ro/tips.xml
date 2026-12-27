@@ -39,7 +39,7 @@
     <string name="tips_more_other_apps_title">Din alte aplicații</string>
     <string name="tips_more_other_apps_body">Caută textul selectat prin meniul Android („Caută în Screenlate”) sau distribuie orice imagine către Screenlate pentru scanare și decupare în fila Cameră.</string>
     <string name="tips_more_recognition_title">Recunoașterea textului</string>
-    <string name="tips_more_recognition_body">Dacă textul mic, fundalurile încărcate sau ecranele e-ink sunt recunoscute slab, verifică în setările de Recunoaștere text motoarele, amplificarea și modurile de text al aplicațiilor.</string>
+    <string name="tips_more_recognition_body">Dacă textul mic, fundalurile încărcate sau ecranele e-ink sunt recunoscute slab, verifică în setările de Recunoaștere text modelele pe dispozitiv și modurile de text al aplicațiilor.</string>
     <string name="tips_bubble_hold_body_audio">Ține apăsată bula pentru a comuta între până la 3 limbi favorite, a copia paragraful de sub țintă, a selecta textul recunoscut, a porni/opri înregistrarea audio a propoziției ori a deschide Screenlate.</string>
     <string name="tips_popup_anki_hold_body_audio">Ține apăsat ➕ pentru opțiunile de imagine și audio pentru propoziție. Ține apăsat 📖 pentru acțiunile notei existente.</string>
     <string name="tips_more_sentence_audio_body">Dezactivată implicit. Înregistrează redarea dispozitivului într-un buffer cu editor de undă în fereastra pop-up pentru {sentence-audio}.</string>

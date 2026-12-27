@@ -3,11 +3,8 @@ package com.vpr.screenlate.core.photos
 import com.google.common.truth.Truth.assertThat
 import com.vpr.screenlate.core.common.Language
 import com.vpr.screenlate.core.common.geometry.Box
-import com.vpr.screenlate.core.ocr.LensPausedException
 import com.vpr.screenlate.core.ocr.NoDeviceOcrException
 import com.vpr.screenlate.core.ocr.OcrEngineType
-import com.vpr.screenlate.core.ocr.OfflineException
-import com.vpr.screenlate.core.ocr.lens.LensHttpException
 import com.vpr.screenlate.core.ocr.OcrEngines
 import com.vpr.screenlate.core.ocr.OcrLine
 import com.vpr.screenlate.core.ocr.OcrPage
@@ -35,7 +32,7 @@ class PhotoRecognitionJobsTest {
     private fun photo(width: Int = 2800, height: Int = 1500) =
         PhotoDocument(1, File("unused"), width, height, PhotoOrientation.NORMAL, 0, 0, PhotoText.None)
     private fun page(tile: PhotoTile) = OcrPage(tile.width, tile.height, listOf(OcrParagraph(listOf(
-        OcrLine(listOf(OcrWord("word", " ", Box(100f, 100f, 200f, 140f))), Box(100f, 100f, 200f, 140f), false)))), OcrEngineType.LENS)
+        OcrLine(listOf(OcrWord("word", " ", Box(100f, 100f, 200f, 140f))), Box(100f, 100f, 200f, 140f), false)))), OcrEngineType.DEVICE_MODEL)
 
     @Test
     fun resultIsPublishedOnlyAfterTheLastTileTerminates() = runTest {
@@ -44,7 +41,7 @@ class PhotoRecognitionJobsTest {
         val gate = CompletableDeferred<Unit>()
         engine.before = { if (it.left > 0) gate.await() }
         val jobs = PhotoRecognitionJobs(documents, engine, backgroundScope, { 0 }, { "one" })
-        jobs.recognize(documents.photo, Language.ENGLISH, PhotoOcrSettings(OcrEngines.CLOUD))
+        jobs.recognize(documents.photo, Language.ENGLISH, PhotoOcrSettings(OcrEngines.DEVICE))
         runCurrent()
         assertThat(documents.commits).isEqualTo(0)
         assertThat(documents.photo.text).isEqualTo(PhotoText.None)
@@ -66,7 +63,7 @@ class PhotoRecognitionJobsTest {
         val documents = Documents(photo(4000, 3000).copy(revision = 4, text = PhotoText.Recognized(old)))
         val engine = Engine()
         val jobs = PhotoRecognitionJobs(documents, engine, backgroundScope, { 0 }, { "one" })
-        val whole = PhotoOcrSettings(OcrEngines.CLOUD, tiled = false)
+        val whole = PhotoOcrSettings(OcrEngines.DEVICE, tiled = false)
         jobs.recognize(documents.photo, Language.ENGLISH, whole)
         runCurrent()
         assertThat(engine.calls).containsExactly(PhotoTile(0, 0, 4000, 3000))
@@ -81,7 +78,7 @@ class PhotoRecognitionJobsTest {
         val documents = Documents(photo(4000, 3000))
         val engine = Engine().apply { before = { throw IOException("test") } }
         val jobs = PhotoRecognitionJobs(documents, engine, backgroundScope, { 0 }, { "one" })
-        jobs.recognize(documents.photo, Language.ENGLISH, PhotoOcrSettings(OcrEngines.CLOUD, tiled = false))
+        jobs.recognize(documents.photo, Language.ENGLISH, PhotoOcrSettings(OcrEngines.DEVICE, tiled = false))
         runCurrent()
         assertThat(documents.commits).isEqualTo(0)
         val attempt = documents.photo.attempt!!
@@ -95,7 +92,7 @@ class PhotoRecognitionJobsTest {
         val gate = CompletableDeferred<Unit>()
         engine.before = { gate.await() }
         val jobs = PhotoRecognitionJobs(documents, engine, backgroundScope, { 0 }, { "one" })
-        jobs.recognize(documents.photo, Language.ENGLISH, PhotoOcrSettings(OcrEngines.CLOUD))
+        jobs.recognize(documents.photo, Language.ENGLISH, PhotoOcrSettings(OcrEngines.DEVICE))
         runCurrent()
         assertThat(engine.active).isEqualTo(2)
         assertThat(engine.calls).hasSize(2)
@@ -137,7 +134,7 @@ class PhotoRecognitionJobsTest {
         val documents = Documents(photo().copy(revision = 4, text = PhotoText.Recognized(old)))
         val engine = Engine().apply { before = { throw IOException("test") } }
         val jobs = PhotoRecognitionJobs(documents, engine, backgroundScope, { 0 }, { "one" })
-        jobs.recognize(documents.photo, Language.JAPANESE, PhotoOcrSettings(OcrEngines.CLOUD))
+        jobs.recognize(documents.photo, Language.JAPANESE, PhotoOcrSettings(OcrEngines.DEVICE))
         runCurrent()
         assertThat(documents.commits).isEqualTo(0)
         assertThat(documents.photo.text).isEqualTo(PhotoText.Recognized(old))
@@ -150,7 +147,7 @@ class PhotoRecognitionJobsTest {
     fun restorationNeverRestartsWorkUntilRetryIsExplicit() = runTest {
         val original = photo()
         val grid = PhotoTiles.grid(original.width, original.height)
-        val interrupted = PhotoAttempt("interrupted", 0, Language.ENGLISH, PhotoOcrSettings(OcrEngines.CLOUD), grid,
+        val interrupted = PhotoAttempt("interrupted", 0, Language.ENGLISH, PhotoOcrSettings(OcrEngines.DEVICE), grid,
             listOf(PhotoTileResult(grid.first(), page = page(grid.first()))), 1)
         val documents = Documents(original.copy(attempt = interrupted))
         val engine = Engine()
@@ -170,7 +167,7 @@ class PhotoRecognitionJobsTest {
         val gate = CompletableDeferred<Unit>()
         val engine = Engine().apply { before = { withContext(NonCancellable) { gate.await() } } }
         val jobs = PhotoRecognitionJobs(documents, engine, backgroundScope, { 0 }, { "one" })
-        jobs.recognize(documents.photo, Language.ENGLISH, PhotoOcrSettings(OcrEngines.CLOUD))
+        jobs.recognize(documents.photo, Language.ENGLISH, PhotoOcrSettings(OcrEngines.DEVICE))
         runCurrent()
         documents.state.value = photo().copy(id = 2)
         runCurrent()
@@ -187,7 +184,7 @@ class PhotoRecognitionJobsTest {
     fun theRequestedSettingsReachTheEngineAndTheText() = runTest {
         val documents = Documents(photo(1500, 1500))
         val engine = Engine()
-        val settings = PhotoOcrSettings(OcrEngines.BOTH, "model")
+        val settings = PhotoOcrSettings(OcrEngines.DEVICE, "model")
         val jobs = PhotoRecognitionJobs(documents, engine, backgroundScope, { 0 }, { "one" })
         jobs.recognize(documents.photo, Language.ENGLISH, settings)
         runCurrent()
@@ -201,7 +198,7 @@ class PhotoRecognitionJobsTest {
         val requested = documents.photo
         documents.state.value = requested.copy(revision = 1, text = PhotoText.Recognized(TestPhotos.recognition()))
         val jobs = PhotoRecognitionJobs(documents, Engine(), backgroundScope, { 0 }, { "one" })
-        jobs.recognize(requested, Language.ENGLISH, PhotoOcrSettings(OcrEngines.CLOUD))
+        jobs.recognize(requested, Language.ENGLISH, PhotoOcrSettings(OcrEngines.DEVICE))
         runCurrent()
         assertThat(documents.commits).isEqualTo(1)
         assertThat(documents.photo.revision).isEqualTo(2)
@@ -215,7 +212,7 @@ class PhotoRecognitionJobsTest {
         val jobs = PhotoRecognitionJobs(documents, engine, backgroundScope, { 0 }, { "one" })
         advanceTimeBy(2_000)
         runCurrent()
-        jobs.recognize(documents.photo, Language.ENGLISH, PhotoOcrSettings(OcrEngines.CLOUD))
+        jobs.recognize(documents.photo, Language.ENGLISH, PhotoOcrSettings(OcrEngines.DEVICE))
         runCurrent()
         assertThat(jobs.work.value).isInstanceOf(PhotoWork.Running::class.java)
         documents.state.value = photo().copy(id = 2)
@@ -235,7 +232,7 @@ class PhotoRecognitionJobsTest {
             if (it.left > 0) gate.await()
         }
         val jobs = PhotoRecognitionJobs(documents, engine, backgroundScope, { 0 }, { "one" })
-        jobs.recognize(documents.photo, Language.ENGLISH, PhotoOcrSettings(OcrEngines.CLOUD))
+        jobs.recognize(documents.photo, Language.ENGLISH, PhotoOcrSettings(OcrEngines.DEVICE))
         runCurrent()
         assertThat(engine.calls.first()).isEqualTo(overview)
         assertThat(jobs.work.value).isEqualTo(PhotoWork.Running(1, "one", 1, 2))
@@ -256,7 +253,7 @@ class PhotoRecognitionJobsTest {
             pageOf = ::largeText
         }
         val jobs = PhotoRecognitionJobs(documents, engine, backgroundScope, { 0 }, { "one" })
-        jobs.recognize(documents.photo, Language.ENGLISH, PhotoOcrSettings(OcrEngines.CLOUD))
+        jobs.recognize(documents.photo, Language.ENGLISH, PhotoOcrSettings(OcrEngines.DEVICE))
         runCurrent()
         assertThat(documents.commits).isEqualTo(0)
         assertThat(documents.photo.text).isEqualTo(PhotoText.Recognized(old))
@@ -272,7 +269,7 @@ class PhotoRecognitionJobsTest {
             pageOf = ::largeText
         }
         val jobs = PhotoRecognitionJobs(documents, engine, backgroundScope, { 0 }, { "one" })
-        jobs.recognize(documents.photo, Language.ENGLISH, PhotoOcrSettings(OcrEngines.CLOUD))
+        jobs.recognize(documents.photo, Language.ENGLISH, PhotoOcrSettings(OcrEngines.DEVICE))
         runCurrent()
         val recognition = (documents.photo.text as PhotoText.Recognized).recognition
         assertThat(recognition.page.paragraphs.flatMap { it.lines }.flatMap { it.words }.map { it.text }).containsExactly("BIG")
@@ -290,7 +287,7 @@ class PhotoRecognitionJobsTest {
             pageOf = ::largeText
         }
         val jobs = PhotoRecognitionJobs(documents, engine, backgroundScope, { 0 }, { "one" })
-        jobs.recognize(photo(), Language.ENGLISH, PhotoOcrSettings(OcrEngines.CLOUD))
+        jobs.recognize(photo(), Language.ENGLISH, PhotoOcrSettings(OcrEngines.DEVICE))
         runCurrent()
         assertThat(documents.commits).isEqualTo(0)
         assertThat(documents.photo.text).isEqualTo(PhotoText.Recognized(old))
@@ -302,7 +299,7 @@ class PhotoRecognitionJobsTest {
         val overview = PhotoTiles.overview(2800, 1500)!!
         val engine = Engine().apply { before = { if (it != overview) throw IOException("test") } }
         val jobs = PhotoRecognitionJobs(documents, engine, backgroundScope, { 0 }, { "one" })
-        jobs.recognize(documents.photo, Language.ENGLISH, PhotoOcrSettings(OcrEngines.CLOUD))
+        jobs.recognize(documents.photo, Language.ENGLISH, PhotoOcrSettings(OcrEngines.DEVICE))
         runCurrent()
         // Small text only: the photo is not shown as one without text while its regions failed.
         assertThat(documents.commits).isEqualTo(0)
@@ -314,7 +311,7 @@ class PhotoRecognitionJobsTest {
     private fun largeText(tile: PhotoTile) = OcrPage(tile.width, tile.height, listOf(OcrParagraph(listOf(
         OcrLine(listOf(OcrWord("tiny", " ", Box(100f, 100f, 200f, 140f))), Box(100f, 100f, 200f, 140f), false),
         OcrLine(listOf(OcrWord("BIG", "", Box(1200f, 80f, 1600f, 400f))), Box(1200f, 80f, 1600f, 400f), false),
-    ))), OcrEngineType.LENS)
+    ))), OcrEngineType.DEVICE_MODEL)
 
     @Test
     fun theOverviewAddsOnlyLargeTextInPlaceOfTheTilesWordsUnderIt() = runTest {
@@ -326,10 +323,10 @@ class PhotoRecognitionJobsTest {
                 // Small text the tiles read better, and a word taller than the overlap across the seam.
                 OcrLine(listOf(OcrWord("tiny", " ", Box(100f, 100f, 200f, 140f))), Box(100f, 100f, 200f, 140f), false),
                 OcrLine(listOf(OcrWord("BIG", "", Box(1200f, 80f, 1600f, 400f))), Box(1200f, 80f, 1600f, 400f), false),
-            ))), OcrEngineType.LENS)
+            ))), OcrEngineType.DEVICE_MODEL)
         }
         val jobs = PhotoRecognitionJobs(documents, engine, backgroundScope, { 0 }, { "one" })
-        jobs.recognize(documents.photo, Language.ENGLISH, PhotoOcrSettings(OcrEngines.CLOUD))
+        jobs.recognize(documents.photo, Language.ENGLISH, PhotoOcrSettings(OcrEngines.DEVICE))
         runCurrent()
         val page = (documents.photo.text as PhotoText.Recognized).recognition.page
         // The right tile's word lies inside the large word.
@@ -339,21 +336,15 @@ class PhotoRecognitionJobsTest {
     @Test
     fun aFailedTileKeepsTheCauseItsWarningNames() = runTest {
         val cases = listOf(
-            Triple(OfflineException(), OcrEngines.CLOUD, FailureCause.OFFLINE),
-            Triple(LensPausedException(), OcrEngines.CLOUD, FailureCause.REFUSED),
-            Triple(LensHttpException(429), OcrEngines.BOTH, FailureCause.REFUSED),
-            Triple(LensHttpException(500), OcrEngines.CLOUD, FailureCause.SERVER),
-            Triple(IOException("reset"), OcrEngines.CLOUD, FailureCause.NETWORK),
-            Triple(NoDeviceOcrException(), OcrEngines.BOTH, FailureCause.DEVICE),
-            Triple(IOException("model"), OcrEngines.DEVICE, FailureCause.DEVICE),
-            Triple(PhotoReadException(), OcrEngines.DEVICE, FailureCause.OTHER),
-            Triple(IllegalStateException(), OcrEngines.CLOUD, FailureCause.OTHER),
+            NoDeviceOcrException() to FailureCause.DEVICE,
+            IOException("model") to FailureCause.DEVICE,
+            PhotoReadException() to FailureCause.OTHER,
         )
-        for ((error, engines, cause) in cases) {
+        for ((error, cause) in cases) {
             val documents = Documents(photo(1500, 1500))
             val engine = Engine().apply { before = { throw error } }
             val jobs = PhotoRecognitionJobs(documents, engine, backgroundScope, { 0 }, { "one" })
-            jobs.recognize(documents.photo, Language.ENGLISH, PhotoOcrSettings(engines))
+            jobs.recognize(documents.photo, Language.ENGLISH, PhotoOcrSettings(OcrEngines.DEVICE))
             runCurrent()
             assertThat(documents.photo.attempt!!.results.single().failure).isEqualTo(cause)
         }

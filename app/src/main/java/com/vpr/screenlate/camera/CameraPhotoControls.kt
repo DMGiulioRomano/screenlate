@@ -67,7 +67,6 @@ import com.vpr.screenlate.core.common.Language
 import com.vpr.screenlate.core.common.displayName
 import com.vpr.screenlate.core.common.geometry.Box as PhotoBox
 import com.vpr.screenlate.core.ocr.model.OcrModelChoices
-import com.vpr.screenlate.core.photos.FailureCause
 import com.vpr.screenlate.core.photos.PhotoDocument
 import com.vpr.screenlate.core.photos.PhotoText
 import com.vpr.screenlate.core.photos.PhotoViewport
@@ -373,8 +372,7 @@ internal fun CameraRecognitionWarning(document: PhotoDocument, state: CameraReco
     val total = attempt?.let { it.tiles.count { tile -> !document.isOverview(tile, it.settings) } }
         ?: ((previous?.let { it.tiles.count { page -> !document.isOverview(page.tile, it.settings) } } ?: 0) + (previous?.failed?.size ?: 0))
     val canRetry = cameraCanRetry(document)
-    val causes = (attempt?.results?.mapNotNull { it.failure } ?: previous?.failed?.map { it.cause } ?: emptyList()) +
-        listOfNotNull(failure?.cause)
+    val failures = (attempt?.results?.count { it.failure != null } ?: previous?.failed?.size ?: 0) + (if (failure != null) 1 else 0)
     val regions = cameraMissingRegions(document)
     AlertDialog(
         onDismissRequest = dismiss,
@@ -390,17 +388,8 @@ internal fun CameraRecognitionWarning(document: PhotoDocument, state: CameraReco
                     Text(stringResource(R.string.camera_recognition_failed))
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     if (regions.isNotEmpty()) RegionMap(document, regions, Modifier.width(96.dp))
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        causes.groupingBy { it }.eachCount().forEach { (cause, count) ->
-                            val text = stringResource(when (cause) {
-                                FailureCause.OFFLINE -> OverlayR.string.overlay_ocr_error_offline
-                                FailureCause.NETWORK -> OverlayR.string.overlay_ocr_error_network
-                                FailureCause.REFUSED -> OverlayR.string.overlay_ocr_error_refused
-                                FailureCause.SERVER -> OverlayR.string.overlay_ocr_error_other
-                                FailureCause.DEVICE, FailureCause.OTHER -> OverlayR.string.overlay_error_ocr
-                            })
-                            Text("$count · $text", style = MaterialTheme.typography.bodyMedium)
-                        }
+                    if (failures > 0) {
+                        Text("$failures · " + stringResource(OverlayR.string.overlay_error_ocr), style = MaterialTheme.typography.bodyMedium)
                     }
                 }
             }
@@ -416,12 +405,13 @@ internal fun CameraRecognitionWarning(document: PhotoDocument, state: CameraReco
 
 /**
  * Whether the missing regions alone can be read again, with the settings the rest was read with. Not after ML Kit
- * ([OcrModelChoices.ML_KIT]), which is gone: the photo is recognized anew.
+ * ([OcrModelChoices.ML_KIT]) or Google Lens alone (no device model), which are gone: the photo is recognized anew.
  */
 internal fun cameraCanRetry(document: PhotoDocument): Boolean {
     val attempt = document.attempt
     val previous = (document.text as? PhotoText.Recognized)?.recognition
-    if ((attempt?.settings ?: previous?.settings)?.deviceModel == OcrModelChoices.ML_KIT) return false
+    val model = (attempt?.settings ?: previous?.settings)?.deviceModel
+    if (model == null || model == OcrModelChoices.ML_KIT) return false
     // An interrupted attempt may have only the overview pass left to run.
     if (attempt != null) return attempt.remaining.isNotEmpty()
     return previous != null && previous.failed.isNotEmpty() && previous.tiles.isNotEmpty()

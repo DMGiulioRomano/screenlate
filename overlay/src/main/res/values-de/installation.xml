@@ -5,8 +5,7 @@
     <string name="installation_failed">Sprachinstallation fehlgeschlagen. Installationsstatus für Details oder einen erneuten Versuch öffnen.</string>
     <string name="installation_open">Installationsstatus</string>
     <string name="installation_device_ready">Erkennung auf dem Gerät: bereit</string>
-    <string name="installation_device_missing">Erkennung auf dem Gerät: nicht verfügbar (Cloud-Erkennung bei Aktivierung verfügbar)</string>
+    <string name="installation_device_missing">Erkennung auf dem Gerät: nicht verfügbar</string>
     <string name="installation_remaining">Verbleibende Installationen: %1$d</string>
     <string name="installation_errors">Fehlgeschlagene Installationen: %1$d</string>
-    <string name="installation_device_missing_offline">Erkennung auf dem Gerät: nicht verfügbar; die Cloud-Erkennung ist im erzwungenen Offline-Modus deaktiviert.</string>
 </resources>

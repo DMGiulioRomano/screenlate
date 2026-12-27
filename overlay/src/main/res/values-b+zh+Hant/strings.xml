@@ -1,11 +1,9 @@
 <resources>
-    <string name="overlay_service_description">顯示懸浮球以讀取螢幕文字並於已安裝詞典中查詞。僅在輕觸或拖曳懸浮球時擷取截圖，並於啟用時傳送至雲端文字辨識。</string>
+    <string name="overlay_service_description">顯示懸浮球以讀取螢幕文字並於已安裝詞典中查詞。僅在輕觸或拖曳懸浮球時擷取截圖，並在此裝置上辨識其中的文字。</string>
     <string name="overlay_tile_label">Screenlate 懸浮球</string>
     <string name="overlay_engine_lens">透過 Lens 辨識</string>
     <string name="overlay_engine_draft">裝置端初步辨識</string>
-    <string name="overlay_engine_device">已在裝置本機辨識（Lens 無法使用）</string>
     <string name="overlay_engine_device_only">已在裝置本機辨識</string>
-    <string name="overlay_engine_offline">已在裝置本機辨識（離線）</string>
 
     <string name="overlay_no_text">螢幕上找不到文字。</string>
     <string name="overlay_no_text_photo">照片中找不到文字。</string>
@@ -13,21 +11,8 @@
     <string name="overlay_error_secure">此應用程式已封鎖截圖。</string>
     <string name="overlay_error_capture">擷取截圖失敗。</string>
     <string name="overlay_error_ocr">文字辨識失敗。</string>
-    <string name="overlay_error_offline">處於離線狀態；設定中已停用裝置端辨識。</string>
-    <string name="overlay_error_no_device_ocr">此語言缺少裝置端模型。下載模型，或在「文字辨識」設定中將「引擎」設為「兩者」或「雲端」。</string>
+    <string name="overlay_error_no_device_ocr">此語言缺少裝置端模型。請在「文字辨識」設定中下載模型。</string>
     <string name="overlay_open_ocr_models">裝置端模型</string>
-    <string name="overlay_error_offline_no_device">處於離線狀態；裝置端辨識不支援此語言。</string>
-    <string name="overlay_ocr_error_title">雲端辨識</string>
-    <string name="overlay_ocr_error_offline">沒有網路連線。</string>
-    <string name="overlay_ocr_error_paused">雲端辨識拒絕近期請求；雲端請求已暫停數分鐘。</string>
-    <string name="overlay_ocr_error_timeout">雲端辨識逾時（15 秒）。</string>
-    <string name="overlay_ocr_error_http">雲端辨識回傳錯誤 %1$d。</string>
-    <string name="overlay_ocr_error_network">無法連線至雲端辨識。</string>
-    <string name="overlay_ocr_error_too_many">雲端辨識觸發速率限制；雲端請求已暫停數分鐘。</string>
-    <string name="overlay_ocr_error_refused">雲端辨識拒絕請求；雲端請求已暫停數分鐘。</string>
-    <string name="overlay_ocr_error_server">雲端辨識伺服器錯誤（%1$d）。</string>
-    <string name="overlay_ocr_error_other">雲端辨識失敗。</string>
-    <string name="overlay_ocr_error_fallback">已於裝置端辨識，準確度較低。</string>
     <string name="overlay_no_results">找不到詞條。</string>
     <string name="overlay_no_dictionaries">詞典仍在安裝中。稍後再試。</string>
     <string name="overlay_no_dictionaries_on">未啟用釋義詞典。在 Screenlate 的「詞典」中啟用或新增詞典。</string>
@@ -136,7 +121,7 @@
     <string name="crop_whole_photo">整張照片</string>
     <string name="crop_remember_area">記住區域</string>
     <string name="overlay_external_google_images">Google 圖片</string>
-    <string name="overlay_error_no_device_ocr_offline">此語言沒有裝置端模型，且強制離線模式已停用雲端辨識。請關閉強制離線模式以下載模型或使用雲端辨識。</string>
+    <string name="overlay_error_no_device_ocr_offline">此語言沒有裝置端模型。請關閉強制離線模式以下載模型。</string>
     <string name="overlay_freq_harmonic">調和</string>
     <string name="overlay_freq_average">平均</string>
     <string name="translation_service_auto">自動（串聯）</string>

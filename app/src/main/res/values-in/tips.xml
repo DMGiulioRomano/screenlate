@@ -39,7 +39,7 @@
     <string name="tips_more_other_apps_title">Dari aplikasi lain</string>
     <string name="tips_more_other_apps_body">Cari teks terpilih lewat menu pilihan Android (“Cari di Screenlate”), atau bagikan gambar apa pun ke Screenlate untuk dipindai dan dipotong di tab Kamera.</string>
     <string name="tips_more_recognition_title">Pengenalan teks</string>
-    <string name="tips_more_recognition_body">Jika teks kecil, latar ramai, atau layar e-ink kurang terbaca, periksa setelan Pengenalan teks untuk mesin, penguat teks kecil, dan mode teks aplikasi.</string>
+    <string name="tips_more_recognition_body">Jika teks kecil, latar ramai, atau layar e-ink kurang terbaca, periksa setelan Pengenalan teks untuk model di perangkat dan mode teks aplikasi.</string>
     <string name="tips_bubble_hold_body_audio">Tahan gelembung untuk beralih di antara hingga 3 bahasa berbintang, menyalin paragraf di bawah bidikan, memilih teks yang dikenali, memulai/menghentikan perekaman audio kalimat, atau membuka Screenlate.</string>
     <string name="tips_popup_anki_hold_body_audio">Tekan lama ➕ untuk opsi gambar dan audio kalimat. Tekan lama 📖 untuk tindakan pada catatan yang sudah ada.</string>
     <string name="tips_more_sentence_audio_body">Nonaktif secara default. Merekam pemutaran perangkat ke buffer bergulir dengan editor gelombang di dalam popup untuk {sentence-audio}.</string>

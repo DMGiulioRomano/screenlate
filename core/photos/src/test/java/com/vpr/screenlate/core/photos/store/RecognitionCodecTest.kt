@@ -75,7 +75,7 @@ class RecognitionCodecTest {
     fun `a recognition reads back as it was written`() {
         val recognition = TestPhotos.recognition(
             language = Language.ARABIC,
-            failed = listOf(FailedRegion(Box(0f, 0f, 1500f, 1500f), FailureCause.OFFLINE)),
+            failed = listOf(FailedRegion(Box(0f, 0f, 1500f, 1500f), FailureCause.DEVICE)),
         )
         assertThat(RecognitionCodec.decode(RecognitionCodec.encode(recognition))).isEqualTo(recognition)
         val withoutModel = recognition.copy(settings = PhotoOcrSettings(OcrEngines.CLOUD))
@@ -116,9 +116,9 @@ class RecognitionCodecTest {
     fun `a language or engine unknown to this version reads as nothing, an unknown failure as other`() {
         assertThat(RecognitionCodec.decode(withChecksum(header { writeString("xx") }))).isNull()
         val bytes = RecognitionCodec.encode(
-            TestPhotos.recognition(failed = listOf(FailedRegion(Box(1f, 2f, 3f, 4f), FailureCause.SERVER))),
+            TestPhotos.recognition(failed = listOf(FailedRegion(Box(1f, 2f, 3f, 4f), FailureCause.DEVICE))),
         )
-        val renamed = String(bytes, Charsets.ISO_8859_1).replace("SERVER", "FUTURE").toByteArray(Charsets.ISO_8859_1)
+        val renamed = String(bytes, Charsets.ISO_8859_1).replace("DEVICE", "FUTURE").toByteArray(Charsets.ISO_8859_1)
         val decoded = RecognitionCodec.decode(withChecksum(renamed.copyOf(renamed.size - 8)))
         assertThat(decoded!!.failed.single().cause).isEqualTo(FailureCause.OTHER)
     }

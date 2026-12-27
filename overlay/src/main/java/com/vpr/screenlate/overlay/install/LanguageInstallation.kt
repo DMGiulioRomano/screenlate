@@ -4,7 +4,6 @@ import android.content.Context
 import com.vpr.screenlate.core.common.Language
 import com.vpr.screenlate.core.common.hasCode
 import com.vpr.screenlate.core.common.settings.AppSettingsRepository
-import com.vpr.screenlate.core.ocr.OcrEngines
 import com.vpr.screenlate.core.ocr.model.DeviceOcr
 import com.vpr.screenlate.core.ocr.model.InstalledOcrModel
 import com.vpr.screenlate.core.ocr.model.OcrModelStore
@@ -81,10 +80,8 @@ class LanguageInstallation @Inject constructor(
      *
      * @param imageSource the text comes from an image, such as a photo, whatever the overlay's text source: a missing
      *   recognition model counts then even when the overlay reads app text only.
-     * @param engines the recognition engines to check in place of the overlay's setting, such as a photo's; on-device
-     *   only requires the language's device model.
      */
-    fun observe(language: Language, imageSource: Boolean = false, engines: OcrEngines? = null): Flow<InstallationStatus> = combine(
+    fun observe(language: Language, imageSource: Boolean = false): Flow<InstallationStatus> = combine(
         repository.dictionaries.map { all ->
             val missing = repository.missingFiles().mapTo(hashSetOf()) { it.id }
             all.filterNot { it.id in missing }
@@ -102,7 +99,7 @@ class LanguageInstallation @Inject constructor(
             models,
             bundled.language,
             device.reads(language),
-            settings.copy(ocrEngines = engines ?: settings.ocrEngines),
+            settings,
             imageSource,
             offlineMode = offline,
         )
@@ -149,10 +146,9 @@ internal fun installationStatus(
     }
     // A retry supersedes the older failed task of the same entry. Completed failures otherwise remain visible.
     val latest = relevant.groupBy { it.catalogEntry ?: it.name }.values.map { it.last() }
-    val effectiveEngines = settings.effectiveOcrEngines(offlineMode)
     return InstallationStatus(
         language, missing, deviceReady,
-        requiresImage && effectiveEngines == OcrEngines.DEVICE,
+        requiresImage,
         relevant.filterNot { it.finished }, latest.count { it.state == ImportTask.State.FAILED },
         offlineMode,
     )

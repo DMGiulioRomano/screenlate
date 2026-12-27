@@ -1,33 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="overlay_service_description">Menampilkan gelembung mengambang untuk membaca teks di layar dan mencari kata di kamus terpasang. Mengambil tangkapan layar hanya saat gelembung diketuk atau diseret, lalu mengirimnya ke pengenalan teks cloud jika diaktifkan.</string>
+    <string name="overlay_service_description">Menampilkan gelembung mengambang untuk membaca teks di layar dan mencari kata di kamus terpasang. Mengambil tangkapan layar hanya saat gelembung diketuk atau diseret, lalu mengenali teksnya di perangkat ini.</string>
     <string name="overlay_tile_label">Gelembung Screenlate</string>
     <string name="overlay_engine_lens">Dikenali dengan Lens</string>
     <string name="overlay_engine_draft">Draf di perangkat</string>
-    <string name="overlay_engine_device">Dikenali di perangkat (Lens tidak tersedia)</string>
     <string name="overlay_engine_device_only">Dikenali di perangkat</string>
-    <string name="overlay_engine_offline">Dikenali di perangkat (offline)</string>
     <string name="overlay_no_text">Tidak ada teks ditemukan di layar.</string>
     <string name="overlay_no_text_photo">Tidak ada teks ditemukan di foto.</string>
     <string name="overlay_no_app_text">Aplikasi ini tidak menyediakan teks ke layanan aksesibilitas. Pengenalan layar dinonaktifkan (Hanya teks aplikasi di pengaturan Pengenalan teks).</string>
     <string name="overlay_error_secure">Tangkapan layar diblokir oleh aplikasi ini.</string>
     <string name="overlay_error_capture">Gagal mengambil tangkapan layar.</string>
     <string name="overlay_error_ocr">Pengenalan teks gagal.</string>
-    <string name="overlay_error_offline">Luring; pengenalan di perangkat dinonaktifkan di pengaturan.</string>
-    <string name="overlay_error_no_device_ocr">Tidak ada model di perangkat untuk bahasa ini. Unduh model atau atur Mesin ke Keduanya atau Cloud di pengaturan Pengenalan teks.</string>
+    <string name="overlay_error_no_device_ocr">Tidak ada model di perangkat untuk bahasa ini. Unduh model di pengaturan Pengenalan teks.</string>
     <string name="overlay_open_ocr_models">Model di perangkat</string>
-    <string name="overlay_error_offline_no_device">Luring; tidak ada dukungan pengenalan di perangkat untuk bahasa ini.</string>
-    <string name="overlay_ocr_error_title">Pengenalan cloud</string>
-    <string name="overlay_ocr_error_offline">Tidak ada koneksi jaringan.</string>
-    <string name="overlay_ocr_error_paused">Pengenalan cloud menolak permintaan terakhir; permintaan cloud dijeda selama beberapa menit.</string>
-    <string name="overlay_ocr_error_timeout">Waktu tunggu pengenalan cloud habis (15 dtk).</string>
-    <string name="overlay_ocr_error_http">Pengenalan cloud melaporkan kesalahan %1$d.</string>
-    <string name="overlay_ocr_error_network">Pengenalan cloud tidak dapat dijangkau.</string>
-    <string name="overlay_ocr_error_too_many">Batas permintaan pengenalan cloud tercapai; permintaan cloud dijeda selama beberapa menit.</string>
-    <string name="overlay_ocr_error_refused">Pengenalan cloud menolak permintaan; permintaan cloud dijeda selama beberapa menit.</string>
-    <string name="overlay_ocr_error_server">Kesalahan server pengenalan cloud (%1$d).</string>
-    <string name="overlay_ocr_error_other">Pengenalan cloud gagal.</string>
-    <string name="overlay_ocr_error_fallback">Dikenali di perangkat; akurasi lebih rendah.</string>
     <string name="overlay_no_results">Tidak ada entri kamus ditemukan.</string>
     <string name="overlay_no_dictionaries">Kamus sedang dipasang. Coba beberapa saat lagi.</string>
     <string name="overlay_no_dictionaries_on">Tidak ada kamus definisi yang diaktifkan. Aktifkan atau tambahkan di Kamus Screenlate.</string>
@@ -136,7 +121,7 @@
     <string name="crop_whole_photo">Seluruh foto</string>
     <string name="crop_remember_area">Ingat area</string>
     <string name="overlay_external_google_images">Google Gambar</string>
-    <string name="overlay_error_no_device_ocr_offline">Bahasa ini tidak memiliki model di perangkat, dan Mode Offline Paksa menonaktifkan pengenalan cloud. Matikan Mode Offline Paksa untuk mengunduh model atau gunakan pengenalan cloud.</string>
+    <string name="overlay_error_no_device_ocr_offline">Bahasa ini tidak memiliki model di perangkat. Matikan Mode Offline Paksa untuk mengunduh model.</string>
     <string name="overlay_freq_harmonic">Harm.</string>
     <string name="overlay_freq_average">Rata.</string>
     <string name="translation_service_auto">Otomatis (kaskade)</string>

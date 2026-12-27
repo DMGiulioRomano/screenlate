@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -27,20 +26,14 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import com.vpr.screenlate.R
-import com.vpr.screenlate.core.common.settings.AppSettingsRepository
-import com.vpr.screenlate.core.ocr.OcrEngines
 import com.vpr.screenlate.languages.OcrModelRows
 import com.vpr.screenlate.overlay.settings.OverlaySettings
 import com.vpr.screenlate.overlay.settings.OverlaySettingsRepository
-import com.vpr.screenlate.overlay.settings.SmallTextMode
 import com.vpr.screenlate.overlay.settings.TextSource
 import com.vpr.screenlate.settings.SectionResetButton
 import com.vpr.screenlate.settings.SettingsSection
-import com.vpr.screenlate.ui.components.Hint
-import com.vpr.screenlate.ui.components.LabelWithInfo
 import com.vpr.screenlate.ui.components.NavigationRow
 import com.vpr.screenlate.ui.components.SectionCard
-import com.vpr.screenlate.ui.components.Segments
 import com.vpr.screenlate.ui.components.SettingsScaffold
 import com.vpr.screenlate.ui.components.SwitchRow
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -53,20 +46,10 @@ import kotlinx.coroutines.launch
 @HiltViewModel
 class RecognitionSettingsViewModel @Inject constructor(
     private val repository: OverlaySettingsRepository,
-    private val appSettings: AppSettingsRepository,
 ) : ViewModel() {
     /** Starts from the settings as last read; null only before the first read, so the page never shows the defaults first. */
     val settings: StateFlow<OverlaySettings?> =
         repository.settings.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), repository.cachedSettings)
-
-    val offlineMode: StateFlow<Boolean> =
-        appSettings.offlineMode.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), appSettings.cachedOfflineMode ?: false)
-
-    fun setOcrEngines(engines: OcrEngines) = launch { repository.setOcrEngines(engines) }
-
-    fun setSmallText(mode: SmallTextMode) = launch { repository.setSmallText(mode) }
-
-    fun setOcrSaving(enabled: Boolean) = launch { repository.setOcrSaving(enabled) }
 
     fun setMultiWindowCapture(enabled: Boolean) = launch { repository.setMultiWindowCapture(enabled) }
 
@@ -78,8 +61,7 @@ class RecognitionSettingsViewModel @Inject constructor(
 }
 
 /**
- * How the bubble and the camera read text: the engines, OCR boost, load reduction, each language's on-device model,
- * the app text switches, and the OCR test.
+ * How the bubble and the camera read text: each language's on-device model, the app text switches, and the OCR test.
  *
  * @param showAppText scrolls to the app text switches, for the e-ink hint.
  * @param ocrModels opens the on-device models of the language with this code.
@@ -93,7 +75,6 @@ fun RecognitionSettingsScreen(
     viewModel: RecognitionSettingsViewModel = hiltViewModel(),
 ) {
     val stored by viewModel.settings.collectAsStateWithLifecycle()
-    val offlineMode by viewModel.offlineMode.collectAsStateWithLifecycle()
     val recognizes = stored?.textSource != TextSource.APP_TEXT_ONLY
     var confirmAppTextOnly by remember { mutableStateOf(false) }
     val scroll = rememberScrollState()
@@ -119,66 +100,6 @@ fun RecognitionSettingsScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             SectionCard(stringResource(R.string.bubble_recognition)) {
-                LabelWithInfo(
-                    stringResource(R.string.bubble_ocr_engines),
-                    stringResource(R.string.bubble_ocr_engines_info),
-                    style = MaterialTheme.typography.titleMedium,
-                )
-                Segments(
-                    options = OcrEngines.entries,
-                    selected = settings.effectiveOcrEngines(offlineMode),
-                    label = {
-                        stringResource(
-                            when (it) {
-                                OcrEngines.BOTH -> R.string.bubble_ocr_engines_both
-                                OcrEngines.CLOUD -> R.string.bubble_ocr_engines_cloud
-                                OcrEngines.DEVICE -> R.string.bubble_ocr_engines_device
-                            },
-                        )
-                    },
-                    onSelect = viewModel::setOcrEngines,
-                    enabled = recognizes && !offlineMode,
-                )
-                Hint(
-                    if (offlineMode) {
-                        stringResource(R.string.bubble_ocr_engines_offline_locked)
-                    } else {
-                        stringResource(
-                            when (settings.ocrEngines) {
-                                OcrEngines.BOTH -> R.string.bubble_ocr_engines_hint_both
-                                OcrEngines.CLOUD -> R.string.bubble_ocr_engines_hint_cloud
-                                OcrEngines.DEVICE -> R.string.bubble_ocr_engines_hint_device
-                            },
-                        )
-                    },
-                )
-                LabelWithInfo(
-                    stringResource(R.string.bubble_small_text),
-                    stringResource(R.string.bubble_small_text_hint),
-                    style = MaterialTheme.typography.titleMedium,
-                )
-                Segments(
-                    options = SmallTextMode.entries,
-                    selected = settings.smallText,
-                    label = {
-                        stringResource(
-                            when (it) {
-                                SmallTextMode.OFF -> R.string.bubble_small_text_off
-                                SmallTextMode.ON_DEMAND -> R.string.bubble_small_text_on_demand
-                                SmallTextMode.ALWAYS -> R.string.bubble_small_text_always
-                            },
-                        )
-                    },
-                    onSelect = viewModel::setSmallText,
-                    enabled = recognizes && settings.effectiveOcrEngines(offlineMode) != OcrEngines.DEVICE,
-                )
-                SwitchRow(
-                    stringResource(R.string.bubble_ocr_saving),
-                    settings.ocrSaving,
-                    viewModel::setOcrSaving,
-                    hint = stringResource(R.string.bubble_ocr_saving_hint),
-                    enabled = recognizes && settings.effectiveOcrEngines(offlineMode) == OcrEngines.BOTH,
-                )
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
                     SwitchRow(
                         stringResource(R.string.recognition_multi_window_capture),
@@ -189,8 +110,7 @@ fun RecognitionSettingsScreen(
                         info = stringResource(R.string.recognition_multi_window_capture_info),
                     )
                 }
-                val modelsActive = settings.effectiveOcrEngines(offlineMode) != OcrEngines.CLOUD
-                OcrModelRows(enabled = recognizes && modelsActive, openLanguage = ocrModels, allowOpen = modelsActive)
+                OcrModelRows(enabled = recognizes, openLanguage = ocrModels, allowOpen = true)
             }
             SectionCard(
                 stringResource(R.string.recognition_app_text_title),

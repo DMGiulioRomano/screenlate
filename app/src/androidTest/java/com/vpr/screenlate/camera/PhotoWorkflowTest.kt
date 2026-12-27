@@ -50,9 +50,9 @@ class PhotoWorkflowTest {
         capture.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
         bitmap.recycle()
         val photo = documents.replaceCurrent(capture)
-        val partialCloud = InstrumentationRegistry.getArguments().getString("photoFixture") == "partialCloud"
+        val partialResult = InstrumentationRegistry.getArguments().getString("photoFixture") == "partial"
         // The device needs the Japanese PaddleOCR model downloaded.
-        val settings = if (partialCloud) PhotoOcrSettings(OcrEngines.CLOUD) else PhotoOcrSettings(OcrEngines.DEVICE, "paddle-v6")
+        val settings = PhotoOcrSettings(OcrEngines.DEVICE, "paddle-v6")
         access.jobs().recognize(photo, Language.JAPANESE, settings)
         // The work uses real engine threads and the process-owned scope, not this test's virtual-time scheduler.
         val stored = withTimeout(90_000) {
@@ -69,13 +69,13 @@ class PhotoWorkflowTest {
         val onRight = layout.paragraphs.flatten().first { it.text == "日" && it.box.left > 1500 }
         assertThat(layout.hitTest(onRight.box.centerX, onRight.box.centerY, 0f)?.paragraphIndex).isEqualTo(onRight.paragraphIndex)
         assertThat(documents.current.first()!!.attempt).isNull()
-        if (partialCloud) {
-            // Opt-in synthetic fixture for checking the real warning/retry UI with one missing cloud tile.
+        if (partialResult) {
+            // Opt-in synthetic fixture for checking the real warning/retry UI with one missing tile.
             val missing = recognized.tiles.last()
             val kept = recognized.tiles.dropLast(1)
             val partial = recognized.copy(
                 page = PhotoAssembly.assemble(photo.width, photo.height, recognized.language, kept),
-                tiles = kept, failed = listOf(FailedRegion(missing.tile.box, FailureCause.NETWORK)),
+                tiles = kept, failed = listOf(FailedRegion(missing.tile.box, FailureCause.DEVICE)),
             )
             assertThat(documents.commitRecognition(photo.id, stored.revision, partial)).isNotNull()
         }

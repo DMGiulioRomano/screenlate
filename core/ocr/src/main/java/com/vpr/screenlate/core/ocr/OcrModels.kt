@@ -6,6 +6,7 @@ import com.vpr.screenlate.core.common.language.LanguageSupport
 import com.vpr.screenlate.core.common.language.support
 
 enum class OcrEngineType {
+    /** Google Lens, which this app no longer uses: photos it recognized are stored with this name and still open. */
     LENS,
 
     /** Google's ML Kit, which this app no longer has: photos it recognized are stored with this name and still open. */
@@ -150,7 +151,7 @@ private fun joinedBoxes(old: String, new: String, boxes: List<Box>): List<Box>? 
 
 /**
  * Adds the lines of [other] that do not overlap any line already on this page, keeping their paragraphs. Used to fill
- * gaps: OCR around app text, or a band recognized again for small text. Both pages must use the same coordinates.
+ * gaps: OCR around app text, or the band around an earlier aim. Both pages must use the same coordinates.
  */
 fun OcrPage.withMissingFrom(other: OcrPage): OcrPage {
     val existing = paragraphs.flatMap { paragraph -> paragraph.lines.map { it.box } }

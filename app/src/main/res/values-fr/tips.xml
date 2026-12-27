@@ -39,7 +39,7 @@
     <string name="tips_more_other_apps_title">Depuis d’autres applis</string>
     <string name="tips_more_other_apps_body">Recherchez un texte sélectionné via le menu Android (« Chercher dans Screenlate ») ou partagez une image vers Screenlate pour l’analyser et la recadrer dans l’onglet Appareil photo.</string>
     <string name="tips_more_recognition_title">Reconnaissance de texte</string>
-    <string name="tips_more_recognition_body">Si le petit texte, les arrière-plans chargés ou les écrans e-ink sont mal reconnus, consultez les paramètres de Reconnaissance de texte pour les moteurs, le renforcement et les modes de texte des applis.</string>
+    <string name="tips_more_recognition_body">Si le petit texte, les arrière-plans chargés ou les écrans e-ink sont mal reconnus, consultez les paramètres de Reconnaissance de texte pour les modèles sur l’appareil et les modes de texte des applis.</string>
     <string name="tips_bubble_hold_body_audio">Maintenez la bulle appuyée pour passer entre jusqu’à 3 langues favorites, copier le paragraphe visé, sélectionner le texte reconnu, démarrer/arrêter l’enregistrement audio de phrase ou ouvrir Screenlate.</string>
     <string name="tips_popup_anki_hold_body_audio">Maintenez ➕ pour les options d’image et d’audio de phrase. Maintenez 📖 pour les actions sur la note existante.</string>
     <string name="tips_more_sentence_audio_body">Désactivé par défaut. Capture la lecture de l’appareil dans un tampon avec éditeur de forme d’onde dans la fenêtre contextuelle pour {sentence-audio}.</string>

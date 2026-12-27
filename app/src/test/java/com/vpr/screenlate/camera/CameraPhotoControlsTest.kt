@@ -92,7 +92,7 @@ class CameraPhotoControlsTest {
         val status = cameraStatus(photo(text = PhotoText.Recognized(recognition)), state(Language.JAPANESE)) as CameraStatus.Recognized
         assertThat(status.done to status.total).isEqualTo(1 to 1)
         val failed = PhotoAttempt("one", 1, Language.JAPANESE, whole, listOf(tile),
-            results = listOf(PhotoTileResult(tile, failure = FailureCause.NETWORK)), startedAt = 0, finished = true)
+            results = listOf(PhotoTileResult(tile, failure = FailureCause.DEVICE)), startedAt = 0, finished = true)
         val document = photo(text = PhotoText.None).copy(attempt = failed)
         assertThat(cameraHasWarning(document, null)).isTrue()
         assertThat(cameraMissingRegions(document)).containsExactly(tile.box)
@@ -131,20 +131,28 @@ class CameraPhotoControlsTest {
     }
 
     @Test
-    fun missingRegionsAreRetriedUnlessMlKitReadTheRest() {
+    fun missingRegionsAreRetriedUnlessAnEngineThatIsGoneReadTheRest() {
         val tiles = PhotoTiles.grid(4000, 3000)
-        val partial = recognized(tiles.drop(1), failed = listOf(tiles.first()))
+        val paddle = PhotoOcrSettings(OcrEngines.DEVICE, "paddle-v6")
+        fun PhotoText.Recognized.with(settings: PhotoOcrSettings) = copy(recognition = recognition.copy(settings = settings))
+        val lens = recognized(tiles.drop(1), failed = listOf(tiles.first()))
+        val partial = lens.with(paddle)
         assertThat(cameraCanRetry(photo(text = partial))).isTrue()
-        assertThat(cameraCanRetry(photo())).isFalse()
-        assertThat(cameraCanRetry(photo(text = recognized(emptyList(), failed = tiles)))).isFalse()
+        assertThat(cameraCanRetry(photo(text = recognized(tiles, failed = emptyList()).with(paddle)))).isFalse()
+        assertThat(cameraCanRetry(photo(text = recognized(emptyList(), failed = tiles).with(paddle)))).isFalse()
         assertThat(cameraCanRetry(photo(text = PhotoText.None))).isFalse()
-        val attempt = PhotoAttempt("one", 1, Language.JAPANESE, PhotoOcrSettings(OcrEngines.DEVICE, "paddle-v6"), tiles, startedAt = 0)
+        val attempt = PhotoAttempt("one", 1, Language.JAPANESE, paddle, tiles, startedAt = 0)
         assertThat(cameraCanRetry(photo(text = PhotoText.None).copy(attempt = attempt))).isTrue()
 
         // ML Kit is gone: its photos are recognized anew instead.
         val mlKit = PhotoOcrSettings(OcrEngines.DEVICE, "mlkit")
-        assertThat(cameraCanRetry(photo(text = partial.copy(recognition = partial.recognition.copy(settings = mlKit))))).isFalse()
+        assertThat(cameraCanRetry(photo(text = partial.with(mlKit)))).isFalse()
         assertThat(cameraCanRetry(photo(text = partial).copy(attempt = attempt.copy(settings = mlKit)))).isFalse()
+
+        // So is Google Lens. A photo it read together with a model of the device keeps that model for what is missing.
+        assertThat(cameraCanRetry(photo(text = lens))).isFalse()
+        assertThat(cameraCanRetry(photo(text = partial).copy(attempt = attempt.copy(settings = PhotoOcrSettings(OcrEngines.CLOUD))))).isFalse()
+        assertThat(cameraCanRetry(photo(text = lens.with(PhotoOcrSettings(OcrEngines.BOTH, "paddle-v6"))))).isTrue()
     }
 
     @Test
@@ -156,7 +164,7 @@ class CameraPhotoControlsTest {
         assertThat(status.done to status.total).isEqualTo(tiles.size - 1 to tiles.size)
         // A finished attempt that misses only the overview pass misses no region.
         val attempt = PhotoAttempt("one", 1, Language.JAPANESE, PhotoOcrSettings(OcrEngines.CLOUD), listOf(overview) + tiles,
-            results = tiles.map { PhotoTileResult(it, page = page()) } + PhotoTileResult(overview, failure = FailureCause.NETWORK),
+            results = tiles.map { PhotoTileResult(it, page = page()) } + PhotoTileResult(overview, failure = FailureCause.DEVICE),
             startedAt = 0, finished = true)
         val finished = photo(text = PhotoText.None).copy(attempt = attempt)
         assertThat(cameraHasWarning(finished, null)).isFalse()
@@ -190,7 +198,7 @@ class CameraPhotoControlsTest {
     private fun recognized(tiles: List<PhotoTile>, failed: List<PhotoTile>) = PhotoText.Recognized(
         PhotoRecognition(
             Language.JAPANESE, PhotoOcrSettings(OcrEngines.CLOUD), OcrPage(4000, 3000, emptyList(), OcrEngineType.LENS),
-            failed = failed.map { FailedRegion(it.box, FailureCause.NETWORK) }, recognizedAt = 42,
+            failed = failed.map { FailedRegion(it.box, FailureCause.DEVICE) }, recognizedAt = 42,
             tiles = tiles.map { PhotoTilePage(it, page()) },
         ),
     )

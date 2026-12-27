@@ -1439,37 +1439,6 @@ test('a new lookup resets scrolling before replacing the laid-out entries', () =
     }
 });
 
-test('a cloud recognition failure shows ⚠, which opens its reason in the panel', () => {
-    const failed = { ocrError: 'Cloud recognition did not answer.', labels: { ...labels, ocrError: 'Cloud recognition' } };
-    Popup.render(state());
-    const warning = page.document.getElementById('ocr-error');
-    assert.equal(warning.hidden, true);
-
-    Popup.update(state(failed));
-    assert.equal(warning.hidden, false);
-    warning.click();
-    assert.equal(page.document.getElementById('info').hidden, false);
-    assert.equal(page.document.getElementById('info-title').textContent, 'Cloud recognition');
-    assert.equal(page.document.getElementById('info-text').textContent, 'Cloud recognition did not answer.');
-});
-
-test('without the header ⚠ sits before the close button of the first entry', () => {
-    const failed = { hideSource: true, ocrError: 'Offline.', labels: { ...labels, ocrError: 'Cloud recognition' } };
-    Popup.render(state({ hideSource: true }));
-    assert.equal(content.querySelector('.ocr-warning'), null);
-
-    // The final result may only update the header: the entry still gets its ⚠.
-    Popup.update(state(failed));
-    const actions = content.querySelector('article.entry .entry-actions');
-    assert.ok(actions.firstChild.classList.contains('ocr-warning'));
-    assert.ok(actions.firstChild.nextSibling.classList.contains('action-close'));
-    actions.firstChild.click();
-    assert.equal(page.document.getElementById('info-text').textContent, 'Offline.');
-
-    Popup.update(state({ hideSource: true }));
-    assert.equal(content.querySelector('.ocr-warning'), null);
-});
-
 test('a tag with a description opens it in the panel, one without stays plain', () => {
     const glossary = (dictionary, content, definitionTags) =>
         ({ matched: 'a', term: { expression: 'a', reading: 'a', glossaries: [{ dictionary, definitionTags, content: JSON.stringify(content) }] } });
@@ -2006,15 +1975,14 @@ test('a pushed view hides the translation until back returns to the first view',
     assert.match(box.textContent, /I like cats/);
 });
 
-test('without the header the translation button sits first in the first entry, before ⚠ and ✕', () => {
-    const failed = { hideSource: true, ocrError: 'Offline.', labels: { ...translateLabels, ocrError: 'Cloud recognition' } };
+test('without the header the translation button sits first in the first entry, before ✕', () => {
     Popup.render(state({ hideSource: true, labels: translateLabels }));
     Popup.setTranslation({ enabled: true });
     assert.equal(page.document.getElementById('translate').hidden, true);
-    Popup.update(state(failed));
+    Popup.update(state({ hideSource: true, labels: translateLabels, pending: false }));
     const actions = content.querySelector('article.entry .entry-actions');
-    const classes = [...actions.children].slice(0, 3).map(button => button.className);
-    assert.deepEqual(classes, ['icon-button action-translate', 'icon-button action-ocr-warning ocr-warning', 'icon-button action-close']);
+    const classes = [...actions.children].slice(0, 2).map(button => button.className);
+    assert.deepEqual(classes, ['icon-button action-translate', 'icon-button action-close']);
     assert.equal(content.querySelectorAll('.action-translate').length, 1);
 
     actions.firstChild.click();

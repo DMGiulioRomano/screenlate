@@ -39,7 +39,7 @@
     <string name="tips_more_other_apps_title">Z innych aplikacji</string>
     <string name="tips_more_other_apps_body">Szukaj zaznaczonego tekstu z menu Androida („Szukaj w Screenlate”) lub udostępnij obraz do Screenlate, aby zeskanować i przyciąć go na karcie Aparat.</string>
     <string name="tips_more_recognition_title">Rozpoznawanie tekstu</string>
-    <string name="tips_more_recognition_body">Jeśli drobny tekst, złożone tło lub ekrany e-ink są słabo rozpoznawane, sprawdź w ustawieniach Rozpoznawania tekstu silniki, wzmocnienie i tryby tekstu aplikacji.</string>
+    <string name="tips_more_recognition_body">Jeśli drobny tekst, złożone tło lub ekrany e-ink są słabo rozpoznawane, sprawdź w ustawieniach Rozpoznawania tekstu modele na urządzeniu i tryby tekstu aplikacji.</string>
     <string name="tips_bubble_hold_body_audio">Przytrzymaj dymek, aby przełączać między maks. 3 ulubionymi językami, skopiować akapit pod celownikiem, zaznaczyć rozpoznany tekst, włączyć/zatrzymać nagrywanie audio zdania albo otworzyć Screenlate.</string>
     <string name="tips_popup_anki_hold_body_audio">Przytrzymaj ➕, aby zobaczyć opcje obrazu i nagrania zdania. Przytrzymaj 📖, aby zobaczyć działania dla istniejącej notatki.</string>
     <string name="tips_more_sentence_audio_body">Domyślnie wyłączone. Rejestruje dźwięk odtwarzany na urządzeniu do bufora z edytorem fali w okienku dla {sentence-audio}.</string>

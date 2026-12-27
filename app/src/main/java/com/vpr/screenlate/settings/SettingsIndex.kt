@@ -94,27 +94,11 @@ object SettingsIndex {
         // Recognition
         SettingsIndexItem(
             page = SettingsPage.RECOGNITION,
-            titleRes = R.string.bubble_ocr_engines,
-            summaryRes = R.string.bubble_ocr_engines_info,
+            titleRes = R.string.ocr_models_heading,
+            summaryRes = R.string.ocr_models_info,
             sectionRes = R.string.recognition_title,
             iconRes = R.drawable.ic_document_scanner,
-            keywords = listOf("lens", "paddleocr", "tesseract", "ocr", "engines", "cloud"),
-        ),
-        SettingsIndexItem(
-            page = SettingsPage.RECOGNITION,
-            titleRes = R.string.bubble_small_text,
-            summaryRes = R.string.bubble_small_text_hint,
-            sectionRes = R.string.recognition_title,
-            iconRes = R.drawable.ic_document_scanner,
-            keywords = listOf("boost", "small text", "crops"),
-        ),
-        SettingsIndexItem(
-            page = SettingsPage.RECOGNITION,
-            titleRes = R.string.bubble_ocr_saving,
-            summaryRes = R.string.bubble_ocr_saving_hint,
-            sectionRes = R.string.recognition_title,
-            iconRes = R.drawable.ic_document_scanner,
-            keywords = listOf("saving", "cpu", "delay"),
+            keywords = listOf("paddleocr", "tesseract", "ocr", "engines", "models"),
         ),
         SettingsIndexItem(
             page = SettingsPage.RECOGNITION,

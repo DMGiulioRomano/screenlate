@@ -7,9 +7,7 @@ import android.graphics.Matrix
 import android.graphics.Rect
 import android.graphics.RectF
 import com.vpr.screenlate.core.common.Language
-import com.vpr.screenlate.core.ocr.CompositeOcr
 import com.vpr.screenlate.core.ocr.NoDeviceOcrException
-import com.vpr.screenlate.core.ocr.OcrEngines
 import com.vpr.screenlate.core.ocr.OcrPage
 import com.vpr.screenlate.core.ocr.PhotoTile
 import com.vpr.screenlate.core.ocr.PhotoTiles
@@ -42,13 +40,9 @@ interface PhotoOcrSession : AutoCloseable {
 }
 
 /** Tile-sized regions only: no full-size bitmap of the photograph and no screen OCR options. */
-class PhotoOcrEngine @Inject constructor(private val ocr: CompositeOcr, private val device: DeviceOcr) : PhotoRecognitionEngine {
+class PhotoOcrEngine @Inject constructor(private val device: DeviceOcr) : PhotoRecognitionEngine {
     override suspend fun open(document: PhotoDocument, language: Language, settings: PhotoOcrSettings): PhotoOcrSession {
-        val engines = settings.engines
-        val pinned = settings.deviceModel?.takeIf { engines != OcrEngines.CLOUD }?.let { model ->
-            device.pin(language, model) ?: throw NoDeviceOcrException()
-        }
-        if (engines == OcrEngines.DEVICE && pinned == null) throw NoDeviceOcrException()
+        val pinned = settings.deviceModel?.let { device.pin(language, it) } ?: throw NoDeviceOcrException()
         var regions: PhotoRegions? = null
         try {
             withContext(Dispatchers.IO) {
@@ -57,19 +51,19 @@ class PhotoOcrEngine @Inject constructor(private val ocr: CompositeOcr, private 
             currentCoroutineContext().ensureActive()
             val owned = regions!!
             return object : PhotoOcrSession {
-                override val settings = settings.copy(deviceModel = pinned?.modelId)
+                override val settings = settings
                 override suspend fun recognize(tile: PhotoTile): OcrPage {
                     val size = fittedSize(tile.width, tile.height, maxSide = PhotoTiles.MAX_SIDE)
                     val scaled = size != tile.width to tile.height
                     val image = owned.read(tile, size = size.takeIf { scaled })
-                    val page = try { ocr.recognizePhotoTile(image, language, engines, pinned?.engine) } finally { image.recycle() }
+                    val page = try { pinned.engine.recognize(image, language) } finally { image.recycle() }
                     return if (scaled) page.scaled(tile.width, tile.height) else page
                 }
-                override fun close() { try { owned.close() } finally { pinned?.close() } }
+                override fun close() { try { owned.close() } finally { pinned.close() } }
             }
         } catch (e: Exception) {
             regions?.close()
-            pinned?.close()
+            pinned.close()
             throw e
         }
     }

@@ -5,8 +5,7 @@
     <string name="installation_failed">Falha na instalação do idioma. Abra o status da instalação para ver detalhes ou tentar novamente.</string>
     <string name="installation_open">Status da instalação</string>
     <string name="installation_device_ready">Reconhecimento no dispositivo: pronto</string>
-    <string name="installation_device_missing">Reconhecimento no dispositivo: indisponível (o reconhecimento na nuvem está disponível quando ativado)</string>
+    <string name="installation_device_missing">Reconhecimento no dispositivo: indisponível</string>
     <string name="installation_remaining">Instalações restantes: %1$d</string>
     <string name="installation_errors">Instalações com falha: %1$d</string>
-    <string name="installation_device_missing_offline">Reconhecimento no dispositivo: indisponível; o reconhecimento na nuvem está desativado no modo offline forçado.</string>
 </resources>

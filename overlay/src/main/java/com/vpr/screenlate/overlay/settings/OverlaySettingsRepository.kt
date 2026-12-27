@@ -9,7 +9,6 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import com.vpr.screenlate.core.common.settings.cached
-import com.vpr.screenlate.core.ocr.OcrEngines
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
@@ -61,17 +60,6 @@ enum class TextSource {
     APP_TEXT_ONLY,
 }
 
-/** Extra Lens requests for small text, which Lens skips in a full-screen image but reads in a crop. */
-enum class SmallTextMode {
-    OFF,
-
-    /** A band of the screen is recognized again when the aim rests where nothing was found. */
-    ON_DEMAND,
-
-    /** All bands are recognized with every scan. */
-    ALWAYS,
-}
-
 /**
  * @property dockPosition where the docked bubble sits along its edge: a fraction of the screen height at the sides, of
  *   its width at the top and bottom.
@@ -81,7 +69,6 @@ enum class SmallTextMode {
  * @property hideOnOutsideTap the popup closes when the screen outside it is tapped, consuming that touch.
  * @property hiddenPackages apps in which the bubble is hidden.
  * @property showSourceText the popup starts with the recognized text; off, it starts with the first entry.
- * @property ocrSaving the device reads the whole screen only when cloud recognition is late or fails.
  * @property keepAlive the service holds a foreground notification so the phone stops the app less often.
  */
 data class OverlaySettings(
@@ -96,10 +83,7 @@ data class OverlaySettings(
     val hiddenPackages: Set<String> = emptySet(),
     val textSource: TextSource = TextSource.SCREEN,
     val bubbleSizeDp: Int = DEFAULT_BUBBLE_DP,
-    val smallText: SmallTextMode = SmallTextMode.OFF,
     val showSourceText: Boolean = true,
-    val ocrEngines: OcrEngines = OcrEngines.BOTH,
-    val ocrSaving: Boolean = false,
     val multiWindowCapture: Boolean = false,
     val keepAlive: Boolean = false,
     val hideAfterAdd: Boolean = false,
@@ -111,9 +95,6 @@ data class OverlaySettings(
     val videoAutoPause: Boolean = false,
     val videoAutoResume: Boolean = false,
 ) {
-    /** Effective OCR engines to use, coercing to [OcrEngines.DEVICE] when [offline] is true. */
-    fun effectiveOcrEngines(offline: Boolean): OcrEngines = if (offline) OcrEngines.DEVICE else ocrEngines
-
     /** Advances in enum order, starting at the first checked mode when the current mode is outside the cycle. */
     fun nextAimMode(): AimMode {
         val cycle = aimCycle.takeIf { it.size >= 2 } ?: DEFAULT_AIM_CYCLE
@@ -158,12 +139,7 @@ class OverlaySettingsRepository @Inject constructor(
                 ?: defaults.textSource,
             bubbleSizeDp = (prefs[BUBBLE_SIZE] ?: defaults.bubbleSizeDp)
                 .coerceIn(OverlaySettings.MIN_BUBBLE_DP, OverlaySettings.MAX_BUBBLE_DP),
-            smallText = prefs[SMALL_TEXT]?.let { stored -> SmallTextMode.entries.firstOrNull { it.name == stored } }
-                ?: defaults.smallText,
             showSourceText = prefs[SHOW_SOURCE_TEXT] ?: defaults.showSourceText,
-            ocrEngines = prefs[OCR_ENGINES]?.let { stored -> OcrEngines.entries.firstOrNull { it.name == stored } }
-                ?: defaults.ocrEngines,
-            ocrSaving = prefs[OCR_SAVING] ?: defaults.ocrSaving,
             multiWindowCapture = prefs[MULTI_WINDOW_CAPTURE] ?: defaults.multiWindowCapture,
             keepAlive = prefs[KEEP_ALIVE] ?: defaults.keepAlive,
             hideAfterAdd = prefs[HIDE_AFTER_ADD] ?: defaults.hideAfterAdd,
@@ -249,20 +225,8 @@ class OverlaySettingsRepository @Inject constructor(
         dataStore.edit { it[BUBBLE_SIZE] = dp.coerceIn(OverlaySettings.MIN_BUBBLE_DP, OverlaySettings.MAX_BUBBLE_DP) }
     }
 
-    suspend fun setSmallText(mode: SmallTextMode) {
-        dataStore.edit { it[SMALL_TEXT] = mode.name }
-    }
-
     suspend fun setShowSourceText(enabled: Boolean) {
         dataStore.edit { it[SHOW_SOURCE_TEXT] = enabled }
-    }
-
-    suspend fun setOcrEngines(engines: OcrEngines) {
-        dataStore.edit { it[OCR_ENGINES] = engines.name }
-    }
-
-    suspend fun setOcrSaving(enabled: Boolean) {
-        dataStore.edit { it[OCR_SAVING] = enabled }
     }
 
     suspend fun setMultiWindowCapture(enabled: Boolean) {
@@ -324,10 +288,7 @@ class OverlaySettingsRepository @Inject constructor(
         private val HIDDEN_PACKAGES = stringSetPreferencesKey("overlay_hidden_packages")
         private val TEXT_SOURCE = stringPreferencesKey("overlay_text_source")
         private val BUBBLE_SIZE = intPreferencesKey("overlay_bubble_size_dp")
-        private val SMALL_TEXT = stringPreferencesKey("overlay_small_text")
         private val SHOW_SOURCE_TEXT = booleanPreferencesKey("overlay_show_source_text")
-        private val OCR_ENGINES = stringPreferencesKey("overlay_ocr_engines")
-        private val OCR_SAVING = booleanPreferencesKey("overlay_ocr_saving")
         private val MULTI_WINDOW_CAPTURE = booleanPreferencesKey("overlay_multi_window_capture")
         private val KEEP_ALIVE = booleanPreferencesKey("overlay_keep_alive")
         private val HIDE_AFTER_ADD = booleanPreferencesKey("popup_hide_after_add")

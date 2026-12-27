@@ -1,11 +1,9 @@
 <resources>
-    <string name="overlay_service_description">Ekrandaki metni okumak ve yüklü sözlüklerde kelime aramak için yüzen baloncuk gösterir. Yalnızca baloncuğa dokunulduğunda ya da baloncuk sürüklendiğinde ekran görüntüsü alır ve etkinken bunları bulut metin tanımaya gönderir.</string>
+    <string name="overlay_service_description">Ekrandaki metni okumak ve yüklü sözlüklerde kelime aramak için yüzen baloncuk gösterir. Yalnızca baloncuğa dokunulduğunda ya da baloncuk sürüklendiğinde ekran görüntüsü alır ve metnini bu cihazda tanır.</string>
     <string name="overlay_tile_label">Screenlate baloncuğu</string>
     <string name="overlay_engine_lens">Lens ile tanındı</string>
     <string name="overlay_engine_draft">Cihazda ön tanıma</string>
-    <string name="overlay_engine_device">Cihazda tanındı (Lens kullanılamıyor)</string>
     <string name="overlay_engine_device_only">Cihazda tanındı</string>
-    <string name="overlay_engine_offline">Cihazda tanındı (çevrimdışı)</string>
 
     <string name="overlay_no_text">Ekranda metin bulunamadı.</string>
     <string name="overlay_no_text_photo">Fotoğrafta metin bulunamadı.</string>
@@ -13,21 +11,8 @@
     <string name="overlay_error_secure">Ekran görüntüleri bu uygulama tarafından engellendi.</string>
     <string name="overlay_error_capture">Ekran görüntüsü alınamadı.</string>
     <string name="overlay_error_ocr">Metin tanıma başarısız oldu.</string>
-    <string name="overlay_error_offline">Çevrimdışı; cihazda tanıma ayarlarda devre dışı.</string>
-    <string name="overlay_error_no_device_ocr">Bu dil için cihaz içi model yok. Bir model indirin veya Metin tanıma ayarlarında Motorlar seçeneğini İkisi de ya da Bulut yapın.</string>
+    <string name="overlay_error_no_device_ocr">Bu dil için cihaz içi model yok. Metin tanıma ayarlarından bir model indirin.</string>
     <string name="overlay_open_ocr_models">Cihazdaki model</string>
-    <string name="overlay_error_offline_no_device">Çevrimdışı; bu dil için cihazda tanıma desteği yok.</string>
-    <string name="overlay_ocr_error_title">Bulut tanıma</string>
-    <string name="overlay_ocr_error_offline">Ağ bağlantısı yok.</string>
-    <string name="overlay_ocr_error_paused">Bulut tanıma son istekleri reddetti; bulut istekleri birkaç dakika duraklatıldı.</string>
-    <string name="overlay_ocr_error_timeout">Bulut tanıma zaman aşımına uğradı (15 sn).</string>
-    <string name="overlay_ocr_error_http">Bulut tanıma %1$d hatasıyla yanıt verdi.</string>
-    <string name="overlay_ocr_error_network">Bulut tanımaya ulaşılamıyor.</string>
-    <string name="overlay_ocr_error_too_many">Bulut tanıma hız sınırına takıldı; bulut istekleri birkaç dakika duraklatıldı.</string>
-    <string name="overlay_ocr_error_refused">Bulut tanıma isteği reddetti; bulut istekleri birkaç dakika duraklatıldı.</string>
-    <string name="overlay_ocr_error_server">Bulut tanıma sunucusu hatası (%1$d).</string>
-    <string name="overlay_ocr_error_other">Bulut tanıma başarısız oldu.</string>
-    <string name="overlay_ocr_error_fallback">Cihazda tanındı; daha düşük doğruluk.</string>
     <string name="overlay_no_results">Sözlüklerde madde bulunamadı.</string>
     <string name="overlay_no_dictionaries">Sözlükler hâlâ yükleniyor. Biraz sonra yeniden deneyin.</string>
     <string name="overlay_no_dictionaries_on">Etkin tanım sözlüğü yok. Screenlate Sözlükler bölümünden etkinleştirin veya ekleyin.</string>
@@ -136,7 +121,7 @@
     <string name="crop_whole_photo">Fotoğrafın tamamı</string>
     <string name="crop_remember_area">Alanı hatırla</string>
     <string name="overlay_external_google_images">Google Görseller</string>
-    <string name="overlay_error_no_device_ocr_offline">Bu dil için cihazda model yok ve zorunlu çevrimdışı mod bulut tanımayı devre dışı bırakır. Model indirmek veya bulut tanımayı kullanmak için zorunlu çevrimdışı modu kapatın.</string>
+    <string name="overlay_error_no_device_ocr_offline">Bu dil için cihazda model yok. Model indirmek için zorunlu çevrimdışı modu kapatın.</string>
     <string name="overlay_freq_harmonic">Harm.</string>
     <string name="overlay_freq_average">Ort.</string>
     <string name="translation_service_auto">Otomatik (basamaklı)</string>

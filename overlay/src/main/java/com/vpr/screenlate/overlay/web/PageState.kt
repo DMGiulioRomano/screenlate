@@ -44,7 +44,6 @@ object PageState {
         engine: String = "",
         engineKind: String = "",
         hideSource: Boolean = false,
-        ocrError: String = "",
         noteWait: Boolean = false,
         kanji: KanjiResult? = null,
         sentence: String = "",
@@ -63,7 +62,6 @@ object PageState {
             noteWait = noteWait,
             engine = engine,
             engineKind = engineKind,
-            ocrError = ocrError,
             hideSource = hideSource,
             source = SourceDto(
                 text, matched, results.firstOrNull()?.lang ?: kanji?.lang,
@@ -142,7 +140,6 @@ object PageState {
         "pitchDictionaries" to context.getString(R.string.overlay_pitch_dictionaries),
         "transcriptionDictionaries" to context.getString(R.string.overlay_transcription_dictionaries),
         "showAll" to context.getString(R.string.overlay_show_all),
-        "ocrError" to context.getString(R.string.overlay_ocr_error_title),
         "translate" to context.getString(R.string.overlay_translate),
         "hideTranslation" to context.getString(R.string.overlay_hide_translation),
         "translating" to context.getString(R.string.overlay_translating),
@@ -231,10 +228,8 @@ object PageState {
         /** ➕ is grey and only explains itself until the scan's final text (`noteWaitsForText`). */
         val noteWait: Boolean = false,
         val engine: String = "",
-        /** Icon category for the OCR source badge (`lens`, `app_text`, `draft`, `device`, `device_offline`, `device_fallback`). */
+        /** Icon category for the OCR source badge (`lens`, `app_text`, `draft`, `device`). */
         val engineKind: String = "",
-        /** Why cloud recognition failed for this scan, shown behind ⚠; empty without a failure. */
-        val ocrError: String = "",
         /** The popup starts with the first entry instead of the recognized text (see `Popup` in popup.js). */
         val hideSource: Boolean = false,
         val source: SourceDto,

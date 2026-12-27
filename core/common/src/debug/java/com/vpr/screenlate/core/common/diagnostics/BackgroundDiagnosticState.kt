@@ -18,16 +18,13 @@ data class BackgroundDiagnosticState(
     val webViewPresent: Boolean = false,
     val activityResumed: Boolean = false,
     val textSource: String = "unknown",
-    val ocrMode: String = "unknown",
-    val reduceOcrLoad: Boolean = false,
     val hideOnOutsideTap: Boolean = false,
 ) {
     fun describe(): String = "service=$serviceConnected keepAliveRequested=$keepAliveRequested " +
         "foregroundService=$foregroundService docked=$docked scanOpen=$scanOpen scan=$scanSequence " +
         "popup=$popupVisible catcherAttached=$catcherAttached catcherActive=$catcherActive webView=$webViewPresent " +
         "recognitionJobs=$recognitionJobs catcherSize=${catcherWidth}x$catcherHeight catcherFlags=$catcherFlags " +
-        "activityResumed=$activityResumed textSource=$textSource ocrMode=$ocrMode reduceOcrLoad=$reduceOcrLoad " +
-        "hideOnOutsideTap=$hideOnOutsideTap"
+        "activityResumed=$activityResumed textSource=$textSource hideOnOutsideTap=$hideOnOutsideTap"
 }
 
 internal data class DiagnosticCpuPoint(val elapsedMs: Long, val uptimeMs: Long, val cpuMs: Long)

@@ -18,11 +18,6 @@ Internet Security Research Group.
 Third-party code
 ----------------
 
-chrome-lens-ocr (https://github.com/KolbyML/chrome-lens-ocr), MIT License,
-Copyright (c) Kolby Moroz Liebl.
-  The request/response layout of the cloud recognition client in core/ocr
-  follows this project's protobuf definitions.
-
 hoshidicts (https://github.com/Manhhao/hoshidicts), GPL-3.0.
   Dictionary import, deinflection and lookup; linked into
   dictionary/engine-hoshidicts. Bundled dependencies:

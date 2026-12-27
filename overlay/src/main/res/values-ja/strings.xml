@@ -1,11 +1,9 @@
 <resources>
-    <string name="overlay_service_description">画面上のテキストを読み取り、インストール済み辞書で語を検索するフローティングバブルを表示します。スクリーンショットはバブルのタップまたはドラッグ時のみ取得し、有効時はクラウド文字認識へ送信します。</string>
+    <string name="overlay_service_description">画面上のテキストを読み取り、インストール済み辞書で語を検索するフローティングバブルを表示します。スクリーンショットはバブルのタップまたはドラッグ時のみ取得し、その文字をこの端末上で認識します。</string>
     <string name="overlay_tile_label">Screenlate バブル</string>
     <string name="overlay_engine_lens">Lensで認識</string>
     <string name="overlay_engine_draft">端末で仮認識</string>
-    <string name="overlay_engine_device">端末で認識（Lens利用不可）</string>
     <string name="overlay_engine_device_only">端末で認識</string>
-    <string name="overlay_engine_offline">端末で認識（オフライン）</string>
 
     <string name="overlay_no_text">画面上にテキストが見つかりません。</string>
     <string name="overlay_no_text_photo">写真内にテキストが見つかりません。</string>
@@ -13,21 +11,8 @@
     <string name="overlay_error_secure">このアプリではスクリーンショットがブロックされています。</string>
     <string name="overlay_error_capture">スクリーンショットの取得に失敗しました。</string>
     <string name="overlay_error_ocr">文字認識に失敗しました。</string>
-    <string name="overlay_error_offline">オフラインです。端末上の認識は設定で無効になっています。</string>
-    <string name="overlay_error_no_device_ocr">この言語の端末上のモデルがありません。モデルをダウンロードするか、「文字認識」設定で「エンジン」を「両方」または「クラウド」にしてください。</string>
+    <string name="overlay_error_no_device_ocr">この言語の端末上のモデルがありません。「文字認識」設定でモデルをダウンロードしてください。</string>
     <string name="overlay_open_ocr_models">端末上のモデル</string>
-    <string name="overlay_error_offline_no_device">オフラインです。この言語は端末上の認識に非対応です。</string>
-    <string name="overlay_ocr_error_title">クラウド認識</string>
-    <string name="overlay_ocr_error_offline">ネットワーク接続がありません。</string>
-    <string name="overlay_ocr_error_paused">クラウド認識が直近のリクエストを拒否したため、クラウドへのリクエストを数分間一時停止しています。</string>
-    <string name="overlay_ocr_error_timeout">クラウド認識がタイムアウトしました（15 秒）。</string>
-    <string name="overlay_ocr_error_http">クラウド認識がエラー %1$d を返しました。</string>
-    <string name="overlay_ocr_error_network">クラウド認識に接続できません。</string>
-    <string name="overlay_ocr_error_too_many">クラウド認識のレート制限に達したため、クラウドへのリクエストを数分間一時停止しています。</string>
-    <string name="overlay_ocr_error_refused">クラウド認識がリクエストを拒否したため、クラウドへのリクエストを数分間一時停止しています。</string>
-    <string name="overlay_ocr_error_server">クラウド認識のサーバーでエラーが発生しました（%1$d）。</string>
-    <string name="overlay_ocr_error_other">クラウド認識に失敗しました。</string>
-    <string name="overlay_ocr_error_fallback">端末上で認識しました（精度低下）。</string>
     <string name="overlay_no_results">辞書に項目が見つかりません。</string>
     <string name="overlay_no_dictionaries">辞書をインストール中です。少し待ってからもう一度お試しください。</string>
     <string name="overlay_no_dictionaries_on">定義辞書が有効になっていません。Screenlate の「辞書」で有効化または追加してください。</string>
@@ -136,7 +121,7 @@
     <string name="crop_whole_photo">写真全体</string>
     <string name="crop_remember_area">範囲を記憶</string>
     <string name="overlay_external_google_images">Google 画像検索</string>
-    <string name="overlay_error_no_device_ocr_offline">この言語には端末上のモデルがなく、強制オフラインモードによりクラウド認識が無効になっています。モデルをダウンロードするかクラウド認識を使うには、強制オフラインモードをオフにしてください。</string>
+    <string name="overlay_error_no_device_ocr_offline">この言語には端末上のモデルがありません。モデルをダウンロードするには、強制オフラインモードをオフにしてください。</string>
     <string name="overlay_freq_harmonic">調和</string>
     <string name="overlay_freq_average">平均</string>
     <string name="translation_service_auto">自動（カスケード）</string>

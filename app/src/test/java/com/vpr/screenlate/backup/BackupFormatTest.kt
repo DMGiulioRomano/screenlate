@@ -1,5 +1,7 @@
 package com.vpr.screenlate.backup
 
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
@@ -11,6 +13,12 @@ import com.google.common.truth.Truth.assertThat
 import com.vpr.screenlate.core.common.Language
 import com.vpr.screenlate.dictionary.api.registry.DictionaryEntity
 import com.vpr.screenlate.dictionary.api.registry.DictionaryKind
+import com.vpr.screenlate.overlay.settings.OverlaySettings
+import com.vpr.screenlate.overlay.settings.OverlaySettingsRepository
+import com.vpr.screenlate.overlay.settings.TextSource
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.test.runTest
 import org.junit.Test
 
 class BackupFormatTest {
@@ -266,6 +274,28 @@ class BackupFormatTest {
         assertThat(current[longPreferencesKey("update_last_check")]).isEqualTo(5L)
     }
 
+    /** "Both" and "cloud" were recognition choices until the app stopped using the cloud. */
+    @Test
+    fun `an older backup with cloud recognition restores without them`() = runTest {
+        for (engines in listOf("BOTH", "CLOUD")) {
+            val current = mutablePreferencesOf(intPreferencesKey("overlay_bubble_size_dp") to 40)
+            val older = BackupPreferences.decode(
+                BackupPreferences.encode(
+                    mutablePreferencesOf(
+                        stringPreferencesKey("overlay_ocr_engines") to engines,
+                        stringPreferencesKey("overlay_small_text") to "ALWAYS",
+                        booleanPreferencesKey("overlay_ocr_saving") to true,
+                        intPreferencesKey("overlay_bubble_size_dp") to 56,
+                        stringPreferencesKey("overlay_text_source") to "APP_TEXT",
+                    ),
+                ),
+            )
+            BackupPreferences.restore(current, older, setOf(BackupSection.BUBBLE))
+            val settings = OverlaySettingsRepository(StoredPreferences(current)).settings.first()
+            assertThat(settings).isEqualTo(OverlaySettings(bubbleSizeDp = 56, textSource = TextSource.APP_TEXT))
+        }
+    }
+
     @Test
     fun `an older backup without the translation button keeps it on`() {
         val button = booleanPreferencesKey("translation_button")
@@ -339,6 +369,11 @@ class BackupFormatTest {
         )
         val restored = BackupDictionary.of(original, files = true).toEntity(directory = "new")
         assertThat(restored).isEqualTo(original.copy(id = 0, directory = "new"))
+    }
+
+    private class StoredPreferences(private val stored: Preferences) : DataStore<Preferences> {
+        override val data = flowOf(stored)
+        override suspend fun updateData(transform: suspend (Preferences) -> Preferences): Preferences = transform(stored)
     }
 
     private fun entity(id: Long, title: String, priority: Int, kind: DictionaryKind = DictionaryKind.TERM) = DictionaryEntity(

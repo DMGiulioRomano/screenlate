@@ -1,13 +1,11 @@
 <resources>
     <string name="overlay_service_label" translatable="false">Screenlate</string>
     <string name="notification_listener_label" translatable="false">Screenlate</string>
-    <string name="overlay_service_description">Displays a floating bubble to read on-screen text and look up words in installed dictionaries. Captures screenshots only on bubble tap or drag, sending them to cloud text recognition when enabled.</string>
+    <string name="overlay_service_description">Displays a floating bubble to read on-screen text and look up words in installed dictionaries. Captures screenshots only on bubble tap or drag and recognizes their text on this device.</string>
     <string name="overlay_tile_label">Screenlate bubble</string>
     <string name="overlay_engine_lens">Recognized with Lens</string>
     <string name="overlay_engine_draft">On-device draft</string>
-    <string name="overlay_engine_device">Recognized on device (Lens unavailable)</string>
     <string name="overlay_engine_device_only">Recognized on device</string>
-    <string name="overlay_engine_offline">Recognized on device (offline)</string>
 
     <string name="overlay_no_text">No text found on screen.</string>
     <string name="overlay_no_text_photo">No text found in the photo.</string>
@@ -15,21 +13,8 @@
     <string name="overlay_error_secure">Screenshots blocked by this app.</string>
     <string name="overlay_error_capture">Screenshot capture failed.</string>
     <string name="overlay_error_ocr">Text recognition failed.</string>
-    <string name="overlay_error_offline">Offline; on-device recognition is disabled in settings.</string>
-    <string name="overlay_error_no_device_ocr">No on-device model for this language. Download one or set Engines to Both or Cloud in Text recognition settings.</string>
+    <string name="overlay_error_no_device_ocr">No on-device model for this language. Download one in Text recognition settings.</string>
     <string name="overlay_open_ocr_models">On-device model</string>
-    <string name="overlay_error_offline_no_device">Offline; no on-device recognition support for this language.</string>
-    <string name="overlay_ocr_error_title">Cloud recognition</string>
-    <string name="overlay_ocr_error_offline">No network connection.</string>
-    <string name="overlay_ocr_error_paused">Cloud recognition rejected recent requests; cloud requests paused for a few minutes.</string>
-    <string name="overlay_ocr_error_timeout">Cloud recognition timed out (15 s).</string>
-    <string name="overlay_ocr_error_http">Cloud recognition returned error %1$d.</string>
-    <string name="overlay_ocr_error_network">Cloud recognition unreachable.</string>
-    <string name="overlay_ocr_error_too_many">Cloud recognition rate-limited; cloud requests paused for a few minutes.</string>
-    <string name="overlay_ocr_error_refused">Cloud recognition rejected the request; cloud requests paused for a few minutes.</string>
-    <string name="overlay_ocr_error_server">Cloud recognition server error (%1$d).</string>
-    <string name="overlay_ocr_error_other">Cloud recognition failed.</string>
-    <string name="overlay_ocr_error_fallback">Recognized on-device; lower accuracy.</string>
     <string name="overlay_no_results">No dictionary entries found.</string>
     <string name="overlay_no_dictionaries">Dictionaries are being installed. Try again shortly.</string>
     <string name="overlay_no_dictionaries_on">No definition dictionary is enabled. Enable or add one in Screenlate Dictionaries.</string>
@@ -149,7 +134,7 @@
     <string name="overlay_external_jpdb" translatable="false">JPDB</string>
     <string name="overlay_external_nadeshiko" translatable="false">Nadeshiko</string>
     <string name="overlay_external_immersion_kit" translatable="false">Immersion Kit</string>
-    <string name="overlay_error_no_device_ocr_offline">This language has no on-device model, and Forced Offline Mode disables cloud recognition. Turn off Forced Offline Mode to download a model or use cloud recognition.</string>
+    <string name="overlay_error_no_device_ocr_offline">This language has no on-device model. Turn off Forced Offline Mode to download one.</string>
     <string name="overlay_freq_harmonic">Harm</string>
     <string name="overlay_freq_average">Avg</string>
     <string name="diagnostics_hud_header">Diagnostics</string>

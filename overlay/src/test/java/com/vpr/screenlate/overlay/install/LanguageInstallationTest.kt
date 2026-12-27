@@ -2,7 +2,6 @@ package com.vpr.screenlate.overlay.install
 
 import com.google.common.truth.Truth.assertThat
 import com.vpr.screenlate.core.common.Language
-import com.vpr.screenlate.core.ocr.OcrEngines
 import com.vpr.screenlate.core.ocr.model.InstalledOcrModel
 import com.vpr.screenlate.dictionary.api.catalog.BUILD_FORMS
 import com.vpr.screenlate.dictionary.api.catalog.Catalog
@@ -41,14 +40,12 @@ class LanguageInstallationTest {
 
     @Test
     fun photoCannotUseAppTextOnlyToBypassItsRecognitionModelButCachedLookupStillWorks() {
-        val settings = OverlaySettings(textSource = TextSource.APP_TEXT_ONLY, ocrEngines = OcrEngines.DEVICE)
+        val settings = OverlaySettings(textSource = TextSource.APP_TEXT_ONLY)
         assertThat(status(listOf(dictionary()), device = false, settings = settings).scanReady).isTrue()
         val image = status(listOf(dictionary()), device = false, settings = settings, imageSource = true)
         assertThat(image.scanReady).isFalse()
         assertThat(image.needsDeviceModel).isTrue()
         assertThat(image.dictionaryReady).isTrue()
-        assertThat(status(listOf(dictionary()), device = false,
-            settings = settings.copy(ocrEngines = OcrEngines.CLOUD), imageSource = true).scanReady).isTrue()
     }
 
     @Test
@@ -103,23 +100,23 @@ class LanguageInstallationTest {
     }
 
     @Test
-    fun `device-only scanning waits for recognition but cloud and app text can be used`() {
+    fun `scanning waits for a recognition model unless only app text is read`() {
         val ready = listOf(dictionary())
-        assertThat(status(ready, device = false).scanReady).isTrue()
-        assertThat(status(ready, device = false, settings = OverlaySettings(ocrEngines = OcrEngines.DEVICE)).scanReady).isFalse()
-        assertThat(status(ready, device = false, settings = OverlaySettings(ocrEngines = OcrEngines.DEVICE, textSource = TextSource.APP_TEXT_ONLY)).scanReady).isTrue()
+        assertThat(status(ready, device = false).scanReady).isFalse()
+        assertThat(status(ready, device = false, settings = OverlaySettings(textSource = TextSource.APP_TEXT)).scanReady).isFalse()
+        assertThat(status(ready, device = false, settings = OverlaySettings(textSource = TextSource.APP_TEXT_ONLY)).scanReady).isTrue()
     }
 
     @Test
     fun `only a missing on-device model points the scan message to the models`() {
-        val device = OverlaySettings(ocrEngines = OcrEngines.DEVICE)
-        assertThat(status(listOf(dictionary()), device = false, settings = device).needsDeviceModel).isTrue()
-        assertThat(status(listOf(dictionary()), device = true, settings = device).needsDeviceModel).isFalse()
-        assertThat(status(listOf(dictionary()), device = false).needsDeviceModel).isFalse()
+        assertThat(status(listOf(dictionary()), device = false).needsDeviceModel).isTrue()
+        assertThat(status(listOf(dictionary()), device = true).needsDeviceModel).isFalse()
+        assertThat(status(listOf(dictionary()), device = false, settings = OverlaySettings(textSource = TextSource.APP_TEXT_ONLY)).needsDeviceModel)
+            .isFalse()
         // A download in progress may bring the model; the message points to the queue.
-        assertThat(status(listOf(dictionary()), listOf(task()), device = false, settings = device).needsDeviceModel).isFalse()
+        assertThat(status(listOf(dictionary()), listOf(task()), device = false).needsDeviceModel).isFalse()
         val mandatory = Catalog(listOf(entry("English")), mapOf("en" to setOf(CatalogCategory.MAIN)))
-        assertThat(status(emptyList(), catalog = mandatory, device = false, settings = device).needsDeviceModel).isFalse()
+        assertThat(status(emptyList(), catalog = mandatory, device = false).needsDeviceModel).isFalse()
     }
 
     @Test
@@ -136,23 +133,18 @@ class LanguageInstallationTest {
     }
 
     @Test
-    fun `forced offline mode requires an on-device model even when cloud recognition is enabled`() {
+    fun `the message about a missing model says when offline mode keeps it from being downloaded`() {
         val ready = listOf(dictionary())
-        val both = status(ready, device = false, settings = OverlaySettings(ocrEngines = OcrEngines.BOTH), offlineMode = true)
-        assertThat(both.scanReady).isFalse()
-        assertThat(both.needsDeviceModel).isTrue()
-        assertThat(both.requiresDevice).isTrue()
-        assertThat(both.offlineMode).isTrue()
-        assertThat(both.messageRes(scanning = true)).isEqualTo(R.string.overlay_error_no_device_ocr_offline)
+        val offline = status(ready, device = false, offlineMode = true)
+        assertThat(offline.scanReady).isFalse()
+        assertThat(offline.needsDeviceModel).isTrue()
+        assertThat(offline.requiresDevice).isTrue()
+        assertThat(offline.offlineMode).isTrue()
+        assertThat(offline.messageRes(scanning = true)).isEqualTo(R.string.overlay_error_no_device_ocr_offline)
 
-        val onlineDeviceOnly = status(ready, device = false, settings = OverlaySettings(ocrEngines = OcrEngines.DEVICE), offlineMode = false)
-        assertThat(onlineDeviceOnly.messageRes(scanning = true)).isEqualTo(R.string.overlay_error_no_device_ocr)
+        assertThat(status(ready, device = false).messageRes(scanning = true)).isEqualTo(R.string.overlay_error_no_device_ocr)
 
-        val cloud = status(ready, device = false, settings = OverlaySettings(ocrEngines = OcrEngines.CLOUD), offlineMode = true)
-        assertThat(cloud.scanReady).isFalse()
-        assertThat(cloud.needsDeviceModel).isTrue()
-
-        val installed = status(ready, device = true, settings = OverlaySettings(ocrEngines = OcrEngines.BOTH), offlineMode = true)
+        val installed = status(ready, device = true, offlineMode = true)
         assertThat(installed.scanReady).isTrue()
         assertThat(installed.needsDeviceModel).isFalse()
         assertThat(installed.messageRes(scanning = true)).isEqualTo(R.string.installation_ready)
@@ -161,7 +153,7 @@ class LanguageInstallationTest {
     @Test
     fun `forced offline mode allows app-text-only screen scanning without a model but still blocks images`() {
         val ready = listOf(dictionary())
-        val settings = OverlaySettings(textSource = TextSource.APP_TEXT_ONLY, ocrEngines = OcrEngines.BOTH)
+        val settings = OverlaySettings(textSource = TextSource.APP_TEXT_ONLY)
         val screen = status(ready, device = false, settings = settings, offlineMode = true)
         assertThat(screen.scanReady).isTrue()
         assertThat(screen.needsDeviceModel).isFalse()

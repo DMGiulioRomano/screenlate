@@ -39,7 +39,7 @@
     <string name="tips_more_other_apps_title">অন্যান্য অ্যাপ থেকে</string>
     <string name="tips_more_other_apps_body">Android নির্বাচন মেনু (“Screenlate-এ খুঁজুন”) দিয়ে নির্বাচিত লেখা খুঁজুন, বা ক্যামেরা ট্যাবে স্ক্যান ও ক্রপ করতে যেকোনো ছবি Screenlate-এ শেয়ার করুন।</string>
     <string name="tips_more_recognition_title">টেক্সট শনাক্তকরণ</string>
-    <string name="tips_more_recognition_body">ছোট লেখা, জটিল পটভূমি বা ই-ইংক স্ক্রিন ভালোভাবে শনাক্ত না হলে ইঞ্জিন, ছোট লেখা বুস্ট ও অ্যাপ টেক্সট মোডের জন্য টেক্সট শনাক্তকরণ সেটিংস দেখুন।</string>
+    <string name="tips_more_recognition_body">ছোট লেখা, জটিল পটভূমি বা ই-ইংক স্ক্রিন ভালোভাবে শনাক্ত না হলে ডিভাইসে মডেল ও অ্যাপ টেক্সট মোডের জন্য টেক্সট শনাক্তকরণ সেটিংস দেখুন।</string>
     <string name="tips_bubble_hold_body_audio">সর্বোচ্চ ৩টি তারকাচিহ্নিত ভাষার মধ্যে বদলাতে, লক্ষ্যের নিচের অনুচ্ছেদ কপি করতে, শনাক্তকৃত লেখা নির্বাচন করতে, বাক্য অডিও রেকর্ডিং শুরু বা বন্ধ করতে বা Screenlate খুলতে বাবল ধরে রাখুন।</string>
     <string name="tips_popup_anki_hold_body_audio">ছবি ও বাক্যের অডিওর বিকল্প দেখতে ➕ চেপে ধরুন। বিদ্যমান নোটের কাজগুলো দেখতে 📖 চেপে ধরুন।</string>
     <string name="tips_more_sentence_audio_body">ডিফল্টভাবে বন্ধ। {sentence-audio}-এর জন্য পপ-আপের ভেতরে ওয়েভফর্ম এডিটরসহ ডিভাইসের প্লেব্যাক রোলিং বাফারে রেকর্ড করে।</string>

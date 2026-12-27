@@ -74,7 +74,8 @@ data class PhotoRecognition(
 /**
  * The OCR settings a photo is recognized with, shared with screen scans and passed in by the caller.
  *
- * @property deviceModel the id of the language's on-device model (`OcrModelChoices`); null when none is used.
+ * @property engines [OcrEngines.DEVICE], or what a photo stored by an older version was read with.
+ * @property deviceModel the id of the language's on-device model (`OcrModelChoices`); null when none was used.
  * @property tiled the photo is read by regions at original resolution with a pass over the whole photo
  *   ([PhotoTiles.plan]); otherwise it is read whole once, scaled down. Recognitions stored before photos could be read
  *   whole read as tiled.
@@ -84,8 +85,8 @@ data class PhotoOcrSettings(val engines: OcrEngines, val deviceModel: String? = 
 /** A part of the photo that was not recognized, in its oriented pixels. */
 data class FailedRegion(val box: Box, val cause: FailureCause)
 
-/** Why a region was not recognized; a cause unknown to this version reads as [OTHER]. */
-enum class FailureCause { OFFLINE, NETWORK, REFUSED, SERVER, DEVICE, OTHER }
+/** Why a region was not recognized; a cause unknown to this version, such as one of Lens's, reads as [OTHER]. */
+enum class FailureCause { DEVICE, OTHER }
 
 /** The file given to [PhotoDocuments.replaceCurrent] is not an image; the current photo stays. */
 class InvalidPhotoException : Exception("Not a readable image")

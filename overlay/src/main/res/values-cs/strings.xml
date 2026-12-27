@@ -1,33 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="overlay_service_description">Zobrazuje plovoucí bublinu pro čtení textu na obrazovce a vyhledávání slov v nainstalovaných slovnících. Snímky obrazovky pořizuje pouze po klepnutí nebo přetažení bubliny a při zapnutém cloudovém rozpoznávání je odesílá ke zpracování.</string>
+    <string name="overlay_service_description">Zobrazuje plovoucí bublinu pro čtení textu na obrazovce a vyhledávání slov v nainstalovaných slovnících. Snímky obrazovky pořizuje pouze po klepnutí nebo přetažení bubliny a jejich text rozpoznává v tomto zařízení.</string>
     <string name="overlay_tile_label">Bublina Screenlate</string>
     <string name="overlay_engine_lens">Rozpoznáno přes Lens</string>
     <string name="overlay_engine_draft">Návrh ze zařízení</string>
-    <string name="overlay_engine_device">Rozpoznáno v zařízení (Lens nedostupný)</string>
     <string name="overlay_engine_device_only">Rozpoznáno v zařízení</string>
-    <string name="overlay_engine_offline">Rozpoznáno v zařízení (offline)</string>
     <string name="overlay_no_text">Na obrazovce nebyl nalezen žádný text.</string>
     <string name="overlay_no_text_photo">Na fotografii nebyl nalezen žádný text.</string>
     <string name="overlay_no_app_text">Tato aplikace neposkytuje text službám usnadnění. Rozpoznávání obrazovky je vypnuto (volba „Pouze text aplikací“ v nastavení Rozpoznávání textu).</string>
     <string name="overlay_error_secure">Tato aplikace blokuje snímky obrazovky.</string>
     <string name="overlay_error_capture">Pořízení snímku obrazovky selhalo.</string>
     <string name="overlay_error_ocr">Rozpoznávání textu selhalo.</string>
-    <string name="overlay_error_offline">Bez připojení k síti; rozpoznávání v zařízení je v nastavení vypnuto.</string>
-    <string name="overlay_error_no_device_ocr">Pro tento jazyk chybí model v zařízení. Stáhněte jej nebo v nastavení Rozpoznávání textu přepněte „Enginy“ na „Oba“ či „Cloud“.</string>
+    <string name="overlay_error_no_device_ocr">Pro tento jazyk chybí model v zařízení. Stáhněte jej v nastavení Rozpoznávání textu.</string>
     <string name="overlay_open_ocr_models">Model v zařízení</string>
-    <string name="overlay_error_offline_no_device">Bez připojení k síti; rozpoznávání v zařízení není pro tento jazyk podporováno.</string>
-    <string name="overlay_ocr_error_title">Cloudové rozpoznávání</string>
-    <string name="overlay_ocr_error_offline">Bez připojení k síti.</string>
-    <string name="overlay_ocr_error_paused">Cloudové rozpoznávání odmítlo nedávné požadavky; cloudové požadavky jsou na několik minut pozastaveny.</string>
-    <string name="overlay_ocr_error_timeout">Časový limit cloudového rozpoznávání vypršel (15 s).</string>
-    <string name="overlay_ocr_error_http">Cloudové rozpoznávání vrátilo chybu %1$d.</string>
-    <string name="overlay_ocr_error_network">Cloudové rozpoznávání je nedostupné.</string>
-    <string name="overlay_ocr_error_too_many">Byl překročen limit požadavků cloudového rozpoznávání; cloudové požadavky jsou na několik minut pozastaveny.</string>
-    <string name="overlay_ocr_error_refused">Cloudové rozpoznávání požadavek odmítlo; cloudové požadavky jsou na několik minut pozastaveny.</string>
-    <string name="overlay_ocr_error_server">Chyba serveru cloudového rozpoznávání (%1$d).</string>
-    <string name="overlay_ocr_error_other">Cloudové rozpoznávání selhalo.</string>
-    <string name="overlay_ocr_error_fallback">Rozpoznáno v zařízení; nižší přesnost.</string>
     <string name="overlay_no_results">Nenalezena žádná slovníková hesla.</string>
     <string name="overlay_no_dictionaries">Slovníky se instalují. Zkuste to za chvíli znovu.</string>
     <string name="overlay_no_dictionaries_on">Není zapnut žádný slovník s definicemi. Zapněte nebo přidejte slovník v sekci Slovníky ve Screenlate.</string>
@@ -136,7 +121,7 @@
     <string name="crop_whole_photo">Celá fotografie</string>
     <string name="crop_remember_area">Zapamatovat oblast</string>
     <string name="overlay_external_google_images">Obrázky Google</string>
-    <string name="overlay_error_no_device_ocr_offline">Tento jazyk nemá model v zařízení a vynucený offline režim zakazuje rozpoznávání v cloudu. Chcete-li stáhnout model nebo použít rozpoznávání v cloudu, vypněte vynucený offline režim.</string>
+    <string name="overlay_error_no_device_ocr_offline">Tento jazyk nemá model v zařízení. Chcete-li jej stáhnout, vypněte vynucený offline režim.</string>
     <string name="overlay_freq_harmonic">Harm.</string>
     <string name="overlay_freq_average">Prům.</string>
     <string name="translation_service_auto">Automaticky (kaskáda)</string>

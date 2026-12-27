@@ -1,11 +1,9 @@
 <resources>
-    <string name="overlay_service_description">Hiển thị bong bóng nổi để đọc văn bản trên màn hình và tra từ trong từ điển đã cài. Chỉ chụp màn hình khi chạm hoặc kéo bong bóng, gửi tới nhận dạng đám mây khi được bật.</string>
+    <string name="overlay_service_description">Hiển thị bong bóng nổi để đọc văn bản trên màn hình và tra từ trong từ điển đã cài. Chỉ chụp màn hình khi chạm hoặc kéo bong bóng và nhận dạng văn bản ngay trên thiết bị này.</string>
     <string name="overlay_tile_label">Bong bóng Screenlate</string>
     <string name="overlay_engine_lens">Nhận diện bằng Lens</string>
     <string name="overlay_engine_draft">Bản nháp trên thiết bị</string>
-    <string name="overlay_engine_device">Nhận diện trên thiết bị (Lens không khả dụng)</string>
     <string name="overlay_engine_device_only">Nhận diện trên thiết bị</string>
-    <string name="overlay_engine_offline">Nhận diện trên thiết bị (ngoại tuyến)</string>
 
     <string name="overlay_no_text">Không tìm thấy văn bản trên màn hình.</string>
     <string name="overlay_no_text_photo">Không tìm thấy văn bản trong ảnh.</string>
@@ -13,21 +11,8 @@
     <string name="overlay_error_secure">Ứng dụng này chặn chụp màn hình.</string>
     <string name="overlay_error_capture">Chụp màn hình thất bại.</string>
     <string name="overlay_error_ocr">Nhận dạng văn bản thất bại.</string>
-    <string name="overlay_error_offline">Ngoại tuyến; nhận dạng trên thiết bị đang tắt trong cài đặt.</string>
-    <string name="overlay_error_no_device_ocr">Chưa có mô hình trên thiết bị cho ngôn ngữ này. Tải mô hình hoặc đặt “Công cụ nhận dạng” thành “Cả hai” hoặc “Đám mây” trong cài đặt Nhận dạng văn bản.</string>
+    <string name="overlay_error_no_device_ocr">Chưa có mô hình trên thiết bị cho ngôn ngữ này. Tải mô hình trong cài đặt Nhận dạng văn bản.</string>
     <string name="overlay_open_ocr_models">Mô hình trên thiết bị</string>
-    <string name="overlay_error_offline_no_device">Ngoại tuyến; nhận dạng trên thiết bị không hỗ trợ ngôn ngữ này.</string>
-    <string name="overlay_ocr_error_title">Nhận dạng đám mây</string>
-    <string name="overlay_ocr_error_offline">Không có kết nối mạng.</string>
-    <string name="overlay_ocr_error_paused">Nhận dạng đám mây đã từ chối các yêu cầu gần đây; yêu cầu đám mây tạm dừng vài phút.</string>
-    <string name="overlay_ocr_error_timeout">Nhận dạng đám mây hết thời gian chờ (15 giây).</string>
-    <string name="overlay_ocr_error_http">Nhận dạng đám mây trả về lỗi %1$d.</string>
-    <string name="overlay_ocr_error_network">Không kết nối được nhận dạng đám mây.</string>
-    <string name="overlay_ocr_error_too_many">Nhận dạng đám mây bị giới hạn tần suất; yêu cầu đám mây tạm dừng vài phút.</string>
-    <string name="overlay_ocr_error_refused">Nhận dạng đám mây đã từ chối yêu cầu; yêu cầu đám mây tạm dừng vài phút.</string>
-    <string name="overlay_ocr_error_server">Lỗi máy chủ nhận dạng đám mây (%1$d).</string>
-    <string name="overlay_ocr_error_other">Nhận dạng đám mây thất bại.</string>
-    <string name="overlay_ocr_error_fallback">Đã nhận dạng trên thiết bị; độ chính xác thấp hơn.</string>
     <string name="overlay_no_results">Không tìm thấy mục từ nào.</string>
     <string name="overlay_no_dictionaries">Từ điển đang được cài đặt. Thử lại sau giây lát.</string>
     <string name="overlay_no_dictionaries_on">Chưa bật từ điển định nghĩa. Bật hoặc thêm từ điển trong mục Từ điển của Screenlate.</string>
@@ -136,7 +121,7 @@
     <string name="crop_whole_photo">Toàn bộ ảnh</string>
     <string name="crop_remember_area">Nhớ vùng</string>
     <string name="overlay_external_google_images">Google Hình ảnh</string>
-    <string name="overlay_error_no_device_ocr_offline">Ngôn ngữ này chưa có mô hình trên thiết bị và chế độ ngoại tuyến bắt buộc tắt nhận dạng đám mây. Hãy tắt chế độ ngoại tuyến bắt buộc để tải xuống mô hình hoặc dùng nhận dạng đám mây.</string>
+    <string name="overlay_error_no_device_ocr_offline">Ngôn ngữ này chưa có mô hình trên thiết bị. Hãy tắt chế độ ngoại tuyến bắt buộc để tải xuống mô hình.</string>
     <string name="overlay_freq_harmonic">Đ.hòa</string>
     <string name="overlay_freq_average">TB</string>
     <string name="translation_service_auto">Tự động (nối tầng)</string>

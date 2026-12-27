@@ -39,7 +39,7 @@
     <string name="tips_more_other_apps_title">Z jiných aplikací</string>
     <string name="tips_more_other_apps_body">Vyhledejte označený text přes nabídku výběru Androidu („Vyhledat ve Screenlate“) nebo sdílejte obrázek do Screenlate pro skenování a oříznutí na kartě Fotoaparát.</string>
     <string name="tips_more_recognition_title">Rozpoznávání textu</string>
-    <string name="tips_more_recognition_body">Pokud se drobný text, složité pozadí nebo displeje e-ink rozpoznávají špatně, zkontrolujte v nastavení Rozpoznávání textu enginy, zesílení drobného textu a režimy textu aplikací.</string>
+    <string name="tips_more_recognition_body">Pokud se drobný text, složité pozadí nebo displeje e-ink rozpoznávají špatně, zkontrolujte v nastavení Rozpoznávání textu modely v zařízení a režimy textu aplikací.</string>
     <string name="tips_bubble_hold_body_audio">Podržením bubliny můžete přepínat až mezi 3 oblíbenými jazyky, zkopírovat odstavec pod zaměřením, vybrat rozpoznaný text, spustit či zastavit záznam audia věty nebo otevřít Screenlate.</string>
     <string name="tips_popup_anki_hold_body_audio">Podržením ➕ otevřete možnosti obrázku a zvuku věty. Podržením 📖 otevřete akce pro existující poznámku.</string>
     <string name="tips_more_sentence_audio_body">Ve výchozím nastavení vypnuto. Zaznamenává přehrávání ze zařízení do vyrovnávací paměti s editorem vlny ve vyskakovacím okně pro {sentence-audio}.</string>

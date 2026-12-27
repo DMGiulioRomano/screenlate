@@ -18,7 +18,5 @@ data class BackgroundDiagnosticState(
     val webViewPresent: Boolean = false,
     val activityResumed: Boolean = false,
     val textSource: String = "unknown",
-    val ocrMode: String = "unknown",
-    val reduceOcrLoad: Boolean = false,
     val hideOnOutsideTap: Boolean = false,
 )

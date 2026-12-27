@@ -1,33 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="overlay_service_description">স্ক্রিনের লেখা পড়তে এবং ইনস্টল করা অভিধানে শব্দ খুঁজতে একটি ভাসমান বাবল দেখায়। কেবল বাবলে ট্যাপ করলে বা টেনে আনলে স্ক্রিনশট নেয় এবং সক্রিয় থাকলে ক্লাউড শনাক্তকরণে পাঠায়।</string>
+    <string name="overlay_service_description">স্ক্রিনের লেখা পড়তে এবং ইনস্টল করা অভিধানে শব্দ খুঁজতে একটি ভাসমান বাবল দেখায়। কেবল বাবলে ট্যাপ করলে বা টেনে আনলে স্ক্রিনশট নেয় এবং এই ডিভাইসেই তার লেখা শনাক্ত করে।</string>
     <string name="overlay_tile_label">Screenlate বাবল</string>
     <string name="overlay_engine_lens">Lens দিয়ে শনাক্ত করা হয়েছে</string>
     <string name="overlay_engine_draft">ডিভাইসে খসড়া</string>
-    <string name="overlay_engine_device">ডিভাইসে শনাক্ত (Lens অনুপলব্ধ)</string>
     <string name="overlay_engine_device_only">ডিভাইসে শনাক্ত করা হয়েছে</string>
-    <string name="overlay_engine_offline">ডিভাইসে শনাক্ত (অফলাইন)</string>
     <string name="overlay_no_text">স্ক্রিনে কোনো লেখা পাওয়া যায়নি।</string>
     <string name="overlay_no_text_photo">ছবিতে কোনো লেখা পাওয়া যায়নি।</string>
     <string name="overlay_no_app_text">এই অ্যাপটি অ্যাক্সেসিবিলিটি পরিষেবায় লেখা প্রকাশ করে না। স্ক্রিন শনাক্তকরণ নিষ্ক্রিয় আছে (লেখা শনাক্তকরণ সেটিংসে “শুধু অ্যাপের লেখা” চালু)।</string>
     <string name="overlay_error_secure">এই অ্যাপে স্ক্রিনশট নেওয়া নিষিদ্ধ।</string>
     <string name="overlay_error_capture">স্ক্রিনশট নেওয়া যায়নি।</string>
     <string name="overlay_error_ocr">লেখা শনাক্তকরণ ব্যর্থ হয়েছে।</string>
-    <string name="overlay_error_offline">অফলাইন; সেটিংসে ডিভাইসে শনাক্তকরণ নিষ্ক্রিয় আছে।</string>
-    <string name="overlay_error_no_device_ocr">এই ভাষার জন্য ডিভাইসে শনাক্তকরণ মডেল নেই। একটি মডেল ডাউনলোড করুন অথবা লেখা শনাক্তকরণ সেটিংসে ইঞ্জিন “উভয়” বা “ক্লাউড” নির্বাচন করুন।</string>
+    <string name="overlay_error_no_device_ocr">এই ভাষার জন্য ডিভাইসে শনাক্তকরণ মডেল নেই। লেখা শনাক্তকরণ সেটিংসে একটি মডেল ডাউনলোড করুন।</string>
     <string name="overlay_open_ocr_models">ডিভাইসে মডেল</string>
-    <string name="overlay_error_offline_no_device">অফলাইন; এই ভাষার জন্য ডিভাইসে শনাক্তকরণ সমর্থন নেই।</string>
-    <string name="overlay_ocr_error_title">ক্লাউড শনাক্তকরণ</string>
-    <string name="overlay_ocr_error_offline">নেটওয়ার্ক সংযোগ নেই।</string>
-    <string name="overlay_ocr_error_paused">ক্লাউড শনাক্তকরণ সাম্প্রতিক অনুরোধ প্রত্যাখ্যান করেছে; ক্লাউড অনুরোধ কয়েক মিনিটের জন্য স্থগিত রাখা হয়েছে।</string>
-    <string name="overlay_ocr_error_timeout">ক্লাউড শনাক্তকরণের সময়সীমা অতিক্রান্ত (15 সে.)।</string>
-    <string name="overlay_ocr_error_http">ক্লাউড শনাক্তকরণ ত্রুটি %1$d ফেরত দিয়েছে।</string>
-    <string name="overlay_ocr_error_network">ক্লাউড শনাক্তকরণে সংযোগ করা যাচ্ছে না।</string>
-    <string name="overlay_ocr_error_too_many">ক্লাউড শনাক্তকরণে অনুরোধের সীমা অতিক্রান্ত; ক্লাউড অনুরোধ কয়েক মিনিটের জন্য স্থগিত রাখা হয়েছে।</string>
-    <string name="overlay_ocr_error_refused">ক্লাউড শনাক্তকরণ অনুরোধ প্রত্যাখ্যান করেছে; ক্লাউড অনুরোধ কয়েক মিনিটের জন্য স্থগিত রাখা হয়েছে।</string>
-    <string name="overlay_ocr_error_server">ক্লাউড শনাক্তকরণ সার্ভার ত্রুটি (%1$d)।</string>
-    <string name="overlay_ocr_error_other">ক্লাউড শনাক্তকরণ ব্যর্থ হয়েছে।</string>
-    <string name="overlay_ocr_error_fallback">ডিভাইসে শনাক্ত করা হয়েছে; নির্ভুলতা কিছুটা কম হতে পারে।</string>
     <string name="overlay_no_results">অভিধানে কোনো ভুক্তি পাওয়া যায়নি।</string>
     <string name="overlay_no_dictionaries">অভিধান ইনস্টল হচ্ছে। কিছুক্ষণ পর আবার চেষ্টা করুন।</string>
     <string name="overlay_no_dictionaries_on">কোনো সংজ্ঞা অভিধান সক্রিয় নেই। Screenlate-এর অভিধান অংশে একটি যোগ বা সক্রিয় করুন।</string>
@@ -136,7 +121,7 @@
     <string name="crop_whole_photo">সম্পূর্ণ ছবি</string>
     <string name="crop_remember_area">অংশটি মনে রাখুন</string>
     <string name="overlay_external_google_images">Google Images</string>
-    <string name="overlay_error_no_device_ocr_offline">এই ভাষার জন্য কোনো অন-ডিভাইস মডেল নেই এবং বাধ্যতামূলক অফলাইন মোডে ক্লাউড শনাক্তকরণ বন্ধ থাকে। মডেল ডাউনলোড করতে বা ক্লাউড শনাক্তকরণ ব্যবহার করতে বাধ্যতামূলক অফলাইন মোড বন্ধ করুন।</string>
+    <string name="overlay_error_no_device_ocr_offline">এই ভাষার জন্য কোনো অন-ডিভাইস মডেল নেই। মডেল ডাউনলোড করতে বাধ্যতামূলক অফলাইন মোড বন্ধ করুন।</string>
     <string name="overlay_freq_harmonic">হার্ম.</string>
     <string name="overlay_freq_average">গড়</string>
     <string name="translation_service_auto">স্বয়ংক্রিয় (ক্যাসকেড)</string>

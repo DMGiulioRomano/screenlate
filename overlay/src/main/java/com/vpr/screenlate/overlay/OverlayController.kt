@@ -3,7 +3,6 @@ package com.vpr.screenlate.overlay
 import android.accessibilityservice.AccessibilityService
 import android.content.Intent
 import android.content.res.Configuration
-import android.graphics.Bitmap
 import android.graphics.RectF
 import android.os.Build
 import android.os.Handler
@@ -60,18 +59,12 @@ import com.vpr.screenlate.core.common.theme.AppPaletteConfig
 import com.vpr.screenlate.core.common.theme.wallpaperAccents
 import com.vpr.screenlate.core.common.theme.withWallpaperColor
 import com.vpr.screenlate.core.ocr.CompositeOcr
-import com.vpr.screenlate.core.ocr.LensPausedException
 import com.vpr.screenlate.core.ocr.NoDeviceOcrException
 import com.vpr.screenlate.core.ocr.OcrEngineType
-import com.vpr.screenlate.core.ocr.OcrEngines
-import com.vpr.screenlate.core.ocr.OcrOptions
 import com.vpr.screenlate.core.ocr.OcrPage
 import com.vpr.screenlate.core.ocr.OcrUpdate
-import com.vpr.screenlate.core.ocr.OfflineException
-import com.vpr.screenlate.core.ocr.ScreenBands
 import com.vpr.screenlate.core.ocr.TextLayout
 import com.vpr.screenlate.core.ocr.TextPosition
-import com.vpr.screenlate.core.ocr.lens.LensHttpException
 import com.vpr.screenlate.core.ocr.withMissingFrom
 import com.vpr.screenlate.core.photos.LookupSource
 import com.vpr.screenlate.core.photos.LookupSources
@@ -122,7 +115,6 @@ import com.vpr.screenlate.overlay.settings.AimMode
 import com.vpr.screenlate.overlay.settings.DockSide
 import com.vpr.screenlate.overlay.settings.OverlaySettings
 import com.vpr.screenlate.overlay.settings.OverlaySettingsRepository
-import com.vpr.screenlate.overlay.settings.SmallTextMode
 import com.vpr.screenlate.overlay.settings.TextSource
 import com.vpr.screenlate.overlay.source.ScreenReader
 import com.vpr.screenlate.overlay.source.ScreenReads
@@ -159,7 +151,6 @@ import com.vpr.screenlate.overlay.web.noResultsText
 import com.vpr.screenlate.overlay.install.LanguageInstallation
 import com.vpr.screenlate.overlay.install.noDeviceOcrMessageRes
 import java.io.IOException
-import java.net.SocketTimeoutException
 import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.hypot
@@ -538,16 +529,11 @@ class OverlayController(
 
     private var offlineMode: Boolean = appSettings.cachedOfflineMode ?: false
 
-    private val effectiveOcrEngines: OcrEngines
-        get() = settings.effectiveOcrEngines(offlineMode)
-
     private var layout: TextLayout? = null
     private var layoutSequence = 0L
     private var currentLayoutId = 0L
     private var ocrFinal = false
     private var ocrEngine: OcrEngineType? = null
-    private var ocrOffline = false
-    private var lensError: Throwable? = null
     private var hit: TextPosition? = null
     private var aim: Pair<Float, Float>? = null
 
@@ -588,9 +574,6 @@ class OverlayController(
     /** True when the current scan used app text without taking a screenshot, so Anki export captures on demand. */
     private var screenshotSkipped = false
     private var onDeviceLoaded = false
-    private var bandTimer: Job? = null
-    private val bandJobs = mutableListOf<Job>()
-    private val requestedBands = mutableSetOf<Int>()
 
     private val json = Json
 
@@ -727,10 +710,7 @@ class OverlayController(
             }
         }
         scope.launch {
-            appSettings.offlineMode.collect {
-                offlineMode = it
-                applySettings(settings)
-            }
+            appSettings.offlineMode.collect { offlineMode = it }
         }
     }
 
@@ -901,8 +881,7 @@ class OverlayController(
         val previous = settings
         settings = new
         BackgroundDiagnostics.update("overlay_settings") {
-            it.copy(textSource = new.textSource.name, ocrMode = new.effectiveOcrEngines(offlineMode).name,
-                reduceOcrLoad = new.ocrSaving, hideOnOutsideTap = new.hideOnOutsideTap)
+            it.copy(textSource = new.textSource.name, hideOnOutsideTap = new.hideOnOutsideTap)
         }
         if (previous.videoAutoPause && !new.videoAutoPause) {
             videoAutoPause.release()
@@ -915,7 +894,7 @@ class OverlayController(
         if (new.diagnosticsHud != previous.diagnosticsHud) {
             if (new.diagnosticsHud) diagnosticsHud.show() else diagnosticsHud.hide()
         }
-        loadOnDevice(new.textSource != TextSource.APP_TEXT_ONLY && new.effectiveOcrEngines(offlineMode) != OcrEngines.CLOUD)
+        loadOnDevice(new.textSource != TextSource.APP_TEXT_ONLY)
         val show = shouldShowBubble()
         val size = (new.bubbleSizeDp * density).roundToInt()
         if (size != bubbleSize) resizeBubble(size)
@@ -949,7 +928,7 @@ class OverlayController(
         state = State.DOCKED
     }
 
-    /** Loads the on-device model ahead of the first scan, or frees it while the device does not recognize. */
+    /** Loads the on-device model ahead of the first scan, or frees it while only app text is read. */
     private fun loadOnDevice(needed: Boolean) {
         if (needed == onDeviceLoaded) return
         onDeviceLoaded = needed
@@ -1595,7 +1574,6 @@ class OverlayController(
         if (!shown) return
         closePopup()
         popupDismissed = true
-        bandTimer?.cancel()
         layerView.concealed = false
         layerView.clearAll()
         bubbleView.showCenterDot = false
@@ -1655,7 +1633,6 @@ class OverlayController(
             when (event.actionMasked) {
                 MotionEvent.ACTION_DOWN -> {
                     touching = true
-                    prepareScan()
                     downX = event.rawX
                     downY = event.rawY
                     lastX = downX
@@ -1774,15 +1751,9 @@ class OverlayController(
         pushedViewDepth = 0
         scanJob?.cancel()
         scanJob = null
-        bandTimer?.cancel()
-        bandJobs.forEach { it.cancel() }
-        bandJobs.clear()
-        requestedBands.clear()
         layout = null
         ocrFinal = false
         ocrEngine = null
-        ocrOffline = false
-        lensError = null
         hit = null
         popupDismissed = false
         lookupJob?.cancel()
@@ -1798,14 +1769,6 @@ class OverlayController(
         bubbleView.loading = false
         cancelPendingSingleTap()
         scanSource = null
-    }
-
-    /**
-     * A touch on the bubble may start a scan: Lens opens its connection meanwhile when the scan would ask it. Only
-     * for the screen: a photo's text is stored.
-     */
-    private fun prepareScan() {
-        if (settings.textSource != TextSource.APP_TEXT_ONLY && effectiveOcrEngines != OcrEngines.DEVICE) screenReads.prepareCloud()
     }
 
     /** Reads the lookup source of this moment: the screen, a photo's stored text, or nothing on the Camera page. */
@@ -1868,7 +1831,7 @@ class OverlayController(
                             if (fromDock) pausePlayerAfterPullOut()
                             screenshotSkipped = true
                             popup.page.prepare()
-                            onPage(page = appPage, final = true, lensError = null, flashLines = flashLines)
+                            onPage(page = appPage, final = true, flashLines = flashLines)
                             return@launch
                         }
                     }
@@ -1910,7 +1873,6 @@ class OverlayController(
                     onPage(
                         page = page,
                         final = recognized?.final ?: (captured == null),
-                        lensError = recognized?.lensError,
                         flashLines = flash,
                     )
                 }
@@ -1936,7 +1898,7 @@ class OverlayController(
                     return@launch
                 }
                 if (fromDock) pausePlayerAfterPullOut()
-                // Kept for {screenshot} and small-text bands until the next scan or docking; recognition holds it as well.
+                // Kept for {screenshot} until the next scan or docking; recognition holds it as well.
                 val shot = SharedScreenshot(captured).also { screenshot = it }
                 shot.retain()
                 // A page the system reclaimed loads again while the screen is read. Creating it holds up the main thread
@@ -1946,15 +1908,13 @@ class OverlayController(
                     delay(PAGE_CREATION_DELAY_MS)
                     popup.page.prepare()
                 }
-                var scanFailed = false
                 try {
                     ProcessDiagnostics.setLifecycleState(OverlayLifecycleState.OCR)
-                    ocr.recognize(captured.bitmap, language, ocrOptions(), focus = { scanFocus(captured) })
+                    ocr.recognize(captured.bitmap, language, focus = { scanFocus(captured) })
                         .catch { error ->
                             if (error is CancellationException) throw error
-                            scanFailed = true
                             bubbleView.loading = false
-                            recognized = Recognized(page = null, final = true, lensError = error)
+                            recognized = Recognized(page = null, final = true)
                             if (appTextRead.await() != null) {
                                 show(flash = false)
                             } else if (error is NoDeviceOcrException) {
@@ -1962,19 +1922,8 @@ class OverlayController(
                                 releaseCurrentScanAudioContext()
                                 showMessage(service.getString(noDeviceOcrMessageRes(offlineMode)), ocrModels = true)
                             } else {
-                                // Offline fails the scan only while the device does not recognize; a cloud-only scan says why
-                                // the cloud failed.
                                 if (shownLookup == null) releaseCurrentScanAudioContext()
-                                val deviceReads = ocr.deviceReads(language)
-                                showScanError(
-                                    when {
-                                        error is OfflineException && !deviceReads ->
-                                            service.getString(R.string.overlay_error_offline_no_device)
-                                        error is OfflineException -> service.getString(R.string.overlay_error_offline)
-                                        effectiveOcrEngines == OcrEngines.CLOUD || !deviceReads -> cloudErrorReason(error)
-                                        else -> service.getString(R.string.overlay_error_ocr)
-                                    },
-                                )
+                                showScanError(R.string.overlay_error_ocr)
                             }
                         }
                         .collect { update ->
@@ -1982,7 +1931,6 @@ class OverlayController(
                             recognized = Recognized(
                                 page = update.page.offset(captured.left.toFloat(), captured.top.toFloat()),
                                 final = update is OcrUpdate.Final,
-                                lensError = (update as? OcrUpdate.Final)?.lensError,
                             )
                             // Around app text, the lines OCR adds (text in images) flash as well.
                             show(flashLines)
@@ -1995,9 +1943,6 @@ class OverlayController(
                     ocrFinal = true
                     bubbleView.loading = false
                     refreshPopup()
-                }
-                if (shouldRefineAllBands(scanFailed, recognized?.page != null, smallText())) {
-                    ScreenBands.of(captured.bitmap.width, captured.bitmap.height).indices.forEach { refineBand(shot, it) }
                 }
         } finally {
             BackgroundDiagnostics.update("recognition_finished") { it.copy(recognitionJobs = it.recognitionJobs - 1) }
@@ -2021,7 +1966,7 @@ class OverlayController(
             return
         }
         if (fromDock) pausePlayerAfterPullOut()
-        onPage(page = page, final = true, lensError = null, flashLines = flashLines)
+        onPage(page = page, final = true, flashLines = flashLines)
     }
 
     private suspend fun reserveScanAudio(generation: Long): AudioContextId? {
@@ -2033,10 +1978,6 @@ class OverlayController(
         return null
     }
 
-    private fun ocrOptions() = OcrOptions(effectiveOcrEngines, deferWholeImage = settings.ocrSaving)
-
-    private fun smallText() = ocrBoostMode(settings.smallText, effectiveOcrEngines, settings.textSource)
-
     /** The aim's row in [captured], so the on-device draft reads the text there first. */
     private fun scanFocus(captured: CapturedScreen): Float? {
         if (state == State.DOCKED) return null
@@ -2046,69 +1987,11 @@ class OverlayController(
 
     private fun logUpdate(update: OcrUpdate, millis: Long) {
         val kind = if (update is OcrUpdate.Final) "final" else "draft"
-        val error = (update as? OcrUpdate.Final)?.lensError?.let { ", Lens: ${it::class.simpleName}" }.orEmpty()
-        Log.i(TAG, "OCR $kind from ${update.page.engine}: ${update.page.paragraphs.size} paragraphs in $millis ms$error")
-    }
-
-    /** On-demand small text: the aim rests where nothing was recognized, so its band goes to Lens once. */
-    private fun scheduleBandAt(y: Float) {
-        if (scanSource !is LookupSource.Screen || smallText() != SmallTextMode.ON_DEMAND || !ocrFinal) return
-        val shot = screenshot ?: return
-        bandTimer?.cancel()
-        // Cancelled with the scan (resetScan), so the screenshot is still the scan's.
-        bandTimer = scope.launch {
-            delay(BAND_DELAY_MS)
-            val bands = ScreenBands.of(shot.bitmap.width, shot.bitmap.height)
-            refineBand(shot, ScreenBands.nearest(bands, y - shot.screen.top))
-        }
-    }
-
-    /** Recognizes one band of [shot] again and adds the lines found where the page had no text. */
-    private fun refineBand(shot: SharedScreenshot, index: Int) {
-        if (layout == null) return
-        val source = scanSource as? LookupSource.Screen ?: return
-        if (!screenReads.isOpen(source.generation) || !requestedBands.add(index) || !shot.retain()) return
-        val screen = shot.screen
-        val band = ScreenBands.of(screen.bitmap.width, screen.bitmap.height)[index]
-        // Started at once, so the band gives the screenshot back even when it is cancelled before it runs.
-        bandJobs += scope.launch(start = CoroutineStart.UNDISPATCHED) {
-            val found = try {
-                // The crop is made and freed inside the block, which withContext waits for even when cancelled.
-                withContext(Dispatchers.Default) {
-                    val crop = Bitmap.createBitmap(
-                        screen.bitmap,
-                        band.left.toInt(),
-                        band.top.toInt(),
-                        band.width.toInt(),
-                        band.height.toInt(),
-                    )
-                    try {
-                        ocr.recognizeRegion(crop, language)
-                    } finally {
-                        // createBitmap returns the screenshot itself when the band is the whole of it.
-                        if (crop !== screen.bitmap) crop.recycle()
-                    }
-                }
-            } finally {
-                shot.release()
-            }
-            val current = layout ?: return@launch
-            if (sentenceEditor.isShowing) return@launch
-            val added = found?.offset(screen.left.toFloat(), screen.top + band.top) ?: return@launch
-            val merged = current.page.withMissingFrom(added)
-            Log.d(TAG, "Band $index added ${merged.paragraphs.size - current.page.paragraphs.size} paragraphs")
-            if (merged === current.page) return@launch
-            layout = TextLayout(merged)
-            currentLayoutId = ++layoutSequence
-            hit = null
-            if (state != State.DOCKED && !popupDismissed) aim?.let { (x, y) -> onAim(x, y) }
-        }
+        Log.i(TAG, "OCR $kind from ${update.page.engine}: ${update.page.paragraphs.size} paragraphs in $millis ms")
     }
 
     /** The reads of the screen; scans reach them only through [screenReads]. */
     private inner class ControllerScreenReader : ScreenReader<CapturedScreen> {
-        override fun prepareCloud() = ocr.prepareLens()
-
         override suspend fun capture(): CapturedScreen {
             val (cx, cy) = bubbleCenter()
             return capturer.capture(cx.roundToInt(), cy.roundToInt(), settings.multiWindowCapture) { displayCapture ->
@@ -2226,7 +2109,7 @@ class OverlayController(
                     return@launch
                 }
                 popup.page.prepare()
-                onLayout(photoText, final = true, lensError = null, flashLines = flashLines)
+                onLayout(photoText, final = true, flashLines = flashLines)
             } finally {
                 ProcessDiagnostics.setLifecycleState(OverlayLifecycleState.IDLE)
             }
@@ -2272,23 +2155,19 @@ class OverlayController(
     private fun onPage(
         page: OcrPage,
         final: Boolean,
-        lensError: Throwable?,
         flashLines: Boolean,
-    ) = onLayout(TextLayout(page), final, lensError, flashLines)
+    ) = onLayout(TextLayout(page), final, flashLines)
 
     /** A new text layout, which lies on the screen as [frame] places it. */
     private fun onLayout(
         newLayout: TextLayout,
         final: Boolean,
-        lensError: Throwable?,
         flashLines: Boolean,
     ) {
         layout = newLayout
         currentLayoutId = ++layoutSequence
         ocrEngine = newLayout.page.engine
         ocrFinal = final
-        ocrOffline = lensError is OfflineException
-        if (final) this.lensError = lensError
         if (ocrFinal) bubbleView.loading = false
         if (flashLines && !textSelection.isShowing) {
             layerView.flashLines(newLayout.lineBoxes().mapNotNull(frame::toScreen), FLASH_HOLD_MS)
@@ -2323,10 +2202,8 @@ class OverlayController(
         val position = layout.hitTest(frame, x, y, HIT_TOLERANCE_DP * density)
         if (position == null) {
             if (moving) hideWhenOffWord(layout, x, y)
-            scheduleBandAt(y)
             return
         }
-        bandTimer?.cancel()
         if (position == hit) return
         hit = position
         showLookup(layout, position)
@@ -2505,13 +2382,11 @@ class OverlayController(
     }
 
     /** A scan that ended without text: nothing more will come, so the popup shows no spinner. */
-    private fun showScanError(message: Int) = showScanError(service.getString(message))
-
-    private fun showScanError(message: String) {
+    private fun showScanError(message: Int) {
         ocrFinal = true
         bubbleView.loading = false
         if (popupDismissed) return
-        showMessage(message)
+        showMessage(service.getString(message))
     }
 
     private fun showMessage(message: String, installation: Boolean = false, ocrModels: Boolean = false) {
@@ -2828,7 +2703,6 @@ class OverlayController(
         val engine = engineLabelText(engineStatus)
         val engineKind = engineStatus.kind
         val hideSource = !settings.showSourceText
-        val ocrError = ocrErrorText()
         val noteWait = noteWaitsForText(pending, aimedEngine())
         val effective = effectiveSentence(view)
         val sentence = effective?.sentence?.text.orEmpty()
@@ -2838,7 +2712,7 @@ class OverlayController(
         val currentLanguage = language
         return withContext(Dispatchers.Default) {
             PageState.build(
-                service, theme, view.text, view.matched, view.results, view.message, pending, engine, engineKind, hideSource, ocrError,
+                service, theme, view.text, view.matched, view.results, view.message, pending, engine, engineKind, hideSource,
                 noteWait, view.kanji, sentence, sentenceEditable, sentenceModified, sentenceRevision,
                 language = currentLanguage, wordPosition = view.start,
                 noteSourceId = view.noteSourceId,
@@ -2846,13 +2720,7 @@ class OverlayController(
         }
     }
 
-    /** A photo's label follows the engines its text was recognized with, not the screen's setting. */
-    private fun engineStatus(): EngineLabel {
-        val engine = aimedEngine()
-        val keptBesideCloud = keptWord() != null && ocrEngine == OcrEngineType.LENS
-        val engines = (scanSource as? LookupSource.Photo)?.recognition?.settings?.engines ?: effectiveOcrEngines
-        return engineLabelOf(engine, ocrFinal, engines, ocrOffline, keptBesideCloud)
-    }
+    private fun engineStatus(): EngineLabel = engineLabelOf(aimedEngine(), ocrFinal)
 
     private fun engineLabelText(label: EngineLabel): String = when (label) {
         EngineLabel.NONE -> ""
@@ -2860,8 +2728,6 @@ class OverlayController(
         EngineLabel.APP_TEXT -> service.getString(R.string.overlay_engine_app_text)
         EngineLabel.DRAFT -> service.getString(R.string.overlay_engine_draft)
         EngineLabel.DEVICE -> service.getString(R.string.overlay_engine_device_only)
-        EngineLabel.DEVICE_OFFLINE -> service.getString(R.string.overlay_engine_offline)
-        EngineLabel.DEVICE_LENS_UNAVAILABLE -> service.getString(R.string.overlay_engine_device)
     }
 
     /**
@@ -2900,7 +2766,6 @@ class OverlayController(
             engine = engineLabel,
             engineKind = status.kind,
             hideSource = hideSource,
-            ocrError = ocrErrorText(),
             noteWait = noteWaitsForText(pending, aimedEngine()),
             kanji = view.kanji,
             sentence = effective?.sentence?.text.orEmpty(),
@@ -2911,29 +2776,6 @@ class OverlayController(
             wordPosition = view.start,
             noteSourceId = view.noteSourceId,
         )
-    }
-
-    /** Why cloud recognition failed for this scan, for the ⚠ next to the engine label; empty when it did not. */
-    private fun ocrErrorText(): String {
-        val error = lensError ?: return ""
-        if (effectiveOcrEngines == OcrEngines.DEVICE) return ""
-        // A word read from the app's own text does not depend on recognition.
-        if (aimedEngine() == OcrEngineType.ACCESSIBILITY) return ""
-        return "${cloudErrorReason(error)} ${service.getString(R.string.overlay_ocr_error_fallback)}"
-    }
-
-    private fun cloudErrorReason(error: Throwable): String = when (error) {
-        is OfflineException -> service.getString(R.string.overlay_ocr_error_offline)
-        is LensPausedException -> service.getString(R.string.overlay_ocr_error_paused)
-        is SocketTimeoutException -> service.getString(R.string.overlay_ocr_error_timeout)
-        is LensHttpException -> when {
-            error.code == HTTP_TOO_MANY_REQUESTS -> service.getString(R.string.overlay_ocr_error_too_many)
-            error.code == HTTP_FORBIDDEN -> service.getString(R.string.overlay_ocr_error_refused)
-            error.code >= HTTP_SERVER_ERROR -> service.getString(R.string.overlay_ocr_error_server, error.code)
-            else -> service.getString(R.string.overlay_ocr_error_http, error.code)
-        }
-        is IOException -> service.getString(R.string.overlay_ocr_error_network)
-        else -> service.getString(R.string.overlay_ocr_error_other)
     }
 
     private fun pageTheme(): PageTheme = when {
@@ -3450,9 +3292,6 @@ class OverlayController(
     }
 
     private companion object {
-        const val HTTP_FORBIDDEN = 403
-        const val HTTP_TOO_MANY_REQUESTS = 429
-        const val HTTP_SERVER_ERROR = 500
         const val TAG = "OverlayController"
         const val AIM_GAP_DP = 20f
         const val DOCK_ZONE_DP = 12f
@@ -3473,7 +3312,6 @@ class OverlayController(
         const val SENTENCE_EDITOR_RETURN_FOCUS_MS = 700L
         const val SENTENCE_EDITOR_BACKGROUND_RECONCILE_MS = 300L
         const val FOCUS_PADDING_DP = 48f
-        const val BAND_DELAY_MS = 300L
 
         /** Long enough for the recognition to copy the screenshot and leave the main thread. */
         const val PAGE_CREATION_DELAY_MS = 150L
@@ -3484,12 +3322,8 @@ class OverlayController(
     private class Recognized(
         val page: OcrPage?,
         val final: Boolean,
-        val lensError: Throwable?,
     )
 }
-
-internal fun shouldRefineAllBands(scanFailed: Boolean, hasRecognizedPage: Boolean, mode: SmallTextMode): Boolean =
-    !scanFailed && hasRecognizedPage && mode == SmallTextMode.ALWAYS
 
 /**
  * Serializes AI panel requests so that immediate cancel or rapid scenario switching cancels any in-flight

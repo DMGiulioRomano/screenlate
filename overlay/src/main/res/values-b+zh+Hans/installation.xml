@@ -5,8 +5,7 @@
     <string name="installation_failed">语言安装失败。打开安装状态查看详情或重试。</string>
     <string name="installation_open">安装状态</string>
     <string name="installation_device_ready">设备端识别：就绪</string>
-    <string name="installation_device_missing">设备端识别：不可用（开启云端识别时可使用云端）</string>
+    <string name="installation_device_missing">设备端识别：不可用</string>
     <string name="installation_remaining">剩余安装项目：%1$d</string>
     <string name="installation_errors">安装失败的项目：%1$d</string>
-    <string name="installation_device_missing_offline">设备端识别：不可用；强制离线模式下已禁用云端识别。</string>
 </resources>

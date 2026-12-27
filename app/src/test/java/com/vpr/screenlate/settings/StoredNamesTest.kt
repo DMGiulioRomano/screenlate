@@ -11,7 +11,6 @@ import com.vpr.screenlate.core.ocr.OcrEngines
 import com.vpr.screenlate.overlay.settings.AimMode
 import com.vpr.screenlate.overlay.settings.DefinitionCopyMode
 import com.vpr.screenlate.overlay.settings.DockSide
-import com.vpr.screenlate.overlay.settings.SmallTextMode
 import com.vpr.screenlate.overlay.settings.TextSource
 import org.junit.Test
 
@@ -32,7 +31,6 @@ class StoredNamesTest {
         assertStillKnown(DockSide.entries, "LEFT", "RIGHT", "TOP", "BOTTOM")
         assertStillKnown(AimMode.entries, "ABOVE_FINGER", "BUBBLE_CENTER")
         assertStillKnown(TextSource.entries, "SCREEN", "APP_TEXT", "APP_TEXT_ONLY")
-        assertStillKnown(SmallTextMode.entries, "OFF", "ON_DEMAND", "ALWAYS")
         assertStillKnown(OcrEngines.entries, "BOTH", "CLOUD", "DEVICE")
         assertStillKnown(OverwriteMode.entries, "COALESCE", "COALESCE_NEW", "OVERWRITE", "SKIP", "APPEND", "PREPEND")
         assertStillKnown(DuplicateScope.entries, "COLLECTION", "DECK", "DECK_ROOT")

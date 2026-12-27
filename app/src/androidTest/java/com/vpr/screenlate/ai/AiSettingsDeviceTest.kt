@@ -430,7 +430,7 @@ class AiSettingsDeviceTest {
         compose.onNodeWithText(baseContext.getString(R.string.tips_engine_device_detail))
             .performScrollTo()
             .assertIsDisplayed()
-        compose.onNodeWithText(baseContext.getString(R.string.tips_engine_cloud_detail))
+        compose.onNodeWithText(baseContext.getString(R.string.tips_engine_draft_detail))
             .performScrollTo()
             .assertIsDisplayed()
     }

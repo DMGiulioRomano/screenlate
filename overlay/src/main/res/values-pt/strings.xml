@@ -1,11 +1,9 @@
 <resources>
-    <string name="overlay_service_description">Exibe uma bolha flutuante para ler texto na tela e pesquisar palavras nos dicionários instalados. Captura telas apenas ao tocar ou arrastar a bolha, enviando-as ao reconhecimento de texto na nuvem quando ativado.</string>
+    <string name="overlay_service_description">Exibe uma bolha flutuante para ler texto na tela e pesquisar palavras nos dicionários instalados. Captura telas apenas ao tocar ou arrastar a bolha e reconhece o texto neste dispositivo.</string>
     <string name="overlay_tile_label">Bolha do Screenlate</string>
     <string name="overlay_engine_lens">Reconhecido com Lens</string>
     <string name="overlay_engine_draft">Rascunho no dispositivo</string>
-    <string name="overlay_engine_device">Reconhecido no dispositivo (Lens indisponível)</string>
     <string name="overlay_engine_device_only">Reconhecido no dispositivo</string>
-    <string name="overlay_engine_offline">Reconhecido no dispositivo (offline)</string>
 
     <string name="overlay_no_text">Nenhum texto encontrado na tela.</string>
     <string name="overlay_no_text_photo">Nenhum texto encontrado na foto.</string>
@@ -13,21 +11,8 @@
     <string name="overlay_error_secure">Capturas de tela bloqueadas por este app.</string>
     <string name="overlay_error_capture">Falha na captura de tela.</string>
     <string name="overlay_error_ocr">Falha no reconhecimento de texto.</string>
-    <string name="overlay_error_offline">Offline; reconhecimento no dispositivo desativado nas configurações.</string>
-    <string name="overlay_error_no_device_ocr">Nenhum modelo no dispositivo para este idioma. Baixe um ou defina Mecanismos como Ambos ou Nuvem nas configurações de Reconhecimento de texto.</string>
+    <string name="overlay_error_no_device_ocr">Nenhum modelo no dispositivo para este idioma. Baixe um nas configurações de Reconhecimento de texto.</string>
     <string name="overlay_open_ocr_models">Modelo no dispositivo</string>
-    <string name="overlay_error_offline_no_device">Offline; sem suporte de reconhecimento no dispositivo para este idioma.</string>
-    <string name="overlay_ocr_error_title">Reconhecimento na nuvem</string>
-    <string name="overlay_ocr_error_offline">Sem conexão de rede.</string>
-    <string name="overlay_ocr_error_paused">O reconhecimento na nuvem recusou solicitações recentes; as solicitações na nuvem estão pausadas por alguns minutos.</string>
-    <string name="overlay_ocr_error_timeout">Tempo limite do reconhecimento na nuvem esgotado (15 s).</string>
-    <string name="overlay_ocr_error_http">O reconhecimento na nuvem respondeu com o erro %1$d.</string>
-    <string name="overlay_ocr_error_network">Reconhecimento na nuvem inacessível.</string>
-    <string name="overlay_ocr_error_too_many">Limite de taxa atingido no reconhecimento na nuvem; as solicitações na nuvem estão pausadas por alguns minutos.</string>
-    <string name="overlay_ocr_error_refused">O reconhecimento na nuvem recusou a solicitação; as solicitações na nuvem estão pausadas por alguns minutos.</string>
-    <string name="overlay_ocr_error_server">Erro do servidor de reconhecimento na nuvem (%1$d).</string>
-    <string name="overlay_ocr_error_other">Falha no reconhecimento na nuvem.</string>
-    <string name="overlay_ocr_error_fallback">Reconhecido no dispositivo; menor precisão.</string>
     <string name="overlay_no_results">Nenhuma entrada encontrada nos dicionários.</string>
     <string name="overlay_no_dictionaries">Os dicionários ainda estão sendo instalados. Tente novamente em instantes.</string>
     <string name="overlay_no_dictionaries_on">Nenhum dicionário de definições está ativado. Ative ou adicione um em Dicionários no Screenlate.</string>
@@ -136,7 +121,7 @@
     <string name="crop_whole_photo">Foto inteira</string>
     <string name="crop_remember_area">Lembrar área</string>
     <string name="overlay_external_google_images">Google Imagens</string>
-    <string name="overlay_error_no_device_ocr_offline">Este idioma não tem modelo no dispositivo e o modo offline forçado desativa o reconhecimento na nuvem. Desative o modo offline forçado para baixar um modelo ou usar o reconhecimento na nuvem.</string>
+    <string name="overlay_error_no_device_ocr_offline">Este idioma não tem modelo no dispositivo. Desative o modo offline forçado para baixar um.</string>
     <string name="overlay_freq_harmonic">Harm.</string>
     <string name="overlay_freq_average">Méd.</string>
     <string name="translation_service_auto">Automático (cascata)</string>
