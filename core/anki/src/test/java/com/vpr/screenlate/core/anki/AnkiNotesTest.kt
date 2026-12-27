@@ -535,6 +535,33 @@ class AnkiNotesTest {
     }
 
     @Test
+    fun `a note type with the sentence translation works with that field empty`() = runBlocking<Unit> {
+        configure {
+            it.copy(fields = it.fields + ("Word" to "{expression}{sentence-translation}") + ("Meaning" to "{sentence-translation}"))
+        }
+        assertThat(notes.add(Language.JAPANESE, request)).isEqualTo(AddResult.Added(101))
+        assertThat(anki.added.single().first).containsExactly("猫", "", "", "").inOrder()
+
+        anki.existing += ExistingNote(7, MODEL, listOf("猫", "The cat sleeps.", "", ""), setOf(DECK))
+        assertThat(notes.duplicateIds(Language.JAPANESE, request.values)).containsExactly(7L)
+    }
+
+    @Test
+    fun `updating a note without a new translation keeps the one it has`() = runBlocking<Unit> {
+        configure {
+            it.copy(
+                fields = it.fields + ("Meaning" to "{sentence-translation}"),
+                duplicateBehavior = DuplicateBehavior.OVERWRITE,
+            )
+        }
+        anki.existing += ExistingNote(7, MODEL, listOf("猫", "The cat sleeps.", "", ""), setOf(DECK))
+
+        notes.add(Language.JAPANESE, request)
+
+        assertThat(anki.updated.single().second[1]).isEqualTo("The cat sleeps.")
+    }
+
+    @Test
     fun `media is copied only for used markers`() = runBlocking<Unit> {
         configure()
         val screenshot = folder.newFile("shot.png")
