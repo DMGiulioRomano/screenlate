@@ -131,6 +131,23 @@ class CameraPhotoControlsTest {
     }
 
     @Test
+    fun missingRegionsAreRetriedUnlessMlKitReadTheRest() {
+        val tiles = PhotoTiles.grid(4000, 3000)
+        val partial = recognized(tiles.drop(1), failed = listOf(tiles.first()))
+        assertThat(cameraCanRetry(photo(text = partial))).isTrue()
+        assertThat(cameraCanRetry(photo())).isFalse()
+        assertThat(cameraCanRetry(photo(text = recognized(emptyList(), failed = tiles)))).isFalse()
+        assertThat(cameraCanRetry(photo(text = PhotoText.None))).isFalse()
+        val attempt = PhotoAttempt("one", 1, Language.JAPANESE, PhotoOcrSettings(OcrEngines.DEVICE, "paddle-v6"), tiles, startedAt = 0)
+        assertThat(cameraCanRetry(photo(text = PhotoText.None).copy(attempt = attempt))).isTrue()
+
+        // ML Kit is gone: its photos are recognized anew instead.
+        val mlKit = PhotoOcrSettings(OcrEngines.DEVICE, "mlkit")
+        assertThat(cameraCanRetry(photo(text = partial.copy(recognition = partial.recognition.copy(settings = mlKit))))).isFalse()
+        assertThat(cameraCanRetry(photo(text = partial).copy(attempt = attempt.copy(settings = mlKit)))).isFalse()
+    }
+
+    @Test
     fun theOverviewPassIsNotARegion() {
         val tiles = PhotoTiles.grid(4000, 3000)
         val overview = PhotoTiles.overview(4000, 3000)!!
