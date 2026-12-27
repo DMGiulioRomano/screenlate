@@ -345,14 +345,6 @@ a {
     }
 }
 
-.icon-button.ocr-warning {
-    color: var(--warning);
-}
-
-.icon-button.ocr-warning[hidden] {
-    display: none;
-}
-
 .copy-sentence-button svg {
     width: 17px;
     height: 17px;

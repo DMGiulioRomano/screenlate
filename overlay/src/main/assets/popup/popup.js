@@ -17,7 +17,6 @@ if (!Element.prototype.replaceChildren) {
  *   noteWait: boolean,             ➕ waits for the final text: it is grey, and a tap asks the app for a hint
  *   noteLanguage: string,          source language used for the note's destination
  *   engine: string,                OCR engine label, empty to hide
- *   ocrError: string,              why cloud recognition failed, empty without a failure; ⚠ opens it in the panel
  *   source: { text, matched, lang, position }, lookup text, its matched prefix length (code points), script tag
  *                                             for languages with several scripts, and word position in the scan
  *   results: [LookupResult],       see dictionary.api.model.LookupResult
@@ -69,7 +68,6 @@ const Popup = (() => {
     const backButton = document.getElementById('back');
     const source = document.getElementById('source');
     const engine = document.getElementById('engine');
-    const ocrErrorButton = document.getElementById('ocr-error');
     const translateButton = document.getElementById('translate');
     const aiButton = document.getElementById('ai-action');
     const copySentenceButton = document.getElementById('copy-sentence');
@@ -131,7 +129,6 @@ const Popup = (() => {
         close: '<svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
         puzzle: '<svg viewBox="0 0 24 24" width="15" height="15"><path d="M10 3.5a2 2 0 0 1 4 0V5h4a1 1 0 0 1 1 1v4h-1.5a2 2 0 0 0 0 4H19v4a1 1 0 0 1-1 1h-4v-1.5a2 2 0 0 0-4 0V19H6a1 1 0 0 1-1-1v-4h1.5a2 2 0 0 0 0-4H5V6a1 1 0 0 1 1-1h4z" fill="currentColor"/></svg>',
         audio: '<svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
-        warning: '<svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 3.5 2.5 20h19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.1" fill="currentColor"/></svg>',
         // Material Icons "translate" (Apache 2.0, see NOTICE).
         translate: '<svg viewBox="0 0 24 24" width="17" height="17"><path d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z" fill="currentColor"/></svg>',
         ai: '<svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 2.5l2.2 6.3L20.5 11l-6.3 2.2L12 19.5l-2.2-6.3L3.5 11l6.3-2.2z" fill="currentColor"/></svg>',
@@ -218,8 +215,6 @@ const Popup = (() => {
 
     document.getElementById('close').addEventListener('click', () => ScreenlateBridge.onClose());
     document.getElementById('info-close').addEventListener('click', hideInfo);
-    ocrErrorButton.innerHTML = ICONS.warning;
-    ocrErrorButton.addEventListener('click', showOcrError);
     engine.addEventListener('click', () => {
         if (menu && menu.classList.contains('popup-icon-hint') && menu.dataset.hintFor === 'engine') {
             closeMenu();
@@ -271,7 +266,7 @@ const Popup = (() => {
             openSentenceEditor();
         }
     });
-    for (const button of [aiButton, copySentenceButton, backButton, ocrErrorButton,
+    for (const button of [aiButton, copySentenceButton, backButton,
         aiPanelCopy, aiPanelRegenerate, aiPanelExpand, aiPanelClose,
         document.getElementById('close'), document.getElementById('info-close')]) {
         addIconHint(button);
@@ -367,9 +362,6 @@ const Popup = (() => {
             engine.title = '';
             engine.replaceChildren();
         }
-        ocrErrorButton.hidden = !state.ocrError;
-        ocrErrorButton.title = (state.labels && state.labels.ocrError) || '';
-        placeInlineOcrWarning(state);
         drawTranslation(state);
         drawAiAction(state);
         drawCopySentence(state);
@@ -473,7 +465,6 @@ const Popup = (() => {
         updateNoteWrite();
         // Layout is known only once the entries are in the document.
         placeDictionaryNames();
-        placeInlineOcrWarning(state);
         drawTranslation(state);
         drawAiAction(state);
     }
@@ -613,37 +604,11 @@ const Popup = (() => {
         }
     }
 
-    function showOcrError() {
-        if (current && current.ocrError) showInfo((current.labels && current.labels.ocrError) || '', current.ocrError);
-    }
-
-    /** Without the header, ⚠ goes to the first entry's buttons, before ✕. */
-    function placeInlineOcrWarning(state) {
-        const actions = content.querySelector('.entry .entry-actions');
-        const inline = content.querySelector('.entry-actions > .ocr-warning');
-        const wanted = Boolean(state.ocrError) && compact(state) && actions;
-        if (!wanted) {
-            if (inline) inline.remove();
-            syncCompactEntryLayout(actions);
-            return;
-        }
-        if (inline) {
-            syncCompactEntryLayout(actions);
-            return;
-        }
-        const button = iconButton('ocr-warning', ICONS.warning, (state.labels && state.labels.ocrError) || '');
-        button.classList.add('ocr-warning');
-        button.addEventListener('click', showOcrError);
-        actions.prepend(button);
-        orderInlineButtons(actions);
-    }
-
-    /** The AI button, translation button, then ⚠, then ✕ at the start of the first entry's buttons, matching header order. */
+    /** The AI button, translation button, then ✕ at the start of the first entry's buttons, matching header order. */
     function orderInlineButtons(actions) {
         const first = [
             actions.querySelector(':scope > .action-ai'),
             actions.querySelector(':scope > .action-translate'),
-            actions.querySelector(':scope > .ocr-warning'),
         ];
         actions.prepend(...first.filter(Boolean));
         syncCompactEntryLayout(actions);
@@ -735,7 +700,7 @@ const Popup = (() => {
         }
     }
 
-    /** Without the header, the translation button goes to the first entry's buttons, before ⚠ and ✕. */
+    /** Without the header, the translation button goes to the first entry's buttons, before ✕. */
     function placeInlineTranslate(state, shown, pressed, label, waiting) {
         const actions = content.querySelector('.entry .entry-actions');
         let inline = content.querySelector('.entry-actions > .action-translate');
@@ -2563,8 +2528,8 @@ const Popup = (() => {
 
         if (preserveScroll && history.length) {
             // A pushed view stays on top; update its root state and propagate header status.
-            const { theme, pending, noteWait, engine, engineKind, ocrError, noteSourceId } = state;
-            const status = { theme, pending, noteWait, engine, engineKind, ocrError, noteSourceId };
+            const { theme, pending, noteWait, engine, engineKind, noteSourceId } = state;
+            const status = { theme, pending, noteWait, engine, engineKind, noteSourceId };
             history[0].state = state;
             for (let i = 1; i < history.length; i++) history[i].state = { ...history[i].state, ...status };
             current = { ...current, ...status };
@@ -2607,8 +2572,8 @@ const Popup = (() => {
      */
     function update(state) {
         if (history.length) {
-            const { theme, pending, noteWait, engine, engineKind, ocrError, noteSourceId, sentence, sentenceRevision, sentenceModified } = state;
-            const status = { theme, pending, noteWait, engine, engineKind, ocrError, noteSourceId, sentence, sentenceRevision, sentenceModified };
+            const { theme, pending, noteWait, engine, engineKind, noteSourceId, sentence, sentenceRevision, sentenceModified } = state;
+            const status = { theme, pending, noteWait, engine, engineKind, noteSourceId, sentence, sentenceRevision, sentenceModified };
             history[0].state = state;
             for (let i = 1; i < history.length; i++) history[i].state = { ...history[i].state, ...status };
             current = { ...current, ...status };
