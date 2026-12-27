@@ -38,7 +38,6 @@ import com.vpr.screenlate.core.anki.settings.DuplicateBehavior
 import com.vpr.screenlate.core.anki.DuplicateLookup
 import com.vpr.screenlate.core.anki.DuplicateMatchKind
 import com.vpr.screenlate.core.common.Language
-import com.vpr.screenlate.core.translate.TranslationService
 import com.vpr.screenlate.core.common.geometry.Box
 import com.vpr.screenlate.core.media.AudioContextId
 import com.vpr.screenlate.core.media.RecordingSettingsRepository
@@ -50,8 +49,10 @@ import com.vpr.screenlate.core.ocr.TextPosition
 import com.vpr.screenlate.dictionary.api.DictionaryLookup
 import com.vpr.screenlate.dictionary.api.model.LookupResult
 import com.vpr.screenlate.overlay.R
+import com.vpr.screenlate.overlay.translate.NOTE_TRANSLATION_WAIT_MS
 import com.vpr.screenlate.overlay.translate.PopupTranslationSession
 import com.vpr.screenlate.overlay.translate.SentenceTranslation
+import com.vpr.screenlate.overlay.translate.forNote
 import com.vpr.screenlate.overlay.ui.CropEditor
 import com.vpr.screenlate.overlay.ui.FloatingCaptureBar
 import com.vpr.screenlate.overlay.web.LookupPage
@@ -254,7 +255,7 @@ class PopupNotes(
     private val chosenClips = mutableMapOf<Pair<String, String>, AudioClip>()
     private var lastNoteConfig: JsonObject? = null
 
-    /** Transient manual translation choices and cache for this popup session. */
+    /** The translations this popup session has shown. */
     val translationSession = PopupTranslationSession()
 
     init {
@@ -431,8 +432,10 @@ class PopupNotes(
             if (cleared.isNotEmpty()) page.setNoteStates(cleared, keepPreparing = true)
             return
         }
-        // Do not fire implicit network translation calls for duplicate badges when the first field uses {sentence-translation}.
-        val translationCheck = cachedTranslationForDuplicateCheck(markers, currentSentence, translationSession::getTranslation)
+        // Nothing is translated just for the duplicate badges when the first field uses {sentence-translation}.
+        val translationCheck = cachedTranslationForDuplicateCheck(
+            markers, currentSentence, translation.available.first(), translationSession::getTranslation,
+        )
         if (translationCheck.skipDuplicateCheck) {
             val cleared = terms.indices.filter { it !in known }.associateWith { "" }
             if (cleared.isNotEmpty()) page.setNoteStates(cleared, keepPreparing = true)
@@ -839,7 +842,7 @@ class PopupNotes(
         // Asked now, so it comes while the crop editor is open; the wait counts from when the note is ready.
         val sentence = noteContext.sentence?.text
         if (FieldTemplate.SENTENCE_TRANSLATION in used && sentence != null) {
-            session.translated = async { translation.translateForAnki(sentence, noteLanguage, translationSession) }
+            session.translated = async { translation.forNote(sentence, noteLanguage, translationSession) }
         }
         // The editor opens first, while the scan it shows is still on the screen.
         if (attachments.screenshot && "screenshot" in used && cropEditor != null && (session.originalImage != null || imageHost != null)) {
@@ -908,7 +911,7 @@ class PopupNotes(
                     }
                     ankiMediaImported = true
                 }
-                session.translated?.let { withTimeoutOrNull(translation.ankiWaitTimeoutMs()) { it.await() } }
+                session.translated?.let { withTimeoutOrNull(NOTE_TRANSLATION_WAIT_MS) { it.await() } }
                     ?.let { values[FieldTemplate.SENTENCE_TRANSLATION] = escapeHtml(it) }
                 session.screenshot = session.screenshotTask?.await()
                 session.clip = session.clipTask?.await()
@@ -931,7 +934,7 @@ class PopupNotes(
                             runCatchingNonCancel { session.furiganaTask?.await() }.getOrNull()?.putInto(copy, checkAlternate)
                         }
                         if (needsTranslation) {
-                            session.translated?.let { withTimeoutOrNull(translation.ankiWaitTimeoutMs()) { it.await() } }
+                            session.translated?.let { withTimeoutOrNull(NOTE_TRANSLATION_WAIT_MS) { it.await() } }
                                 ?.let { copy[FieldTemplate.SENTENCE_TRANSLATION] = escapeHtml(it) }
                         }
                     }
@@ -1410,16 +1413,18 @@ internal data class CachedTranslationCheck(
     val skipDuplicateCheck: Boolean,
 )
 
+/** Without a translator ([canTranslate]) a note's translation is empty, so the check runs with an empty one. */
 internal fun cachedTranslationForDuplicateCheck(
     markers: Set<String>,
     sentence: Sentence?,
+    canTranslate: Boolean,
     lookupCached: (String) -> String?,
 ): CachedTranslationCheck {
     if (FieldTemplate.SENTENCE_TRANSLATION !in markers) {
         return CachedTranslationCheck(cachedTranslation = null, skipDuplicateCheck = false)
     }
     val cached = sentence?.text?.let(lookupCached)
-    return CachedTranslationCheck(cachedTranslation = cached, skipDuplicateCheck = cached == null)
+    return CachedTranslationCheck(cachedTranslation = cached, skipDuplicateCheck = cached == null && canTranslate)
 }
 
 internal sealed interface AudioReasonText {

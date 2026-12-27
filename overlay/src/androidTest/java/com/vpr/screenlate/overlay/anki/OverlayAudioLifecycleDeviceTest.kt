@@ -19,10 +19,6 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.google.common.truth.Truth.assertThat
 import com.vpr.screenlate.core.anki.AnkiAvailability
-import com.vpr.screenlate.core.ai.AiAvailability
-import com.vpr.screenlate.core.ai.AiService
-import com.vpr.screenlate.core.ai.AiSettingsRepository
-import com.vpr.screenlate.core.ai.InMemoryAiSecretStore
 import com.vpr.screenlate.core.anki.AnkiBackend
 import com.vpr.screenlate.core.anki.AnkiDeck
 import com.vpr.screenlate.core.anki.AnkiDroid
@@ -44,8 +40,6 @@ import com.vpr.screenlate.core.common.settings.AppSettingsRepository
 import com.vpr.screenlate.core.media.AudioSource
 import com.vpr.screenlate.core.media.RecordingSettingsRepository
 import com.vpr.screenlate.core.media.SentenceRecorder
-import com.vpr.screenlate.core.translate.SentenceTranslator
-import com.vpr.screenlate.core.translate.TranslationSettingsRepository
 import com.vpr.screenlate.dictionary.api.DictionaryEngine
 import com.vpr.screenlate.dictionary.api.DictionaryLookup
 import com.vpr.screenlate.dictionary.api.DictionarySet
@@ -63,6 +57,7 @@ import com.vpr.screenlate.dictionary.api.registry.DictionaryStorage
 import com.vpr.screenlate.dictionary.api.settings.LookupSettingsRepository
 import com.vpr.screenlate.overlay.popup.PopupController
 import com.vpr.screenlate.overlay.translate.SentenceTranslation
+import com.vpr.screenlate.overlay.translate.TranslationResult
 import com.vpr.screenlate.overlay.web.LookupPage
 import com.vpr.screenlate.overlay.web.PageState
 import com.vpr.screenlate.overlay.web.PageTheme
@@ -84,9 +79,6 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import okhttp3.OkHttpClient
-import okhttp3.Protocol
-import okhttp3.Response
-import okhttp3.ResponseBody.Companion.toResponseBody
 import org.json.JSONObject
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -186,7 +178,7 @@ class OverlayAudioLifecycleDeviceTest {
                 ankiBackend = FakeAnkiBackend(),
                 audioEditor = controller,
                 scanContext = scanId,
-                httpDelayMs = 0L,
+                translationDelayMs = 0L,
                 noteSourceId = "displayed",
             )
 
@@ -251,7 +243,7 @@ class OverlayAudioLifecycleDeviceTest {
     }
 
     @Test
-    fun slowNetworkTranslationDoesNotBlockOpeningAudioEditor() = runBlocking {
+    fun slowTranslationDoesNotBlockOpeningAudioEditor() = runBlocking {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val realWm = context.getSystemService(WindowManager::class.java)
         val proxyWm = Proxy.newProxyInstance(WindowManager::class.java.classLoader, arrayOf(WindowManager::class.java)) { _, m, args ->
@@ -300,7 +292,7 @@ class OverlayAudioLifecycleDeviceTest {
                 }
             }
 
-            val httpCalls = AtomicInteger(0)
+            val translationCalls = AtomicInteger(0)
             val notes = buildPopupNotes(
                 context = context,
                 scope = scope,
@@ -308,8 +300,8 @@ class OverlayAudioLifecycleDeviceTest {
                 ankiBackend = FakeAnkiBackend(),
                 audioEditor = controller,
                 scanContext = scanId,
-                httpDelayMs = 3_000L,
-                httpCalls = httpCalls,
+                translationDelayMs = 3_000L,
+                translationCalls = translationCalls,
             )
 
             val startedMs = SystemClock.elapsedRealtime()
@@ -330,8 +322,8 @@ class OverlayAudioLifecycleDeviceTest {
             withTimeout(5_000) { openedReady.await() }
             val elapsedMs = SystemClock.elapsedRealtime() - startedMs
             assertThat(elapsedMs).isLessThan(1_800L)
-            withTimeout(2_000) { while (httpCalls.get() == 0) delay(10) }
-            assertThat(httpCalls.get()).isGreaterThan(0)
+            withTimeout(2_000) { while (translationCalls.get() == 0) delay(10) }
+            assertThat(translationCalls.get()).isGreaterThan(0)
 
             withContext(Dispatchers.Main) { notes.onPopupForceClosed() }
             withTimeout(5_000) { while (controller.isActive || notes.retainsContext) delay(10) }
@@ -442,8 +434,8 @@ class OverlayAudioLifecycleDeviceTest {
         ankiBackend: AnkiBackend,
         audioEditor: AudioEditorController?,
         scanContext: com.vpr.screenlate.core.media.AudioContextId?,
-        httpDelayMs: Long,
-        httpCalls: AtomicInteger = AtomicInteger(0),
+        translationDelayMs: Long,
+        translationCalls: AtomicInteger = AtomicInteger(0),
         noteSourceId: String? = null,
     ): PopupNotes {
         val ankiSettingsRepo = AnkiSettingsRepository(Store()).apply {
@@ -462,28 +454,15 @@ class OverlayAudioLifecycleDeviceTest {
         val collections = OfflineAudioCollections(context)
         val audioSettings = AudioSettingsRepository(Store(), collections)
         val appSettings = AppSettingsRepository(Store())
-        val http = OkHttpClient.Builder().addInterceptor { chain ->
-            httpCalls.incrementAndGet()
-            if (httpDelayMs > 0) Thread.sleep(httpDelayMs)
-            Response.Builder()
-                .request(chain.request())
-                .protocol(Protocol.HTTP_1_1)
-                .code(200)
-                .message("OK")
-                .body("""[{"translations":[{"text":"to eat"}]}]""".toResponseBody())
-                .build()
-        }.build()
-        val translationSettings = TranslationSettingsRepository(Store())
-        val translator = SentenceTranslator(context, http, translationSettings)
-        val aiSettings = AiSettingsRepository(Store())
-        val aiService = AiService(
-            settingsRepository = aiSettings,
-            secretStore = InMemoryAiSecretStore(),
-            baseOkHttpClient = http,
-            isOffline = AiService.offlineCheck(appSettings),
-            isLocalNetworkPermissionMissing = { false },
-        )
-        val sentenceTranslation = SentenceTranslation(translator, translationSettings, appSettings, aiService, aiSettings, AiAvailability())
+        val http = OkHttpClient()
+        val sentenceTranslation = object : SentenceTranslation {
+            override val available = flowOf(true)
+            override suspend fun translate(sentence: String, language: Language): TranslationResult {
+                translationCalls.incrementAndGet()
+                delay(translationDelayMs)
+                return TranslationResult.Success("to eat", "Test")
+            }
+        }
         val dictRepo = DictionaryRepository(
             EmptyDao,
             EmptyEngine,

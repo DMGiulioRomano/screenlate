@@ -29,9 +29,6 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonPrimitive
-import kotlinx.serialization.json.buildJsonArray
-import kotlinx.serialization.json.buildJsonObject
-import kotlinx.serialization.json.put
 import kotlin.coroutines.resume
 import com.vpr.screenlate.core.common.redacted
 
@@ -87,26 +84,8 @@ class LookupPage internal constructor(
         /** The translation button asks to translate the shown word's sentence; the answer goes to [showTranslation] with [request]. */
         fun onTranslate(request: Int) {}
 
-        /** The translation button was held: the page waits for [showTranslationMenu] with this request number. */
-        fun onTranslationMenu(request: Int) {}
-
-        /** A service was chosen from the translation menu. */
-        fun onSelectTranslationService(request: Int, serviceId: String) {}
-
-        /** The regenerate button inside an AI translation result was tapped. */
-        fun onRegenerateTranslation(request: Int) {}
-
         /** The user toggled off an in-flight sentence translation request. */
         fun onCancelTranslation() {}
-
-        /** An AI scenario was chosen from the popup AI menu or regenerated in the AI panel. */
-        fun onAiRun(requestId: Int, scenarioId: String, forceRefresh: Boolean) {}
-
-        /** The user cancelled or closed an in-flight AI panel request. */
-        fun onAiCancel(requestId: Int) {}
-
-        /** Long-pressing an AI scenario in the popup menu copies its rendered prompt to clipboard. */
-        fun onAiCopyPrompt(scenarioId: String) {}
 
         /** A dictionary header was tapped to collapse or expand its definitions. */
         fun onToggleDictionary(dictionary: String, collapsed: Boolean) {}
@@ -291,89 +270,11 @@ class LookupPage internal constructor(
     /** Shows or hides the sentence translation button. */
     fun setTranslation(enabled: Boolean) = setPersistent("translation", "Popup.setTranslation({enabled: $enabled})")
 
-    /**
-     * Items for the popup AI scenario menu; an empty list hides the AI button.
-     *
-     * @property targetKind empty for API execution in popup; `"app"`, `"share"`, or `"copy"` for handoff targets.
-     * @property targetLabel optional short destination label (e.g. external app name).
-     * @property iconDataUri optional `data:image/png;base64,...` icon for an external app target.
-     */
-    data class AiMenuItem(
-        val id: String,
-        val title: String,
-        val targetKind: String = "",
-        val targetLabel: String? = null,
-        val iconDataUri: String? = null,
-    )
-
-    /** Sets the enabled applicable AI menu scenarios; an empty list hides the popup AI button. */
-    fun setAiScenarios(items: List<AiMenuItem>) {
-        val array = buildJsonArray {
-            for (item in items) {
-                add(
-                    buildJsonObject {
-                        put("id", item.id)
-                        put("title", item.title)
-                        if (item.targetKind.isNotEmpty()) put("targetKind", item.targetKind)
-                        item.targetLabel?.takeIf { it.isNotBlank() }?.let { put("targetLabel", it) }
-                        item.iconDataUri?.takeIf { it.startsWith("data:image/png;base64,") }
-                            ?.let { put("iconDataUri", it) }
-                    },
-                )
-            }
-        }
-        setPersistent("aiScenarios", "Popup.setAiScenarios($array)")
-    }
-
-    /** Delivers a completed AI scenario reply to the bottom AI panel. */
-    fun showAiResult(requestId: Int, text: String, truncated: Boolean, fromCache: Boolean) =
-        run("Popup.showAiResult($requestId, ${JSONObject.quote(text)}, $truncated, $fromCache)")
-
-    /** Delivers an AI scenario error to the bottom AI panel. */
-    fun showAiError(requestId: Int, message: String) =
-        run("Popup.showAiError($requestId, ${JSONObject.quote(message)})")
-
-    /** Closes the bottom AI panel without triggering a cancellation callback. */
-    fun closeAiPanel() = run("Popup.closeAiPanel(false)")
-
     /** Restores accessibility/keyboard focus to the editable header source button after closing the sentence editor. */
     fun focusSourceHeader() = run("Popup.focusSourceHeader()")
 
     /** The answer to [Callbacks.onTranslate]: `{text, service, sentence}` or `{error}`. */
     fun showTranslation(request: Int, result: JsonElement) = run("Popup.showTranslation($request, $result)")
-
-    /** Clears an in-flight translation loading indicator (e.g. after launching an external translator app). */
-    fun clearTranslation(request: Int) = run("Popup.clearTranslation($request)")
-
-    /** Items for the translation menu shown when holding the translation button. */
-    data class TranslationMenuItem(
-        val id: String,
-        val label: String,
-        val detail: String? = null,
-        val iconDataUri: String? = null,
-        val external: Boolean = false,
-    )
-
-    /** Fills the menu opened by holding the translation button; [items] is a list of services. */
-    fun showTranslationMenu(request: Int, items: List<TranslationMenuItem>) {
-        val array = buildJsonArray {
-            for (item in items) {
-                add(
-                    buildJsonObject {
-                        put("id", item.id)
-                        put("label", item.label)
-                        if (item.detail != null) put("detail", item.detail)
-                        if (item.iconDataUri != null) put("iconDataUri", item.iconDataUri)
-                        if (item.external) put("external", true)
-                    },
-                )
-            }
-        }
-        run("Popup.showTranslationMenu($request, $array)")
-    }
-
-    /** Markers used by the note fields and frequency dictionary modes (see `Popup.setNoteConfig`). */
-    fun setNoteConfig(config: JsonElement) = setPersistent("noteConfig", "Popup.setNoteConfig($config)")
 
     /** Fills the menu opened by holding 🔊 (see `Popup.showAudioMenu`); [items] is a JSON array. */
     fun showAudioMenu(request: Int, items: JsonElement, loading: Boolean) =
@@ -651,31 +552,8 @@ class LookupPage internal constructor(
         fun onTranslate(request: Int) = post { callbacks.onTranslate(request) }
 
         @JavascriptInterface
-        fun onTranslationMenu(request: Int) = post { callbacks.onTranslationMenu(request) }
-
-        @JavascriptInterface
-        fun onSelectTranslationService(request: Int, serviceId: String) =
-            post { callbacks.onSelectTranslationService(request, serviceId) }
-
-        @JavascriptInterface
-        fun onRegenerateTranslation(request: Int) =
-            post { callbacks.onRegenerateTranslation(request) }
-
-        @JavascriptInterface
         fun onCancelTranslation() =
             post { callbacks.onCancelTranslation() }
-
-        @JavascriptInterface
-        fun onAiRun(requestId: Int, scenarioId: String, forceRefresh: Boolean) =
-            post { callbacks.onAiRun(requestId, scenarioId, forceRefresh) }
-
-        @JavascriptInterface
-        fun onAiCancel(requestId: Int) =
-            post { callbacks.onAiCancel(requestId) }
-
-        @JavascriptInterface
-        fun onAiCopyPrompt(scenarioId: String) =
-            post { callbacks.onAiCopyPrompt(scenarioId) }
 
         @JavascriptInterface
         fun onCopy(text: String) = post { callbacks.onCopy(text) }
