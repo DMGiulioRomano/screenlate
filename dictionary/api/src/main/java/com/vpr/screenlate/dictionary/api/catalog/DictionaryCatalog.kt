@@ -50,7 +50,7 @@ enum class CatalogCategory {
     GLOSSARY,
     CHARACTERS,
 
-    /** An on-device recognition model, for a script ML Kit has no model for; not a dictionary. */
+    /** An on-device recognition model; not a dictionary. */
     OCR_MODEL,
     ;
 

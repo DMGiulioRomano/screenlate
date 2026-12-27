@@ -28,7 +28,7 @@ A pop-up dictionary for Android with lookup in 70 languages. Pull the bubble out
 ## Features
 
 - **On-screen lookup.** Look up horizontal or vertical text in portrait or landscape. Hold the bubble to copy a paragraph or the full recognized text.
-- **Text recognition.** Use cloud recognition, on-device recognition, or both. Choose from the ML Kit, PaddleOCR and Tesseract models available for each language. Screenlate can also use text exposed by the app on screen, including an app-text-only mode for e-ink readers.
+- **Text recognition.** Use cloud recognition, on-device recognition, or both. Choose from the PaddleOCR and Tesseract models available for each language. Screenlate can also use text exposed by the app on screen, including an app-text-only mode for e-ink readers.
 - **Camera and images.** Take a photo, pick an image, or share one to Screenlate. Pan and zoom while looking up words on the image, reread small text with high-accuracy recognition, and save images with their recognized text in a private history.
 - **Language profiles.** Switch between favorite languages from Home or the bubble's hold menu. Each language has its own dictionaries and lookup, popup, Anki and audio settings.
 - **Dictionaries.** Download dictionaries from the built-in catalog, including Japanese dictionaries such as JMdict, Jitendex and KANJIDIC. Choose the languages of definitions and add word forms, frequencies, pronunciation or character dictionaries where available. Import Yomitan `.zip` archives, whole dictionary collections or settings exports.
