@@ -1697,7 +1697,6 @@ test('going back to a link view under the top one keeps the status of the last u
 const translateLabels = {
     ...labels,
     translate: 'Translate the sentence',
-    hideTranslation: 'Hide translation',
     translating: 'Translating…',
 };
 
@@ -1737,83 +1736,48 @@ test('a tap asks for the translation, the answer fills the block and a second ta
     assert.equal(page.calls.filter(call => call[0] === 'onTranslate').length, 1);
 });
 
-function holdTranslate(button = page.document.getElementById('translate')) {
-    const setTimeout = page.window.setTimeout;
-    page.window.setTimeout = callback => {
-        callback();
-        return 0;
-    };
-    try {
-        tap(button);
-    } finally {
-        page.window.setTimeout = setTimeout;
-    }
-    const [method, request] = page.calls.at(-1);
-    assert.equal(method, 'onTranslationMenu');
-    return { request };
-}
-
-test('holding the translation button requests menu and selecting a service triggers translation', () => {
-    Popup.setTranslation({ enabled: true });
-    Popup.render(state({ labels: translateLabels }));
-    const box = page.document.getElementById('translation');
-    const { request } = holdTranslate();
-    Popup.showTranslationMenu(request, [
-        { id: 'auto', label: 'Auto (cascade)' },
-        { id: 'bing', label: 'Bing' },
-        { id: 'google', label: 'Google' },
-    ]);
-    const items = page.document.querySelectorAll('.menu .menu-item');
-    assert.equal(items.length, 4);
-    assert.equal(items[0].textContent, 'Translate the sentence');
-    assert.equal(items[2].textContent, 'Bing');
-
-    // Click Bing
-    items[2].click();
-    assert.equal(page.document.querySelector('.menu'), null);
-    const [method, newRequest, serviceId] = page.calls.at(-1);
-    assert.equal(method, 'onSelectTranslationService');
-    assert.equal(serviceId, 'bing');
-    assert.equal(box.hidden, false);
-    assert.equal(box.dataset.state, 'loading');
-
-    // Result arrives for new request
-    Popup.showTranslation(newRequest, { text: 'I like cats', service: 'Bing' });
-    assert.equal(box.dataset.state, 'done');
-    assert.equal(box.querySelector('.translation-service').textContent, 'Bing');
-});
-
-test('the first translation menu item follows the tap path in compact and expanded popups', () => {
+test('holding the translation button shows its name and does not translate, with and without the header', () => {
     Popup.setTranslation({ enabled: true });
     for (const hideSource of [false, true]) {
         Popup.render(state({ hideSource, labels: translateLabels }));
-        const button = page.document.querySelector(hideSource ? '.action-translate' : '#translate');
-        const box = page.document.getElementById('translation');
-        const openMenu = () => {
-            const { request } = holdTranslate(button);
-            Popup.showTranslationMenu(request, []);
-            return page.document.querySelector('.menu .menu-item');
-        };
-        const translate = openMenu();
-        assert.equal(translate.textContent, 'Translate the sentence');
-        translate.click();
-        const [method, request] = lastBridgeCall();
-        assert.equal(method, 'onTranslate');
-
-        const hide = openMenu();
-        assert.equal(hide.textContent, 'Hide translation');
-        hide.click();
-        assert.deepEqual(lastBridgeCall(), ['onCancelTranslation']);
-        Popup.showTranslation(request, { text: 'I like cats', service: 'Bing' });
-        assert.equal(box.hidden, true);
-
-        openMenu().click();
-        const shownRequest = lastBridgeCall()[1];
-        Popup.showTranslation(shownRequest, { text: 'I like cats', service: 'Bing' });
-        assert.equal(box.hidden, false);
-        openMenu().click();
-        assert.equal(box.hidden, true);
+        hold(page.document.querySelector(hideSource ? '.action-translate' : '#translate'));
+        assert.equal(page.document.querySelector('.popup-icon-hint').textContent, 'Translate the sentence');
+        assert.equal(page.document.getElementById('translation').hidden, true);
     }
+    assert.equal(page.calls.some(([name]) => name === 'onTranslate'), false);
+});
+
+test('hiding a translation still loading cancels it, and its answer is dropped', () => {
+    Popup.setTranslation({ enabled: true });
+    Popup.render(state({ labels: translateLabels }));
+    const button = page.document.getElementById('translate');
+    button.click();
+    button.click();
+    assert.deepEqual(lastBridgeCall(), ['onCancelTranslation']);
+    Popup.showTranslation(1, { text: 'I like cats', service: 'Bing' });
+    assert.equal(page.document.getElementById('translation').hidden, true);
+});
+
+test('the translate button waits for the final text', () => {
+    Popup.setTranslation({ enabled: true });
+    Popup.render(state({ pending: true, noteWait: true }));
+    const button = page.document.getElementById('translate');
+    assert.equal(button.getAttribute('aria-disabled'), 'true');
+    button.click();
+    assert.equal(page.calls.some(([name]) => name === 'onTranslate'), false);
+    assert.deepEqual(lastBridgeCall(), ['onNoteWaiting']);
+
+    Popup.update(state({ pending: false, noteWait: false }));
+    assert.equal(button.getAttribute('aria-disabled'), 'false');
+    button.click();
+    assert.ok(page.calls.some(([name]) => name === 'onTranslate'));
+});
+
+test('nothing of the page hands text to an AI or to another translator', () => {
+    Popup.setTranslation({ enabled: true });
+    Popup.render(state({ labels: translateLabels, sentence: '猫が好き。' }));
+    assert.equal(page.document.querySelector('[id^="ai-"], [class*="ai-"], .action-ai'), null);
+    for (const name of ['setAiScenarios', 'showAiResult', 'showTranslationMenu']) assert.equal(Popup[name], undefined);
 });
 
 test('the copy button copies the sentence and the translation on two lines', () => {
@@ -2394,6 +2358,55 @@ test('extractTapQuery extracts words for CJK and non-CJK text', () => {
     assert.equal(Popup.extractTapQuery(longJa, 0).length, 16);
 });
 
+test('compact mode lifts first-entry actions into top row only when crowded (> 4 buttons)', () => {
+    Popup.setActions({ anki: true, audio: true });
+    Popup.setTranslation({ enabled: false });
+    Popup.render(state({ hideSource: true }));
+
+    const head = content.querySelector('.entry .entry-head');
+    const entryActions = content.querySelector('.entry .entry-actions');
+    assert.equal(entryActions.children.length, 4); // close, copy, play, add
+    assert.equal(head.classList.contains('compact-crowded'), false);
+
+    // The translation button is the 5th.
+    Popup.setTranslation({ enabled: true });
+    assert.equal(entryActions.children.length, 5);
+    assert.equal(head.classList.contains('compact-crowded'), true);
+
+    Popup.setTranslation({ enabled: false });
+    assert.equal(entryActions.children.length, 4);
+    assert.equal(head.classList.contains('compact-crowded'), false);
+});
+
+test('OCR engine badge renders compact SVG icon per kind and toggles detailed hint on tap', () => {
+    const engineBtn = page.document.getElementById('engine');
+    Popup.render(state({ engine: 'On-device draft', engineKind: 'draft', pending: true }));
+    assert.equal(engineBtn.hidden, false);
+    assert.equal(engineBtn.dataset.engineKind, 'draft');
+    assert.ok(engineBtn.querySelector('svg'));
+    assert.equal(page.document.getElementById('spinner').hidden, false);
+
+    // Tapping badge shows detailed tooltip hint; second tap dismisses it
+    engineBtn.click();
+    const hint = page.document.querySelector('.popup-icon-hint');
+    assert.ok(hint);
+    assert.equal(hint.textContent, 'On-device draft');
+    engineBtn.click();
+    assert.equal(page.document.querySelector('.popup-icon-hint'), null);
+
+    // Updating to Lens swaps icon kind and hides spinner
+    Popup.update(state({ engine: 'Recognized with Lens', engineKind: 'lens', pending: false }));
+    assert.equal(engineBtn.dataset.engineKind, 'lens');
+    assert.equal(page.document.getElementById('spinner').hidden, true);
+    engineBtn.click();
+    assert.equal(page.document.querySelector('.popup-icon-hint').textContent, 'Recognized with Lens');
+
+    // App text uses app_text icon kind
+    Popup.render(state({ engine: 'Read from app text', engineKind: 'app_text', pending: false }));
+    assert.equal(engineBtn.dataset.engineKind, 'app_text');
+    assert.ok(engineBtn.querySelector('svg'));
+});
+
 test('header sentence copy button sits after translate, copies full sentence, and hides when unavailable', () => {
     const translateBtn = page.document.getElementById('translate');
     const copyBtn = page.document.getElementById('copy-sentence');
@@ -2639,148 +2652,22 @@ test('source header opens sentence editor when editable, shows modified badge, a
     Popup.configure({ embedded: false });
 });
 
-test('editing sentence hides visible translation and marks completed AI panel stale with Regenerate', () => {
+test('editing the sentence hides its translation, and copying takes the edited sentence', () => {
     Popup.setTranslation({ enabled: true });
-    Popup.setAiScenarios([{ id: 'word_ctx', title: 'Word in context' }]);
-    Popup.render(state({
-        source: { text: '猫が好きだ', matched: 1 },
-        sentence: '猫が好きだ。',
-        sentenceEditable: true,
-        noteSourceId: 'src-50',
-        labels: { ...labels, aiSentenceChanged: 'Sentence changed', aiRegenerate: 'Regenerate', copySentence: 'Copy sentence' },
-    }));
-
-    // Open translation and deliver a result.
+    const base = { source: { text: '猫が好きだ', matched: 1 }, sentenceEditable: true };
+    Popup.render(state({ ...base, sentence: '猫が好きだ。', noteSourceId: 'src-50' }));
     tap(page.document.getElementById('translate'));
-    const trReq = page.calls.findLast(([name]) => name === 'onTranslate')[1];
-    Popup.showTranslation(trReq, { text: 'I like cats.', service: 'Bing', sentence: '猫が好きだ。' });
+    const [, request] = page.calls.findLast(([name]) => name === 'onTranslate');
+    Popup.showTranslation(request, { text: 'I like cats.', service: 'Bing', sentence: '猫が好きだ。' });
     assert.equal(page.document.getElementById('translation').hidden, false);
 
-    // Open AI scenario and deliver a result.
-    page.document.getElementById('ai-action').click();
-    tap(page.document.querySelector('.ai-menu-row'));
-    const aiReq = page.calls.findLast(([name]) => name === 'onAiRun')[1];
-    Popup.showAiResult(aiReq, 'Explanation for original sentence.', false, false);
-    assert.equal(page.document.getElementById('ai-panel').hidden, false);
-    assert.equal(page.document.getElementById('ai-panel-stale').hidden, true);
-
-    // Commit edited sentence via Popup.update -> translation hides, AI panel stays open with stale banner + Regenerate.
-    page.calls.length = 0;
     Popup.update(state({
-        source: { text: '猫が好きだ', matched: 1 },
-        sentence: '昔から猫が好きだ。',
-        sentenceEditable: true,
-        sentenceModified: true,
-        sentenceRevision: 2,
-        noteSourceId: 'src-51',
-        labels: { ...labels, aiSentenceChanged: 'Sentence changed', aiRegenerate: 'Regenerate', copySentence: 'Copy sentence' },
+        ...base, sentence: '昔から猫が好きだ。', sentenceModified: true, sentenceRevision: 2, noteSourceId: 'src-51',
     }));
     assert.equal(page.document.getElementById('translation').hidden, true);
-    assert.equal(page.document.getElementById('ai-panel').hidden, false);
-    assert.equal(page.document.getElementById('ai-panel-stale').hidden, false);
-    assert.equal(page.document.getElementById('ai-panel-stale-text').textContent, 'Sentence changed');
-    assert.equal(page.document.getElementById('ai-panel-stale-refresh').hidden, false);
 
-    // Copy sentence copies the edited sentence.
     page.document.getElementById('copy-sentence').click();
     assert.deepEqual(page.calls.at(-1), ['onCopy', '昔から猫が好きだ。']);
-
-    // Tapping Regenerate in stale banner re-runs scenario with forceRefresh=true and clears stale banner on reply.
-    page.document.getElementById('ai-panel-stale-refresh').click();
-    const regenCall = page.calls.findLast(([name]) => name === 'onAiRun');
-    assert.equal(regenCall[2], 'word_ctx');
-    assert.equal(regenCall[3], true);
-    Popup.showAiResult(regenCall[1], 'Updated explanation.', false, false);
-    assert.equal(page.document.getElementById('ai-panel-stale').hidden, true);
-
-    // If scenario disappears from aiScenarios (e.g. lost sentence context), Regenerate button hides.
-    Popup.update(state({
-        source: { text: '猫が好きだ', matched: 1 },
-        sentence: '猫',
-        sentenceEditable: true,
-        sentenceModified: true,
-        sentenceRevision: 3,
-        noteSourceId: 'src-52',
-        labels: { ...labels, aiSentenceChanged: 'Sentence changed', aiRegenerate: 'Regenerate' },
-    }));
-    Popup.setAiScenarios([]);
-    assert.equal(page.document.getElementById('ai-panel-stale-refresh').hidden, true);
-    assert.equal(page.document.getElementById('ai-panel-regenerate').hidden, true);
-});
-
-test('sentence editor: subsequent Popup.update keeps stale AI panel, revert clears stale banner, and non-text AI closes', () => {
-    const base = {
-        source: { text: '猫が好きだ', matched: 1 },
-        sentence: '猫が好きだ。',
-        sentenceEditable: true,
-        sentenceModified: false,
-        sentenceRevision: 0,
-        noteSourceId: 'src-60',
-        labels: { ...labels, aiSentenceChanged: 'Sentence changed', aiRegenerate: 'Regenerate' },
-    };
-    Popup.setAiScenarios([{ id: 'explain', title: 'Explain' }]);
-    Popup.render(state(base));
-
-    // Completed AI panel stays open across sentence edit AND subsequent theme/status Popup.update calls.
-    page.document.getElementById('ai-action').click();
-    tap(page.document.querySelector('.ai-menu-row'));
-    const req1 = page.calls.findLast(([name]) => name === 'onAiRun')[1];
-    Popup.showAiResult(req1, 'Initial explanation', false, false);
-
-    const edited = { ...base, sentence: '白い猫が好きだ。', sentenceModified: true, sentenceRevision: 1, noteSourceId: 'src-61' };
-    Popup.update(state(edited));
-    assert.equal(page.document.getElementById('ai-panel').hidden, false);
-    assert.equal(page.document.getElementById('ai-panel-stale').hidden, false);
-
-    // Subsequent Popup.update with same edited sentence (e.g. theme flip) must NOT close the stale AI panel.
-    Popup.update(state({ ...edited, theme: 'dark' }));
-    assert.equal(page.document.getElementById('ai-panel').hidden, false);
-    assert.equal(page.document.getElementById('ai-panel-stale').hidden, false);
-
-    // Reverting sentence back to original clears the stale banner.
-    Popup.update(state({ ...base, theme: 'dark', sentenceRevision: 2, noteSourceId: 'src-62' }));
-    assert.equal(page.document.getElementById('ai-panel').hidden, false);
-    assert.equal(page.document.getElementById('ai-panel-stale').hidden, true);
-
-    // Regenerating in-flight cancels spinner and marks existing answer stale on sentence change.
-    const cancelsBefore = page.calls.filter(([name]) => name === 'onAiCancel').length;
-    page.document.getElementById('ai-panel-regenerate').click();
-    assert.equal(page.document.getElementById('ai-panel-loading').hidden, false);
-    Popup.update(state({ ...edited, theme: 'dark', sentenceRevision: 3, noteSourceId: 'src-63' }));
-    assert.ok(page.calls.filter(([name]) => name === 'onAiCancel').length > cancelsBefore);
-    assert.equal(page.document.getElementById('ai-panel').hidden, false);
-    assert.equal(page.document.getElementById('ai-panel-loading').hidden, true);
-    assert.equal(page.document.getElementById('ai-panel-stale').hidden, false);
-
-    // Cancelling or failing regeneration while showing a stale answer keeps the stale banner visible.
-    page.document.getElementById('ai-panel-stale-refresh').click();
-    assert.equal(page.document.getElementById('ai-panel-loading').hidden, false);
-    page.document.getElementById('ai-panel-cancel').click();
-    assert.equal(page.document.getElementById('ai-panel-loading').hidden, true);
-    assert.equal(page.document.getElementById('ai-panel-stale').hidden, false);
-
-    page.document.getElementById('ai-panel-stale-refresh').click();
-    const failRegenReq = page.calls.findLast(([name]) => name === 'onAiRun')[1];
-    Popup.showAiError(failRegenReq, 'Temporary error');
-    assert.equal(page.document.getElementById('ai-panel-loading').hidden, true);
-    assert.equal(page.document.getElementById('ai-panel-stale').hidden, false);
-
-    // Loading without prior text closes on sentence change.
-    page.document.getElementById('ai-panel-close').click();
-    page.document.getElementById('ai-action').click();
-    tap(page.document.querySelector('.ai-menu-row'));
-    assert.equal(page.document.getElementById('ai-panel').hidden, false);
-    Popup.update(state({ ...base, theme: 'dark', sentenceRevision: 4, noteSourceId: 'src-64' }));
-    assert.equal(page.document.getElementById('ai-panel').hidden, true);
-
-    // Error-only AI panel closes on sentence change.
-    page.document.getElementById('ai-action').click();
-    tap(page.document.querySelector('.ai-menu-row'));
-    const errReq = page.calls.findLast(([name]) => name === 'onAiRun')[1];
-    Popup.showAiError(errReq, 'Network error');
-    assert.equal(page.document.getElementById('ai-panel').hidden, false);
-    Popup.update(state({ ...edited, theme: 'dark', sentenceRevision: 5, noteSourceId: 'src-65' }));
-    assert.equal(page.document.getElementById('ai-panel').hidden, true);
 });
 
 test('sentence editor: selection guard, keyboard activation, focus restoration, and root kanji card', () => {

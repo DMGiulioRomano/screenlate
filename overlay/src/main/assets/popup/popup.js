@@ -69,7 +69,6 @@ const Popup = (() => {
     const source = document.getElementById('source');
     const engine = document.getElementById('engine');
     const translateButton = document.getElementById('translate');
-    const aiButton = document.getElementById('ai-action');
     const copySentenceButton = document.getElementById('copy-sentence');
     const translationBox = document.getElementById('translation');
     const spinner = document.getElementById('spinner');
@@ -77,23 +76,6 @@ const Popup = (() => {
     const info = document.getElementById('info');
     const infoTitle = document.getElementById('info-title');
     const infoText = document.getElementById('info-text');
-    const aiPanel = document.getElementById('ai-panel');
-    const aiPanelTitle = document.getElementById('ai-panel-title');
-    const aiPanelCopy = document.getElementById('ai-panel-copy');
-    const aiPanelRegenerate = document.getElementById('ai-panel-regenerate');
-    const aiPanelExpand = document.getElementById('ai-panel-expand');
-    const aiPanelClose = document.getElementById('ai-panel-close');
-    const aiPanelBody = document.getElementById('ai-panel-body');
-    const aiPanelLoading = document.getElementById('ai-panel-loading');
-    const aiPanelLoadingText = document.getElementById('ai-panel-loading-text');
-    const aiPanelCancel = document.getElementById('ai-panel-cancel');
-    const aiPanelCancelNote = document.getElementById('ai-panel-cancel-note');
-    const aiPanelError = document.getElementById('ai-panel-error');
-    const aiPanelStale = document.getElementById('ai-panel-stale');
-    const aiPanelStaleText = document.getElementById('ai-panel-stale-text');
-    const aiPanelStaleRefresh = document.getElementById('ai-panel-stale-refresh');
-    const aiPanelContent = document.getElementById('ai-panel-content');
-    const aiPanelTruncated = document.getElementById('ai-panel-truncated');
     const dictionaryStyles = document.getElementById('dictionary-styles');
     const fontFaces = document.getElementById('font-faces');
     const customCss = document.getElementById('custom-css');
@@ -131,10 +113,6 @@ const Popup = (() => {
         audio: '<svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
         // Material Icons "translate" (Apache 2.0, see NOTICE).
         translate: '<svg viewBox="0 0 24 24" width="17" height="17"><path d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z" fill="currentColor"/></svg>',
-        ai: '<svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 2.5l2.2 6.3L20.5 11l-6.3 2.2L12 19.5l-2.2-6.3L3.5 11l6.3-2.2z" fill="currentColor"/></svg>',
-        regenerate: '<svg viewBox="0 0 24 24" width="17" height="17"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L20 9.4M20 4.5v4.9h-4.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-        expand: '<svg viewBox="0 0 24 24" width="17" height="17"><path d="M15 3h6v6M21 3l-7 7M9 21H3v-6M3 21l7-7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-        collapse: '<svg viewBox="0 0 24 24" width="17" height="17"><path d="M21 3l-7 7M14 4v6h6M3 21l7-7M10 20v-6H4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>',
         googleImages: '<svg viewBox="0 0 24 24" width="18" height="18"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/><path d="M21 16l-5-5-5 5-2-2-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
         jpdb: '<svg viewBox="0 0 24 24" width="18" height="18"><rect x="2.5" y="3.5" width="19" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 8v5a2 2 0 0 1-2 2M13.5 8h3a2 2 0 0 1 0 4h-3v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
         nadeshiko: '<svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="2.5" fill="currentColor"/><circle cx="12" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.7" cy="10.1" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="15.5" cy="17" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8.5" cy="17" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="6.3" cy="10.1" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
@@ -146,7 +124,6 @@ const Popup = (() => {
         engineDevice: '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><rect x="10" y="10" width="4" height="4" rx="0.6" fill="currentColor" stroke="none"/><path d="M10 3v2M14 3v2M10 19v2M14 19v2M3 10h2M3 14h2M19 10h2M19 14h2"/></svg>',
         engineLens: '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 18h10.5a4 4 0 0 0 .8-7.9A5.5 5.5 0 0 0 7.2 8.7 4 4 0 0 0 6.5 18z"/></svg>',
         engineAppText: '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8 9h8M12 9v7"/></svg>',
-        externalOpen: '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 14L20 4M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
     };
 
     const history = [];
@@ -168,18 +145,12 @@ const Popup = (() => {
     let audioView = 0;
     let audioRequests = 0;
     let pendingAudio = null;
-    let pendingTranslation = null;
     /** Whether the translation button shows. */
     let translationEnabled = false;
     /** The first view's translation: null, or { request, state: 'loading' | 'done' | 'error', text, service, error }. */
     let translation = null;
     /** The translation the block was last built for. */
     let drawnTranslation = null;
-    /** Enabled applicable AI menu scenarios: [{ id, title }]. Empty hides #ai-action. */
-    let aiScenarios = [];
-    let aiRequestId = 0;
-    /** Open bottom AI panel state, or null when closed. */
-    let aiPanelState = null;
     /** Dynamic theme colors injected via setAppearance. */
     let appearanceColors = null;
     let externalLinks = {
@@ -224,34 +195,9 @@ const Popup = (() => {
     });
     translateButton.innerHTML = ICONS.translate;
     onTapOrHold(translateButton, held => {
-        if (held) requestTranslationMenu(translateButton);
+        if (held) showIconHint(translateButton);
         else toggleTranslation();
     });
-    aiButton.innerHTML = ICONS.ai;
-    aiButton.addEventListener('click', () => toggleAiMenu(aiButton));
-    aiPanelCopy.innerHTML = ICONS.copy;
-    aiPanelCopy.addEventListener('click', () => {
-        if (!aiPanelState || !aiPanelState.text) return;
-        const plain = (window.AiMarkdown && typeof window.AiMarkdown.toPlainText === 'function')
-            ? window.AiMarkdown.toPlainText(aiPanelState.text)
-            : aiPanelState.text;
-        if (plain) ScreenlateBridge.onCopy(plain);
-    });
-    aiPanelRegenerate.innerHTML = ICONS.regenerate;
-    aiPanelRegenerate.addEventListener('click', () => {
-        if (!aiPanelState || aiPanelState.loading) return;
-        runAiScenario({ id: aiPanelState.scenarioId, title: aiPanelState.title }, true);
-    });
-    if (aiPanelStaleRefresh) {
-        aiPanelStaleRefresh.addEventListener('click', () => {
-            if (!aiPanelState || aiPanelState.loading) return;
-            runAiScenario({ id: aiPanelState.scenarioId, title: aiPanelState.title }, true);
-        });
-    }
-    aiPanelExpand.innerHTML = ICONS.expand;
-    aiPanelExpand.addEventListener('click', toggleAiPanelExpand);
-    aiPanelClose.addEventListener('click', () => closeAiPanel(true));
-    aiPanelCancel.addEventListener('click', cancelAiRequest);
     copySentenceButton.innerHTML = ICONS.copy;
     copySentenceButton.addEventListener('click', () => {
         const sentence = current && current.sentence;
@@ -266,8 +212,7 @@ const Popup = (() => {
             openSentenceEditor();
         }
     });
-    for (const button of [aiButton, copySentenceButton, backButton,
-        aiPanelCopy, aiPanelRegenerate, aiPanelExpand, aiPanelClose,
+    for (const button of [copySentenceButton, backButton,
         document.getElementById('close'), document.getElementById('info-close')]) {
         addIconHint(button);
     }
@@ -363,9 +308,7 @@ const Popup = (() => {
             engine.replaceChildren();
         }
         drawTranslation(state);
-        drawAiAction(state);
         drawCopySentence(state);
-        if (aiPanelState) renderAiPanel();
 
         source.replaceChildren();
         const editable = canEditSentence(state);
@@ -466,7 +409,6 @@ const Popup = (() => {
         // Layout is known only once the entries are in the document.
         placeDictionaryNames();
         drawTranslation(state);
-        drawAiAction(state);
     }
 
     function tagNote(chip) {
@@ -604,16 +546,6 @@ const Popup = (() => {
         }
     }
 
-    /** The AI button, translation button, then ✕ at the start of the first entry's buttons, matching header order. */
-    function orderInlineButtons(actions) {
-        const first = [
-            actions.querySelector(':scope > .action-ai'),
-            actions.querySelector(':scope > .action-translate'),
-        ];
-        actions.prepend(...first.filter(Boolean));
-        syncCompactEntryLayout(actions);
-    }
-
     /** Marks the first entry head as crowded when compact mode places > 4 buttons alongside the headword. */
     function syncCompactEntryLayout(actions) {
         if (!actions) return;
@@ -674,19 +606,6 @@ const Popup = (() => {
         }
         const tools = element('span', 'translation-tools');
         tools.append(element('span', 'chip translation-service', translation.service));
-        if (translation.isAi) {
-            const regen = iconButton('regenerate-translation', ICONS.regenerate, labelOf('aiRegenerate', 'Regenerate'));
-            regen.title = labelOf('aiRegenerate', 'Regenerate');
-            regen.addEventListener('click', () => {
-                translationRequests += 1;
-                translation = { request: translationRequests, state: 'loading' };
-                drawTranslation(current);
-                if (typeof ScreenlateBridge.onRegenerateTranslation === 'function') {
-                    ScreenlateBridge.onRegenerateTranslation(translationRequests);
-                }
-            });
-            tools.append(regen);
-        }
         const copy = iconButton('copy-translation', ICONS.copy, labelOf('copyTranslation'));
         copy.title = labelOf('copyTranslation');
         const copied = translation.sentence ? `${translation.sentence}\n${translation.text}` : translation.text;
@@ -695,9 +614,6 @@ const Popup = (() => {
         const text = element('div', 'translation-text');
         text.append(tools, translation.text);
         translationBox.replaceChildren(text);
-        if (translation.truncated) {
-            translationBox.append(element('div', 'ai-truncated', labelOf('aiTruncated', 'Output was truncated at max token limit')));
-        }
     }
 
     /** Without the header, the translation button goes to the first entry's buttons, before ✕. */
@@ -712,11 +628,11 @@ const Popup = (() => {
         if (!inline) {
             inline = iconButton('translate', ICONS.translate, label);
             onTapOrHold(inline, held => {
-                if (held) requestTranslationMenu(inline);
+                if (held) showIconHint(inline);
                 else toggleTranslation();
             });
             actions.prepend(inline);
-            orderInlineButtons(actions);
+            syncCompactEntryLayout(actions);
         }
         inline.setAttribute('aria-pressed', pressed);
         inline.setAttribute('aria-disabled', String(Boolean(waiting)));
@@ -753,13 +669,6 @@ const Popup = (() => {
         if (current) drawTranslation(current);
     }
 
-    function clearTranslationForRequest(request) {
-        if (translation !== null && translation.request === request) {
-            translation = null;
-            if (current) drawTranslation(current);
-        }
-    }
-
     /**
      * The answer to onTranslate(request): { text, service, sentence } or { error }; an answer to an older request is
      * dropped. The copy button copies the sentence and the translation on two lines.
@@ -774,362 +683,8 @@ const Popup = (() => {
                 text: (result && result.text) || '',
                 service: (result && result.service) || '',
                 sentence: (result && result.sentence) || '',
-                isAi: Boolean(result && result.isAi),
-                truncated: Boolean(result && result.truncated),
             };
         if (history.length === 0) drawTranslation(current);
-    }
-
-    // endregion
-
-    // region AI actions & panel
-
-    function aiAvailable(state) {
-        return aiScenarios.length > 0 && history.length === 0 && Boolean(state) && !state.message;
-    }
-
-    function aiContextKey(state) {
-        if (!state) return '';
-        const src = state.source || {};
-        const chars = Array.from(src.text || '');
-        const matched = Math.min(src.matched || 0, chars.length);
-        const word = matched > 0 ? chars.slice(0, matched).join('') : (src.text || '');
-        return JSON.stringify([word, state.sentence || '']);
-    }
-
-    function drawAiAction(state) {
-        const shown = aiAvailable(state);
-        const pressed = String(shown && aiPanelState !== null);
-        const label = (state && state.labels && state.labels.ai) || 'AI';
-        const waiting = Boolean(state && state.noteWait);
-        aiButton.hidden = !shown || compact(state);
-        aiButton.setAttribute('aria-pressed', pressed);
-        aiButton.setAttribute('aria-disabled', String(waiting));
-        aiButton.setAttribute('aria-label', label);
-        aiButton.title = label;
-        placeInlineAi(state, shown, pressed, label, waiting);
-    }
-
-    function placeInlineAi(state, shown, pressed, label, waiting) {
-        const actionsEl = content.querySelector('.entry .entry-actions');
-        let inline = content.querySelector('.entry-actions > .action-ai');
-        if (!shown || !compact(state) || !actionsEl) {
-            if (inline) inline.remove();
-            syncCompactEntryLayout(actionsEl);
-            return;
-        }
-        if (!inline) {
-            inline = iconButton('ai', ICONS.ai, label);
-            inline.addEventListener('click', () => toggleAiMenu(inline));
-            actionsEl.prepend(inline);
-            orderInlineButtons(actionsEl);
-        }
-        inline.setAttribute('aria-pressed', pressed);
-        inline.setAttribute('aria-disabled', String(Boolean(waiting)));
-        inline.title = label;
-    }
-
-    function toggleAiMenu(anchor) {
-        if (menu && menu.classList.contains('ai-menu')) {
-            closeMenu();
-            return;
-        }
-        if (current && current.noteWait) {
-            ScreenlateBridge.onNoteWaiting();
-            return;
-        }
-        if (!aiScenarios.length) return;
-        closeMenu();
-        menu = element('div', 'menu add-menu ai-menu');
-        const scroll = element('div', 'add-menu-scroll');
-        const cue = element('div', 'add-menu-scroll-cue');
-        cue.setAttribute('aria-hidden', 'true');
-        const syncCue = () => {
-            cue.hidden = scroll.scrollHeight - scroll.clientHeight - scroll.scrollTop <= 1;
-        };
-        scroll.addEventListener('scroll', syncCue, { passive: true });
-        const list = element('div', 'add-menu-actions');
-        for (const scenario of aiScenarios) {
-            const row = element('button', 'menu-item ai-menu-row');
-            row.type = 'button';
-            row.dataset.scenarioId = scenario.id;
-            if (scenario.targetKind) row.dataset.targetKind = scenario.targetKind;
-            const textCol = element('span', 'ai-menu-text');
-            const titleSpan = element('span', 'menu-label', scenario.title);
-            titleSpan.dir = 'auto';
-            textCol.append(titleSpan);
-            if (scenario.targetLabel) {
-                const detailSpan = element('span', 'menu-detail', scenario.targetLabel);
-                detailSpan.dir = 'auto';
-                textCol.append(detailSpan);
-            }
-            row.append(textCol);
-            if (scenario.targetKind) {
-                const trail = element('span', 'ai-menu-target');
-                trail.setAttribute('aria-hidden', 'true');
-                if (scenario.targetKind === 'app') {
-                    if (scenario.iconDataUri && scenario.iconDataUri.startsWith('data:image/png;base64,')) {
-                        const img = document.createElement('img');
-                        img.className = 'ai-menu-app-icon';
-                        img.src = scenario.iconDataUri;
-                        img.alt = '';
-                        trail.append(img);
-                    }
-                    const extIcon = element('span', 'ai-menu-badge-icon');
-                    extIcon.innerHTML = ICONS.externalOpen;
-                    trail.append(extIcon);
-                } else if (scenario.targetKind === 'share') {
-                    const extIcon = element('span', 'ai-menu-badge-icon');
-                    extIcon.innerHTML = ICONS.externalOpen;
-                    trail.append(extIcon);
-                } else if (scenario.targetKind === 'copy') {
-                    const copyIcon = element('span', 'ai-menu-badge-icon');
-                    copyIcon.innerHTML = ICONS.copy;
-                    trail.append(copyIcon);
-                }
-                row.append(trail);
-            }
-            onTapOrHold(row, held => {
-                closeMenu(true);
-                if (held) {
-                    if (typeof ScreenlateBridge.onAiCopyPrompt === 'function') {
-                        ScreenlateBridge.onAiCopyPrompt(scenario.id);
-                    }
-                    return;
-                }
-                if (scenario.targetKind) {
-                    const req = ++aiRequestId;
-                    if (typeof ScreenlateBridge.onAiRun === 'function') {
-                        ScreenlateBridge.onAiRun(req, scenario.id, false);
-                    }
-                } else {
-                    runAiScenario(scenario, false);
-                }
-            });
-            list.append(row);
-        }
-        scroll.append(list);
-        menu.append(scroll, cue);
-        document.body.append(menu);
-        positionMenu(anchor);
-        syncCue();
-    }
-
-    function setAiScenarios(list) {
-        aiScenarios = Array.isArray(list) ? list : [];
-        if (aiScenarios.length === 0 && menu && menu.classList.contains('ai-menu')) {
-            closeMenu();
-        }
-        if (current) drawAiAction(current);
-        if (aiPanelState) renderAiPanel();
-    }
-
-    function runAiScenario(scenario, forceRefresh) {
-        hideInfo();
-        const req = ++aiRequestId;
-        const keepPrev = Boolean(forceRefresh && aiPanelState && aiPanelState.scenarioId === scenario.id && aiPanelState.text);
-        const prevText = keepPrev ? aiPanelState.text : '';
-        const prevTruncated = keepPrev ? Boolean(aiPanelState.truncated) : false;
-        const prevExpanded = aiPanelState ? Boolean(aiPanelState.expanded) : false;
-        const prevSavedScroll = aiPanelState ? aiPanelState.savedScrollTop : null;
-        const prevRenderedContextKey = keepPrev && aiPanelState ? aiPanelState.renderedContextKey : null;
-        const currentKey = aiContextKey(current);
-        aiPanelState = {
-            requestId: req,
-            scenarioId: scenario.id,
-            title: scenario.title,
-            contextKey: currentKey,
-            renderedContextKey: prevRenderedContextKey || currentKey,
-            loading: true,
-            regenerating: keepPrev,
-            sentenceStale: false,
-            text: prevText,
-            renderedText: keepPrev && aiPanelState ? aiPanelState.renderedText : null,
-            truncated: prevTruncated,
-            error: '',
-            expanded: prevExpanded,
-            savedScrollTop: prevSavedScroll,
-        };
-        renderAiPanel();
-        if (current) drawAiAction(current);
-        if (typeof ScreenlateBridge.onAiRun === 'function') {
-            ScreenlateBridge.onAiRun(req, scenario.id, Boolean(forceRefresh));
-        }
-    }
-
-    function renderAiPanel() {
-        if (!aiPanelState) {
-            card.classList.remove('ai-panel-expanded');
-            aiPanel.hidden = true;
-            return;
-        }
-        aiPanel.hidden = false;
-        aiPanelTitle.textContent = aiPanelState.title || '';
-        aiPanelTitle.dir = 'auto';
-
-        const hasText = Boolean(aiPanelState.text);
-        const scenarioAvailable = aiScenarios.some(s => s.id === aiPanelState.scenarioId);
-        aiPanelCopy.hidden = !hasText;
-        aiPanelCopy.setAttribute('aria-label', labelOf('copy', 'Copy'));
-        aiPanelCopy.title = labelOf('copy', 'Copy');
-
-        aiPanelRegenerate.hidden = (!hasText && !aiPanelState.error) || !scenarioAvailable;
-        aiPanelRegenerate.disabled = Boolean(aiPanelState.loading) || !scenarioAvailable;
-        aiPanelRegenerate.setAttribute('aria-label', labelOf('aiRegenerate', 'Regenerate'));
-        aiPanelRegenerate.title = labelOf('aiRegenerate', 'Regenerate');
-
-        const expandLabel = aiPanelState.expanded ? labelOf('aiCollapse', 'Collapse') : labelOf('aiExpand', 'Expand');
-        aiPanelExpand.innerHTML = aiPanelState.expanded ? ICONS.collapse : ICONS.expand;
-        aiPanelExpand.setAttribute('aria-label', expandLabel);
-        aiPanelExpand.title = expandLabel;
-
-        aiPanelClose.setAttribute('aria-label', labelOf('close', 'Close'));
-        aiPanelClose.title = labelOf('close', 'Close');
-
-        aiPanelLoading.hidden = !aiPanelState.loading;
-        aiPanelLoadingText.textContent = labelOf('aiLoading', 'Generating…');
-        aiPanelCancel.textContent = labelOf('aiCancel', 'Cancel');
-        aiPanelCancelNote.textContent = labelOf('aiCancelNote', '');
-        aiPanelCancelNote.hidden = !aiPanelCancelNote.textContent;
-
-        aiPanelBody.classList.toggle('regenerating', Boolean(aiPanelState.loading && aiPanelState.regenerating));
-
-        if (aiPanelState.error) {
-            aiPanelError.textContent = aiPanelState.error;
-            aiPanelError.hidden = false;
-        } else {
-            aiPanelError.textContent = '';
-            aiPanelError.hidden = true;
-        }
-
-        if (aiPanelStale) {
-            const staleMismatch = Boolean(
-                aiPanelState.renderedContextKey && aiPanelState.contextKey !== aiPanelState.renderedContextKey,
-            );
-            const showStale = (Boolean(aiPanelState.sentenceStale) || staleMismatch) && !aiPanelState.loading && hasText;
-            aiPanelStale.hidden = !showStale;
-            if (showStale) {
-                if (aiPanelStaleText) aiPanelStaleText.textContent = labelOf('aiSentenceChanged', 'Sentence changed');
-                if (aiPanelStaleRefresh) {
-                    aiPanelStaleRefresh.textContent = labelOf('aiRegenerate', 'Regenerate');
-                    aiPanelStaleRefresh.hidden = !scenarioAvailable;
-                }
-            }
-        }
-
-        if (hasText) {
-            if (aiPanelState.renderedText !== aiPanelState.text) {
-                if (window.AiMarkdown && typeof window.AiMarkdown.render === 'function') {
-                    window.AiMarkdown.render(aiPanelContent, aiPanelState.text);
-                } else {
-                    aiPanelContent.textContent = aiPanelState.text;
-                }
-                aiPanelState.renderedText = aiPanelState.text;
-            }
-            aiPanelContent.hidden = false;
-        } else {
-            if (aiPanelState.renderedText !== null) {
-                aiPanelContent.replaceChildren();
-                aiPanelState.renderedText = null;
-            }
-            aiPanelContent.hidden = true;
-        }
-
-        if (hasText && aiPanelState.truncated) {
-            aiPanelTruncated.textContent = labelOf('aiTruncated', 'Output was truncated at max token limit');
-            aiPanelTruncated.hidden = false;
-        } else {
-            aiPanelTruncated.textContent = '';
-            aiPanelTruncated.hidden = true;
-        }
-    }
-
-    function showAiResult(requestId, text, truncated, fromCache) {
-        void fromCache;
-        if (!aiPanelState || aiPanelState.requestId !== requestId || aiPanelState.contextKey !== aiContextKey(current)) {
-            return;
-        }
-        aiPanelState.loading = false;
-        aiPanelState.regenerating = false;
-        aiPanelState.renderedContextKey = aiPanelState.contextKey;
-        aiPanelState.sentenceStale = false;
-        aiPanelState.text = text || '';
-        aiPanelState.truncated = Boolean(truncated);
-        aiPanelState.error = '';
-        renderAiPanel();
-        aiPanelBody.scrollTop = 0;
-    }
-
-    function showAiError(requestId, message) {
-        if (!aiPanelState || aiPanelState.requestId !== requestId || aiPanelState.contextKey !== aiContextKey(current)) {
-            return;
-        }
-        aiPanelState.loading = false;
-        aiPanelState.regenerating = false;
-        aiPanelState.sentenceStale = Boolean(
-            aiPanelState.renderedContextKey && aiPanelState.contextKey !== aiPanelState.renderedContextKey,
-        );
-        aiPanelState.error = message || '';
-        renderAiPanel();
-    }
-
-    function cancelAiRequest() {
-        if (!aiPanelState || !aiPanelState.loading) return;
-        const req = aiPanelState.requestId;
-        aiRequestId += 1;
-        if (typeof ScreenlateBridge.onAiCancel === 'function') {
-            ScreenlateBridge.onAiCancel(req);
-        }
-        if (aiPanelState.text) {
-            aiPanelState.loading = false;
-            aiPanelState.regenerating = false;
-            aiPanelState.sentenceStale = Boolean(
-                aiPanelState.renderedContextKey && aiPanelState.contextKey !== aiPanelState.renderedContextKey,
-            );
-            aiPanelState.requestId = 0;
-            renderAiPanel();
-        } else {
-            closeAiPanel(false);
-        }
-    }
-
-    function toggleAiPanelExpand() {
-        if (!aiPanelState) return;
-        if (!aiPanelState.expanded) {
-            aiPanelState.savedScrollTop = content.scrollTop;
-            aiPanelState.expanded = true;
-            card.classList.add('ai-panel-expanded');
-        } else {
-            aiPanelState.expanded = false;
-            card.classList.remove('ai-panel-expanded');
-            if (aiPanelState.savedScrollTop !== null) {
-                content.classList.toggle('restore-scroll', aiPanelState.savedScrollTop > 0);
-                content.scrollTop = aiPanelState.savedScrollTop;
-                aiPanelState.savedScrollTop = null;
-            }
-        }
-        renderAiPanel();
-    }
-
-    function closeAiPanel(notifyCancel) {
-        if (!aiPanelState) return;
-        const shouldNotify = notifyCancel !== false;
-        if (shouldNotify && aiPanelState.loading && typeof ScreenlateBridge.onAiCancel === 'function') {
-            ScreenlateBridge.onAiCancel(aiPanelState.requestId);
-        }
-        aiRequestId += 1;
-        const wasExpanded = Boolean(aiPanelState.expanded);
-        const savedScroll = aiPanelState.savedScrollTop;
-        aiPanelState = null;
-        card.classList.remove('ai-panel-expanded');
-        aiPanel.hidden = true;
-        aiPanelContent.replaceChildren();
-        aiPanelBody.classList.remove('regenerating');
-        if (wasExpanded && savedScroll !== null) {
-            content.classList.toggle('restore-scroll', savedScroll > 0);
-            content.scrollTop = savedScroll;
-        }
-        if (current) drawAiAction(current);
     }
 
     // endregion
@@ -1460,29 +1015,9 @@ const Popup = (() => {
         menu = element('div', 'menu');
         menuDismiss = onDismiss;
         for (const item of items) {
-            const row = element('button', item.external ? 'menu-item ai-menu-row' : 'menu-item');
-            if (item.external) {
-                const textCol = element('span', 'ai-menu-text');
-                textCol.append(element('span', 'menu-label', item.label));
-                if (item.detail) textCol.append(element('span', 'menu-detail', item.detail));
-                row.append(textCol);
-                const trail = element('span', 'ai-menu-target');
-                trail.setAttribute('aria-hidden', 'true');
-                if (item.iconDataUri && item.iconDataUri.startsWith('data:image/png;base64,')) {
-                    const img = document.createElement('img');
-                    img.className = 'ai-menu-app-icon';
-                    img.src = item.iconDataUri;
-                    img.alt = '';
-                    trail.append(img);
-                }
-                const extIcon = element('span', 'ai-menu-badge-icon');
-                extIcon.innerHTML = ICONS.externalOpen;
-                trail.append(extIcon);
-                row.append(trail);
-            } else {
-                row.append(element('span', 'menu-label', item.label));
-                if (item.detail) row.append(element('span', 'menu-detail', item.detail));
-            }
+            const row = element('button', 'menu-item');
+            row.append(element('span', 'menu-label', item.label));
+            if (item.detail) row.append(element('span', 'menu-detail', item.detail));
             if (item.disabled || !item.action) {
                 row.disabled = true;
             } else {
@@ -1673,15 +1208,10 @@ const Popup = (() => {
         if (menu) menu.remove();
         menu = null;
         pendingAudio = null;
-        pendingTranslation = null;
     }
 
     document.addEventListener('pointerdown', event => {
-        if (menu && menu.classList.contains('ai-menu') && event.target instanceof Element &&
-            (aiButton.contains(event.target) || event.target.closest('.action-ai'))) {
-            return;
-        }
-        if ((menu || pendingAudio || pendingTranslation) && (!menu || !menu.contains(event.target))) closeMenu();
+        if ((menu || pendingAudio) && (!menu || !menu.contains(event.target))) closeMenu();
     }, true);
 
     function cancelNotePreparation(request) {
@@ -1710,17 +1240,16 @@ const Popup = (() => {
     });
     document.addEventListener('selectionchange', placeSelectionCopy);
     content.addEventListener('scroll', placeSelectionCopy);
-    aiPanelBody.addEventListener('scroll', placeSelectionCopy);
 
     /**
-     * The selected text inside the entries or AI panel, or '' when nothing there is selected. [withoutReadings] leaves out
+     * The selected text inside the entries, or '' when nothing there is selected. [withoutReadings] leaves out
      * furigana: the selection's text skips what is not rendered, so readings are hidden while it is taken.
      */
     function selectedText(withoutReadings = false) {
         const selection = window.getSelection();
         if (!selection || selection.isCollapsed || selection.rangeCount === 0) return '';
         const ancestor = selection.getRangeAt(0).commonAncestorContainer;
-        if (!content.contains(ancestor) && !aiPanelBody.contains(ancestor)) return '';
+        if (!content.contains(ancestor)) return '';
         if (!withoutReadings) return selection.toString().trim();
         document.documentElement.classList.add('copying');
         try {
@@ -1772,47 +1301,6 @@ const Popup = (() => {
         else if (!rows.length) rows.push({ label: labelOf('audioNone'), disabled: true });
         showMenu(pending.button, [{ label: labelOf('listen'), action: pending.playAudio }, ...rows]);
         if (loading) pendingAudio = pending;
-    }
-
-    function requestTranslationMenu(button) {
-        if (!document.contains(button)) return;
-        if (current && current.noteWait) {
-            ScreenlateBridge.onNoteWaiting();
-            return;
-        }
-        const request = ++translationRequests;
-        pendingTranslation = { request, button };
-        ScreenlateBridge.onTranslationMenu(request);
-    }
-
-    /** Shows the translation service options: [{ id, label, detail?, iconDataUri?, external? }]. */
-    function showTranslationMenu(request, items) {
-        const pending = pendingTranslation;
-        if (!pending || pending.request !== request) return;
-        const hiding = translation !== null;
-        const primary = {
-            label: hiding ? labelOf('hideTranslation') : labelOf('translate'),
-            action: () => {
-                if (translatable(current) && hiding === (translation !== null)) toggleTranslation();
-            },
-        };
-        const rows = (items || []).map(item => ({
-            label: item.label,
-            detail: item.detail,
-            iconDataUri: item.iconDataUri,
-            external: Boolean(item.external),
-            action: () => {
-                if (item.external) {
-                    ScreenlateBridge.onSelectTranslationService(0, item.id);
-                    return;
-                }
-                translationRequests += 1;
-                translation = { request: translationRequests, state: 'loading' };
-                drawTranslation(current);
-                ScreenlateBridge.onSelectTranslationService(translationRequests, item.id);
-            },
-        }));
-        showMenu(pending.button, [primary, ...rows]);
     }
 
     // endregion
@@ -2310,7 +1798,6 @@ const Popup = (() => {
     }
 
     function showInfo(title, text) {
-        closeAiPanel(true);
         infoTitle.textContent = title;
         infoText.textContent = text;
         info.hidden = false;
@@ -2516,13 +2003,8 @@ const Popup = (() => {
         const sameTerms = options && options.continued && first && termsKey(state) === termsKey(first);
         const preserveScroll = Boolean(options && options.refined && sameTerms);
         const same = sameTerms && state.sentence && first && state.sentence === first.sentence;
-        const sameAiContext = sameTerms && Boolean(first) && (state.sentence || '') === (first.sentence || '');
         if ((!options || !options.continued) || !same) {
             clearTranslation();
-        }
-        if ((!options || !options.continued) || !sameAiContext ||
-            (aiPanelState && aiPanelState.contextKey !== aiContextKey(state))) {
-            closeAiPanel(true);
         }
         if ((!options || !options.continued) || history.length || audioWordKey(state) !== audioWordKey(current)) audioView++;
 
@@ -2580,36 +2062,12 @@ const Popup = (() => {
             drawHeader(current);
             return;
         }
-        // Another word under the aim has another sentence; edited sentence hides translation and marks completed AI stale.
+        // Another word under the aim has another sentence; an edited sentence hides the translation too.
         const sameTerms = termsKey(state) === termsKey(current);
         const prevSentence = (current && current.sentence) || '';
         const nextSentence = (state && state.sentence) || '';
         const sentenceChanged = sameTerms && prevSentence !== nextSentence;
         if (!sameTerms || sentenceChanged) clearTranslation();
-        if (aiPanelState) {
-            if (!sameTerms) {
-                closeAiPanel(true);
-            } else if (sentenceChanged) {
-                if (!aiPanelState.text) {
-                    closeAiPanel(true);
-                } else {
-                    if (aiPanelState.loading) {
-                        if (typeof ScreenlateBridge.onAiCancel === 'function') {
-                            ScreenlateBridge.onAiCancel(aiPanelState.requestId);
-                        }
-                        aiRequestId += 1;
-                        aiPanelState.loading = false;
-                        aiPanelState.regenerating = false;
-                        aiPanelState.requestId = 0;
-                    }
-                    const nextKey = aiContextKey(state);
-                    aiPanelState.contextKey = nextKey;
-                    aiPanelState.sentenceStale = nextKey !== aiPanelState.renderedContextKey;
-                }
-            } else if (aiPanelState.contextKey !== aiContextKey(state)) {
-                closeAiPanel(true);
-            }
-        }
         if (audioWordKey(state) !== audioWordKey(current)) {
             audioView++;
             closeMenu();
@@ -2621,7 +2079,6 @@ const Popup = (() => {
     }
 
     function push(state) {
-        closeAiPanel(true);
         if (current) history.push({ state: current, scroll: content.scrollTop });
         audioView++;
         current = state;
@@ -2631,7 +2088,6 @@ const Popup = (() => {
 
     /** Drawing again loses the note buttons' states, so the app is told to mark them anew. */
     function back() {
-        closeAiPanel(true);
         const previous = history.pop();
         if (!previous) return;
         audioView++;
@@ -2971,16 +2427,10 @@ const Popup = (() => {
         setNoteConfig,
         setTranslation,
         showTranslation,
-        clearTranslation: clearTranslationForRequest,
-        setAiScenarios,
-        showAiResult,
-        showAiError,
-        closeAiPanel,
         focusSourceHeader,
         allNoteData,
         terms,
         showAudioMenu,
-        showTranslationMenu,
         measureRender,
         extractTapQuery,
     };

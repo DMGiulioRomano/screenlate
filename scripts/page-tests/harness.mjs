@@ -21,7 +21,6 @@ export const SCRIPTS = {
     readingAr: path.join(POPUP, 'reading-ar.js'),
     readingFa: path.join(POPUP, 'reading-fa.js'),
     audioEditor: path.join(POPUP, 'audio-editor.js'),
-    aiMarkdown: path.join(POPUP, 'ai-markdown.js'),
     popup: path.join(POPUP, 'popup.js'),
 };
 
@@ -67,15 +66,10 @@ export function definitionPage() {
     return loadPage({ scripts: [SCRIPTS.render, SCRIPTS.anki, SCRIPTS.definition, SCRIPTS.definitionJa] });
 }
 
-/** Safe Markdown renderer on an empty page. */
-export function aiMarkdownPage() {
-    return loadPage({ scripts: [SCRIPTS.aiMarkdown] });
-}
-
 /** popup.html with all its scripts; the page's own script tags are dropped. */
 export function popupPage() {
     const html = readFileSync(path.join(POPUP, 'popup.html'), 'utf8').replace(/<script[^>]*><\/script>\s*/g, '');
     return loadPage({ html, scripts: [SCRIPTS.render, SCRIPTS.anki, SCRIPTS.note, SCRIPTS.definition, SCRIPTS.definitionJa,
         SCRIPTS.reading, SCRIPTS.readingZh, SCRIPTS.readingYue, SCRIPTS.readingRu, SCRIPTS.readingAr, SCRIPTS.readingFa,
-        SCRIPTS.audioEditor, SCRIPTS.aiMarkdown, SCRIPTS.popup] });
+        SCRIPTS.audioEditor, SCRIPTS.popup] });
 }
