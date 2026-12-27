@@ -54,7 +54,7 @@ import com.vpr.screenlate.update.AboutUpdateCard
 import com.vpr.screenlate.update.UpdateViewModel
 import kotlinx.coroutines.launch
 
-const val SOURCE_URL = "https://github.com/v1p3rrr/screenlate"
+const val SOURCE_URL = "https://github.com/DMGiulioRomano/screenlate"
 
 /**
  * Version and updates, source code, what the accessibility service reads and sends, licenses, dictionary attributions

@@ -1,4 +1,10 @@
-# Screenlate
+# Screenlate Offline
+
+> **This is a modified version of [Screenlate](https://github.com/v1p3rrr/screenlate)**, changed since 2026-12-27 and not
+> affiliated with its author. The goal is a fully offline reader for Chinese: no network permission, no proprietary
+> recognition, no telemetry. The work is in progress, so today's builds still contain them; what is left is listed in
+> [`fork/privacy-rules.json`](fork/privacy-rules.json) and the plan (in Italian) in [`fork/PIANO.md`](fork/PIANO.md).
+> The rest of this page describes the original app.
 
 <img src="docs/images/icon.svg" width="96" height="96" alt="">
 

@@ -32,12 +32,13 @@ android {
     // From the latest vX.Y.Z tag; see ScreenlateVersion.
     val version = screenlateVersion()
     defaultConfig {
-        applicationId = "com.vpr.screenlate"
+        // The fork installs next to the original app; the code keeps the original packages, so upstream merges stay easy.
+        applicationId = "io.github.dmgiulioromano.screenlate"
         versionCode = version.code
         versionName = version.name
         // The latest stable release; -Pscreenlate.updateFeed points test builds at another server.
         val updateFeed = providers.gradleProperty("screenlate.updateFeed")
-            .getOrElse("https://api.github.com/repos/v1p3rrr/screenlate/releases/latest")
+            .getOrElse("https://api.github.com/repos/DMGiulioRomano/screenlate/releases/latest")
         buildConfigField("String", "UPDATE_FEED", "\"$updateFeed\"")
     }
 
@@ -67,10 +68,11 @@ android {
         debug {
             applicationIdSuffix = ".debug"
             versionNameSuffix = version.commit?.let { "-$it" }
-            manifestPlaceholders["appLabel"] = "Screenlate Dev"
+            manifestPlaceholders["appLabel"] = "Screenlate Offline Dev"
         }
         release {
-            manifestPlaceholders["appLabel"] = "Screenlate"
+            versionNameSuffix = version.commit?.let { "-offline-$it" }
+            manifestPlaceholders["appLabel"] = "Screenlate Offline"
             // Without keystore.properties, CI signs test builds of releases with the debug key and does not publish them.
             signingConfig = signingConfigs.findByName("release")
                 ?: signingConfigs.getByName("debug").takeIf { providers.gradleProperty("screenlate.debugSignedRelease").isPresent }
