@@ -39,7 +39,6 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.vpr.screenlate.R
-import com.vpr.screenlate.core.ocr.OcrEngineType
 import com.vpr.screenlate.ui.theme.AccentDefaults
 
 /** Debug screen: runs OCR on a picked image, draws the recognized lines and hit-tests taps. */
@@ -83,7 +82,6 @@ fun OcrTestScreen(onBack: () -> Unit, viewModel: OcrTestViewModel = hiltViewMode
                     append(run.engine.name)
                     append(if (run.final) " · final" else " · draft")
                     append(" · ${run.elapsedMillis} ms · $lines lines")
-                    run.lensError?.let { append(" · $it") }
                 }
                 Text(label, style = MaterialTheme.typography.bodySmall)
             }
@@ -111,10 +109,9 @@ fun OcrTestScreen(onBack: () -> Unit, viewModel: OcrTestViewModel = hiltViewMode
                     if (latest != null) {
                         Canvas(modifier = Modifier.fillMaxSize()) {
                             val scale = size.width / image.width
-                            val color = if (latest.engine == OcrEngineType.LENS) Color(0xFF7C5CFF) else Color(0xFFFF8A00)
                             latest.layout.lineBoxes().forEach { box ->
                                 drawRect(
-                                    color = color,
+                                    color = Color(0xFFFF8A00),
                                     topLeft = Offset(box.left * scale, box.top * scale),
                                     size = Size(box.width * scale, box.height * scale),
                                     style = Stroke(width = 2f),

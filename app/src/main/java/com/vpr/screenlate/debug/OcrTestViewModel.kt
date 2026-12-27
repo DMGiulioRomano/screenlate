@@ -36,7 +36,6 @@ data class OcrRun(
     val final: Boolean,
     val elapsedMillis: Long,
     val layout: TextLayout,
-    val lensError: String?,
 )
 
 data class OcrTestState(
@@ -80,7 +79,6 @@ class OcrTestViewModel @Inject constructor(
                         final = update is OcrUpdate.Final,
                         elapsedMillis = SystemClock.elapsedRealtime() - start,
                         layout = TextLayout(update.page),
-                        lensError = (update as? OcrUpdate.Final)?.lensError?.toString(),
                     )
                     _state.update { it.copy(runs = it.runs + run, running = !run.final) }
                 }

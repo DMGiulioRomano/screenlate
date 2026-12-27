@@ -36,10 +36,9 @@ class ScreenReadsTest {
     @Test
     fun theScreenIsReadUnderItsGeneration() = runTest {
         val generation = reads.open()!!
-        reads.prepareCloud()
         assertThat(reads.capture(generation)).isEqualTo("shot 1")
         assertThat(reads.readAppText(generation)).isSameInstanceAs(reader.page)
-        assertThat(reader.calls).containsExactly("cloud", "capture", "app text").inOrder()
+        assertThat(reader.calls).containsExactly("capture", "app text").inOrder()
     }
 
     @Test
@@ -74,7 +73,6 @@ class ScreenReadsTest {
         val generation = sources.source.value.generation
         assertThat(reads.open()).isNull()
         assertThat(reads.isOpen(generation)).isFalse()
-        reads.prepareCloud()
         assertThat(failure { reads.capture(generation) }).isInstanceOf(SourceChangedException::class.java)
         assertThat(reads.readAppText(generation)).isNull()
         assertThat(reader.calls).isEmpty()
@@ -94,10 +92,6 @@ class ScreenReadsTest {
         var whileCapturing: () -> Unit = {}
         var whileReading: () -> Unit = {}
         private var shots = 0
-
-        override fun prepareCloud() {
-            calls += "cloud"
-        }
 
         override suspend fun capture(): String {
             calls += "capture"

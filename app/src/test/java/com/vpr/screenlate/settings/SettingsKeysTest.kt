@@ -16,8 +16,7 @@ class SettingsKeysTest {
             "e_ink_bubble_before", "e_ink_bubble_after", "overlay_bubble_use_app_color", "overlay_bubble_custom_color",
         ),
         SettingsSection.RECOGNITION to listOf(
-            "overlay_text_source", "overlay_small_text", "overlay_ocr_engines", "overlay_ocr_saving",
-            "overlay_multi_window_capture", "ocr_model", "ocr_model_en",
+            "overlay_text_source", "overlay_multi_window_capture", "ocr_model", "ocr_model_en",
         ),
         SettingsSection.BACKGROUND to listOf("overlay_keep_alive"),
         SettingsSection.LOOKUP to listOf(

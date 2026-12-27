@@ -6,9 +6,6 @@ import com.vpr.screenlate.core.photos.LookupSource
 
 /** The reads of the screen a scan makes; [ScreenReads] lets them through. [S] is a screenshot. */
 internal interface ScreenReader<S> {
-    /** Opens the cloud recognizer's connection for a scan that may follow. */
-    fun prepareCloud()
-
     suspend fun capture(): S
 
     /** Frees a screenshot that came after the source changed. */
@@ -21,8 +18,7 @@ internal interface ScreenReader<S> {
 internal class SourceChangedException : Exception("The lookup source changed")
 
 /**
- * The one way the overlay reads the screen: the cloud connection opened on a touch, a scan's screenshot and app text,
- * and a note's screenshot. Each read runs only while the screen is the lookup source of the generation the scan was
+ * The one way the overlay reads the screen: a scan's screenshot and app text, and a note's screenshot. Each read runs only while the screen is the lookup source of the generation the scan was
  * started under ([open]), so a photo, or the Camera page without one, never falls back to the screen, and a read that
  * finishes after the source changed gives nothing.
  */
@@ -31,10 +27,6 @@ internal class ScreenReads<S>(private val source: () -> LookupSource, private va
     fun open(): Long? = (source() as? LookupSource.Screen)?.generation
 
     fun isOpen(generation: Long): Boolean = source().let { it is LookupSource.Screen && it.generation == generation }
-
-    fun prepareCloud() {
-        if (open() != null) reader.prepareCloud()
-    }
 
     /** Throws [SourceChangedException] when the screen is not the source of [generation], before or after the capture. */
     suspend fun capture(generation: Long): S {
