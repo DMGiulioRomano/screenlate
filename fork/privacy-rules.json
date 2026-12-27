@@ -54,6 +54,13 @@
     "assets/mlkit-google-ocr-models/*",
     "lib/*/libmlkit*"
   ],
+  "forbidden_metadata": [
+    "androidx.emoji2.text.EmojiCompatInitializer"
+  ],
+  "required_metadata": {
+    "android.webkit.WebView.EnableSafeBrowsing": false,
+    "android.webkit.WebView.MetricsOptOut": true
+  },
   "known": {
     "code:Lokhttp3/": "step 2d: network access",
     "permission:android.permission.ACCESS_LOCAL_NETWORK": "step 2d: network access",
