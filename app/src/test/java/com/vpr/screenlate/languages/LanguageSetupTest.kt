@@ -366,7 +366,6 @@ class LanguageSetupTest {
             language = Language.ICELANDIC,
             glosses = listOf("en"),
             installed = emptyList(),
-            mlKitReads = true,
         )
         val forms = categories.single { it.category == CatalogCategory.FORMS }
         assertThat(forms.items.single { it.entry.id == "bin-is-forms" }.ownEdition).isFalse()

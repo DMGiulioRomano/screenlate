@@ -6,7 +6,6 @@ import com.vpr.screenlate.core.common.Language
 import com.vpr.screenlate.core.common.settings.AppSettingsRepository
 import com.vpr.screenlate.core.common.settings.LanguageProfiles
 import com.vpr.screenlate.core.common.settings.LanguageProfilesState
-import com.vpr.screenlate.core.ocr.mlkit.MlKitOcrEngine
 import com.vpr.screenlate.core.ocr.model.ModelOcrEngine
 import com.vpr.screenlate.core.ocr.model.OcrModelChoices
 import com.vpr.screenlate.core.ocr.model.OcrModelStore
@@ -33,7 +32,6 @@ class OcrModelsViewModel @Inject constructor(
     private val choices: OcrModelChoices,
     private val imports: DictionaryImports,
     private val appSettings: AppSettingsRepository,
-    mlKit: MlKitOcrEngine,
     engines: Set<@JvmSuppressWildcards ModelOcrEngine>,
 ) : ViewModel() {
     private val engineIds = engines.mapTo(hashSetOf()) { it.id }
@@ -46,7 +44,7 @@ class OcrModelsViewModel @Inject constructor(
         choices.all,
         imports.tasks,
     ) { profiles, entries, installed, chosen, tasks ->
-        ocrModelLists(profiles.turnedOn, entries, installed.associate { it.id to it.bytes }, chosen, mlKit::reads, engineIds, tasks)
+        ocrModelLists(profiles.turnedOn, entries, installed.associate { it.id to it.bytes }, chosen, engineIds, tasks)
     }.flowOn(Dispatchers.IO).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     /** The languages' flags ([LanguageProfilesState.flagCountry]); null until the first read. */

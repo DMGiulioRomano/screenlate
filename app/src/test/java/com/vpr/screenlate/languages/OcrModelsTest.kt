@@ -61,24 +61,17 @@ class OcrModelsTest {
         // The detector is ticked and downloaded but never main.
         val ticked = mainModelCandidates(categories, emptyMap(), required)
         assertThat(ticked.map { it.model }).containsExactly("eslav")
-        assertThat(mainModel(ticked, pick = null, mlKitReads = false)).isEqualTo("eslav")
+        assertThat(mainModel(ticked, pick = null)).isEqualTo("eslav")
 
         val all = mainModelCandidates(categories, mapOf("ru-fast" to true, "ru-best" to true), required)
         assertThat(all.map { it.model }).containsExactly("eslav", "tesseract-fast-rus", "tesseract-best-rus").inOrder()
-        assertThat(mainModel(all, MainModelPick("tesseract-best-rus"), mlKitReads = false)).isEqualTo("tesseract-best-rus")
+        assertThat(mainModel(all, pick = "tesseract-best-rus")).isEqualTo("tesseract-best-rus")
         val paddle = mainModelCandidates(categories, mapOf("ru-fast" to true), required).map { it.copy(recommended = false) }.reversed()
-        assertThat(mainModel(paddle, pick = null, mlKitReads = false)).isEqualTo("eslav")
-        // Without ML Kit one model stays main; a pick that is no longer ticked gives way to the default.
-        assertThat(mainModel(all, MainModelPick(null), mlKitReads = false)).isEqualTo("eslav")
+        assertThat(mainModel(paddle, pick = null)).isEqualTo("eslav")
+        // One model stays main; a pick that is no longer ticked gives way to the default.
+        assertThat(mainModel(all, pick = null)).isEqualTo("eslav")
         val withoutRecommended = mainModelCandidates(categories, mapOf("ru-rec" to false, "ru-best" to true), required)
-        assertThat(mainModel(withoutRecommended, MainModelPick("eslav"), mlKitReads = false)).isEqualTo("tesseract-best-rus")
-
-        // Where ML Kit reads the language, no main model leaves it ML Kit's; a model the user ticked becomes main,
-        // one ticked because it is installed does not.
-        assertThat(mainModel(all, MainModelPick(null), mlKitReads = true)).isNull()
-        assertThat(mainModel(withoutRecommended, pick = null, mlKitReads = true)).isNull()
-        assertThat(mainModel(withoutRecommended, pick = null, mlKitReads = true, ticked = setOf("ru-best"))).isEqualTo("tesseract-best-rus")
-        assertThat(mainModel(all, pick = null, mlKitReads = true, ticked = setOf("ru-fast", "ru-rec"))).isEqualTo("eslav")
+        assertThat(mainModel(withoutRecommended, pick = "eslav")).isEqualTo("tesseract-best-rus")
     }
 
     @Test
@@ -96,24 +89,6 @@ class OcrModelsTest {
         assertThat(downloads(fast.plain(), best.plain(), v6.plain(), latin.plain())).containsExactly("cy-v6")
         assertThat(downloads(fast.plain(), best.plain())).containsExactly("cy-fast")
         assertThat(downloads(fast, v6, ticks = mapOf("cy-fast" to true, "cy-v6" to false))).containsExactly("cy-fast")
-    }
-
-    @Test
-    fun `beside ml kit no model is ticked by default and nothing is missing`() {
-        val recognizer = model("de-rec", "de", "latin")
-        val catalog = Catalog(listOf(recognizer), mapOf("de" to setOf(CatalogCategory.OCR_MODEL)))
-        val builtIn = setupCategories(catalog, Language.GERMAN, glosses = listOf("en"), installed = emptyList(), mlKitReads = true)
-            .single { it.category == CatalogCategory.OCR_MODEL }
-        assertThat(builtIn.builtIn).isTrue()
-        assertThat(builtIn.fixed).isFalse()
-        assertThat(builtIn.ticked(builtIn.items.single(), emptyMap())).isFalse()
-        assertThat(missingChoices(listOf(builtIn), emptyMap())).isEmpty()
-        assertThat(setupDownloads(listOf(builtIn), emptyMap())).isEmpty()
-        assertThat(setupDownloads(listOf(builtIn), mapOf("de-rec" to true)).map { it.id }).containsExactly("de-rec")
-
-        val without = setupCategories(catalog, Language.GERMAN, glosses = listOf("en"), installed = emptyList())
-            .single { it.category == CatalogCategory.OCR_MODEL }
-        assertThat(without.ticked(without.items.single(), emptyMap())).isTrue()
     }
 
     @Test

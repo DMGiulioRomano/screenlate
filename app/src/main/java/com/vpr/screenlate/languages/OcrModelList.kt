@@ -1,15 +1,13 @@
 package com.vpr.screenlate.languages
 
 import com.vpr.screenlate.core.common.Language
-import com.vpr.screenlate.core.ocr.model.DeviceModel
-import com.vpr.screenlate.core.ocr.model.OcrModelChoices
 import com.vpr.screenlate.core.ocr.model.selectDeviceModel
 import com.vpr.screenlate.dictionary.api.catalog.CatalogEntry
 import com.vpr.screenlate.dictionary.api.imports.ImportTask
 
 /** What the Delete button of a model does. */
 sealed interface ModelDeletion {
-    /** Nothing to delete: built in or not downloaded. */
+    /** Nothing to delete: not downloaded. */
     data object None : ModelDeletion
 
     /** The model reads [languages] and cannot be deleted, only replaced by another one in each of them. */
@@ -22,15 +20,15 @@ sealed interface ModelDeletion {
 /**
  * One model in a language's list.
  *
- * @property id the model's id, or [OcrModelChoices.ML_KIT].
- * @property entry the model's catalog entry; null for ML Kit.
+ * @property id the model's id.
+ * @property entry the model's catalog entry.
  * @property downloads what downloading the model fetches: its entry and the models it requires that are missing.
- * @property bytes the space the model takes when [installed], else what [downloads] weigh; 0 for ML Kit.
+ * @property bytes the space the model takes when [installed], else what [downloads] weigh.
  * @property percent the progress of a download in progress, -1 while it is unknown; null without one.
  */
 data class OcrModelOption(
     val id: String,
-    val entry: CatalogEntry?,
+    val entry: CatalogEntry,
     val installed: Boolean,
     val downloads: List<CatalogEntry>,
     val bytes: Long,
@@ -48,47 +46,28 @@ data class LanguageModelList(val language: Language, val options: List<OcrModelO
 }
 
 /**
- * The model lists of the [turnedOn] languages: ML Kit where [mlKitReads] the language (recommended when no catalog
- * model is), then the language's catalog models whose engine is in [engines]. [installed] gives each installed model's
- * size by id. A downloaded model that a language reads with cannot be deleted; one that other turned-on languages only
- * list goes for them too.
+ * The model lists of the [turnedOn] languages: each one's catalog models whose engine is in [engines]. [installed]
+ * gives each installed model's size by id. A model that a language reads with cannot be deleted; one that other
+ * turned-on languages only list goes for them too.
  */
 internal fun ocrModelLists(
     turnedOn: List<Language>,
     entries: List<CatalogEntry>,
     installed: Map<String, Long>,
     chosen: Map<Language, String>,
-    mlKitReads: (Language) -> Boolean,
     engines: Set<String>,
     tasks: List<ImportTask>,
 ): List<LanguageModelList> {
     val listed = turnedOn.associateWith { language -> languageModels(language.code, entries).filter { it.engine in engines } }
     val active = turnedOn.associateWith { language ->
-        selectDeviceModel(chosen[language], listed.getValue(language), mlKitReads(language)) { model ->
+        selectDeviceModel(chosen[language], listed.getValue(language), mlKitReads = false) { model ->
             model.id in installed && model.requires.all { it in installed }
         }
     }
     fun users(id: String) = turnedOn.filter { active[it]?.id == id }
     return turnedOn.map { language ->
         val own = listed.getValue(language)
-        val mlKit = if (mlKitReads(language)) {
-            listOf(
-                OcrModelOption(
-                    id = OcrModelChoices.ML_KIT,
-                    entry = null,
-                    installed = true,
-                    downloads = emptyList(),
-                    bytes = 0,
-                    recommended = own.none { it.recommended },
-                    active = active[language] == DeviceModel.MlKit,
-                    percent = null,
-                    deletion = ModelDeletion.None,
-                ),
-            )
-        } else {
-            emptyList()
-        }
-        val catalog = own.mapNotNull { model ->
+        val options = own.mapNotNull { model ->
             val entry = modelEntry(model.id, language.code, entries) ?: return@mapNotNull null
             val missing = (listOf(model.id) + model.requires).filter { it !in installed }
             val downloads = missing.mapNotNull { modelEntry(it, language.code, entries) }
@@ -111,7 +90,7 @@ internal fun ocrModelLists(
                 },
             )
         }
-        LanguageModelList(language, mlKit + catalog)
+        LanguageModelList(language, options)
     }
 }
 
