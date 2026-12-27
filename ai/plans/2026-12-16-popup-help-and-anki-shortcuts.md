@@ -23,3 +23,7 @@ Verify missing and available attachment states, duplicate actions, last-note cre
 2026-12-20: The owner selected a 10-second feedback deadline for an outstanding AnkiDroid write.
 
 2026-12-20: The owner clarified that the deadline must allow another manual attempt, even before the outstanding reply. The indicator follows the exact note context. A new scan uses the ordinary duplicate setting after confirmation. A fast scan after switching the bubble language must use the newly selected profile.
+
+2026-12-27: The owner reported that the green Anki book's hold menu omitted Open in AnkiDroid and requested an audit of other hold menus. The book, pronunciation button, translation button and floating bubble now also offer their tap action as the first menu item.
+
+2026-12-27: The owner requested the standard divider between the quick-language row and the first action in the bubble menu, followed by a minified Dev APK, commit and push.

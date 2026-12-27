@@ -98,6 +98,7 @@
     <string name="overlay_selection_share">Поделиться</string>
     <string name="overlay_selection_hint">Нажмите или проведите по тексту</string>
     <string name="overlay_menu_open_app">Открыть Screenlate</string>
+    <string name="overlay_menu_scan">Сканировать</string>
     <string name="overlay_copied">Скопировано</string>
     <string name="overlay_keep_alive_channel">Служба работает</string>
     <string name="overlay_keep_alive_title">Screenlate активен</string>
@@ -113,6 +114,7 @@
     <string name="overlay_service_off_title">Служба Screenlate остановлена</string>
     <string name="overlay_service_off_text">Служба специальных возможностей Screenlate остановлена. Нажмите, чтобы включить её снова.</string>
     <string name="overlay_translate">Перевести предложение</string>
+    <string name="overlay_hide_translation">Скрыть перевод</string>
     <string name="overlay_translating">Перевод…</string>
     <string name="overlay_compound">Составное слово: %1$s</string>
     <string name="translation_failed">Ошибка перевода предложения.</string>

@@ -109,8 +109,8 @@ Columns: ID, the check (action → expected), category, coverage, the date of th
 | BUB1 | Pull the bubble out of the dock over Japanese text → a scan starts and the entry of the word under the aim opens | E | M | 2026-10-27 |
 | BUB2 | Move the floating bubble → the entry follows the aim without a new scan | E | M | 2026-10-27 |
 | BUB3 | Tap the floating bubble → a new scan, recognized lines flash | F | M | 2026-10-25 |
-| BUB4 | Hold the floating bubble → the menu (copy paragraph, select text, open Screenlate) above the bubble, below when there is no room. Back or a tap outside closes the menu and preserves the scan. | F | U MenuPlacementTest, CopyMenuTextTest, M | |
-| BUB5 | With two or three quick languages the hold menu shows their flags, the active one ringed; a tap switches the language, the docked glyph changes at once, the next scan uses the new language; one quick language → no flag row | E | M | 2026-10-27 |
+| BUB4 | Hold the floating bubble → the menu (scan, copy paragraph, select text, open Screenlate) above the bubble, below when there is no room. Scan starts the same scan as a tap. Back or a tap outside closes the menu and preserves the scan. The docked bubble menu omits Scan. | F | U MenuPlacementTest, CopyMenuTextTest, M | |
+| BUB5 | With two or three quick languages the hold menu shows their flags, the active one ringed. When both chips and actions are present, the standard menu divider separates them. A tap switches the language, the docked glyph changes at once, and the next scan uses the new language. One quick language shows neither chips nor the leading divider. | E | M | |
 | BUB6 | Double tap → the aim cycles through checked positions in enum order, starting at the first checked position if the current one is unchecked. Above and Center are checked by default. | N | U AimSettingsTest, M | |
 | BUB7 | ✕ → the entry closes, the bubble stays and keeps the text; it stays closed until the bubble moves or scans | F | M | 2026-10-14 |
 | BUB8 | Drag to the left or right edge → docks once the center passes the edge or on release at the edge; top and bottom only with "Top and bottom edges" | F | U DockPlacementTest, M | 2026-10-25 |
@@ -122,7 +122,7 @@ Columns: ID, the check (action → expected), category, coverage, the date of th
 | BUB14 | An app in the hidden apps list → the bubble hides there and comes back outside it | O | M | |
 | BUB15 | E-ink: the hold menu is white with a black frame, black text and a black ring around the active code, no shadow or ripple | F | M | 2026-10-14 |
 | BUB16 | No app task; "Look up in Screenlate" in a selection menu, then a button there that opens the app (the grey ➕ → "Open Anki settings", or "Manage dictionaries"); Home → the hold menu's "Open Screenlate", then the launcher icon → the same screen comes back, `dumpsys activity activities` lists one MainActivity, the task's root intent is the launcher's (`dumpsys activity recents`); Back leaves the app | F | I OpenAppTest, M | 2026-10-28 (`main`: the hold menu over a task started by an explicit intent; the search path and OpenAppTest not run) |
-| BUB17 | Hold the bubble over any Screenlate page (Home, settings, a photo) → no Open Screenlate in the menu; over another app it is there; with nothing to copy, no language row and Screenlate in front, holding opens no menu and gives no vibration | N | M | 2026-10-28 (API 37, also on `main`; the vibration not seen, the emulator records none) |
+| BUB17 | Hold the bubble over any Screenlate page (Home, settings, a photo) → no Open Screenlate in the menu; over another app it is there. With nothing to copy, no language row and Screenlate in front, the floating bubble offers Scan and the docked bubble has no menu if there are no other actions. | N | M | |
 | BUB18 | Hold the docked bubble without moving it → the menu with the quick-language flags (two or more quick languages) and Open Screenlate (over another app), no copy items even after a scan; a flag switches the language and the docked glyph changes; over Screenlate with one quick language nothing opens; a move before the hold time still pulls the bubble out or moves the dock; the menu fits on screen at each dock side | N | M | |
 | BUB19 | The docked glyph is the own name's first letter: German D, Russian Р, Czech Č, Japanese あ. Quick languages English and Spanish → the bubble shows EN, after a switch ES; Russian with Polish → РУ and PL; Kazakh with Kyrgyz → Қ and К; adding or removing a star updates the glyph at once; with the e-ink theme the menu's codes are РУ, PL | F | U BubbleGlyphTest, M | 2026-10-29 |
 | BUB20 | The debug build's selection menu item reads "Look up in Screenlate Dev" (in Russian "Найти в Screenlate Dev"), the release build's "Look up in Screenlate", so the two installed side by side can be told apart | N | U TranslationsTest, M | 2026-10-29 (English only; Russian by TranslationsTest) |
@@ -381,7 +381,7 @@ Columns: ID, the check (action → expected), category, coverage, the date of th
 
 | ID | Check | Cat | Cov | Checked |
 |---|---|---|---|---|
-| AUD1 | 🔊 plays the clip of the highest source that has one; holding it lists all recordings | F | U AudioFinderTest, M | 2026-10-26 |
+| AUD1 | 🔊 plays the selected recording or the clip of the highest source that has one. Holding lists recordings and offers Listen, which uses the tap path even while the list loads or when there are no candidates. | F | U AudioFinderTest, P popup.test, M | |
 | AUD2 | A failing source → its Test shows the error; transient network/server errors warn on Home only after 2 consecutive failures within 10 minutes (wrong format / 4xx list errors warn at once), expire after 10 minutes without new failures, clear on any success, and Home never probes sources | O | U AudioErrorTest, AudioFinderTest, M | 2026-10-22 |
 | AUD3 | English Wiktionary clips follow the Regions order; a changed order applies to the next selection | O | U AudioFinderTest, M | |
 | AUD4 | A custom URL source on `http://10.0.2.2:<port>` asks for the local network permission (API 37) and plays | O | U LocalNetworkTest, M | |
@@ -552,7 +552,7 @@ E/F/O and record the result in the run log. Existing AUD pronunciation and ANK c
 | ID | Check | Cat | Cov | Checked |
 |---|---|---|---|---|
 | ANK1 | AnkiDroid access, deck and note type; templates pre-filled for known note types and by field names | F | I AnkiDroidRoundTripTest, U FieldTemplateTest, M | 2026-10-14 |
-| ANK2 | ➕ adds a note with the sentence and audio, holding ➕ adds it with a picture from the crop editor; a duplicate shows 📖, which opens it in AnkiDroid's browser; holding 📖 offers "Add anyway" and "Add anyway, with a picture" | E | M | 2026-10-27 |
+| ANK2 | ➕ adds a note with the sentence and audio; hold to choose attachments. A successful add and a blocked duplicate show 📖, which opens the note in AnkiDroid's browser. The book's hold menu offers Open in AnkiDroid first and Add anyway with the selected attachments. | E | P popup.test, M | |
 | ANK3 | Holding ➕ opens the crop editor around the paragraph; "Whole screen" ↔ "Frame"; two notes in a row | F | I CropEditorTest, ScreenNoteImageTest, U CropFocusTest, M | 2026-10-14 |
 | ANK4 | While the scan refines its text ➕ is grey and a tap says to wait | O | M | |
 | ANK5 | AnkiDroid permission revoked or deck deleted → a home card and a grey ➕ with the reason | O | U AnkiStatusCacheTest, M | |
@@ -614,7 +614,7 @@ E/F/O and record the result in the run log. Existing AUD pronunciation and ANK c
 
 | ID | Check | Cat | Cov | Checked |
 |---|---|---|---|---|
-| TR1 | The translation button in the popup: a tap shows the translation, the service name and a copy button; a second tap hides it; a new word starts without it | F | M | 2026-10-26 |
+| TR1 | The translation button in the popup: a tap shows the translation, service and copy button; a second tap hides it. In both popup layouts, the hold menu offers the same action before service choices and can also cancel a pending translation. A new word starts without a translation. | F | P popup.test, M | |
 | TR2 | Services in order with the 3 s fallback; all failing → each one's reason | O | U SentenceTranslatorTest, TranslationErrorTest, M | |
 | TR3 | "Translate into": search by any name, stars on top | O | U TranslationLanguagesTest, M | |
 | TR4 | Test asks every enabled service and shows answers and times | O | M | |
@@ -801,7 +801,7 @@ Recognition-dependent cases await phase 1.3. Phase 1.2 supplies capture, a fit v
 | CAM4 | The live camera, a photo still loading or not recognized yet → pull-out and tap show nothing and do not scan the screen | F | U ScreenReadsTest, M | 2026-10-26 (API 30/37) |
 | CAM5 | Bubble out over a photo, then another page, another app or the live camera → the bubble docks; while a finger drags it, it docks when the finger lifts, and back over the photo before that it stays out with the photo's text; back on the photo, the next pull-out takes its text without recognition | F | U SourceChangeTest, M | 2026-10-27 (API 37; leaving during a drag), 2026-10-26 (API 37) |
 | CAM6 | Bubble out over the screen of another page, then a recognized photo is shown → the old entry closes and the photo's text is under the aim | F | U SourceChangeTest, M | 2026-10-26 (API 37) |
-| CAM7 | Hold the bubble over a photo → copy only: no Open Screenlate (also over any other Screenlate page, BUB17) and no language flags; the docked glyph returns to the active language once the photo is left | F | M | 2026-10-28 (API 37), 2026-10-26 (API 37; Open Screenlate was still shown) |
+| CAM7 | Hold the floating bubble over a photo → Scan and any available copy or selection actions, with no Open Screenlate (also over any other Screenlate page, BUB17) and no language flags. The docked glyph returns to the active language once the photo is left. | F | M | |
 | CAM8 | Holding Add over a recognized photo opens a fitted original-photo crop; paragraph/frame/whole-photo and cancel work; the frame's margin around the paragraph is the same at any zoom of the viewer; Anki gets the original-pixel crop and sentence in the recognition language, with no screenshot read | F | U CropPlacementTest, PhotoViewportTest; I PhotoImageTest, CropEditorTest; M | 2026-10-27 (manual API 37), 2026-10-26 (API 30/37; manual API 37) |
 | CAM9 | The app closed and started again → the current photo and its text come back; a damaged text file leaves the photo without text | F | U PhotoStoreTest, I PhotoDatabaseTest | 2026-10-26 (API 37) |
 | CAM10 | No current photo → camera permission is requested once per process; deny → explanation and retry; deny permanently → app settings; grant there and return → live rear camera | F | M | 2026-10-26 (API 37) |

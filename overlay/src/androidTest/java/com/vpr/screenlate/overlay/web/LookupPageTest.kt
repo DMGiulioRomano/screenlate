@@ -120,6 +120,48 @@ class LookupPageTest {
             .startsWith("{")
     }
 
+    @Test
+    fun addedNoteCanOpenFromTheBookMenu() = onMain {
+        page.noteActions = object : LookupPage.NoteActions {
+            override fun onAddNote(index: Int, noteData: String, withScreenshot: Boolean, force: Boolean, withAudio: Boolean?) {
+                events += "add"
+            }
+            override fun onPrepareNote(request: String, index: Int, noteData: String, noteSourceId: String?) {
+                events += "prepare:$index"
+            }
+            override fun onCommitPreparedNote(request: String, withScreenshot: Boolean, force: Boolean, audio: Int) {
+                events += "commit"
+            }
+            override fun onDismissPreparedNote(request: String) { events += "dismiss" }
+            override fun onOpenNote(index: Int) { events += "open:$index" }
+            override fun onNoteWaiting() = Unit
+            override fun onPlayAudio(index: Int, expression: String, reading: String) = Unit
+            override fun onAudioMenu(view: Int, request: Int, expression: String, reading: String) = Unit
+            override fun onPlayClip(request: Int, clipId: String) = Unit
+            override fun onOpenApp() = Unit
+            override fun onViewRestored() = Unit
+        }
+        page.setActions(anki = true, audio = false)
+        page.render(PageState.build(
+            context, theme = PageTheme.DARK, text = "猫", matched = 1,
+            results = listOf(result("猫", "ねこ", "cat")), message = null, language = Language.JAPANESE,
+        ))
+        awaitValue("Boolean(document.querySelector('.action-add'))", "true")
+        page.setNoteStates(mapOf(0 to "added"))
+        awaitValue("document.querySelector('.action-add').dataset.state", "\"added\"")
+
+        evaluate("document.querySelector('.action-add').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))")
+        awaitValue("Boolean(document.querySelector('.add-menu-primary'))", "true")
+        evaluate("document.querySelector('.action-add').dispatchEvent(new PointerEvent('pointerup', { bubbles: true }))")
+        assertThat(evaluate("document.querySelectorAll('.add-menu .menu-item').length")).isEqualTo("2")
+        evaluate("document.querySelector('.add-menu-primary').click()")
+        withTimeout(TIMEOUT_MS) {
+            while ("dismiss" !in events) delay(POLL_MS)
+        }
+        assertThat(events).containsExactly("prepare:0", "open:0", "dismiss").inOrder()
+        awaitValue("Boolean(document.querySelector('.add-menu'))", "false")
+    }
+
     @SdkSuppress(minSdkVersion = 26)
     @Test
     fun failedRendererRecoveryReportsUnavailableAndCanBeRetried() = onMain {

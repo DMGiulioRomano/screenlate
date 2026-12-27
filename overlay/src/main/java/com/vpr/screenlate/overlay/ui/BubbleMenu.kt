@@ -161,7 +161,10 @@ class BubbleMenu(private val context: Context, private val windowManager: Window
         minimumWidth = (MIN_WIDTH_DP * density).roundToInt()
         val padding = (LIST_PADDING_DP * density).roundToInt()
         setPadding(0, padding, 0, padding)
-        if (chips.isNotEmpty()) addView(chipRow(chips))
+        if (chips.isNotEmpty()) {
+            addView(chipRow(chips))
+            if (items.isNotEmpty()) addView(itemDivider())
+        }
         val itemList = LinearLayout(themed).apply {
             orientation = LinearLayout.VERTICAL
             items.forEachIndexed { index, item ->

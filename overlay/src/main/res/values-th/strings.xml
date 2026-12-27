@@ -95,6 +95,7 @@
     <string name="overlay_selection_share">แชร์</string>
     <string name="overlay_selection_hint">แตะหรือลากเพื่อเลือกข้อความ</string>
     <string name="overlay_menu_open_app">เปิด Screenlate</string>
+    <string name="overlay_menu_scan">สแกน</string>
     <string name="overlay_copied">คัดลอกแล้ว</string>
     <string name="overlay_keep_alive_channel">บริการกำลังทำงาน</string>
     <string name="overlay_keep_alive_title">Screenlate ทำงานอยู่</string>
@@ -110,6 +111,7 @@
     <string name="overlay_service_off_title">บริการ Screenlate หยุดทำงาน</string>
     <string name="overlay_service_off_text">บริการการช่วยการเข้าถึงของ Screenlate หยุดทำงาน แตะเพื่อเปิดใช้งานใหม่</string>
     <string name="overlay_translate">แปลประโยค</string>
+    <string name="overlay_hide_translation">ซ่อนคำแปล</string>
     <string name="overlay_translating">กำลังแปล…</string>
     <string name="overlay_compound">คำประสม: %1$s</string>
     <string name="translation_failed">แปลประโยคไม่สำเร็จ</string>

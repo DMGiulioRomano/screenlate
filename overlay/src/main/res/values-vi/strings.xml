@@ -95,6 +95,7 @@
     <string name="overlay_selection_share">Chia sẻ</string>
     <string name="overlay_selection_hint">Chạm hoặc kéo để chọn văn bản</string>
     <string name="overlay_menu_open_app">Mở Screenlate</string>
+    <string name="overlay_menu_scan">Quét</string>
     <string name="overlay_copied">Đã sao chép</string>
     <string name="overlay_keep_alive_channel">Dịch vụ đang chạy</string>
     <string name="overlay_keep_alive_title">Screenlate đang hoạt động</string>
@@ -110,6 +111,7 @@
     <string name="overlay_service_off_title">Dịch vụ Screenlate đã dừng</string>
     <string name="overlay_service_off_text">Dịch vụ hỗ trợ tiếp cận Screenlate đã dừng. Chạm để bật lại.</string>
     <string name="overlay_translate">Dịch câu</string>
+    <string name="overlay_hide_translation">Ẩn bản dịch</string>
     <string name="overlay_translating">Đang dịch…</string>
     <string name="overlay_compound">Từ ghép: %1$s</string>
     <string name="translation_failed">Dịch câu thất bại.</string>

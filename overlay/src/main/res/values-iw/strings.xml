@@ -95,6 +95,7 @@
     <string name="overlay_selection_share">שיתוף</string>
     <string name="overlay_selection_hint">מקישים על הטקסט או גוררים אצבע כדי לבחור בו</string>
     <string name="overlay_menu_open_app">פתיחת Screenlate</string>
+    <string name="overlay_menu_scan">סריקה</string>
     <string name="overlay_copied">הועתק</string>
     <string name="overlay_keep_alive_channel">השירות פועל</string>
     <string name="overlay_keep_alive_title">Screenlate פעילה</string>
@@ -110,6 +111,7 @@
     <string name="overlay_service_off_title">שירות Screenlate נעצר</string>
     <string name="overlay_service_off_text">שירות הנגישות של Screenlate נעצר. הקשה להפעלה מחדש.</string>
     <string name="overlay_translate">תרגום משפט</string>
+    <string name="overlay_hide_translation">הסתרת התרגום</string>
     <string name="overlay_translating">תרגום…</string>
     <string name="overlay_compound">מילה מורכבת: %1$s</string>
     <string name="translation_failed">תרגום המשפט נכשל.</string>

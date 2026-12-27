@@ -95,6 +95,7 @@
     <string name="overlay_selection_share">Bagikan</string>
     <string name="overlay_selection_hint">Ketuk atau seret untuk memilih teks</string>
     <string name="overlay_menu_open_app">Buka Screenlate</string>
+    <string name="overlay_menu_scan">Pindai</string>
     <string name="overlay_copied">Disalin</string>
     <string name="overlay_keep_alive_channel">Layanan berjalan</string>
     <string name="overlay_keep_alive_title">Screenlate aktif</string>
@@ -110,6 +111,7 @@
     <string name="overlay_service_off_title">Layanan Screenlate berhenti</string>
     <string name="overlay_service_off_text">Layanan aksesibilitas Screenlate berhenti. Ketuk untuk mengaktifkan lagi.</string>
     <string name="overlay_translate">Terjemahkan kalimat</string>
+    <string name="overlay_hide_translation">Sembunyikan terjemahan</string>
     <string name="overlay_translating">Menerjemahkan…</string>
     <string name="overlay_compound">Gabungan: %1$s</string>
     <string name="translation_failed">Terjemahan kalimat gagal.</string>

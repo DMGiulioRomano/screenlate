@@ -95,6 +95,7 @@
     <string name="overlay_selection_share">共有</string>
     <string name="overlay_selection_hint">タップまたはドラッグしてテキストを選択</string>
     <string name="overlay_menu_open_app">Screenlate を開く</string>
+    <string name="overlay_menu_scan">スキャン</string>
     <string name="overlay_copied">コピーしました</string>
     <string name="overlay_keep_alive_channel">サービス実行中</string>
     <string name="overlay_keep_alive_title">Screenlate 稼働中</string>
@@ -110,6 +111,7 @@
     <string name="overlay_service_off_title">Screenlate サービス停止</string>
     <string name="overlay_service_off_text">Screenlate のユーザー補助サービスが停止しました。タップして再度有効にしてください。</string>
     <string name="overlay_translate">文を翻訳</string>
+    <string name="overlay_hide_translation">翻訳を非表示</string>
     <string name="overlay_translating">翻訳しています…</string>
     <string name="overlay_compound">複合語：%1$s</string>
     <string name="translation_failed">文の翻訳に失敗しました。</string>

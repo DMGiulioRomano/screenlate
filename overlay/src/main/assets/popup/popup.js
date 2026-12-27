@@ -62,7 +62,7 @@ if (!Element.prototype.replaceChildren) {
  * syllable carries its tone (data-tone, 1 to 5 for Chinese, 1 to 6 for Cantonese) from HeadwordReading (reading.js).
  *
  * Note buttons: ➕ adds (hold: with a picture); after adding, or for a duplicate that may not be added again, the
- * button becomes 📖, which opens the note in AnkiDroid (hold: add anyway). Holding 🔊 lists the audio sources.
+ * button becomes 📖, which opens the note in AnkiDroid. Hold menus also offer that action and alternatives.
  */
 const Popup = (() => {
     const card = document.getElementById('card');
@@ -1343,9 +1343,10 @@ const Popup = (() => {
         if (actions.audio) {
             const play = iconButton('play', ICONS.audio, labelOf('playAudio'));
             play.dataset.index = String(index);
+            const playAudio = () => ScreenlateBridge.onPlayAudio(index, expression, reading);
             onTapOrHold(play, held => {
-                if (held) requestAudioMenu(play, expression, reading);
-                else ScreenlateBridge.onPlayAudio(index, expression, reading);
+                if (held) requestAudioMenu(play, expression, reading, playAudio);
+                else playAudio();
             });
             container.append(play);
         }
@@ -1378,6 +1379,7 @@ const Popup = (() => {
                 if (preparedRequest !== null) ScreenlateBridge.onDismissPreparedNote(preparedRequest);
                 preparedRequest = null;
             };
+            const openNote = () => ScreenlateBridge.onOpenNote(index);
             const openAddMenu = (state, hasPicture, hasAudio) => {
                 if (current && current.noteWait) { ScreenlateBridge.onNoteWaiting(); return; }
                 closeMenu();
@@ -1389,7 +1391,7 @@ const Popup = (() => {
                 };
                 const openInAnki = () => {
                     if (preparedRequest !== request) return;
-                    ScreenlateBridge.onOpenNote(index);
+                    openNote();
                     dismissPrepared();
                 };
                 showAddMenu(add, {
@@ -1426,7 +1428,7 @@ const Popup = (() => {
                 const hasAudio = Boolean(noteConfig.sentenceAudioEligible);
                 const hasPicture = screenshotAvailable();
                 if (state === 'added' || state === 'open') {
-                    if (!held) ScreenlateBridge.onOpenNote(index);
+                    if (!held) openNote();
                     else openAddMenu(state, hasPicture, hasAudio);
                     return;
                 }
@@ -1670,7 +1672,8 @@ const Popup = (() => {
             const addNew = () => commitSelected(true);
             const add = () => commitSelected(false);
             if (state === 'added' || state === 'open') {
-                addAction('addAnyway', addNew, true);
+                addAction('openInAnki', options.onOpenInAnki, true);
+                addAction('addAnyway', addNew);
             } else if (state === 'duplicate_new' || state === 'duplicate_other_deck') {
                 addAction('addNoteAction', add, true);
                 addAction(state === 'duplicate_other_deck' ? 'openInOtherDeck' : 'openInAnki', options.onOpenInAnki);
@@ -1782,10 +1785,10 @@ const Popup = (() => {
 
     // endregion
 
-    function requestAudioMenu(button, expression, reading) {
+    function requestAudioMenu(button, expression, reading, playAudio) {
         if (!content.contains(button)) return;
         const request = ++audioRequests;
-        pendingAudio = { request, button };
+        pendingAudio = { request, button, playAudio };
         ScreenlateBridge.onAudioMenu(audioView, request, expression, reading);
     }
 
@@ -1802,7 +1805,7 @@ const Popup = (() => {
             });
         if (loading) rows.push({ label: labelOf('audioLoading'), disabled: true });
         else if (!rows.length) rows.push({ label: labelOf('audioNone'), disabled: true });
-        showMenu(pending.button, rows);
+        showMenu(pending.button, [{ label: labelOf('listen'), action: pending.playAudio }, ...rows]);
         if (loading) pendingAudio = pending;
     }
 
@@ -1821,6 +1824,13 @@ const Popup = (() => {
     function showTranslationMenu(request, items) {
         const pending = pendingTranslation;
         if (!pending || pending.request !== request) return;
+        const hiding = translation !== null;
+        const primary = {
+            label: hiding ? labelOf('hideTranslation') : labelOf('translate'),
+            action: () => {
+                if (translatable(current) && hiding === (translation !== null)) toggleTranslation();
+            },
+        };
         const rows = (items || []).map(item => ({
             label: item.label,
             detail: item.detail,
@@ -1837,7 +1847,7 @@ const Popup = (() => {
                 ScreenlateBridge.onSelectTranslationService(translationRequests, item.id);
             },
         }));
-        showMenu(pending.button, rows);
+        showMenu(pending.button, [primary, ...rows]);
     }
 
     // endregion

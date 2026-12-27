@@ -95,6 +95,7 @@
     <string name="overlay_selection_share">شیئر کریں</string>
     <string name="overlay_selection_hint">متن منتخب کرنے کے لیے ٹیپ کریں یا انگلی پھیریں</string>
     <string name="overlay_menu_open_app">Screenlate کھولیں</string>
+    <string name="overlay_menu_scan">اسکین کریں</string>
     <string name="overlay_copied">کاپی ہو گیا</string>
     <string name="overlay_keep_alive_channel">سروس فعال</string>
     <string name="overlay_keep_alive_title">Screenlate فعال ہے</string>
@@ -110,6 +111,7 @@
     <string name="overlay_service_off_title">Screenlate سروس بند ہو گئی</string>
     <string name="overlay_service_off_text">Screenlate رسائی سروس بند ہو گئی۔ دوبارہ فعال کرنے کے لیے ٹیپ کریں۔</string>
     <string name="overlay_translate">جملے کا ترجمہ</string>
+    <string name="overlay_hide_translation">ترجمہ چھپائیں</string>
     <string name="overlay_translating">ترجمہ جاری ہے…</string>
     <string name="overlay_compound">مرکب: %1$s</string>
     <string name="translation_failed">جملے کا ترجمہ ناکام۔</string>

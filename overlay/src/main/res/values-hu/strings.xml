@@ -95,6 +95,7 @@
     <string name="overlay_selection_share">Megosztás</string>
     <string name="overlay_selection_hint">Koppints a szövegre vagy húzd rajta végig az ujjad a kijelöléshez</string>
     <string name="overlay_menu_open_app">Screenlate megnyitása</string>
+    <string name="overlay_menu_scan">Beolvasás</string>
     <string name="overlay_copied">Másolva</string>
     <string name="overlay_keep_alive_channel">Futó szolgáltatás</string>
     <string name="overlay_keep_alive_title">Screenlate aktív</string>
@@ -110,6 +111,7 @@
     <string name="overlay_service_off_title">A Screenlate szolgáltatás leállt</string>
     <string name="overlay_service_off_text">A Screenlate kisegítő szolgáltatás leállt. Újbóli engedélyezés koppintással.</string>
     <string name="overlay_translate">Mondat fordítása</string>
+    <string name="overlay_hide_translation">Fordítás elrejtése</string>
     <string name="overlay_translating">Fordítás…</string>
     <string name="overlay_compound">Összetétel: %1$s</string>
     <string name="translation_failed">A mondat fordítása sikertelen.</string>

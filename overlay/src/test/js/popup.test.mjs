@@ -363,16 +363,32 @@ test('the Add menu shows a scroll cue until its last actions are visible', () =>
     assert.equal(cue.hidden, true);
 });
 
-test('added notes show the open button', () => {
+test('added notes and blocked duplicates can open in AnkiDroid from either tap or hold', () => {
     Popup.setActions({ anki: true, audio: false, ankiProblem: null });
     Popup.render(state());
-    Popup.setNoteStates({ 0: 'added', 1: 'duplicate' });
-    const [first, second] = content.querySelectorAll('.action-add');
-    assert.equal(first.dataset.icon, 'open');
-    assert.equal(first.getAttribute('aria-label'), 'Open note');
-    assert.equal(second.dataset.icon, 'add');
-    tap(first);
-    assert.deepEqual(lastBridgeCall(), ['onOpenNote', 0]);
+    Popup.setNoteStates({ 0: 'added', 1: 'open' });
+    const buttons = content.querySelectorAll('.action-add');
+    for (const [index, button] of buttons.entries()) {
+        assert.equal(button.dataset.icon, 'open');
+        assert.equal(button.getAttribute('aria-label'), 'Open note');
+        tap(button);
+        assert.deepEqual(lastBridgeCall(), ['onOpenNote', index]);
+
+        const before = page.calls.length;
+        hold(button);
+        const items = [...page.document.querySelectorAll('.add-menu .menu-item')];
+        assert.deepEqual(items.map(item => item.textContent), ['Open in AnkiDroid', 'Add anyway']);
+        assert.ok(items[0].classList.contains('add-menu-primary'));
+        const preparation = page.calls.slice(before).find(([method]) => method === 'onPrepareNote');
+        items[0].click();
+        assert.deepEqual(page.calls.slice(-2), [['onOpenNote', index], ['onDismissPreparedNote', preparation[1]]]);
+        assert.equal(page.calls.slice(before).some(([method]) => method === 'onCommitPreparedNote'), false);
+
+        hold(button);
+        page.document.querySelectorAll('.add-menu .menu-item')[1].click();
+        const commit = page.calls.findLast(([method]) => method === 'onCommitPreparedNote');
+        assert.equal(commit[3], true);
+    }
 });
 
 test('duplicate notes with NEW and OVERWRITE behavior show openAdd and openUpdate icons', () => {
@@ -510,10 +526,10 @@ test('a stored screenshot default cannot offer pictures without an active marker
     assert.equal(page.document.querySelector('.popup-icon-hint').textContent, 'Add');
     assert.equal(page.calls.slice(callsBeforeHold).some(call => call[0] === 'onAddNote'), false);
 
-    for (const [status, expected] of [
-        ['duplicate_new', ['Add', 'Open in AnkiDroid']],
-        ['duplicate_overwrite', ['Update note', 'Add as new', 'Open in AnkiDroid']],
-        ['added', ['Add anyway']],
+    for (const [status, expected, commitIndex] of [
+        ['duplicate_new', ['Add', 'Open in AnkiDroid'], 0],
+        ['duplicate_overwrite', ['Update note', 'Add as new', 'Open in AnkiDroid'], 0],
+        ['added', ['Open in AnkiDroid', 'Add anyway'], 1],
     ]) {
         Popup.setNoteStates({ 0: status });
         hold(add);
@@ -521,7 +537,7 @@ test('a stored screenshot default cannot offer pictures without an active marker
         assert.equal(menu.querySelector('.add-menu-chip'), null);
         assert.equal(menu.querySelector('.add-menu-default'), null);
         assert.deepEqual(Array.from(menu.querySelectorAll('.menu-label'), item => item.textContent), expected);
-        menu.querySelector('.menu-item').click();
+        menu.querySelectorAll('.menu-item')[commitIndex].click();
         assert.equal(lastBridgeCall()[3], false);
     }
 
@@ -1554,7 +1570,7 @@ test('holding and releasing audio only opens the menu, even if no sources have a
     const { request } = holdAudio();
     Popup.showAudioMenu(request, [], true);
     Popup.showAudioMenu(request, [], false);
-    const item = page.document.querySelector('.menu .menu-item');
+    const [, item] = page.document.querySelectorAll('.menu .menu-item');
     assert.equal(item.textContent, 'No audio found');
     assert.equal(item.disabled, true);
     item.click();
@@ -1568,7 +1584,7 @@ test('holding audio shows a brief failure reason in the empty disabled row when 
     const { request } = holdAudio();
     Popup.showAudioMenu(request, [], true);
     Popup.showAudioMenu(request, [{ label: 'No audio found (timeout).', empty: true }], false);
-    const item = page.document.querySelector('.menu .menu-item');
+    const [, item] = page.document.querySelectorAll('.menu .menu-item');
     assert.equal(item.textContent, 'No audio found (timeout).');
     assert.equal(item.disabled, true);
     item.click();
@@ -1581,6 +1597,19 @@ test('a short audio tap requests playback without opening the source list', () =
     const before = page.calls.length;
     tap(content.querySelector('.action-play'));
     assert.deepEqual(page.calls.slice(before), [['onPlayAudio', 0, '猫', 'ねこ']]);
+    assert.equal(page.document.querySelector('.menu'), null);
+});
+
+test('the first speaker menu item plays the same pronunciation as a tap', () => {
+    Popup.setActions({ audio: true });
+    Popup.render(state({ labels: { ...labels, listen: 'Listen' } }));
+    const { request } = holdAudio(1);
+    Popup.showAudioMenu(request, [], true);
+    const item = page.document.querySelector('.menu .menu-item');
+    assert.equal(item.textContent, 'Listen');
+    item.click();
+    assert.deepEqual(lastBridgeCall(), ['onPlayAudio', 1, '猫舌', 'ねこじた']);
+    Popup.showAudioMenu(request, [{ id: 'a', label: 'Clip' }], false);
     assert.equal(page.document.querySelector('.menu'), null);
 });
 
@@ -1602,7 +1631,7 @@ test('audio clips fill the menu waiting for them, and a new view closes it', () 
     const { request } = holdAudio(1);
     Popup.showAudioMenu(request, [], true);
     Popup.showAudioMenu(request, [{ id: 'a', label: 'Clip' }], false);
-    const item = page.document.querySelector('.menu .menu-item');
+    const [, item] = page.document.querySelectorAll('.menu .menu-item');
     assert.equal(item.textContent, 'Clip');
     item.click();
     assert.deepEqual(lastBridgeCall(), ['onPlayClip', request, 'a']);
@@ -1621,7 +1650,7 @@ test('a cached audio list opens directly and only answers the latest hold', () =
     Popup.showAudioMenu(first.request, [{ id: 'old', label: 'Old' }], false);
     assert.equal(page.document.querySelector('.menu'), null);
     Popup.showAudioMenu(second.request, [{ id: 'a', label: 'Clip' }], false);
-    const item = page.document.querySelector('.menu .menu-item');
+    const [, item] = page.document.querySelectorAll('.menu .menu-item');
     assert.equal(item.textContent, 'Clip');
     item.click();
     assert.deepEqual(lastBridgeCall(), ['onPlayClip', second.request, 'a']);
@@ -1696,7 +1725,12 @@ test('going back to a link view under the top one keeps the status of the last u
     assert.equal(page.document.getElementById('spinner').hidden, true);
 });
 
-const translateLabels = { ...labels, translate: 'Translate the sentence', translating: 'Translating…' };
+const translateLabels = {
+    ...labels,
+    translate: 'Translate the sentence',
+    hideTranslation: 'Hide translation',
+    translating: 'Translating…',
+};
 
 test('the translation button stays hidden until the app turns it on', () => {
     Popup.render(state({ labels: translateLabels }));
@@ -1761,11 +1795,12 @@ test('holding the translation button requests menu and selecting a service trigg
         { id: 'google', label: 'Google' },
     ]);
     const items = page.document.querySelectorAll('.menu .menu-item');
-    assert.equal(items.length, 3);
-    assert.equal(items[1].textContent, 'Bing');
+    assert.equal(items.length, 4);
+    assert.equal(items[0].textContent, 'Translate the sentence');
+    assert.equal(items[2].textContent, 'Bing');
 
     // Click Bing
-    items[1].click();
+    items[2].click();
     assert.equal(page.document.querySelector('.menu'), null);
     const [method, newRequest, serviceId] = page.calls.at(-1);
     assert.equal(method, 'onSelectTranslationService');
@@ -1777,6 +1812,39 @@ test('holding the translation button requests menu and selecting a service trigg
     Popup.showTranslation(newRequest, { text: 'I like cats', service: 'Bing' });
     assert.equal(box.dataset.state, 'done');
     assert.equal(box.querySelector('.translation-service').textContent, 'Bing');
+});
+
+test('the first translation menu item follows the tap path in compact and expanded popups', () => {
+    Popup.setTranslation({ enabled: true });
+    for (const hideSource of [false, true]) {
+        Popup.render(state({ hideSource, labels: translateLabels }));
+        const button = page.document.querySelector(hideSource ? '.action-translate' : '#translate');
+        const box = page.document.getElementById('translation');
+        const openMenu = () => {
+            const { request } = holdTranslate(button);
+            Popup.showTranslationMenu(request, []);
+            return page.document.querySelector('.menu .menu-item');
+        };
+        const translate = openMenu();
+        assert.equal(translate.textContent, 'Translate the sentence');
+        translate.click();
+        const [method, request] = lastBridgeCall();
+        assert.equal(method, 'onTranslate');
+
+        const hide = openMenu();
+        assert.equal(hide.textContent, 'Hide translation');
+        hide.click();
+        assert.deepEqual(lastBridgeCall(), ['onCancelTranslation']);
+        Popup.showTranslation(request, { text: 'I like cats', service: 'Bing' });
+        assert.equal(box.hidden, true);
+
+        openMenu().click();
+        const shownRequest = lastBridgeCall()[1];
+        Popup.showTranslation(shownRequest, { text: 'I like cats', service: 'Bing' });
+        assert.equal(box.hidden, false);
+        openMenu().click();
+        assert.equal(box.hidden, true);
+    }
 });
 
 test('the copy button copies the sentence and the translation on two lines', () => {

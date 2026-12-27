@@ -95,6 +95,7 @@
     <string name="overlay_selection_share">分享</string>
     <string name="overlay_selection_hint">點選或拖曳以選取文字</string>
     <string name="overlay_menu_open_app">開啟 Screenlate</string>
+    <string name="overlay_menu_scan">掃描</string>
     <string name="overlay_copied">已複製</string>
     <string name="overlay_keep_alive_channel">服務執行中</string>
     <string name="overlay_keep_alive_title">Screenlate 運作中</string>
@@ -110,6 +111,7 @@
     <string name="overlay_service_off_title">Screenlate 服務已停止</string>
     <string name="overlay_service_off_text">Screenlate 無障礙服務已停止。輕觸以重新啟用。</string>
     <string name="overlay_translate">翻譯句子</string>
+    <string name="overlay_hide_translation">隱藏譯文</string>
     <string name="overlay_translating">正在翻譯…</string>
     <string name="overlay_compound">複合詞：%1$s</string>
     <string name="translation_failed">句子翻譯失敗。</string>

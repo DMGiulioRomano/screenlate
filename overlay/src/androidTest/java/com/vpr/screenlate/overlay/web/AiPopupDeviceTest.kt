@@ -449,7 +449,7 @@ class AiPopupDeviceTest {
             .isEqualTo("\"$pngDataUri\"")
 
         val selectsBefore = events.count { it.startsWith("selectTrans:") }
-        evaluate("document.querySelectorAll('.menu .menu-item')[1].click()")
+        evaluate("document.querySelector('.menu .ai-menu-row').click()")
         withTimeout(TIMEOUT_MS) {
             while (events.count { it.startsWith("selectTrans:") } <= selectsBefore) delay(POLL_MS)
         }

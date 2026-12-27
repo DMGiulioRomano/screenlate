@@ -95,6 +95,7 @@
     <string name="overlay_selection_share">Udostępnij</string>
     <string name="overlay_selection_hint">Dotknij tekstu lub przeciągnij po nim, aby go zaznaczyć</string>
     <string name="overlay_menu_open_app">Otwórz Screenlate</string>
+    <string name="overlay_menu_scan">Skanuj</string>
     <string name="overlay_copied">Skopiowano</string>
     <string name="overlay_keep_alive_channel">Usługa działa</string>
     <string name="overlay_keep_alive_title">Screenlate aktywny</string>
@@ -110,6 +111,7 @@
     <string name="overlay_service_off_title">Usługa Screenlate zatrzymana</string>
     <string name="overlay_service_off_text">Usługa ułatwień dostępu Screenlate została zatrzymana. Dotknij, aby włączyć ją ponownie.</string>
     <string name="overlay_translate">Przetłumacz zdanie</string>
+    <string name="overlay_hide_translation">Ukryj tłumaczenie</string>
     <string name="overlay_translating">Tłumaczenie…</string>
     <string name="overlay_compound">Wyraz złożony: %1$s</string>
     <string name="translation_failed">Tłumaczenie zdania nie powiodło się.</string>

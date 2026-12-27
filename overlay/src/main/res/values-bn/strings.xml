@@ -95,6 +95,7 @@
     <string name="overlay_selection_share">শেয়ার করুন</string>
     <string name="overlay_selection_hint">লেখা নির্বাচন করতে ট্যাপ করুন বা টানুন</string>
     <string name="overlay_menu_open_app">Screenlate খুলুন</string>
+    <string name="overlay_menu_scan">স্ক্যান করুন</string>
     <string name="overlay_copied">কপি করা হয়েছে</string>
     <string name="overlay_keep_alive_channel">পরিষেবা চালু</string>
     <string name="overlay_keep_alive_title">Screenlate সক্রিয়</string>
@@ -110,6 +111,7 @@
     <string name="overlay_service_off_title">Screenlate পরিষেবা বন্ধ হয়েছে</string>
     <string name="overlay_service_off_text">Screenlate অ্যাক্সেসিবিলিটি পরিষেবা বন্ধ হয়ে গেছে। পুনরায় চালু করতে ট্যাপ করুন।</string>
     <string name="overlay_translate">বাক্য অনুবাদ করুন</string>
+    <string name="overlay_hide_translation">অনুবাদ লুকান</string>
     <string name="overlay_translating">অনুবাদ হচ্ছে…</string>
     <string name="overlay_compound">যৌগিক শব্দ: %1$s</string>
     <string name="translation_failed">বাক্য অনুবাদ ব্যর্থ হয়েছে।</string>

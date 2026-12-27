@@ -1468,7 +1468,7 @@ class OverlayController(
     }
 
     /**
-     * Holding the bubble: copy the paragraph under the aim or select recognized text,
+     * Holding the bubble: scan, copy the paragraph under the aim or select recognized text,
      * or open the app, unless the app is in front already; with several quick languages ([LanguageProfilesState.quick]),
      * flags switch the active one, which the next scan takes. Over a photo there are no flags: its text keeps the
      * language it was recognized in. A menu without items does not open.
@@ -1490,6 +1490,9 @@ class OverlayController(
         }
         val inApp = foregroundPackage == service.packageName || scanSource is LookupSource.Photo
         val items = buildList {
+            if (state == State.FLOATING) {
+                add(BubbleMenu.Item(service.getString(R.string.overlay_menu_scan)) { startScan(flashLines = true) })
+            }
             if (paragraph.isNotEmpty()) add(BubbleMenu.Item(service.getString(R.string.overlay_copy_paragraph)) { copyText(paragraph) })
             if (layout != null && layout.paragraphs.any { it.isNotEmpty() }) {
                 add(BubbleMenu.Item(service.getString(R.string.overlay_select_text)) { openTextSelection(layout) })

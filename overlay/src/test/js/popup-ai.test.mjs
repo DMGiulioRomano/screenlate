@@ -374,8 +374,8 @@ test('translation menu renders external translator app icon, launches without lo
         { id: 'ext:com.deepl.mobiletranslator', label: 'DeepL', external: true, iconDataUri: pngDataUri },
     ]);
     const rows = Array.from(doc.querySelectorAll('.menu .menu-item'));
-    assert.equal(rows.length, 2);
-    const extRow = rows[1];
+    assert.equal(rows.length, 3);
+    const extRow = rows[2];
     assert.equal(extRow.classList.contains('ai-menu-row'), true);
     const icon = extRow.querySelector('.ai-menu-app-icon');
     assert.ok(icon);

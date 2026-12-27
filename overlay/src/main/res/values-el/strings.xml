@@ -95,6 +95,7 @@
     <string name="overlay_selection_share">Κοινοποίηση</string>
     <string name="overlay_selection_hint">Πατήστε ή σύρετε για να επιλέξετε κείμενο</string>
     <string name="overlay_menu_open_app">Άνοιγμα Screenlate</string>
+    <string name="overlay_menu_scan">Σάρωση</string>
     <string name="overlay_copied">Αντιγράφηκε</string>
     <string name="overlay_keep_alive_channel">Υπηρεσία σε λειτουργία</string>
     <string name="overlay_keep_alive_title">Το Screenlate είναι ενεργό</string>
@@ -110,6 +111,7 @@
     <string name="overlay_service_off_title">Η υπηρεσία του Screenlate σταμάτησε</string>
     <string name="overlay_service_off_text">Η υπηρεσία προσβασιμότητας του Screenlate σταμάτησε. Πατήστε για επανενεργοποίηση.</string>
     <string name="overlay_translate">Μετάφραση πρότασης</string>
+    <string name="overlay_hide_translation">Απόκρυψη μετάφρασης</string>
     <string name="overlay_translating">Μετάφραση…</string>
     <string name="overlay_compound">Σύνθετο: %1$s</string>
     <string name="translation_failed">Αποτυχία μετάφρασης πρότασης.</string>

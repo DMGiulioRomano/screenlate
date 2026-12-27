@@ -95,6 +95,7 @@
     <string name="overlay_selection_share">Поділитися</string>
     <string name="overlay_selection_hint">Торкніться тексту або проведіть по ньому, щоб виділити</string>
     <string name="overlay_menu_open_app">Відкрити Screenlate</string>
+    <string name="overlay_menu_scan">Сканувати</string>
     <string name="overlay_copied">Скопійовано</string>
     <string name="overlay_keep_alive_channel">Робота служби</string>
     <string name="overlay_keep_alive_title">Screenlate активний</string>
@@ -110,6 +111,7 @@
     <string name="overlay_service_off_title">Службу Screenlate зупинено</string>
     <string name="overlay_service_off_text">Службу спеціальних можливостей Screenlate зупинено. Натисніть, щоб увімкнути знову.</string>
     <string name="overlay_translate">Перекласти речення</string>
+    <string name="overlay_hide_translation">Приховати переклад</string>
     <string name="overlay_translating">Переклад…</string>
     <string name="overlay_compound">Складне слово: %1$s</string>
     <string name="translation_failed">Не вдалося перекласти речення.</string>
