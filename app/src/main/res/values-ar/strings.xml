@@ -945,15 +945,12 @@
     <string name="accessibility_disclosure_later">ليس الآن</string>
     <string name="about_accessibility_disclosure">استخدام بيانات سهولة الاستخدام</string>
     <string name="ocr_models_heading">النموذج داخل الجهاز</string>
-    <string name="ocr_models_info">يعتمد التعرّف داخل الجهاز على نماذج خاصة بكل لغة. ML Kit مدمج بالتطبيق؛ وتتطلب النماذج الأخرى التنزيل والاختيار من قائمة اللغات. ولا يستخدم التعرّف السحابي النماذج المحلية.</string>
+    <string name="ocr_models_info">يعتمد التعرّف داخل الجهاز على نماذج خاصة بكل لغة. تتطلب النماذج التنزيل والاختيار من قائمة اللغات. ولا يستخدم التعرّف السحابي النماذج المحلية.</string>
     <string name="ocr_models_none">لا شيء</string>
     <string name="ocr_models_dialog_title">%1$s: النموذج داخل الجهاز</string>
     <string name="ocr_models_empty">لا يوجد نموذج داخل الجهاز يدعم هذه اللغة.</string>
     <string name="ocr_models_dialog_hint">تُفعَّل النماذج المُنزَّلة فور اختيارها. بدّل إلى نموذج آخر قبل حذف النموذج النشط.</string>
-    <string name="ocr_models_mlkit">ML Kit (مدمج)</string>
-    <string name="ocr_models_mlkit_info">مدمج؛ لا يتطلب تنزيلًا. يدعم الصينية واليابانية والكورية والديفاناغارية والبنغالية والكتابة اللاتينية.</string>
     <string name="ocr_models_recommended">مُوصى به</string>
-    <string name="ocr_models_more_accurate">أكثر دقة</string>
     <string name="ocr_models_busy_screens">دقة أقل على الخلفيات المعقدة؛ يُوصى بالتعرّف السحابي.</string>
     <string name="ocr_models_installed_size">مثبّت · %1$s</string>
     <string name="ocr_models_in_use">تستخدمه: %1$s</string>
@@ -961,7 +958,7 @@
     <string name="ocr_models_delete_text">سيُحذف النموذج «%1$s» (%2$s).</string>
     <string name="ocr_models_delete_shared">سيُزال أيضًا من: %1$s.</string>
     <string name="language_setup_main_model">النموذج الرئيسي</string>
-    <string name="language_setup_models_info">يتولى النموذج الرئيسي التعرّف داخل الجهاز. وتُنزَّل النماذج المحددة الأخرى لاختيارها لاحقًا في إعدادات «التعرّف على النص». يدعم ML Kit المدمج الصينية واليابانية والكورية والديفاناغارية والبنغالية والكتابة اللاتينية كخيار افتراضي عند عدم تحديد نموذج رئيسي آخر.</string>
+    <string name="language_setup_models_info">يتولى النموذج الرئيسي التعرّف داخل الجهاز. وتُنزَّل النماذج المحددة الأخرى لاختيارها لاحقًا في إعدادات «التعرّف على النص».</string>
     <string name="nav_home">الرئيسية</string>
     <string name="nav_search">البحث</string>
     <string name="list_separator">،\u0020</string>
@@ -1345,5 +1342,5 @@
     <string name="audio_pack_help_general">صيغ أخرى: اختر أرشيف Forvo للغة (.zip, .tar.xz, .tar.gz, .tar.bz2, .tar — مثل التورنت متعدد اللغات المذكور في التعليمات) أو قاعدة بيانات SQLite جاهزة (android.db) كملف واحد دون فك الضغط من تبويب اللغة المناسبة. تتوفر حزم قابلة للتنزيل داخل التطبيق حالياً للروسية والفرنسية؛ وتحتاج اللغات الأخرى إلى استيراد يدوي.</string>
     <string name="dictionaries_catalog_third_party">قواميس الدليل هي أعمال لجهات خارجية أنشأها مؤلفوها بموجب تراخيصهم الخاصة، وليست من تأليف Screenlate.</string>
     <string name="language_setup_third_party">جميع القواميس ونماذج التعرف المعروضة هنا هي أعمال لجهات خارجية موزعة بموجب تراخيص مؤلفيها.</string>
-    <string name="ocr_models_third_party">نماذج التعرف داخل الجهاز هي أعمال لجهات خارجية (مثل ML Kit وPaddleOCR وTesseract) موزعة بموجب تراخيصها الخاصة.</string>
+    <string name="ocr_models_third_party">نماذج التعرف داخل الجهاز هي أعمال لجهات خارجية (مثل PaddleOCR وTesseract) موزعة بموجب تراخيصها الخاصة.</string>
 </resources>

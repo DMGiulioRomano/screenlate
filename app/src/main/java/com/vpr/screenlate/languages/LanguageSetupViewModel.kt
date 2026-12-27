@@ -9,7 +9,6 @@ import com.vpr.screenlate.core.common.languageCode
 import com.vpr.screenlate.core.common.settings.AppSettingsRepository
 import com.vpr.screenlate.core.common.settings.LanguageProfiles
 import com.vpr.screenlate.core.common.settings.LanguageProfilesState
-import com.vpr.screenlate.core.ocr.mlkit.MlKitOcrEngine
 import com.vpr.screenlate.core.ocr.model.OcrModelChoices
 import com.vpr.screenlate.core.ocr.model.OcrModelStore
 import com.vpr.screenlate.dictionaries.catalogTargetOrder
@@ -77,7 +76,6 @@ class LanguageSetupViewModel @Inject constructor(
     private val switch: LanguageSwitch,
     private val models: OcrModelStore,
     private val modelChoices: OcrModelChoices,
-    private val mlKit: MlKitOcrEngine,
     profiles: LanguageProfiles,
     appSettings: AppSettingsRepository,
     imports: DictionaryImports,
@@ -96,7 +94,7 @@ class LanguageSetupViewModel @Inject constructor(
     private val picks = MutableStateFlow(Picks())
 
     /** The user's ticks by entry id and main model. */
-    private data class Picks(val ticks: Map<String, Boolean> = emptyMap(), val main: MainModelPick? = null)
+    private data class Picks(val ticks: Map<String, Boolean> = emptyMap(), val main: String? = null)
 
     private val connectivity = combine(appSettings.offlineMode, imports.online, ::Pair)
 
@@ -123,8 +121,7 @@ class LanguageSetupViewModel @Inject constructor(
         val slots = glossSlots(language.dictionaryCode, interfaceLanguage, available)
         val choosable = slots.indexOf(null).takeIf { it >= 0 }
         val glosses = if (choosable == null || chosen == null) slots else slots.toMutableList().also { it[choosable] = chosen.code }
-        val mlKitReads = mlKit.reads(language)
-        val categories = setupCategories(catalog, language, glosses.filterNotNull(), installed, mlKitReads, choices) {
+        val categories = setupCategories(catalog, language, glosses.filterNotNull(), installed, choices) {
             it.isInstalledIn(models)
         }
         val downloads = setupDownloads(categories, choices)
@@ -141,7 +138,7 @@ class LanguageSetupViewModel @Inject constructor(
             downloads = downloads,
             enableDictionaries = setupInstalled(categories, choices, installed),
             mainCandidates = candidates.mapNotNull { it.model },
-            mainModel = mainModel(candidates, picks.main, mlKitReads, choices.filterValues { it }.keys),
+            mainModel = mainModel(candidates, picks.main),
             totals = setupTotals(downloads),
             freeBytes = freeBytes(),
             offlineMode = offlineMode,
@@ -161,15 +158,9 @@ class LanguageSetupViewModel @Inject constructor(
         picks.update { it.copy(ticks = it.ticks + (item.entry.id to ticked)) }
     }
 
-    /** Switches model [model] on as the main one, or off, which leaves ML Kit where it reads the language. */
+    /** Switches model [model] on as the main one, or off, which leaves the default one ([mainModel]). */
     fun setMain(model: String, main: Boolean) {
-        picks.update { it.copy(main = MainModelPick(model.takeIf { main })) }
-    }
-
-    /** Makes ML Kit the main model, or, switched off, the first ticked model. */
-    fun setMlKitMain(main: Boolean) {
-        val model = if (main) null else state.value.mainCandidates.firstOrNull() ?: return
-        picks.update { it.copy(main = MainModelPick(model)) }
+        picks.update { it.copy(main = model.takeIf { main }) }
     }
 
     private val confirmation = MutableStateFlow(Confirmation.NONE)
@@ -179,7 +170,7 @@ class LanguageSetupViewModel @Inject constructor(
 
     /**
      * Enables ticked installed dictionaries, queues the other choices and makes the main model the language's, once;
-     * later calls do nothing. With no main model, ML Kit stays the language's model where it reads it.
+     * later calls do nothing.
      */
     fun confirm() {
         val selected = state.value
@@ -188,8 +179,7 @@ class LanguageSetupViewModel @Inject constructor(
         viewModelScope.launch {
             withContext(NonCancellable) {
                 switch.turnOn(language, selected.downloads, firstRun, selected.enableDictionaries)
-                val main = selected.mainModel ?: OcrModelChoices.ML_KIT.takeIf { selected.mainCandidates.isNotEmpty() && mlKit.reads(language) }
-                if (main != null) modelChoices.choose(language, main)
+                selected.mainModel?.let { modelChoices.choose(language, it) }
             }
             confirmation.value = Confirmation.QUEUED
         }

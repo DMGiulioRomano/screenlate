@@ -897,15 +897,12 @@
     <string name="accessibility_disclosure_later">Nanti saja</string>
     <string name="about_accessibility_disclosure">Penggunaan data aksesibilitas</string>
     <string name="ocr_models_heading">Model di perangkat</string>
-    <string name="ocr_models_info">Pengenalan di perangkat menggunakan model per bahasa. ML Kit sudah terpasang bawaan; model lain perlu diunduh dan dipilih di daftar bahasa. Pengenalan cloud tidak menggunakan model lokal.</string>
+    <string name="ocr_models_info">Pengenalan di perangkat menggunakan model per bahasa. Model perlu diunduh dan dipilih di daftar bahasa. Pengenalan cloud tidak menggunakan model lokal.</string>
     <string name="ocr_models_none">Tidak ada</string>
     <string name="ocr_models_dialog_title">%1$s: model di perangkat</string>
     <string name="ocr_models_empty">Tidak ada model di perangkat yang mendukung bahasa ini.</string>
     <string name="ocr_models_dialog_hint">Model yang diunduh aktif saat dipilih. Beralihlah ke model lain sebelum menghapus model yang sedang aktif.</string>
-    <string name="ocr_models_mlkit">ML Kit (bawaan)</string>
-    <string name="ocr_models_mlkit_info">Terpasang bawaan; tidak perlu diunduh. Mendukung aksara Tionghoa, Jepang, Korea, Devanagari, Bengali, dan Latin.</string>
     <string name="ocr_models_recommended">Disarankan</string>
-    <string name="ocr_models_more_accurate">Lebih akurat</string>
     <string name="ocr_models_busy_screens">Akurasi lebih rendah pada latar kompleks; pengenalan cloud disarankan.</string>
     <string name="ocr_models_installed_size">Terpasang · %1$s</string>
     <string name="ocr_models_in_use">Digunakan oleh: %1$s</string>
@@ -913,7 +910,7 @@
     <string name="ocr_models_delete_text">Model “%1$s” (%2$s) akan dihapus.</string>
     <string name="ocr_models_delete_shared">Juga dihapus untuk: %1$s.</string>
     <string name="language_setup_main_model">Model utama</string>
-    <string name="language_setup_models_info">Model utama menangani pengenalan di perangkat. Model tercentang lainnya diunduh untuk dipilih nanti di pengaturan Pengenalan teks. ML Kit bawaan mendukung aksara Tionghoa, Jepang, Korea, Devanagari, Bengali, dan Latin dan digunakan secara otomatis jika tidak ada model utama lain yang dipilih.</string>
+    <string name="language_setup_models_info">Model utama menangani pengenalan di perangkat. Model tercentang lainnya diunduh untuk dipilih nanti di pengaturan Pengenalan teks.</string>
     <string name="nav_home">Beranda</string>
     <string name="nav_search">Cari</string>
     <string name="list_separator">,\u0020</string>
@@ -1272,5 +1269,5 @@
     <string name="audio_pack_help_general">Format lain: pada tab bahasa yang sesuai, pilih arsip Forvo (.zip, .tar.xz, .tar.gz, .tar.bz2, atau .tar — misalnya dari torrent multibahasa di petunjuk) atau basis data SQLite siap pakai (android.db) tanpa mengekstrak. Paket siap unduh di dalam aplikasi saat ini tersedia untuk bahasa Rusia dan Prancis; bahasa lain memerlukan impor manual.</string>
     <string name="dictionaries_catalog_third_party">Kamus di katalog adalah karya pihak ketiga yang dibuat oleh penulisnya masing-masing dengan lisensi sendiri, bukan oleh Screenlate.</string>
     <string name="language_setup_third_party">Semua kamus dan model pengenalan yang ditampilkan di sini adalah karya pihak ketiga yang didistribusikan dengan lisensi penulisnya.</string>
-    <string name="ocr_models_third_party">Model pengenalan di perangkat adalah karya pihak ketiga (seperti ML Kit, PaddleOCR, dan Tesseract) dengan lisensi masing-masing.</string>
+    <string name="ocr_models_third_party">Model pengenalan di perangkat adalah karya pihak ketiga (seperti PaddleOCR dan Tesseract) dengan lisensi masing-masing.</string>
 </resources>

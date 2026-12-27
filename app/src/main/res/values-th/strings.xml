@@ -897,15 +897,12 @@
     <string name="accessibility_disclosure_later">ไว้ทีหลัง</string>
     <string name="about_accessibility_disclosure">การใช้ข้อมูลการช่วยการเข้าถึง</string>
     <string name="ocr_models_heading">โมเดลบนอุปกรณ์</string>
-    <string name="ocr_models_info">การรู้จำบนอุปกรณ์ใช้โมเดลแยกตามภาษา ML Kit รวมมากับแอปแล้ว โมเดลอื่นต้องดาวน์โหลดและเลือกในรายการภาษา การรู้จำบนคลาวด์ไม่ใช้โมเดลในเครื่อง</string>
+    <string name="ocr_models_info">การรู้จำบนอุปกรณ์ใช้โมเดลแยกตามภาษา โมเดลต้องดาวน์โหลดและเลือกในรายการภาษา การรู้จำบนคลาวด์ไม่ใช้โมเดลในเครื่อง</string>
     <string name="ocr_models_none">ไม่มี</string>
     <string name="ocr_models_dialog_title">%1$s: โมเดลบนอุปกรณ์</string>
     <string name="ocr_models_empty">ไม่มีโมเดลบนอุปกรณ์ที่รองรับภาษานี้</string>
     <string name="ocr_models_dialog_hint">โมเดลที่ดาวน์โหลดจะทำงานเมื่อเลือก สลับไปใช้โมเดลอื่นก่อนลบโมเดลที่ใช้งานอยู่</string>
-    <string name="ocr_models_mlkit">ML Kit (ในตัว)</string>
-    <string name="ocr_models_mlkit_info">รวมมากับแอป ไม่ต้องดาวน์โหลด รองรับอักษรจีน ญี่ปุ่น เกาหลี เทวนาครี เบงกาลี และละติน</string>
     <string name="ocr_models_recommended">แนะนำ</string>
-    <string name="ocr_models_more_accurate">แม่นยำกว่า</string>
     <string name="ocr_models_busy_screens">ความแม่นยำต่ำลงบนพื้นหลังซับซ้อน แนะนำให้ใช้การรู้จำบนคลาวด์</string>
     <string name="ocr_models_installed_size">ติดตั้งแล้ว · %1$s</string>
     <string name="ocr_models_in_use">ใช้งานโดย: %1$s</string>
@@ -913,7 +910,7 @@
     <string name="ocr_models_delete_text">โมเดล “%1$s” (%2$s) จะถูกลบ</string>
     <string name="ocr_models_delete_shared">ลบออกสำหรับภาษาต่อไปนี้ด้วย: %1$s</string>
     <string name="language_setup_main_model">โมเดลหลัก</string>
-    <string name="language_setup_models_info">โมเดลหลักใช้สำหรับการรู้จำบนอุปกรณ์ โมเดลอื่นที่เลือกจะถูกดาวน์โหลดไว้ให้สลับใช้ภายหลังในการตั้งค่าการรู้จำข้อความ ML Kit ในตัวรองรับอักษรจีน ญี่ปุ่น เกาหลี เทวนาครี เบงกาลี และละตินเป็นค่าเริ่มต้นเมื่อไม่ได้เลือกโมเดลหลักอื่น</string>
+    <string name="language_setup_models_info">โมเดลหลักใช้สำหรับการรู้จำบนอุปกรณ์ โมเดลอื่นที่เลือกจะถูกดาวน์โหลดไว้ให้สลับใช้ภายหลังในการตั้งค่าการรู้จำข้อความ</string>
     <string name="nav_home">หน้าหลัก</string>
     <string name="nav_search">ค้นหา</string>
     <string name="list_separator">,\u0020</string>
@@ -1272,5 +1269,5 @@
     <string name="audio_pack_help_general">รูปแบบอื่น: ในแท็บของภาษาที่ตรงกัน เลือกไฟล์บีบอัด Forvo (.zip, .tar.xz, .tar.gz, .tar.bz2 หรือ .tar เช่น จากทอร์เรนต์หลายภาษาในคำแนะนำ) หรือฐานข้อมูล SQLite สำเร็จรูป (android.db) โดยไม่ต้องแตกไฟล์ ปัจจุบันมีชุดเสียงให้ดาวน์โหลดในแอปสำหรับภาษารัสเซียและฝรั่งเศส ภาษาอื่นต้องนำเข้าด้วยตนเอง</string>
     <string name="dictionaries_catalog_third_party">พจนานุกรมในแคตตาล็อกเป็นผลงานของบุคคลที่สามที่ผู้เขียนแต่ละรายสร้างขึ้นภายใต้สัญญาอนุญาตของตนเอง ไม่ใช่ของ Screenlate</string>
     <string name="language_setup_third_party">พจนานุกรมและโมเดลการรู้จำทั้งหมดที่แสดงในที่นี้เป็นผลงานของบุคคลที่สามซึ่งเผยแพร่ภายใต้สัญญาอนุญาตของผู้เขียน</string>
-    <string name="ocr_models_third_party">โมเดลการรู้จำบนอุปกรณ์เป็นผลงานของบุคคลที่สาม (เช่น ML Kit, PaddleOCR และ Tesseract) ภายใต้สัญญาอนุญาตของแต่ละโครงการ</string>
+    <string name="ocr_models_third_party">โมเดลการรู้จำบนอุปกรณ์เป็นผลงานของบุคคลที่สาม (เช่น PaddleOCR และ Tesseract) ภายใต้สัญญาอนุญาตของแต่ละโครงการ</string>
 </resources>

@@ -913,15 +913,12 @@
     <string name="accessibility_disclosure_later">Şimdi değil</string>
     <string name="about_accessibility_disclosure">Erişilebilirlik veri kullanımı</string>
     <string name="ocr_models_heading">Cihazdaki model</string>
-    <string name="ocr_models_info">Cihazda tanıma dil bazında modeller kullanır. ML Kit yerleşiktir; diğer modellerin indirilip dil listesinde seçilmesi gerekir. Bulut tanıma yerel modelleri kullanmaz.</string>
+    <string name="ocr_models_info">Cihazda tanıma dil bazında modeller kullanır. Modellerin indirilip dil listesinde seçilmesi gerekir. Bulut tanıma yerel modelleri kullanmaz.</string>
     <string name="ocr_models_none">Yok</string>
     <string name="ocr_models_dialog_title">%1$s: cihazdaki model</string>
     <string name="ocr_models_empty">Bu dili destekleyen cihaz içi model yok.</string>
     <string name="ocr_models_dialog_hint">İndirilen modeller seçildiğinde etkinleşir. Etkin bir modeli silmeden önce başka bir modele geçin.</string>
-    <string name="ocr_models_mlkit">ML Kit (yerleşik)</string>
-    <string name="ocr_models_mlkit_info">Yerleşik; indirme gerekmez. Çince, Japonca, Korece, Devanagari, Bengal ve Latin yazılarını destekler.</string>
     <string name="ocr_models_recommended">Önerilen</string>
-    <string name="ocr_models_more_accurate">Daha doğru</string>
     <string name="ocr_models_busy_screens">Karmaşık arka planlarda daha düşük doğruluk; bulut tanıma önerilir.</string>
     <string name="ocr_models_installed_size">Yüklü · %1$s</string>
     <string name="ocr_models_in_use">Kullanan: %1$s</string>
@@ -929,7 +926,7 @@
     <string name="ocr_models_delete_text">“%1$s” modeli (%2$s) silinecektir.</string>
     <string name="ocr_models_delete_shared">Şu diller için de kaldırılır: %1$s.</string>
     <string name="language_setup_main_model">Ana model</string>
-    <string name="language_setup_models_info">Ana model cihazda tanımayı yürütür. İşaretlenen diğer modeller daha sonra Metin tanıma ayarlarından seçilmek üzere indirilir. Başka bir ana model seçilmediğinde yerleşik ML Kit varsayılan olarak Çince, Japonca, Korece, Devanagari, Bengal ve Latin yazılarını destekler.</string>
+    <string name="language_setup_models_info">Ana model cihazda tanımayı yürütür. İşaretlenen diğer modeller daha sonra Metin tanıma ayarlarından seçilmek üzere indirilir.</string>
     <string name="nav_home">Ana sayfa</string>
     <string name="nav_search">Ara</string>
     <string name="list_separator">,\u0020</string>
@@ -1293,5 +1290,5 @@
     <string name="audio_pack_help_general">Diğer biçimler: ilgili dil sekmesinde bir Forvo arşivini (.zip, .tar.xz, .tar.gz, .tar.bz2 veya .tar — örneğin yönergelerdeki çok dilli torrentten) veya hazır SQLite veritabanını (android.db) açmadan seçin. Uygulama içinden indirilebilir paketler şu anda Rusça ve Fransızca için mevcuttur; diğer diller manuel içe aktarma gerektirir.</string>
     <string name="dictionaries_catalog_third_party">Katalogdaki sözlükler Screenlate tarafından değil, ilgili yazarları tarafından kendi lisanslarıyla oluşturulan üçüncü taraf çalışmalardır.</string>
     <string name="language_setup_third_party">Burada gösterilen tüm sözlükler ve tanıma modelleri, ilgili yazarlarının lisanslarıyla dağıtılan üçüncü taraf çalışmalardır.</string>
-    <string name="ocr_models_third_party">Cihaz içi tanıma modelleri (ML Kit, PaddleOCR ve Tesseract gibi) kendi lisanslarıyla dağıtılan üçüncü taraf çalışmalardır.</string>
+    <string name="ocr_models_third_party">Cihaz içi tanıma modelleri (PaddleOCR ve Tesseract gibi) kendi lisanslarıyla dağıtılan üçüncü taraf çalışmalardır.</string>
 </resources>

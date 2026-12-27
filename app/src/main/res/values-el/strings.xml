@@ -905,15 +905,12 @@
     <string name="accessibility_disclosure_later">Όχι τώρα</string>
     <string name="about_accessibility_disclosure">Χρήση δεδομένων προσβασιμότητας</string>
     <string name="ocr_models_heading">Μοντέλο στη συσκευή</string>
-    <string name="ocr_models_info">Η αναγνώριση στη συσκευή χρησιμοποιεί μοντέλα ανά γλώσσα. Το ML Kit είναι ενσωματωμένο· τα υπόλοιπα μοντέλα απαιτούν λήψη και επιλογή στη λίστα γλωσσών. Η αναγνώριση στο cloud δεν χρησιμοποιεί τοπικά μοντέλα.</string>
+    <string name="ocr_models_info">Η αναγνώριση στη συσκευή χρησιμοποιεί μοντέλα ανά γλώσσα. Τα μοντέλα απαιτούν λήψη και επιλογή στη λίστα γλωσσών. Η αναγνώριση στο cloud δεν χρησιμοποιεί τοπικά μοντέλα.</string>
     <string name="ocr_models_none">Κανένα</string>
     <string name="ocr_models_dialog_title">%1$s: μοντέλο στη συσκευή</string>
     <string name="ocr_models_empty">Κανένα μοντέλο στη συσκευή δεν υποστηρίζει αυτή τη γλώσσα.</string>
     <string name="ocr_models_dialog_hint">Τα ληφθέντα μοντέλα ενεργοποιούνται με την επιλογή τους. Επιλέξτε άλλο μοντέλο πριν διαγράψετε ένα ενεργό.</string>
-    <string name="ocr_models_mlkit">ML Kit (ενσωματωμένο)</string>
-    <string name="ocr_models_mlkit_info">Ενσωματωμένο· δεν απαιτείται λήψη. Υποστηρίζει κινεζική, ιαπωνική, κορεατική, βεγγαλική, λατινική και γραφή Ντεβαναγκάρι.</string>
     <string name="ocr_models_recommended">Προτεινόμενο</string>
-    <string name="ocr_models_more_accurate">Πιο ακριβές</string>
     <string name="ocr_models_busy_screens">Χαμηλότερη ακρίβεια σε σύνθετο φόντο· συνιστάται αναγνώριση στο cloud.</string>
     <string name="ocr_models_installed_size">Εγκατεστημένο · %1$s</string>
     <string name="ocr_models_in_use">Σε χρήση από: %1$s</string>
@@ -921,7 +918,7 @@
     <string name="ocr_models_delete_text">Το μοντέλο «%1$s» (%2$s) θα διαγραφεί.</string>
     <string name="ocr_models_delete_shared">Αφαιρείται επίσης για: %1$s.</string>
     <string name="language_setup_main_model">Κύριο μοντέλο</string>
-    <string name="language_setup_models_info">Το κύριο μοντέλο αναλαμβάνει την αναγνώριση στη συσκευή. Άλλα επιλεγμένα μοντέλα λαμβάνονται για μελλοντική επιλογή στις ρυθμίσεις Αναγνώρισης κειμένου. Το ενσωματωμένο ML Kit υποστηρίζει κινεζική, ιαπωνική, κορεατική, βεγγαλική, λατινική και γραφή Ντεβαναγκάρι ως προεπιλογή όταν δεν έχει επιλεγεί άλλο κύριο μοντέλο.</string>
+    <string name="language_setup_models_info">Το κύριο μοντέλο αναλαμβάνει την αναγνώριση στη συσκευή. Άλλα επιλεγμένα μοντέλα λαμβάνονται για μελλοντική επιλογή στις ρυθμίσεις Αναγνώρισης κειμένου.</string>
     <string name="nav_home">Αρχική</string>
     <string name="nav_search">Αναζήτηση</string>
     <string name="list_separator">,\u0020</string>
@@ -1285,5 +1282,5 @@
     <string name="audio_pack_help_general">Άλλες μορφές: στην καρτέλα της αντίστοιχης γλώσσας επιλέξτε ένα αρχείο Forvo (.zip, .tar.xz, .tar.gz, .tar.bz2 ή .tar — π.χ. από το πολύγλωσσο torrent στις οδηγίες) ή μια έτοιμη βάση SQLite (android.db) χωρίς αποσυμπίεση. Έτοιμα πακέτα για λήψη στην εφαρμογή είναι διαθέσιμα για Ρωσικά και Γαλλικά· οι άλλες γλώσσες απαιτούν χειροκίνητη εισαγωγή.</string>
     <string name="dictionaries_catalog_third_party">Τα λεξικά του καταλόγου είναι έργα τρίτων που δημιουργήθηκαν από τους αντίστοιχους δημιουργούς με δικές τους άδειες, όχι από το Screenlate.</string>
     <string name="language_setup_third_party">Όλα τα λεξικά και τα μοντέλα αναγνώρισης που εμφανίζονται εδώ είναι έργα τρίτων που διανέμονται με τις άδειες των δημιουργών τους.</string>
-    <string name="ocr_models_third_party">Τα τοπικά μοντέλα αναγνώρισης είναι έργα τρίτων (όπως ML Kit, PaddleOCR και Tesseract) που διανέμονται με τις δικές τους άδειες.</string>
+    <string name="ocr_models_third_party">Τα τοπικά μοντέλα αναγνώρισης είναι έργα τρίτων (όπως PaddleOCR και Tesseract) που διανέμονται με τις δικές τους άδειες.</string>
 </resources>

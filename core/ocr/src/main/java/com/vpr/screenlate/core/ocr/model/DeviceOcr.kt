@@ -6,7 +6,6 @@ import com.vpr.screenlate.core.ocr.NoDeviceOcrException
 import com.vpr.screenlate.core.ocr.OcrEngine
 import com.vpr.screenlate.core.ocr.OcrEngineType
 import com.vpr.screenlate.core.ocr.OcrPage
-import com.vpr.screenlate.core.ocr.mlkit.MlKitOcrEngine
 import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
@@ -42,15 +41,14 @@ interface ModelOcrEngine {
 }
 
 /**
- * On-device recognition with the model each language reads with ([selectDeviceModel]): the user's choice, ML Kit's
- * bundled one for its scripts, or the recommended downloaded model.
+ * On-device recognition with the downloaded model each language reads with ([selectDeviceModel]): the user's choice or
+ * the default one.
  *
- * A downloaded model is [held][OcrModelStore.holdModels] while it reads, so that deleting it waits for the scan; one whose
+ * A model is [held][OcrModelStore.holdModels] while it reads, so that deleting it waits for the scan; one whose
  * engine fails is [verified][OcrModelStore.verifyModels].
  */
 @Singleton
 class DeviceOcr internal constructor(
-    private val mlKit: OcrEngine,
     engines: Set<ModelOcrEngine>,
     private val installed: () -> List<InstalledOcrModel>,
     private val listed: LanguageModels,
@@ -62,13 +60,11 @@ class DeviceOcr internal constructor(
 ) : OcrEngine {
     @Inject
     constructor(
-        mlKit: MlKitOcrEngine,
         engines: Set<@JvmSuppressWildcards ModelOcrEngine>,
         store: OcrModelStore,
         listed: LanguageModels,
         choices: OcrModelChoices,
     ) : this(
-        mlKit,
         engines,
         { store.models.value },
         listed,
@@ -83,10 +79,9 @@ class DeviceOcr internal constructor(
     private var pins = 0
     private var releasePending = false
 
-    override val type = OcrEngineType.ML_KIT
+    override val type = OcrEngineType.DEVICE_MODEL
 
     override fun reads(language: Language): Boolean {
-        if (mlKit.reads(language)) return true
         val models = installed().associateBy { it.id }
         return listed.of(language).any { usable(it, models) }
     }
@@ -97,16 +92,10 @@ class DeviceOcr internal constructor(
         // A model replaced or deleted during selection gives way to the currently installed set.
         repeat(MAX_SELECTIONS) {
             val models = installed().associateBy { it.id }
-            when (val selected = select(language, models)) {
-                null -> throw NoDeviceOcrException()
-                DeviceModel.MlKit -> return mlKit.recognize(image, language)
-                is DeviceModel.Listed -> {
-                    val model = selected.model
-                    val selectedModels = (listOf(model.id) + model.requires).map(models::getValue)
-                    val held = hold(selectedModels) ?: return@repeat
-                    return held.use { read(image, language, model, selectedModels) }
-                }
-            }
+            val model = select(language, models) ?: throw NoDeviceOcrException()
+            val selectedModels = (listOf(model.id) + model.requires).map(models::getValue)
+            val held = hold(selectedModels) ?: return@repeat
+            return held.use { read(image, language, model, selectedModels) }
         }
         throw NoDeviceOcrException()
     }
@@ -129,7 +118,7 @@ class DeviceOcr internal constructor(
         }
 
     /** What reads [language] now; null when nothing on the device can. */
-    suspend fun active(language: Language): DeviceModel? = select(language, installed().associateBy { it.id })
+    suspend fun active(language: Language): LanguageModel? = select(language, installed().associateBy { it.id })
 
     /**
      * Holds [modelId] for a multi-image attempt, never another model; null when it cannot read [language]. The model
@@ -139,30 +128,20 @@ class DeviceOcr internal constructor(
     suspend fun pin(language: Language, modelId: String): PinnedDeviceOcr? {
         repeat(MAX_SELECTIONS) {
             val models = installed().associateBy { it.id }
-            val selected = when {
-                modelId == OcrModelChoices.ML_KIT && mlKit.reads(language) -> DeviceModel.MlKit
-                else -> listed.of(language).firstOrNull { it.id == modelId && usable(it, models) }?.let(DeviceModel::Listed)
-            }
-            if (selected == null) return null
-            val selectedModels = when (selected) {
-                DeviceModel.MlKit -> emptyList()
-                is DeviceModel.Listed -> (listOf(selected.model.id) + selected.model.requires).map(models::getValue)
-            }
-            val held = if (selected == DeviceModel.MlKit) AutoCloseable {} else hold(selectedModels) ?: return@repeat
+            val selected = listed.of(language).firstOrNull { it.id == modelId && usable(it, models) } ?: return null
+            val selectedModels = (listOf(selected.id) + selected.requires).map(models::getValue)
+            val held = hold(selectedModels) ?: return@repeat
             val closed = AtomicBoolean(false)
             val verified = AtomicBoolean(false)
             val boundLanguage = language
             synchronized(pinLock) { pins++ }
             val boundEngine = object : OcrEngine {
-                override val type = if (selected == DeviceModel.MlKit) OcrEngineType.ML_KIT else OcrEngineType.DEVICE_MODEL
+                override val type = OcrEngineType.DEVICE_MODEL
                 override fun reads(language: Language) = language == boundLanguage
                 override suspend fun recognize(image: Bitmap, language: Language): OcrPage {
                     check(!closed.get()) { "Recognition model already released" }
                     require(language == boundLanguage)
-                    return when (selected) {
-                        DeviceModel.MlKit -> mlKit.recognize(image, language)
-                        is DeviceModel.Listed -> read(image, language, selected.model, selectedModels) { verified.compareAndSet(false, true) }
-                    }
+                    return read(image, language, selected, selectedModels) { verified.compareAndSet(false, true) }
                 }
             }
             return PinnedDeviceOcr(selected.id, boundEngine) {
@@ -183,19 +162,18 @@ class DeviceOcr internal constructor(
     }
 
     /** What reads [language], now and whenever another model takes over: chosen, installed or deleted. */
-    fun activeUpdates(language: Language): Flow<DeviceModel?> = changes(language).map { active(language) }.distinctUntilChanged()
+    fun activeUpdates(language: Language): Flow<LanguageModel?> = changes(language).map { active(language) }.distinctUntilChanged()
 
     override fun release() = synchronized(pinLock) {
         if (pins > 0) releasePending = true else releaseEngines()
     }
 
     private fun releaseEngines() {
-        mlKit.release()
         engines.values.forEach { it.release() }
     }
 
-    private suspend fun select(language: Language, models: Map<String, InstalledOcrModel>): DeviceModel? =
-        selectDeviceModel(chosen(language), listed.of(language), mlKit.reads(language)) { usable(it, models) }
+    private suspend fun select(language: Language, models: Map<String, InstalledOcrModel>): LanguageModel? =
+        selectDeviceModel(chosen(language), listed.of(language)) { usable(it, models) }
 
     /** The model, the models it requires and its engine are all here. */
     private fun usable(model: LanguageModel, installed: Map<String, InstalledOcrModel>): Boolean =

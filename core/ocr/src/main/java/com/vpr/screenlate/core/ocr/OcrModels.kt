@@ -7,6 +7,8 @@ import com.vpr.screenlate.core.common.language.support
 
 enum class OcrEngineType {
     LENS,
+
+    /** Google's ML Kit, which this app no longer has: photos it recognized are stored with this name and still open. */
     ML_KIT,
 
     /** An on-device engine with downloaded models ([com.vpr.screenlate.core.ocr.model.ModelOcrEngine]). */

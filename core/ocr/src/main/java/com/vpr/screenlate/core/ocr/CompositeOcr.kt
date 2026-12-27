@@ -59,7 +59,7 @@ class OfflineException : IOException("No network connection")
 class LensPausedException : IOException("Lens refused recent requests")
 
 /**
- * Runs the device ([DeviceOcr]: ML Kit, or an engine with downloaded models) and Lens in parallel: device pages are
+ * Runs the device ([DeviceOcr]: an engine with downloaded models) and Lens in parallel: device pages are
  * emitted as [OcrUpdate.Draft]s while Lens is pending, the Lens page as the [OcrUpdate.Final]. Without network or after
  * a Lens failure the device page of the whole image becomes final. [OcrOptions] can leave out either engine; a
  * language the device cannot read goes to Lens alone.
@@ -251,7 +251,7 @@ class CompositeOcr internal constructor(
             } finally {
                 if (crop !== image) release(crop)
             }
-            Log.d(TAG, "${band.source} band: ${band.paragraphs.size} paragraphs in ${clock() - started} ms")
+            Log.d(TAG, "On-device model, band: ${band.paragraphs.size} paragraphs in ${clock() - started} ms")
             val placed = band.offset(0f, rows.first.toFloat()).copy(height = height)
             draft = draft?.let(placed::withMissingFrom) ?: placed
             done += rows
@@ -259,12 +259,9 @@ class CompositeOcr internal constructor(
         }
         val started = clock()
         return device.recognize(image, language).also {
-            Log.d(TAG, "${it.source}: ${it.paragraphs.size} paragraphs in ${clock() - started} ms")
+            Log.d(TAG, "On-device model: ${it.paragraphs.size} paragraphs in ${clock() - started} ms")
         }
     }
-
-    /** The on-device engine that read the page, for the log. */
-    private val OcrPage.source: String get() = if (engine == OcrEngineType.ML_KIT) "ML Kit" else "On-device model"
 
     /** Whether the device reads [language]; a scan of a language it does not read asks the cloud alone. */
     fun deviceReads(language: Language): Boolean = device.reads(language)

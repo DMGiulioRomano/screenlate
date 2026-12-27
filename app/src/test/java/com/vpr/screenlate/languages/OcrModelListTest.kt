@@ -22,32 +22,39 @@ class OcrModelListTest {
         model("en", "paddle-latin", "paddle", 10, requires = listOf("paddle-detector")),
         model("de", "paddle-detector", "paddle", 5),
         model("de", "paddle-latin", "paddle", 10, recommended = true, requires = listOf("paddle-detector")),
+        model("de", "tesseract-fast-deu", "tesseract", 2),
         model("ru", "tesseract-fast-rus", "tesseract", 3, recommended = true),
         model("ru", "onnx-rus", "onnx", 4),
     )
     private val engines = setOf("tesseract", "paddle")
-    private val mlKit = setOf(Language.JAPANESE, Language.ENGLISH, Language.GERMAN)
 
     private fun lists(
         installed: Map<String, Long> = emptyMap(),
         chosen: Map<Language, String> = emptyMap(),
         tasks: List<ImportTask> = emptyList(),
         turnedOn: List<Language> = listOf(Language.JAPANESE, Language.ENGLISH, Language.GERMAN, Language.RUSSIAN),
-    ) = ocrModelLists(turnedOn, entries, installed, chosen, { it in mlKit }, engines, tasks).associateBy { it.language }
+    ) = ocrModelLists(turnedOn, entries, installed, chosen, engines, tasks).associateBy { it.language }
 
     @Test
-    fun `ml kit comes first where it reads, then the usable catalog models without the detector`() {
+    fun `a language lists the usable catalog models without the detector`() {
         val lists = lists()
-        assertThat(lists.getValue(Language.JAPANESE).options.map { it.id }).containsExactly("mlkit")
+        assertThat(lists.getValue(Language.JAPANESE).options).isEmpty()
         assertThat(lists.getValue(Language.ENGLISH).options.map { it.id })
-            .containsExactly("mlkit", "tesseract-fast-eng", "paddle-latin").inOrder()
+            .containsExactly("tesseract-fast-eng", "paddle-latin").inOrder()
         assertThat(lists.getValue(Language.RUSSIAN).options.map { it.id }).containsExactly("tesseract-fast-rus")
 
-        // ML Kit is recommended where no catalog model is.
-        assertThat(lists.getValue(Language.ENGLISH).options.filter { it.recommended }.map { it.id }).containsExactly("mlkit")
+        assertThat(lists.getValue(Language.ENGLISH).options.filter { it.recommended }).isEmpty()
         assertThat(lists.getValue(Language.GERMAN).options.filter { it.recommended }.map { it.id }).containsExactly("paddle-latin")
-        assertThat(lists.getValue(Language.GERMAN).active?.id).isEqualTo("mlkit")
-        assertThat(lists.getValue(Language.RUSSIAN).active).isNull()
+        assertThat(lists.values.mapNotNull { it.active }).isEmpty()
+    }
+
+    @Test
+    fun `without a choice, or with ml kit chosen before it went, a language reads with its default model`() {
+        val installed = mapOf("paddle-detector" to 6L, "paddle-latin" to 11L, "tesseract-fast-eng" to 2L)
+        assertThat(lists(installed).getValue(Language.ENGLISH).active?.id).isEqualTo("paddle-latin")
+        assertThat(lists(installed, chosen = mapOf(Language.ENGLISH to "mlkit")).getValue(Language.ENGLISH).active?.id).isEqualTo("paddle-latin")
+        // The model without the detector it requires cannot read.
+        assertThat(lists(installed - "paddle-detector").getValue(Language.ENGLISH).active?.id).isEqualTo("tesseract-fast-eng")
     }
 
     @Test
@@ -69,27 +76,28 @@ class OcrModelListTest {
 
     @Test
     fun `the active model cannot be deleted and a shared one goes for every language listing it`() {
-        val installed = mapOf("paddle-detector" to 6L, "paddle-latin" to 11L, "tesseract-fast-eng" to 2L)
+        val installed = mapOf("paddle-detector" to 6L, "paddle-latin" to 11L, "tesseract-fast-eng" to 2L, "tesseract-fast-deu" to 2L)
+        val english = mapOf(Language.ENGLISH to "tesseract-fast-eng")
 
-        // German reads with the Paddle model it chose, so nobody can delete it.
-        val inUse = lists(installed, chosen = mapOf(Language.GERMAN to "paddle-latin")).getValue(Language.ENGLISH).options
+        // German reads with the Paddle model by default, so nobody can delete it.
+        val inUse = lists(installed, chosen = english).getValue(Language.ENGLISH).options
             .single { it.id == "paddle-latin" }
         assertThat(inUse.installed).isTrue()
         assertThat(inUse.bytes).isEqualTo(11)
         assertThat(inUse.deletion).isEqualTo(ModelDeletion.InUse(listOf(Language.GERMAN)))
 
-        // Without a choice German reads with ML Kit: deleting the model from English's list takes it from German too.
-        val free = lists(installed)
+        // German chose another model: deleting this one from English's list takes it from German too.
+        val free = lists(installed, chosen = english + (Language.GERMAN to "tesseract-fast-deu"))
         assertThat(free.getValue(Language.ENGLISH).options.single { it.id == "paddle-latin" }.deletion)
             .isEqualTo(ModelDeletion.Allowed(listOf(Language.GERMAN)))
+        assertThat(free.getValue(Language.ENGLISH).active?.id).isEqualTo("tesseract-fast-eng")
         assertThat(free.getValue(Language.ENGLISH).options.single { it.id == "tesseract-fast-eng" }.deletion)
-            .isEqualTo(ModelDeletion.Allowed(emptyList()))
-        assertThat(free.getValue(Language.ENGLISH).options.first().deletion).isEqualTo(ModelDeletion.None)
-
-        val chosen = lists(installed, chosen = mapOf(Language.ENGLISH to "tesseract-fast-eng", Language.GERMAN to "mlkit"))
-        assertThat(chosen.getValue(Language.ENGLISH).active?.id).isEqualTo("tesseract-fast-eng")
-        assertThat(chosen.getValue(Language.ENGLISH).options.single { it.id == "tesseract-fast-eng" }.deletion)
             .isEqualTo(ModelDeletion.InUse(listOf(Language.ENGLISH)))
+        assertThat(free.getValue(Language.RUSSIAN).options.single().deletion).isEqualTo(ModelDeletion.None)
+
+        // Without a choice English reads with the Paddle model, and its other one is free.
+        assertThat(lists(installed).getValue(Language.ENGLISH).options.single { it.id == "tesseract-fast-eng" }.deletion)
+            .isEqualTo(ModelDeletion.Allowed(emptyList()))
     }
 
     @Test

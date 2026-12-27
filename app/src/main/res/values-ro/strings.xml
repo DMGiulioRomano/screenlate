@@ -913,15 +913,12 @@
     <string name="accessibility_disclosure_later">Nu acum</string>
     <string name="about_accessibility_disclosure">Utilizarea datelor de accesibilitate</string>
     <string name="ocr_models_heading">Model pe dispozitiv</string>
-    <string name="ocr_models_info">Recunoașterea pe dispozitiv folosește modele per limbă. ML Kit este integrat; alte modele necesită descărcare și selectare din lista de limbi. Recunoașterea în cloud nu folosește modele locale.</string>
+    <string name="ocr_models_info">Recunoașterea pe dispozitiv folosește modele per limbă. Modelele necesită descărcare și selectare din lista de limbi. Recunoașterea în cloud nu folosește modele locale.</string>
     <string name="ocr_models_none">Niciunul</string>
     <string name="ocr_models_dialog_title">%1$s: model pe dispozitiv</string>
     <string name="ocr_models_empty">Niciun model pe dispozitiv nu acceptă această limbă.</string>
     <string name="ocr_models_dialog_hint">Modelele descărcate se activează la selectare. Comutați la alt model înainte de a șterge modelul activ.</string>
-    <string name="ocr_models_mlkit">ML Kit (integrat)</string>
-    <string name="ocr_models_mlkit_info">Integrat; fără descărcare. Acceptă scrierile chineză, japoneză, coreeană, devanagari, bengaleză și latină.</string>
     <string name="ocr_models_recommended">Recomandat</string>
-    <string name="ocr_models_more_accurate">Mai precis</string>
     <string name="ocr_models_busy_screens">Precizie mai redusă pe fundaluri complexe; se recomandă recunoașterea în cloud.</string>
     <string name="ocr_models_installed_size">Instalat · %1$s</string>
     <string name="ocr_models_in_use">Folosit de: %1$s</string>
@@ -929,7 +926,7 @@
     <string name="ocr_models_delete_text">Modelul „%1$s” (%2$s) va fi șters.</string>
     <string name="ocr_models_delete_shared">Eliminat și pentru: %1$s.</string>
     <string name="language_setup_main_model">Model principal</string>
-    <string name="language_setup_models_info">Modelul principal asigură recunoașterea pe dispozitiv. Celelalte modele bifate se descarcă pentru selectare ulterioară în setările de Recunoaștere text. ML Kit integrat acceptă scrierile chineză, japoneză, coreeană, devanagari, bengaleză și latină ca opțiune implicită când nu este selectat alt model principal.</string>
+    <string name="language_setup_models_info">Modelul principal asigură recunoașterea pe dispozitiv. Celelalte modele bifate se descarcă pentru selectare ulterioară în setările de Recunoaștere text.</string>
     <string name="nav_home">Acasă</string>
     <string name="nav_search">Căutare</string>
     <string name="list_separator">,\u0020</string>
@@ -1298,5 +1295,5 @@
     <string name="audio_pack_help_general">Alte formate: pe fila limbii potrivite, alege o arhivă Forvo (.zip, .tar.xz, .tar.gz, .tar.bz2 sau .tar — de exemplu, din torrentul multilingv din instrucțiuni) sau o bază de date SQLite pregătită (android.db) fără dezarhivare. Pachete descărcabile în aplicație sunt disponibile acum pentru rusă și franceză; celelalte limbi necesită import manual.</string>
     <string name="dictionaries_catalog_third_party">Dicționarele din catalog sunt lucrări ale unor terți create de autorii lor sub propriile licențe, nu de Screenlate.</string>
     <string name="language_setup_third_party">Toate dicționarele și modelele de recunoaștere afișate aici sunt lucrări ale unor terți distribuite sub licențele autorilor lor.</string>
-    <string name="ocr_models_third_party">Modelele de recunoaștere pe dispozitiv sunt lucrări ale unor terți (precum ML Kit, PaddleOCR și Tesseract) distribuite sub propriile licențe.</string>
+    <string name="ocr_models_third_party">Modelele de recunoaștere pe dispozitiv sunt lucrări ale unor terți (precum PaddleOCR și Tesseract) distribuite sub propriile licențe.</string>
 </resources>

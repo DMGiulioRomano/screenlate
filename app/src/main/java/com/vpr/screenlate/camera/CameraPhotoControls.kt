@@ -66,6 +66,7 @@ import com.vpr.screenlate.R
 import com.vpr.screenlate.core.common.Language
 import com.vpr.screenlate.core.common.displayName
 import com.vpr.screenlate.core.common.geometry.Box as PhotoBox
+import com.vpr.screenlate.core.ocr.model.OcrModelChoices
 import com.vpr.screenlate.core.photos.FailureCause
 import com.vpr.screenlate.core.photos.PhotoDocument
 import com.vpr.screenlate.core.photos.PhotoText
@@ -371,8 +372,7 @@ internal fun CameraRecognitionWarning(document: PhotoDocument, state: CameraReco
     val missing = attempt?.let { it.remaining.count { tile -> !document.isOverview(tile, it.settings) } } ?: previous?.failed?.size ?: 0
     val total = attempt?.let { it.tiles.count { tile -> !document.isOverview(tile, it.settings) } }
         ?: ((previous?.let { it.tiles.count { page -> !document.isOverview(page.tile, it.settings) } } ?: 0) + (previous?.failed?.size ?: 0))
-    // An interrupted attempt may have only the overview pass left to run.
-    val canRetry = (attempt?.remaining?.isNotEmpty() ?: (missing > 0)) && (attempt != null || previous?.tiles?.isNotEmpty() == true)
+    val canRetry = cameraCanRetry(document)
     val causes = (attempt?.results?.mapNotNull { it.failure } ?: previous?.failed?.map { it.cause } ?: emptyList()) +
         listOfNotNull(failure?.cause)
     val regions = cameraMissingRegions(document)
@@ -412,6 +412,19 @@ internal fun CameraRecognitionWarning(document: PhotoDocument, state: CameraReco
         },
         dismissButton = { TextButton(onClick = dismiss) { Text(stringResource(R.string.action_close)) } },
     )
+}
+
+/**
+ * Whether the missing regions alone can be read again, with the settings the rest was read with. Not after ML Kit
+ * ([OcrModelChoices.ML_KIT]), which is gone: the photo is recognized anew.
+ */
+internal fun cameraCanRetry(document: PhotoDocument): Boolean {
+    val attempt = document.attempt
+    val previous = (document.text as? PhotoText.Recognized)?.recognition
+    if ((attempt?.settings ?: previous?.settings)?.deviceModel == OcrModelChoices.ML_KIT) return false
+    // An interrupted attempt may have only the overview pass left to run.
+    if (attempt != null) return attempt.remaining.isNotEmpty()
+    return previous != null && previous.failed.isNotEmpty() && previous.tiles.isNotEmpty()
 }
 
 /** A small picture of the photo with the [regions] that are missing from its text marked on it. */

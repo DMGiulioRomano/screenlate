@@ -894,15 +894,12 @@
     <string name="accessibility_disclosure_later">اکنون نه</string>
     <string name="about_accessibility_disclosure">استفاده از داده‌های دسترس‌پذیری</string>
     <string name="ocr_models_heading">مدل روی دستگاه</string>
-    <string name="ocr_models_info">تشخیص روی دستگاه از مدل‌های جداگانه برای هر زبان استفاده می‌کند. ML Kit همراه برنامه است؛ سایر مدل‌ها نیازمند بارگیری و انتخاب در فهرست زبان‌ها هستند. تشخیص ابری از مدل‌های محلی استفاده نمی‌کند.</string>
+    <string name="ocr_models_info">تشخیص روی دستگاه از مدل‌های جداگانه برای هر زبان استفاده می‌کند. مدل‌ها نیازمند بارگیری و انتخاب در فهرست زبان‌ها هستند. تشخیص ابری از مدل‌های محلی استفاده نمی‌کند.</string>
     <string name="ocr_models_none">هیچ‌کدام</string>
     <string name="ocr_models_dialog_title">%1$s: مدل روی دستگاه</string>
     <string name="ocr_models_empty">هیچ مدل روی دستگاهی از این زبان پشتیبانی نمی‌کند.</string>
     <string name="ocr_models_dialog_hint">مدل‌های بارگیری‌شده پس از انتخاب فعال می‌شوند. پیش از حذف مدل فعال، مدل دیگری انتخاب کنید.</string>
-    <string name="ocr_models_mlkit">ML Kit (داخلی)</string>
-    <string name="ocr_models_mlkit_info">همراه برنامه است؛ نیازی به بارگیری نیست. از خط‌های چینی، ژاپنی، کره‌ای، دوناگری، بنگالی و لاتین پشتیبانی می‌کند.</string>
     <string name="ocr_models_recommended">توصیه‌شده</string>
-    <string name="ocr_models_more_accurate">دقیق‌تر</string>
     <string name="ocr_models_busy_screens">دقت کمتر روی پس‌زمینه‌های شلوغ؛ تشخیص ابری توصیه می‌شود.</string>
     <string name="ocr_models_installed_size">نصب‌شده · %1$s</string>
     <string name="ocr_models_in_use">مورد استفاده در: %1$s</string>
@@ -910,7 +907,7 @@
     <string name="ocr_models_delete_text">مدل «%1$s» (%2$s) حذف می‌شود.</string>
     <string name="ocr_models_delete_shared">برای %1$s نیز حذف می‌شود.</string>
     <string name="language_setup_main_model">مدل اصلی</string>
-    <string name="language_setup_models_info">مدل اصلی تشخیص روی دستگاه را انجام می‌دهد. سایر مدل‌های انتخاب‌شده برای انتخاب بعدی در تنظیمات «تشخیص متن» بارگیری می‌شوند. ML Kit همراه برنامه از خط‌های چینی، ژاپنی، کره‌ای، دوناگری، بنگالی و لاتین پشتیبانی می‌کند و هنگام انتخاب نشدن مدل اصلی دیگر به‌طور پیش‌فرض استفاده می‌شود.</string>
+    <string name="language_setup_models_info">مدل اصلی تشخیص روی دستگاه را انجام می‌دهد. سایر مدل‌های انتخاب‌شده برای انتخاب بعدی در تنظیمات «تشخیص متن» بارگیری می‌شوند.</string>
     <string name="nav_home">صفحه اصلی</string>
     <string name="nav_search">جستجو</string>
     <string name="list_separator">،\u0020</string>
@@ -1294,5 +1291,5 @@
     <string name="audio_pack_help_general">قالب‌های دیگر: در برگه زبان مربوطه، یک آرشیو Forvo (.zip, .tar.xz, .tar.gz, .tar.bz2 یا .tar — مثلاً از تورنت چندزبانه در راهنما) یا یک پایگاه‌داده آماده SQLite (android.db) را بدون استخراج انتخاب کنید. بسته‌های آماده دانلود در برنامه فعلاً برای روسی و فرانسوی موجودند؛ سایر زبان‌ها نیاز به وارد کردن دستی دارند.</string>
     <string name="dictionaries_catalog_third_party">فرهنگ‌های لغت موجود در فهرست آثار شخص ثالث هستند که توسط نویسندگان خود و با مجوزهای اختصاصی منتشر شده‌اند، نه توسط Screenlate.</string>
     <string name="language_setup_third_party">همه فرهنگ‌های لغت و مدل‌های تشخیص نمایش‌داده‌شده در اینجا آثار شخص ثالث هستند و تحت مجوز نویسندگان خود توزیع می‌شوند.</string>
-    <string name="ocr_models_third_party">مدل‌های تشخیص روی دستگاه آثار شخص ثالث هستند (مانند ML Kit، PaddleOCR و Tesseract) که تحت مجوزهای خود توزیع می‌شوند.</string>
+    <string name="ocr_models_third_party">مدل‌های تشخیص روی دستگاه آثار شخص ثالث هستند (مانند PaddleOCR و Tesseract) که تحت مجوزهای خود توزیع می‌شوند.</string>
 </resources>

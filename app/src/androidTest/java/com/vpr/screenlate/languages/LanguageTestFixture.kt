@@ -28,7 +28,6 @@ import com.vpr.screenlate.core.common.settings.LanguageProfiles
 import com.vpr.screenlate.core.ocr.model.OcrModelStore
 import com.vpr.screenlate.core.ocr.model.DeviceOcr
 import com.vpr.screenlate.core.ocr.model.OcrModelChoices
-import com.vpr.screenlate.core.ocr.mlkit.MlKitOcrEngine
 import com.vpr.screenlate.overlay.install.LanguageInstallation
 import com.vpr.screenlate.overlay.settings.OverlaySettingsRepository
 import com.vpr.screenlate.core.translate.SentenceTranslator
@@ -123,7 +122,7 @@ internal class LanguageTestFixture : AutoCloseable {
             audioSettings, AudioPlayer(context, audioSettings, PlaybackCoordinator(), appSettings),
             SentenceTranslation(SentenceTranslator(context, client, translationSettings), translationSettings, appSettings, aiService, aiSettings, AiAvailability()),
             appSettings, PageAppearance(PopupAppearanceRepository(preferences), PopupFonts(context, client), appSettings, context), profiles,
-            LanguageInstallation(repository, imports, catalog, bundled, models, DeviceOcr(MlKitOcrEngine(), emptySet(), models, CatalogLanguageModels(catalog), OcrModelChoices(preferences)), OverlaySettingsRepository(preferences), appSettings),
+            LanguageInstallation(repository, imports, catalog, bundled, models, DeviceOcr(emptySet(), models, CatalogLanguageModels(catalog), OcrModelChoices(preferences)), OverlaySettingsRepository(preferences), appSettings),
         ).also { viewModels.put("search", it) }
     }
 

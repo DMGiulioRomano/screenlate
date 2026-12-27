@@ -46,7 +46,7 @@ class TesseractOcrEngine @Inject constructor() : ModelOcrEngine {
 
     private class Loaded(val directory: File, val version: String, val generation: Long, val api: TessBaseAPI)
 
-    // Tesseract keeps reading its copy of the image until it is done; like ML Kit, a cancelled call waits for it.
+    // Tesseract keeps reading its copy of the image until it is done; a cancelled call waits for it.
     override suspend fun recognize(image: Bitmap, language: Language, model: InstalledOcrModel, required: List<InstalledOcrModel>): OcrPage =
         withContext(Dispatchers.Default + NonCancellable) {
             mutex.withLock {

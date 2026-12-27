@@ -2,6 +2,7 @@ package com.vpr.screenlate.languages
 
 import com.vpr.screenlate.core.common.Language
 import com.vpr.screenlate.core.common.language.support
+import com.vpr.screenlate.core.ocr.model.defaultModelRank
 import com.vpr.screenlate.dictionary.api.catalog.BUILD_FORMS
 import com.vpr.screenlate.dictionary.api.catalog.Catalog
 import com.vpr.screenlate.dictionary.api.catalog.CatalogCategory
@@ -29,24 +30,31 @@ data class SetupItem(
 
 /**
  * One category of the download screen. A [mandatory] category needs a ticked item; its only item is a preselected
- * radio button ([fixed]). [builtIn] is the on-device model category of a language ML Kit reads: ML Kit is listed first
- * and needs no download, so nothing else is ticked by default and nothing is missing.
+ * radio button ([fixed]).
  */
 data class SetupCategory(
     val category: CatalogCategory,
     val items: List<SetupItem>,
     val mandatory: Boolean,
-    val builtIn: Boolean = false,
 ) {
-    val fixed: Boolean get() = mandatory && !builtIn && items.count { !it.fallback } == 1
+    val fixed: Boolean get() = mandatory && items.count { !it.fallback } == 1
+
+    /** The entry id of the one model a language reads with by default ([defaultModelRank]); null in other categories. */
+    private val defaultModel: String? =
+        if (category == CatalogCategory.OCR_MODEL) items.map { it.entry }.defaultModel()?.id else null
 
     /**
      * Installed and fixed items always; the others as the user set them ([choices]) or as the catalog recommends,
-     * except beside ML Kit and for an [SetupItem.ownEdition] or a [SetupItem.fallback].
+     * except for an [SetupItem.ownEdition] or a [SetupItem.fallback]. Of the models only the default one, as one is
+     * enough to read.
      */
     fun ticked(item: SetupItem, choices: Map<String, Boolean>): Boolean =
-        item.installed || (fixed && !item.fallback) ||
-            (choices[item.entry.id] ?: (item.entry.recommended && !builtIn && !item.ownEdition && !item.fallback))
+        item.installed || (fixed && !item.fallback) || (choices[item.entry.id] ?: tickedByDefault(item))
+
+    private fun tickedByDefault(item: SetupItem): Boolean = when {
+        category == CatalogCategory.OCR_MODEL -> item.entry.id == defaultModel
+        else -> item.entry.recommended && !item.ownEdition && !item.fallback
+    }
 }
 
 /** Archive bytes to download, the typical bytes after import, and the space the downloads need at most. */
@@ -88,16 +96,14 @@ internal fun glossChoices(
  * as it holds them; their category is not mandatory without them. Categories go in their declared order, a mandatory
  * one even when empty; within one, in the order of [glosses], the recommended first. A model counts
  * as installed when [modelInstalled] says so; a model others require is not listed but goes with them
- * ([SetupItem.requires]). Where [mlKitReads] the language, the model category is [SetupCategory.builtIn]. The main
- * dictionaries of the language its lookups fall back to, into [glosses], follow the language's own as
- * [SetupItem.fallback] items.
+ * ([SetupItem.requires]). The main dictionaries of the language its lookups fall back to, into [glosses], follow the
+ * language's own as [SetupItem.fallback] items.
  */
 internal fun setupCategories(
     catalog: Catalog,
     language: Language,
     glosses: List<String>,
     installed: List<DictionaryEntity>,
-    mlKitReads: Boolean = false,
     choices: Map<String, Boolean> = emptyMap(),
     modelInstalled: (CatalogEntry) -> Boolean = { false },
 ): List<SetupCategory> {
@@ -109,13 +115,13 @@ internal fun setupCategories(
             (it.isFor(language) && (it.targetLanguage == null || it.targetLanguage in glosses || it.targetLanguage == code) ||
                 (fallback(it) && it.category == CatalogCategory.MAIN && it.isReadBy(language) && it.targetLanguage in glosses))
     }
-    val withoutForms = setupCategoriesOf(catalog, listed, language, glosses, installed, mlKitReads, ::fallback, modelInstalled)
+    val withoutForms = setupCategoriesOf(catalog, listed, language, glosses, installed, ::fallback, modelInstalled)
     val ticked = withoutForms.flatMap { category -> category.items.filter { category.ticked(it, choices) }.map { it.entry } }
     val forms = catalog.entries.filter { entry ->
         entry.build == BUILD_FORMS && entry.isFor(language) && ticked.none { entry.isCutFrom(it) }
     }
     if (forms.isEmpty()) return withoutForms
-    return setupCategoriesOf(catalog, listed + forms, language, glosses, installed, mlKitReads, ::fallback, modelInstalled)
+    return setupCategoriesOf(catalog, listed + forms, language, glosses, installed, ::fallback, modelInstalled)
 }
 
 private fun setupCategoriesOf(
@@ -124,7 +130,6 @@ private fun setupCategoriesOf(
     language: Language,
     glosses: List<String>,
     installed: List<DictionaryEntity>,
-    mlKitReads: Boolean,
     fallback: (CatalogEntry) -> Boolean,
     modelInstalled: (CatalogEntry) -> Boolean,
 ): List<SetupCategory> {
@@ -155,8 +160,7 @@ private fun setupCategoriesOf(
                 }
             }
         val needed = category in mandatory && (category != CatalogCategory.FORMS || items.isNotEmpty())
-        SetupCategory(category, items, needed, builtIn = mlKitReads && category == CatalogCategory.OCR_MODEL)
-            .takeIf { items.isNotEmpty() || it.mandatory }
+        SetupCategory(category, items, needed).takeIf { items.isNotEmpty() || it.mandatory }
     }
 }
 
@@ -170,28 +174,18 @@ internal fun mainModelCandidates(categories: List<SetupCategory>, choices: Map<S
     }.distinctBy { it.model }
 
 /**
- * The model of [candidates] that becomes the language's on-device model: the user's [pick] (a model id, or null for
- * none) while it is still a candidate. Else, where ML Kit reads the language, a candidate the user ticked ([ticked],
- * entry ids; the recommended first), or none, which leaves ML Kit; a model ticked only because it is installed does not
- * count. Without ML Kit, the recommended candidate, else the first: one of them is always main.
+ * The model of [candidates] that becomes the language's on-device model: the user's [pick], a model id, while it is
+ * still a candidate, else the default candidate ([defaultModelRank]): one of them is always main.
  */
-internal fun mainModel(candidates: List<CatalogEntry>, pick: MainModelPick?, mlKitReads: Boolean, ticked: Set<String> = emptySet()): String? {
-    val ids = candidates.mapNotNull { it.model }
-    if (pick != null && (pick.model in ids || (pick.model == null && mlKitReads))) return pick.model
-    if (mlKitReads) {
-        val chosen = candidates.filter { it.id in ticked }
-        return (chosen.firstOrNull { it.recommended } ?: chosen.firstOrNull())?.model
-    }
-    return candidates.firstOrNull { it.recommended }?.model ?: ids.firstOrNull()
-}
+internal fun mainModel(candidates: List<CatalogEntry>, pick: String?): String? =
+    (candidates.firstOrNull { it.model == pick } ?: candidates.defaultModel())?.model
 
-/** The user's main model on the download screen: a model id, or null for none. */
-data class MainModelPick(val model: String?)
+private fun List<CatalogEntry>.defaultModel(): CatalogEntry? = minByOrNull { defaultModelRank(it.recommended, it.engine) }
 
 /** Mandatory categories without a ticked item; Confirm stays disabled while there are any. */
 internal fun missingChoices(categories: List<SetupCategory>, choices: Map<String, Boolean>): List<CatalogCategory> =
     categories.filter { category ->
-        category.mandatory && !category.builtIn && category.items.none { !it.fallback && category.ticked(it, choices) }
+        category.mandatory && category.items.none { !it.fallback && category.ticked(it, choices) }
     }
         .map { it.category }
 

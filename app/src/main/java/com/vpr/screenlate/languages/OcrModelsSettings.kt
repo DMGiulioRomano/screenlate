@@ -81,7 +81,7 @@ fun OcrModelRows(
                 }
                 Text(list.language.displayName(), color = color)
             }
-            Hint(list.active?.let { modelTitle(it) } ?: stringResource(R.string.ocr_models_none))
+            Hint(list.active?.entry?.displayTitle() ?: stringResource(R.string.ocr_models_none))
         }
     }
     val shown = lists?.firstOrNull { it.language.code == opened }
@@ -97,7 +97,7 @@ fun OcrModelRows(
     }
 }
 
-/** A language's models: ML Kit where it reads the language, then the catalog's, each to choose, download or delete. */
+/** A language's models of the catalog, each to choose, download or delete. */
 @Composable
 private fun OcrModelDialog(
     list: LanguageModelList,
@@ -128,7 +128,7 @@ private fun OcrModelDialog(
     }
     deleting?.let { option ->
         val context = LocalContext.current
-        val title = modelTitle(option)
+        val title = option.entry.displayTitle()
         val text = buildList {
             add(stringResource(R.string.ocr_models_delete_text, title, Formatter.formatShortFileSize(context, option.bytes)))
             (option.deletion as? ModelDeletion.Allowed)?.alsoFor?.takeIf { it.isNotEmpty() }?.let { languages ->
@@ -154,7 +154,7 @@ private fun OcrModelRow(
     onDelete: () -> Unit,
 ) {
     val context = LocalContext.current
-    val title = modelTitle(option)
+    val title = option.entry.displayTitle()
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
@@ -165,18 +165,15 @@ private fun OcrModelRow(
         Column(modifier = Modifier.weight(1f).padding(start = 8.dp, top = 4.dp, bottom = 4.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(title, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f, fill = false))
-                val mlKitInfo = stringResource(R.string.ocr_models_mlkit_info)
-                InfoButton(title, option.entry?.description()?.takeIf { it.isNotEmpty() }?.let { ownDirection(it) } ?: mlKitInfo)
+                option.entry.description().takeIf { it.isNotEmpty() }?.let { InfoButton(title, ownDirection(it)) }
             }
             val details = buildList {
                 if (option.recommended) add(stringResource(R.string.ocr_models_recommended))
-                if (option.entry != null) {
-                    val size = Formatter.formatShortFileSize(context, option.bytes)
-                    add(if (option.installed) stringResource(R.string.ocr_models_installed_size, size) else size)
-                }
+                val size = Formatter.formatShortFileSize(context, option.bytes)
+                add(if (option.installed) stringResource(R.string.ocr_models_installed_size, size) else size)
             }
-            if (details.isNotEmpty()) Hint(details.joinToString(" · "))
-            if (option.entry?.misreadsBusyScreens == true) Hint(stringResource(R.string.ocr_models_busy_screens))
+            Hint(details.joinToString(" · "))
+            if (option.entry.misreadsBusyScreens) Hint(stringResource(R.string.ocr_models_busy_screens))
             val users = (option.deletion as? ModelDeletion.InUse)?.languages?.filter { it != language }.orEmpty()
             if (users.isNotEmpty()) Hint(stringResource(R.string.ocr_models_in_use, users.joinToString(listSeparator()) { it.displayName() }))
         }
@@ -194,10 +191,6 @@ private fun OcrModelRow(
         }
     }
 }
-
-@Composable
-private fun modelTitle(option: OcrModelOption): String =
-    option.entry?.displayTitle() ?: stringResource(R.string.ocr_models_mlkit)
 
 /** Material's alpha of disabled content. */
 private const val DISABLED_ALPHA = 0.38f

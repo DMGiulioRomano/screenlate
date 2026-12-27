@@ -921,15 +921,12 @@
     <string name="accessibility_disclosure_later">Teď ne</string>
     <string name="about_accessibility_disclosure">Využití dat služby usnadnění</string>
     <string name="ocr_models_heading">Model v zařízení</string>
-    <string name="ocr_models_info">Rozpoznávání v zařízení používá modely pro jednotlivé jazyky. ML Kit je vestavěný; ostatní modely vyžadují stažení a výběr v seznamu jazyků. Cloudové rozpoznávání místní modely nepoužívá.</string>
+    <string name="ocr_models_info">Rozpoznávání v zařízení používá modely pro jednotlivé jazyky. Modely vyžadují stažení a výběr v seznamu jazyků. Cloudové rozpoznávání místní modely nepoužívá.</string>
     <string name="ocr_models_none">Žádný</string>
     <string name="ocr_models_dialog_title">%1$s: model v zařízení</string>
     <string name="ocr_models_empty">Žádný model v zařízení tento jazyk nepodporuje.</string>
     <string name="ocr_models_dialog_hint">Stažené modely se aktivují výběrem. Před smazáním aktivního modelu přepněte na jiný.</string>
-    <string name="ocr_models_mlkit">ML Kit (vestavěný)</string>
-    <string name="ocr_models_mlkit_info">Vestavěný bez nutnosti stahování. Podporuje čínské, japonské, korejské a bengálské písmo, dévanágarí a latinku.</string>
     <string name="ocr_models_recommended">Doporučeno</string>
-    <string name="ocr_models_more_accurate">Přesnější</string>
     <string name="ocr_models_busy_screens">Nižší přesnost na složitém pozadí; doporučuje se cloudové rozpoznávání.</string>
     <string name="ocr_models_installed_size">Nainstalováno · %1$s</string>
     <string name="ocr_models_in_use">Používáno pro: %1$s</string>
@@ -937,7 +934,7 @@
     <string name="ocr_models_delete_text">Model „%1$s“ (%2$s) bude smazán.</string>
     <string name="ocr_models_delete_shared">Odstraněno také pro: %1$s.</string>
     <string name="language_setup_main_model">Hlavní model</string>
-    <string name="language_setup_models_info">Hlavní model zajišťuje rozpoznávání v zařízení. Ostatní zaškrtnuté modely se stáhnou pro pozdější výběr v nastavení Rozpoznávání textu. Vestavěný ML Kit podporuje čínské, japonské, korejské a bengálské písmo, dévanágarí a latinku a slouží jako výchozí, pokud není vybrán jiný hlavní model.</string>
+    <string name="language_setup_models_info">Hlavní model zajišťuje rozpoznávání v zařízení. Ostatní zaškrtnuté modely se stáhnou pro pozdější výběr v nastavení Rozpoznávání textu.</string>
     <string name="nav_home">Domů</string>
     <string name="nav_search">Hledat</string>
     <string name="list_separator">,\u0020</string>
@@ -1311,5 +1308,5 @@
     <string name="audio_pack_help_general">Další formáty: na kartě příslušného jazyka vyberte archiv Forvo (.zip, .tar.xz, .tar.gz, .tar.bz2 nebo .tar — např. z vícejazyčného torrentu v instrukcích) nebo hotovou databázi SQLite (android.db) jako jeden soubor bez rozbalování. Připravené balíčky ke stažení v aplikaci jsou zatím pro ruštinu a francouzštinu; ostatní jazyky vyžadují ruční import.</string>
     <string name="dictionaries_catalog_third_party">Slovníky v katalogu jsou díla třetích stran vytvořená jejich autory pod vlastními licencemi, nikoli autorem Screenlate.</string>
     <string name="language_setup_third_party">Všechny zde zobrazené slovníky a modely rozpoznávání jsou díla třetích stran šířená pod licencemi jejich autorů.</string>
-    <string name="ocr_models_third_party">Lokální modely rozpoznávání jsou díla třetích stran (např. ML Kit, PaddleOCR a Tesseract) šířená pod vlastními licencemi.</string>
+    <string name="ocr_models_third_party">Lokální modely rozpoznávání jsou díla třetích stran (např. PaddleOCR a Tesseract) šířená pod vlastními licencemi.</string>
 </resources>

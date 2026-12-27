@@ -921,15 +921,12 @@
     <string name="accessibility_disclosure_later">Agora não</string>
     <string name="about_accessibility_disclosure">Uso de dados de acessibilidade</string>
     <string name="ocr_models_heading">Modelo no dispositivo</string>
-    <string name="ocr_models_info">O reconhecimento no dispositivo usa modelos por idioma. O ML Kit vem incluído; outros modelos exigem download e seleção na lista de idiomas. O reconhecimento na nuvem não usa modelos locais.</string>
+    <string name="ocr_models_info">O reconhecimento no dispositivo usa modelos por idioma. Os modelos exigem download e seleção na lista de idiomas. O reconhecimento na nuvem não usa modelos locais.</string>
     <string name="ocr_models_none">Nenhum</string>
     <string name="ocr_models_dialog_title">%1$s: modelo no dispositivo</string>
     <string name="ocr_models_empty">Nenhum modelo no dispositivo oferece suporte a este idioma.</string>
     <string name="ocr_models_dialog_hint">Modelos baixados são ativados ao selecionar. Troque para outro modelo antes de excluir um ativo.</string>
-    <string name="ocr_models_mlkit">ML Kit (integrado)</string>
-    <string name="ocr_models_mlkit_info">Incluído; não requer download. Compatível com as escritas chinesa, japonesa, coreana, devanágari, bengali e latina.</string>
     <string name="ocr_models_recommended">Recomendado</string>
-    <string name="ocr_models_more_accurate">Mais preciso</string>
     <string name="ocr_models_busy_screens">Menor precisão em fundos complexos; recomenda-se o reconhecimento na nuvem.</string>
     <string name="ocr_models_installed_size">Instalado · %1$s</string>
     <string name="ocr_models_in_use">Em uso por: %1$s</string>
@@ -937,7 +934,7 @@
     <string name="ocr_models_delete_text">O modelo “%1$s” (%2$s) será excluído.</string>
     <string name="ocr_models_delete_shared">Também removido para: %1$s.</string>
     <string name="language_setup_main_model">Modelo principal</string>
-    <string name="language_setup_models_info">O modelo principal executa o reconhecimento no dispositivo. Outros modelos marcados são baixados para seleção posterior nas configurações de Reconhecimento de texto. O ML Kit incluído oferece suporte a chinês, japonês, coreano, devanágari, bengali e escrita latina como padrão quando nenhum outro modelo principal está selecionado.</string>
+    <string name="language_setup_models_info">O modelo principal executa o reconhecimento no dispositivo. Outros modelos marcados são baixados para seleção posterior nas configurações de Reconhecimento de texto.</string>
     <string name="nav_home">Início</string>
     <string name="nav_search">Pesquisar</string>
     <string name="list_separator">,\u0020</string>
@@ -1306,5 +1303,5 @@
     <string name="audio_pack_help_general">Outros formatos: na aba do idioma correspondente, escolha um arquivo Forvo (.zip, .tar.xz, .tar.gz, .tar.bz2 ou .tar — por exemplo, do torrent multilíngue nas instruções) ou um banco SQLite pronto (android.db) sem descompactar. Pacotes para baixar no app estão disponíveis para russo e francês; outros idiomas exigem importação manual.</string>
     <string name="dictionaries_catalog_third_party">Os dicionários do catálogo são obras de terceiros criadas por seus respectivos autores sob suas próprias licenças, não pelo Screenlate.</string>
     <string name="language_setup_third_party">Todos os dicionários e modelos de reconhecimento exibidos aqui são obras de terceiros distribuídas sob as licenças de seus autores.</string>
-    <string name="ocr_models_third_party">Os modelos de reconhecimento no dispositivo são obras de terceiros (como ML Kit, PaddleOCR e Tesseract) distribuídas sob suas próprias licenças.</string>
+    <string name="ocr_models_third_party">Os modelos de reconhecimento no dispositivo são obras de terceiros (como PaddleOCR e Tesseract) distribuídas sob suas próprias licenças.</string>
 </resources>

@@ -92,8 +92,9 @@ class PhotoLoadingUiTest {
 
             if (mode != "success") Settings.Global.putString(resolver, proxyKey, "10.0.2.2:8899")
             val engines = if (mode == "success") OcrEngines.DEVICE else OcrEngines.CLOUD
+            // The device needs the Japanese PaddleOCR model downloaded.
             access.jobs().recognize(photo, Language.JAPANESE,
-                PhotoOcrSettings(engines, if (engines == OcrEngines.DEVICE) "mlkit" else null, tiled = true))
+                PhotoOcrSettings(engines, if (engines == OcrEngines.DEVICE) "paddle-v6" else null, tiled = true))
             await {
                 val work = access.jobs().work.value
                 work is PhotoWork.Running && work.documentId == photo.id && work.total == 4

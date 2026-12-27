@@ -3,10 +3,9 @@ package com.vpr.screenlate.core.ocr
 import kotlin.math.roundToInt
 
 /**
- * Full-width bands around the aim that the on-device draft reads before the whole image. ML Kit's time grows with the
- * amount of text rather than with the image size (a screen read at two thirds of its size takes as long), so a few
- * lines around the aim are ready several times sooner than the whole screen. The aim sits in the upper part of the
- * band: lookups read on to the right and downwards.
+ * Full-width bands around the aim that the on-device draft reads before the whole image. Reading takes longer the more
+ * text there is, so a few lines around the aim are ready several times sooner than the whole screen. The aim sits in
+ * the upper part of the band: lookups read on to the right and downwards.
  */
 internal object FocusBand {
 

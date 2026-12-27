@@ -4,7 +4,6 @@ import android.graphics.Bitmap
 import com.google.common.truth.Truth.assertThat
 import com.vpr.screenlate.core.common.Language
 import com.vpr.screenlate.core.ocr.NoDeviceOcrException
-import com.vpr.screenlate.core.ocr.OcrEngine
 import com.vpr.screenlate.core.ocr.OcrEngineType
 import com.vpr.screenlate.core.ocr.OcrPage
 import java.io.File
@@ -19,19 +18,16 @@ import org.junit.Test
 // The test scheduler's runCurrent is experimental API.
 @OptIn(ExperimentalCoroutinesApi::class)
 class DeviceOcrTest {
-    private class FakeMlKit(private val scripts: Set<Language>) : OcrEngine {
-        override val type = OcrEngineType.ML_KIT
-        override fun reads(language: Language) = language in scripts
-        override suspend fun recognize(image: Bitmap, language: Language) = OcrPage(1, 1, emptyList(), type)
-    }
-
     private class FakeModelEngine(override val id: String) : ModelOcrEngine {
         var seen: List<String> = emptyList()
+        var releases = 0
 
         override suspend fun recognize(image: Bitmap, language: Language, model: InstalledOcrModel, required: List<InstalledOcrModel>): OcrPage {
             seen = listOf(model.id) + required.map { it.id }
             return OcrPage(1, 1, emptyList(), OcrEngineType.DEVICE_MODEL)
         }
+
+        override fun release() { releases++ }
     }
 
     private val paddle = FakeModelEngine("paddle")
@@ -47,7 +43,6 @@ class DeviceOcrTest {
         ),
     )
     private val device = DeviceOcr(
-        FakeMlKit(setOf(Language.JAPANESE, Language.ENGLISH)),
         setOf(paddle, tesseract),
         { installed },
         { listed[it].orEmpty() },
@@ -70,7 +65,7 @@ class DeviceOcrTest {
         chosen = "paddle-latin"
         var holds = 0
         var released = 0
-        val pinnedDevice = DeviceOcr(FakeMlKit(setOf(Language.ENGLISH)), setOf(paddle, tesseract),
+        val pinnedDevice = DeviceOcr(setOf(paddle, tesseract),
             { installed }, { listed[it].orEmpty() }, { chosen }, hold = { ids ->
                 assertThat(ids.map(InstalledOcrModel::id)).containsExactly("paddle-latin", "paddle-detector").inOrder()
                 holds++
@@ -91,39 +86,27 @@ class DeviceOcrTest {
 
     @Test
     fun cacheReleaseWaitsForTheLastPinnedAttempt() = runTest {
-        var releases = 0
-        val local = object : OcrEngine {
-            override val type = OcrEngineType.ML_KIT
-            override suspend fun recognize(image: Bitmap, language: Language) = OcrPage(1, 1, emptyList(), type)
-            override fun release() { releases++ }
-        }
-        val device = DeviceOcr(local, emptySet(), { emptyList() }, { emptyList() }, { null })
-        val first = device.pin(Language.ENGLISH, OcrModelChoices.ML_KIT)!!
-        val second = device.pin(Language.ENGLISH, OcrModelChoices.ML_KIT)!!
+        install("tesseract-fast-eng")
+        val first = device.pin(Language.ENGLISH, "tesseract-fast-eng")!!
+        val second = device.pin(Language.ENGLISH, "tesseract-fast-eng")!!
         device.release()
-        assertThat(releases).isEqualTo(0)
+        assertThat(tesseract.releases).isEqualTo(0)
         first.close()
-        assertThat(releases).isEqualTo(0)
+        assertThat(tesseract.releases).isEqualTo(0)
         second.close()
-        assertThat(releases).isEqualTo(1)
+        assertThat(tesseract.releases).isEqualTo(1)
     }
 
     @Test
     fun aScanAfterTheReleaseRequestKeepsTheEnginesLoadedPastThePinnedAttempt() = runTest {
-        var releases = 0
-        val local = object : OcrEngine {
-            override val type = OcrEngineType.ML_KIT
-            override suspend fun recognize(image: Bitmap, language: Language) = OcrPage(1, 1, emptyList(), type)
-            override fun release() { releases++ }
-        }
-        val device = DeviceOcr(local, emptySet(), { emptyList() }, { emptyList() }, { null })
-        val pin = device.pin(Language.ENGLISH, OcrModelChoices.ML_KIT)!!
+        install("tesseract-fast-eng")
+        val pin = device.pin(Language.ENGLISH, "tesseract-fast-eng")!!
         device.release()
         device.recognize(image, Language.ENGLISH)
         pin.close()
-        assertThat(releases).isEqualTo(0)
+        assertThat(tesseract.releases).isEqualTo(0)
         device.release()
-        assertThat(releases).isEqualTo(1)
+        assertThat(tesseract.releases).isEqualTo(1)
     }
 
     @Test
@@ -137,7 +120,7 @@ class DeviceOcrTest {
         val verified = mutableListOf<List<String>>()
         install("paddle-cyrillic", "paddle-detector")
         val device = DeviceOcr(
-            FakeMlKit(emptySet()), setOf(failing), { installed }, { listed[it].orEmpty() }, { chosen },
+            setOf(failing), { installed }, { listed[it].orEmpty() }, { chosen },
             verify = { verified += it.map(InstalledOcrModel::id) },
         )
         val pin = device.pin(Language.RUSSIAN, "paddle-cyrillic")!!
@@ -150,25 +133,30 @@ class DeviceOcrTest {
 
     @Test
     fun retryPinDoesNotSilentlySwitchToAnotherModel() = runTest {
-        assertThat(device.pin(Language.ENGLISH, "tesseract-fast-eng")).isNull()
-        assertThat(device.pin(Language.ENGLISH, "mlkit")!!.modelId).isEqualTo("mlkit")
+        install("tesseract-fast-eng")
+        assertThat(device.pin(Language.ENGLISH, "paddle-latin")).isNull()
+        // A photo ML Kit began cannot go on with what replaced it.
+        assertThat(device.pin(Language.ENGLISH, OcrModelChoices.ML_KIT)).isNull()
+        assertThat(device.pin(Language.ENGLISH, "tesseract-fast-eng")!!.modelId).isEqualTo("tesseract-fast-eng")
     }
 
     @Test
-    fun `ml kit reads its scripts unless a downloaded model is chosen`() = runTest {
-        install("tesseract-fast-eng")
-        assertThat(device.reads(Language.JAPANESE)).isTrue()
-        assertThat(device.recognize(image, Language.JAPANESE).engine).isEqualTo(OcrEngineType.ML_KIT)
-        assertThat(device.recognize(image, Language.ENGLISH).engine).isEqualTo(OcrEngineType.ML_KIT)
+    fun `a language that chose ml kit reads with its default model`() = runTest {
+        chosen = "mlkit"
+        assertThat(device.reads(Language.ENGLISH)).isFalse()
+
+        install("tesseract-fast-eng", "paddle-latin", "paddle-detector")
+        assertThat(device.recognize(image, Language.ENGLISH).engine).isEqualTo(OcrEngineType.DEVICE_MODEL)
+        assertThat(paddle.seen).containsExactly("paddle-latin", "paddle-detector").inOrder()
 
         chosen = "tesseract-fast-eng"
-        assertThat(device.recognize(image, Language.ENGLISH).engine).isEqualTo(OcrEngineType.DEVICE_MODEL)
+        device.recognize(image, Language.ENGLISH)
         assertThat(tesseract.seen).containsExactly("tesseract-fast-eng")
         assertThat(device.active(Language.ENGLISH)?.id).isEqualTo("tesseract-fast-eng")
     }
 
     @Test
-    fun `another script needs a listed model with everything it requires`() = runTest {
+    fun `a language needs a listed model with everything it requires`() = runTest {
         assertThat(device.reads(Language.RUSSIAN)).isFalse()
         assertThrows(NoDeviceOcrException::class.java) { kotlinx.coroutines.runBlocking { device.recognize(image, Language.RUSSIAN) } }
 
@@ -187,21 +175,33 @@ class DeviceOcrTest {
     }
 
     @Test
-    fun `the choice falls back to ml kit, then the recommended model, then any usable one`() {
+    fun `the choice falls back to the recommended model, then any usable one`() {
         val fast = LanguageModel("fast", "tesseract")
         val best = LanguageModel("best", "tesseract", recommended = true)
         val models = listOf(fast, best)
-        fun select(chosen: String?, mlKit: Boolean, vararg usable: LanguageModel) =
-            selectDeviceModel(chosen, models, mlKit) { it in usable }?.id
+        fun select(chosen: String?, vararg usable: LanguageModel) = selectDeviceModel(chosen, models) { it in usable }?.id
 
-        assertThat(select("fast", mlKit = true, fast, best)).isEqualTo("fast")
-        assertThat(select("mlkit", mlKit = true, fast, best)).isEqualTo("mlkit")
-        assertThat(select(null, mlKit = true, fast, best)).isEqualTo("mlkit")
-        assertThat(select(null, mlKit = false, fast, best)).isEqualTo("best")
-        assertThat(select(null, mlKit = false, fast)).isEqualTo("fast")
-        assertThat(select("gone", mlKit = true, fast)).isEqualTo("mlkit")
-        assertThat(select("mlkit", mlKit = false, fast)).isEqualTo("fast")
-        assertThat(select(null, mlKit = false)).isNull()
+        assertThat(select("fast", fast, best)).isEqualTo("fast")
+        assertThat(select(null, fast, best)).isEqualTo("best")
+        assertThat(select(null, fast)).isEqualTo("fast")
+        assertThat(select("gone", fast, best)).isEqualTo("best")
+        assertThat(select("mlkit", fast)).isEqualTo("fast")
+        assertThat(select(null)).isNull()
+    }
+
+    @Test
+    fun `without a choice the recommended model reads, then paddle, then the first one`() {
+        val fast = LanguageModel("fast", "tesseract")
+        val best = LanguageModel("best", "tesseract", recommended = true)
+        val v6 = LanguageModel("v6", "paddle")
+        val latin = LanguageModel("latin", "paddle", recommended = true)
+        fun default(vararg models: LanguageModel) = selectDeviceModel(null, models.toList()) { true }?.id
+
+        assertThat(default(fast, v6)).isEqualTo("v6")
+        assertThat(default(fast, best, v6)).isEqualTo("best")
+        // Some languages recommend every model as good as the best one.
+        assertThat(default(fast, best, v6, latin)).isEqualTo("latin")
+        assertThat(default(fast, fast.copy(id = "slow"))).isEqualTo("fast")
     }
 
     @Test
@@ -209,7 +209,7 @@ class DeviceOcrTest {
         install("paddle-cyrillic", "paddle-detector", "tesseract-fast-rus")
         var refused = 0
         val device = DeviceOcr(
-            FakeMlKit(emptySet()), setOf(paddle, tesseract), { installed }, { listed[it].orEmpty() }, { chosen },
+            setOf(paddle, tesseract), { installed }, { listed[it].orEmpty() }, { chosen },
             hold = { models ->
                 if (models.any { it.id == "paddle-cyrillic" }) {
                     refused++
@@ -238,7 +238,7 @@ class DeviceOcrTest {
         val verified = mutableListOf<List<String>>()
         install("paddle-cyrillic", "paddle-detector")
         val device = DeviceOcr(
-            FakeMlKit(emptySet()), setOf(failing), { installed }, { listed[it].orEmpty() }, { chosen },
+            setOf(failing), { installed }, { listed[it].orEmpty() }, { chosen },
             hold = { models ->
                 held += models.map(InstalledOcrModel::id)
                 AutoCloseable { closed++ }
@@ -255,14 +255,17 @@ class DeviceOcrTest {
     fun `the active model is told again only when another one takes over`() = runTest {
         val changes = MutableSharedFlow<Unit>(replay = 1).apply { tryEmit(Unit) }
         val device = DeviceOcr(
-            FakeMlKit(setOf(Language.ENGLISH)), setOf(paddle, tesseract), { installed }, { listed[it].orEmpty() }, { chosen },
+            setOf(paddle, tesseract), { installed }, { listed[it].orEmpty() }, { chosen },
             changes = { changes },
         )
         val seen = mutableListOf<String?>()
         val job = launch { device.activeUpdates(Language.ENGLISH).collect { seen += it?.id } }
         runCurrent()
-        // Installed but not chosen: ML Kit still reads, so nothing new is told.
-        install("tesseract-fast-eng")
+        install("paddle-latin", "paddle-detector")
+        changes.emit(Unit)
+        runCurrent()
+        // Installed but not chosen: the same model still reads, so nothing new is told.
+        install("paddle-latin", "paddle-detector", "tesseract-fast-eng")
         changes.emit(Unit)
         runCurrent()
         chosen = "tesseract-fast-eng"
@@ -272,6 +275,6 @@ class DeviceOcrTest {
         changes.emit(Unit)
         runCurrent()
         job.cancel()
-        assertThat(seen).containsExactly("mlkit", "tesseract-fast-eng", "mlkit").inOrder()
+        assertThat(seen).containsExactly(null, "paddle-latin", "tesseract-fast-eng", null).inOrder()
     }
 }

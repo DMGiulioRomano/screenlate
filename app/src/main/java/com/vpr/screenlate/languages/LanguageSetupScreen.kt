@@ -140,7 +140,7 @@ fun LanguageSetupScreen(onBack: () -> Unit, onDone: () -> Unit, viewModel: Langu
             Hint(stringResource(R.string.language_setup_third_party))
             GlossCard(state, viewModel::chooseGloss)
             state.categories.forEach { category ->
-                CategoryCard(state, category, onTick = viewModel::tick, onMain = viewModel::setMain, onMlKitMain = viewModel::setMlKitMain)
+                CategoryCard(state, category, onTick = viewModel::tick, onMain = viewModel::setMain)
             }
         }
     }
@@ -219,7 +219,6 @@ private fun CategoryCard(
     category: SetupCategory,
     onTick: (SetupItem, Boolean) -> Unit,
     onMain: (String, Boolean) -> Unit,
-    onMlKitMain: (Boolean) -> Unit,
 ) {
     val title = stringResource(category.category.label)
     val sample = state.language.support.pronunciationSample
@@ -233,11 +232,8 @@ private fun CategoryCard(
             else -> null
         },
     ) {
-        if (category.builtIn) {
-            MlKitRow(main = state.mainModel == null, switchable = state.mainCandidates.isNotEmpty(), onMain = onMlKitMain)
-        }
         category.items.forEachIndexed { index, item ->
-            if (index > 0 || category.builtIn) HorizontalDivider()
+            if (index > 0) HorizontalDivider()
             val model = item.entry.model?.takeIf { it in state.mainCandidates }
             SetupItemRow(
                 item,
@@ -246,7 +242,6 @@ private fun CategoryCard(
                 onTick = { onTick(item, it) },
                 main = model?.let { it == state.mainModel },
                 onMain = { main -> model?.let { onMain(it, main) } },
-                moreAccurate = category.builtIn && item.entry.recommended,
                 busyScreens = item.entry.misreadsBusyScreens,
             )
         }
@@ -265,28 +260,9 @@ private fun CategoryCard(
     }
 }
 
-/** ML Kit, built in: always there, ticked, with the main switch while another model is ticked ([switchable]). */
-@Composable
-private fun MlKitRow(main: Boolean, switchable: Boolean, onMain: (Boolean) -> Unit) {
-    Row(verticalAlignment = Alignment.Top, modifier = Modifier.fillMaxWidth()) {
-        Checkbox(checked = true, onCheckedChange = null, enabled = false, modifier = Modifier.padding(12.dp))
-        Column(modifier = Modifier.weight(1f).padding(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(stringResource(R.string.ocr_models_mlkit), style = MaterialTheme.typography.bodyLarge)
-            Text(stringResource(R.string.ocr_models_mlkit_info), style = MaterialTheme.typography.bodySmall)
-            if (switchable) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(stringResource(R.string.language_setup_main_model), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
-                    Switch(checked = main, onCheckedChange = onMain, colors = AccentDefaults.switchColors())
-                }
-            }
-        }
-    }
-}
-
 /**
  * [main] is set on a ticked on-device model: whether it is the language's main model, with a switch for it.
- * [moreAccurate] marks a model the comparison found more accurate than ML Kit; [busyScreens] says that the model
- * misreads the language on busy screens.
+ * [busyScreens] says that the model misreads the language on busy screens.
  */
 @Composable
 private fun SetupItemRow(
@@ -296,7 +272,6 @@ private fun SetupItemRow(
     onTick: (Boolean) -> Unit,
     main: Boolean? = null,
     onMain: (Boolean) -> Unit = {},
-    moreAccurate: Boolean = false,
     busyScreens: Boolean = false,
 ) {
     val entry = item.entry
@@ -316,9 +291,6 @@ private fun SetupItemRow(
             Text(entry.displayTitle(), style = MaterialTheme.typography.bodyLarge)
             if (item.fallback) {
                 Text(stringResource(R.string.language_setup_fallback, languageName(entry.sourceLanguage)), style = MaterialTheme.typography.bodySmall)
-            }
-            if (moreAccurate) {
-                Text(stringResource(R.string.ocr_models_more_accurate), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
             }
             if (busyScreens) Text(stringResource(R.string.ocr_models_busy_screens), style = MaterialTheme.typography.bodySmall)
             val size = if (item.installed) {
