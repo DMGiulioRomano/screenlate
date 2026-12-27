@@ -32,7 +32,7 @@ internal object AttemptCodec {
             }
             val payload = RecognitionCodec.encode(PhotoRecognition(
                 attempt.language, attempt.settings,
-                OcrPage(attempt.tiles.maxOf { it.right }, attempt.tiles.maxOf { it.bottom }, emptyList(), OcrEngineType.LENS),
+                OcrPage(attempt.tiles.maxOf { it.right }, attempt.tiles.maxOf { it.bottom }, emptyList(), OcrEngineType.DEVICE_MODEL),
                 failed = attempt.results.mapNotNull { result -> result.failure?.let { FailedRegion(result.tile.box, it) } },
                 recognizedAt = attempt.startedAt,
                 tiles = attempt.results.mapNotNull { result -> result.page?.let { PhotoTilePage(result.tile, it) } },

@@ -73,7 +73,7 @@ object PhotoAssembly {
         }.sortedWith(compareBy<OcrParagraph> { it.lines.minOf { line -> line.box.top } }
             .thenBy { it.lines.minOf { line -> line.box.left } })
         val engine = pages.firstOrNull { it.page.engine == OcrEngineType.LENS }?.page?.engine
-            ?: pages.firstOrNull()?.page?.engine ?: OcrEngineType.LENS
+            ?: pages.firstOrNull()?.page?.engine ?: OcrEngineType.DEVICE_MODEL
         return OcrPage(width, height, assembled, engine).inLanguage(language)
     }
 

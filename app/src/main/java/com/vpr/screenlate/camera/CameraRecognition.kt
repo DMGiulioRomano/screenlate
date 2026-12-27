@@ -3,7 +3,6 @@ package com.vpr.screenlate.camera
 import com.vpr.screenlate.core.common.Language
 import com.vpr.screenlate.core.common.log.Log
 import com.vpr.screenlate.core.common.language.support
-import com.vpr.screenlate.core.common.settings.AppSettingsRepository
 import com.vpr.screenlate.core.ocr.OcrEngines
 import com.vpr.screenlate.core.ocr.PhotoTiles
 import com.vpr.screenlate.core.ocr.model.DeviceOcr
@@ -15,7 +14,6 @@ import com.vpr.screenlate.core.photos.PhotoText
 import com.vpr.screenlate.core.photos.PhotoWork
 import com.vpr.screenlate.overlay.install.InstallationStatus
 import com.vpr.screenlate.overlay.install.LanguageInstallation
-import com.vpr.screenlate.overlay.settings.OverlaySettingsRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -117,10 +115,8 @@ interface CameraRecognition {
 class CameraRecognitionController @Inject constructor(
     private val preferences: CameraPreferences,
     private val installation: LanguageInstallation,
-    settings: OverlaySettingsRepository,
     device: DeviceOcr,
     private val jobs: PhotoRecognitionJobs,
-    appSettings: AppSettingsRepository,
 ) : CameraRecognition {
     // Reading readiness or a setting can fail; Recognize then does nothing instead of ending the app.
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default + CoroutineExceptionHandler { _, e ->
@@ -136,13 +132,10 @@ class CameraRecognitionController @Inject constructor(
                 statuses.mapNotNull { status -> status.gap()?.let { status.language to it } }.toMap()
             }
         }
-        val engines = combine(settings.settings, preferences.highAccuracy, appSettings.offlineMode) { current, tiled, offline ->
-            current.effectiveOcrEngines(offline) to tiled
-        }
-        combine(engines, device.activeUpdates(language.selected), installation.observe(language.selected, imageSource = true),
-            jobs.work, gaps) { (ocrEngines, tiled), model, status, work, gapsByLanguage ->
+        combine(preferences.highAccuracy, device.activeUpdates(language.selected),
+            installation.observe(language.selected, imageSource = true), jobs.work, gaps) { tiled, model, status, work, gapsByLanguage ->
             CameraRecognitionState(language.selected, language.enabled,
-                PhotoOcrSettings(ocrEngines, if (ocrEngines == OcrEngines.CLOUD) null else model?.id, tiled), status, work,
+                PhotoOcrSettings(OcrEngines.DEVICE, model?.id, tiled), status, work,
                 language.active, language.flags, gapsByLanguage)
         }
     }.retryWhen { error, attempt ->
@@ -163,7 +156,7 @@ class CameraRecognitionController @Inject constructor(
         action?.cancel()
         action = scope.launch {
             val current = state.filterNotNull().first()
-            val ready = installation.observe(current.language, imageSource = true, engines = current.settings.engines).first()
+            val ready = installation.observe(current.language, imageSource = true).first()
             val settings = if (byTiles) current.settings.copy(tiled = true) else current.settings
             if (!ready.scanReady) mutableBlock.value = CameraReadinessBlock(document.id, ready)
             else { mutableBlock.value = null; jobs.recognize(document, current.language, settings) }
@@ -177,8 +170,7 @@ class CameraRecognitionController @Inject constructor(
             val attempt = document.attempt
             val previous = (document.text as? PhotoText.Recognized)?.recognition
             val language = attempt?.language ?: previous?.language ?: return@launch
-            val engines = attempt?.settings?.engines ?: previous?.settings?.engines ?: return@launch
-            val ready = installation.observe(language, imageSource = true, engines = engines).first()
+            val ready = installation.observe(language, imageSource = true).first()
             if (!ready.scanReady) mutableBlock.value = CameraReadinessBlock(document.id, ready)
             else { mutableBlock.value = null; jobs.retry(document) }
         }

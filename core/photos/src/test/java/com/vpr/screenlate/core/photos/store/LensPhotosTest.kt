@@ -5,6 +5,8 @@ import com.vpr.screenlate.core.common.Language
 import com.vpr.screenlate.core.ocr.OcrEngineType
 import com.vpr.screenlate.core.ocr.OcrEngines
 import com.vpr.screenlate.core.ocr.PhotoTile
+import com.vpr.screenlate.core.photos.FailedRegion
+import com.vpr.screenlate.core.photos.FailureCause
 import com.vpr.screenlate.core.photos.PhotoOcrSettings
 import java.util.Base64
 import org.junit.Test
@@ -25,7 +27,11 @@ class LensPhotosTest {
         val words = recognition.page.paragraphs.single().lines.single().words
         assertThat(words.map { it.text }).containsExactly("你好", "世界").inOrder()
         assertThat(words.map { it.engine }.distinct()).containsExactly(OcrEngineType.LENS)
-        assertThat(recognition.failed.map { it.box }).containsExactly(SECOND_TILE.box, THIRD_TILE.box).inOrder()
+        // The network and the refusal that kept Lens from reading them are causes this version no longer names.
+        assertThat(recognition.failed).containsExactly(
+            FailedRegion(SECOND_TILE.box, FailureCause.OTHER),
+            FailedRegion(THIRD_TILE.box, FailureCause.OTHER),
+        ).inOrder()
         assertThat(recognition.tiles.single().tile).isEqualTo(FIRST_TILE)
     }
 

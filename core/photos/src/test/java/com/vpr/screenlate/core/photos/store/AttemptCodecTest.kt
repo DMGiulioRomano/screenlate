@@ -14,7 +14,7 @@ import org.junit.Test
 class AttemptCodecTest {
     private val tiles = listOf(PhotoTile(0, 0, 1500, 1500), PhotoTile(1300, 0, 2800, 1500), PhotoTile(0, 1300, 1500, 2800))
     private val attempt = PhotoAttempt("attempt", 4, Language.JAPANESE, PhotoOcrSettings(OcrEngines.BOTH, "mlkit"), tiles,
-        listOf(PhotoTileResult(tiles[0], page = TestPhotos.recognition().page), PhotoTileResult(tiles[1], failure = FailureCause.NETWORK)), 42)
+        listOf(PhotoTileResult(tiles[0], page = TestPhotos.recognition().page), PhotoTileResult(tiles[1], failure = FailureCause.DEVICE)), 42)
 
     @Test
     fun completedAndPendingTileProgressSurvives() {

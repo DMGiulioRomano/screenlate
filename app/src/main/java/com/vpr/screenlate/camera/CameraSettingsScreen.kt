@@ -37,13 +37,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import com.vpr.screenlate.R
 import com.vpr.screenlate.core.common.log.Log
-import com.vpr.screenlate.core.ocr.OcrEngines
 import com.vpr.screenlate.core.photos.CameraPreferences
 import com.vpr.screenlate.core.photos.HistoryLimits
 import com.vpr.screenlate.core.photos.HistorySettings
 import com.vpr.screenlate.core.photos.PhotoDocuments
 import com.vpr.screenlate.core.photos.PhotoHistory
-import com.vpr.screenlate.overlay.settings.OverlaySettingsRepository
 import com.vpr.screenlate.ui.components.ConfirmDelete
 import com.vpr.screenlate.ui.components.NavigationRow
 import com.vpr.screenlate.ui.components.SectionCard
@@ -62,7 +60,6 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
-import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
@@ -71,9 +68,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 data class HistoryUsage(val count: Int, val bytes: Long)
-
-/** How photos are read: [highAccuracy] reads them by tiles; the [engines] are those of screen recognition. */
-data class CameraReading(val highAccuracy: Boolean, val engines: OcrEngines)
 
 /**
  * New limits that wait for the user's answer, since they delete the [excess] oldest photos of the history; [close]:
@@ -88,13 +82,12 @@ class CameraSettingsViewModel @Inject constructor(
     private val history: PhotoHistory,
     private val documents: PhotoDocuments,
     private val preferences: CameraPreferences,
-    overlaySettings: OverlaySettingsRepository,
 ) : ViewModel() {
     val settings: StateFlow<HistorySettings?> = preferences.history
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
-    val reading: StateFlow<CameraReading?> = combine(preferences.highAccuracy, overlaySettings.settings) { highAccuracy, overlay ->
-        CameraReading(highAccuracy, overlay.ocrEngines)
-    }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+    /** Whether photos are read by tiles. */
+    val highAccuracy: StateFlow<Boolean?> = preferences.highAccuracy
+        .stateIn(viewModelScope, SharingStarted.Eagerly, null)
     val usage: StateFlow<HistoryUsage?> = history.entries
         .map { entries -> HistoryUsage(entries.size, entries.sumOf { it.bytes }) }
         .catch { e ->
@@ -222,13 +215,13 @@ class CameraSettingsViewModel @Inject constructor(
 }
 
 /**
- * Camera settings: how photos are read, then the photo history's saving mode, its limits and its size. [onOpenEngines]
- * opens Text recognition, whose engines photos share.
+ * Camera settings: how photos are read, then the photo history's saving mode, its limits and its size.
+ * [onOpenRecognition] opens Text recognition, whose on-device models photos share.
  */
 @Composable
-fun CameraSettingsScreen(onBack: () -> Unit, onOpenEngines: () -> Unit, viewModel: CameraSettingsViewModel = hiltViewModel()) {
+fun CameraSettingsScreen(onBack: () -> Unit, onOpenRecognition: () -> Unit, viewModel: CameraSettingsViewModel = hiltViewModel()) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
-    val reading by viewModel.reading.collectAsStateWithLifecycle()
+    val highAccuracy by viewModel.highAccuracy.collectAsStateWithLifecycle()
     val usage by viewModel.usage.collectAsStateWithLifecycle()
     val pending by viewModel.pending.collectAsStateWithLifecycle()
     val resets by viewModel.resets.collectAsStateWithLifecycle()
@@ -287,7 +280,7 @@ fun CameraSettingsScreen(onBack: () -> Unit, onOpenEngines: () -> Unit, viewMode
             Modifier.fillMaxSize().formContent(padding, focusManager).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            reading?.let { ReadingCard(it, viewModel::setHighAccuracy, onOpenEngines) }
+            highAccuracy?.let { ReadingCard(it, viewModel::setHighAccuracy, onOpenRecognition) }
             SectionCard(stringResource(R.string.camera_history)) {
                 SwitchRow(
                     stringResource(R.string.history_auto_save), current.autoSave, viewModel::setAutoSave,
@@ -318,24 +311,18 @@ fun CameraSettingsScreen(onBack: () -> Unit, onOpenEngines: () -> Unit, viewMode
     }
 }
 
-/** High accuracy and the engines, which are changed on the Text recognition page. */
+/** High accuracy and the way to the on-device models, which are chosen on the Text recognition page. */
 @Composable
-private fun ReadingCard(reading: CameraReading, onHighAccuracy: (Boolean) -> Unit, onOpenEngines: () -> Unit) {
+private fun ReadingCard(highAccuracy: Boolean, onHighAccuracy: (Boolean) -> Unit, onOpenRecognition: () -> Unit) {
     SectionCard(stringResource(R.string.camera_recognition)) {
         SwitchRow(
-            stringResource(R.string.camera_high_accuracy), reading.highAccuracy, onHighAccuracy,
+            stringResource(R.string.camera_high_accuracy), highAccuracy, onHighAccuracy,
             hint = stringResource(R.string.camera_high_accuracy_hint),
         )
         NavigationRow(
-            stringResource(R.string.bubble_ocr_engines),
-            stringResource(
-                when (reading.engines) {
-                    OcrEngines.BOTH -> R.string.bubble_ocr_engines_both
-                    OcrEngines.CLOUD -> R.string.bubble_ocr_engines_cloud
-                    OcrEngines.DEVICE -> R.string.bubble_ocr_engines_device
-                },
-            ),
-            onOpenEngines,
+            stringResource(R.string.recognition_title),
+            stringResource(R.string.settings_recognition_summary),
+            onOpenRecognition,
         )
     }
 }

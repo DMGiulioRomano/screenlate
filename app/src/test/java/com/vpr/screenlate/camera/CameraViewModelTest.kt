@@ -83,7 +83,7 @@ class CameraViewModelTest {
         model.setObscured(false)
         assertThat((sources.source.value as LookupSource.NoText).recognizing).isTrue()
         recognition.state.value = ready.copy(work = PhotoWork.Failed(1,
-            com.vpr.screenlate.core.photos.FailureCause.NETWORK))
+            com.vpr.screenlate.core.photos.FailureCause.DEVICE))
         runCurrent()
         assertThat((sources.source.value as LookupSource.NoText).recognizing).isFalse()
         recognition.state.value = ready.copy(work = PhotoWork.Running(1, "retry", 0, 1))

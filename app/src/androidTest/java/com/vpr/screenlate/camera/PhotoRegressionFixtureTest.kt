@@ -60,7 +60,6 @@ class PhotoRegressionFixtureTest {
                 starred = listOfNotNull(profiles.active.takeIf { it != Language.JAPANESE })))
             store.edit {
                 it[stringPreferencesKey("overlay_text_source")] = "SCREEN"
-                it[stringPreferencesKey("overlay_ocr_engines")] = "BOTH"
                 it[stringPreferencesKey("overlay_aim_mode")] = "ABOVE_FINGER"
                 it[booleanPreferencesKey("popup_hide_off_word")] = true
             }
@@ -96,7 +95,7 @@ class PhotoRegressionFixtureTest {
                 "configure" -> {
                     args.getString("active")?.let { access.profiles().setActive(requireNotNull(Language.of(it))) }
                     store.edit { preferences ->
-                        for ((arg, key) in listOf("engines" to "overlay_ocr_engines", "textSource" to "overlay_text_source",
+                        for ((arg, key) in listOf("textSource" to "overlay_text_source",
                             "aim" to "overlay_aim_mode", "model" to "ocr_model")) {
                             args.getString(arg)?.let { preferences[stringPreferencesKey(key)] = it }
                         }
@@ -118,9 +117,8 @@ class PhotoRegressionFixtureTest {
                 "recognize" -> {
                     val photo = requireNotNull(access.documents().current.first())
                     check(photo.rawWidth == 2800 && photo.rawHeight == 2400) { "Owned generated page required" }
-                    val engines = OcrEngines.valueOf(args.getString("photoEngines") ?: "DEVICE")
                     // The device needs the Japanese PaddleOCR model downloaded.
-                    val settings = PhotoOcrSettings(engines, if (engines == OcrEngines.CLOUD) null else "paddle-v6", tiled = true)
+                    val settings = PhotoOcrSettings(OcrEngines.DEVICE, "paddle-v6", tiled = true)
                     access.jobs().recognize(photo, Language.JAPANESE, settings)
                     kotlinx.coroutines.withTimeout(10_000) {
                         access.jobs().work.first { it is PhotoWork.Running && it.documentId == photo.id && it.total == 4 }

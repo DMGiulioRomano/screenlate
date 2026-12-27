@@ -3,15 +3,10 @@ package com.vpr.screenlate.core.photos
 import com.vpr.screenlate.core.common.Language
 import com.vpr.screenlate.core.common.log.Log
 import com.vpr.screenlate.core.ocr.NoDeviceOcrException
-import com.vpr.screenlate.core.ocr.OfflineException
-import com.vpr.screenlate.core.ocr.LensPausedException
-import com.vpr.screenlate.core.ocr.OcrEngines
 import com.vpr.screenlate.core.ocr.PhotoAssembly
 import com.vpr.screenlate.core.ocr.PhotoTile
 import com.vpr.screenlate.core.ocr.PhotoTilePage
 import com.vpr.screenlate.core.ocr.PhotoTiles
-import com.vpr.screenlate.core.ocr.lens.LensHttpException
-import java.io.IOException
 import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -138,7 +133,7 @@ class PhotoRecognitionJobs internal constructor(
                                 } catch (e: CancellationException) { throw e }
                                 catch (e: Exception) {
                                     Log.w("PhotoOCR", "Tile failed: " + e.javaClass.simpleName)
-                                    PhotoTileResult(tile, failure = cause(e, read.engines))
+                                    PhotoTileResult(tile, failure = cause(e))
                                 }
                                 saving.withLock {
                                     attempt = attempt.copy(results = attempt.results + result)
@@ -178,16 +173,8 @@ class PhotoRecognitionJobs internal constructor(
     private fun com.vpr.screenlate.core.common.geometry.Box.toTile() =
         PhotoTile(left.toInt(), top.toInt(), right.toInt(), bottom.toInt())
 
-    private fun cause(error: Exception, engines: OcrEngines): FailureCause = when {
-        error is PhotoReadException -> FailureCause.OTHER
-        engines == OcrEngines.DEVICE -> FailureCause.DEVICE
-        error is NoDeviceOcrException -> FailureCause.DEVICE
-        error is OfflineException -> FailureCause.OFFLINE
-        error is LensPausedException -> FailureCause.REFUSED
-        error is LensHttpException -> if (error.refused) FailureCause.REFUSED else FailureCause.SERVER
-        error is IOException -> FailureCause.NETWORK
-        else -> FailureCause.OTHER
-    }
+    private fun cause(error: Exception): FailureCause =
+        if (error is PhotoReadException) FailureCause.OTHER else FailureCause.DEVICE
 
     private companion object {
         const val OBSERVATION_RETRY_MS = 1_000L

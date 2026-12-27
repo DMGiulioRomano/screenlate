@@ -470,7 +470,7 @@ fun ScreenlateNavHost(
                 )
             }
             composable<CameraSettingsRoute> {
-                CameraSettingsScreen(onBack = back, onOpenEngines = { go(RecognitionRoute()) })
+                CameraSettingsScreen(onBack = back, onOpenRecognition = { go(RecognitionRoute()) })
             }
             composable<AnkiRoute> { AnkiSettingsScreen(onBack = back, onOpenAiSettings = { go(AiRoute) }) }
             composable<AudioRoute> {
