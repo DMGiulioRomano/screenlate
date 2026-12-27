@@ -34,7 +34,14 @@ Tempi: prima parola in 1-1,5 secondi, schermo intero in 1-5 secondi. Memoria: ci
 ancora stati provati.
 
 Con la modalità offline attiva e solo riconoscimento sul dispositivo, in due prove l'app ha comunque inviato 8 KB e 1 KB,
-di origine non accertata. L'APK contiene l'indirizzo della telemetria di Google. Togliere `INTERNET` chiude la questione.
+di origine non accertata. L'APK conteneva l'indirizzo della telemetria di Google, tolto con ML Kit nel passo 2a.
+
+Una seconda causa si è vista dopo: all'avvio di una WebView, **Google Play Services apre una connessione che Android conta
+come traffico di Screenlate**. Togliere `INTERNET` da solo potrebbe quindi non bastare: il permesso ferma le connessioni
+dell'app, ma qui a collegarsi è Play Services, su richiesta di una libreria. Perciò il manifest spegne Safe Browsing e le
+statistiche di WebView e toglie l'avvio automatico di EmojiCompat, che chiede un font a Play Services;
+`fork/check_privacy.py` fallisce se una di queste impostazioni sparisce. Che basti va misurato sul telefono, prima e dopo
+il passo 2d.
 
 ## Passo 1: l'app com'è
 
@@ -78,8 +85,9 @@ Senza rete, dizionari e modelli devono arrivare in altro modo:
   modelli OCR esistono installazione e controllo (`OcrModelStore.install`), manca la scelta del file.
 - Le licenze di dati e modelli vanno in `NOTICE`: CC BY-SA 4.0 per CC-CEDICT e wordfreq, Apache-2.0 per PaddleOCR.
 
-**Fatto quando:** `known` è vuoto; l'APK non ha `INTERNET`; su un telefono pulito l'app legge il cinese senza scaricare
-niente; l'importazione di un dizionario da file funziona; AnkiDroid funziona ancora.
+**Fatto quando:** `known` è vuoto; l'APK non ha `INTERNET`; Android non conta traffico a nome dell'app, nemmeno quello di
+Play Services; su un telefono pulito l'app legge il cinese senza scaricare niente; l'importazione di un dizionario da
+file funziona; AnkiDroid funziona ancora.
 
 ## Passo 3: la frase intera
 
