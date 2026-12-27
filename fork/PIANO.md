@@ -7,7 +7,7 @@ merge e la prova sul telefono.
 |---|---|---|
 | 0 | Fork, compilazione firmata, controllo privacy | fatto |
 | 1 | Prova sul telefono dell'app ancora com'è | in corso |
-| 2 | Togliere ML Kit, servizi online e `INTERNET` | da fare |
+| 2 | Togliere ML Kit, servizi online e `INTERNET` | in corso: 2a fatto |
 | 3 | Schermata "frase intera" | da fare |
 | 4 | Traduzione della frase sul telefono | da fare |
 
@@ -46,10 +46,10 @@ codice. Serve a distinguere, dopo, i difetti nostri da quelli già presenti: `ma
 
 Conviene dividerlo in quattro pull request, in quest'ordine. Ognuna accorcia `known` in `privacy-rules.json`.
 
-**2a. ML Kit.** Sta in `core/ocr/.../mlkit/MlKitOcrEngine.kt` e in 5 dipendenze di `core/ocr/build.gradle.kts`. Lo usano
-`DeviceOcr.kt`, che lo sceglie come motore incluso, e `OcrModelChoices.kt`; nell'app, le schermate in `languages/`.
-PaddleOCR diventa il motore predefinito. Le foto già salvate possono citare il vecchio motore: la lettura
-dell'archivio (`core/photos`) non deve rompersi. Le lingue che leggeva solo ML Kit restano senza modello incluso: va bene.
+**2a. ML Kit (fatto).** Motore e dipendenze tolti. Senza una scelta dell'utente una lingua legge con il modello
+consigliato dal catalogo, poi con PaddleOCR, poi con il primo installato (`defaultModelRank` in `OcrModelChoices.kt`). Il
+nome `ML_KIT` resta solo per aprire le foto già salvate (`MlKitPhotosTest`): non toglierlo da `OcrEngineType`. Fino al
+passo 2d nessun modello è incluso: va scaricato dalla schermata della lingua o dalle impostazioni di riconoscimento.
 
 **2b. Riconoscimento nel cloud.** `core/ocr/.../lens/` (circa 600 righe), le modalità "Entrambi" e "Cloud" di
 `OcrOptions.kt`, `CompositeOcr.kt` e le impostazioni relative.
