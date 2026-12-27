@@ -1,0 +1,97 @@
+name: Offline APK
+
+# The fork's build: one arm64 release APK, checked against fork/privacy-rules.json and signed with the fork's key.
+# Unit tests and lint stay in ci.yml, which runs on pull requests.
+#
+# Building and signing are separate jobs, so Gradle and its plugins never run where the key is. The key is in the
+# repository secrets OFFLINE_KEYSTORE_BASE64, OFFLINE_KEYSTORE_PASSWORD and OFFLINE_KEY_ALIAS.
+
+on:
+  push:
+    branches: [main, 'feat/**', 'fix/**', 'refactor/**', 'claude/**']
+  workflow_dispatch:
+
+concurrency:
+  group: offline-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      SCREENLATE_ABIS: arm64-v8a
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+          # Tags give the version (see ScreenlateVersion).
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Test the privacy check
+        run: python3 -m unittest discover -s fork
+
+      - uses: ./.github/actions/setup
+
+      - name: Build the release APK
+        run: ./gradlew :app:assembleRelease
+
+      - name: Privacy check
+        run: |
+          python3 fork/check_privacy.py app/build/outputs/apk/release/app-release-unsigned.apk \
+            --summary "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: unsigned
+          path: app/build/outputs/apk/release/app-release-unsigned.apk
+          retention-days: 1
+          compression-level: 0
+
+  sign:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: unsigned
+
+      - name: Sign
+        id: sign
+        env:
+          KEYSTORE: ${{ secrets.OFFLINE_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.OFFLINE_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.OFFLINE_KEY_ALIAS }}
+        run: |
+          if [ -z "$KEYSTORE" ]; then
+            echo "::error::The signing key is not in the repository secrets."
+            exit 1
+          fi
+          tools="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          name="screenlate-offline-${GITHUB_SHA::7}"
+          key="$RUNNER_TEMP/key.p12"
+          trap 'rm -f "$key"' EXIT
+          echo "$KEYSTORE" | base64 -d > "$key"
+          "$tools/zipalign" -c -P 16 4 app-release-unsigned.apk
+          "$tools/apksigner" sign --ks "$key" --ks-type PKCS12 --ks-key-alias "$KEY_ALIAS" \
+            --ks-pass env:KEYSTORE_PASSWORD --out "$name.apk" app-release-unsigned.apk
+          "$tools/apksigner" verify --print-certs "$name.apk"
+          {
+            echo "## $name.apk"
+            echo
+            echo "- Size: $(du -h "$name.apk" | cut -f1)"
+            echo "- SHA-256: \`$(sha256sum "$name.apk" | cut -d' ' -f1)\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.sign.outputs.name }}
+          path: ${{ steps.sign.outputs.name }}.apk
+          retention-days: 30
+          compression-level: 0
