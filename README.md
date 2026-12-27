@@ -33,7 +33,7 @@ A pop-up dictionary for Android with lookup in 70 languages. Pull the bubble out
 - **Language profiles.** Switch between favorite languages from Home or the bubble's hold menu. Each language has its own dictionaries and lookup, popup, Anki and audio settings.
 - **Dictionaries.** Download dictionaries from the built-in catalog, including Japanese dictionaries such as JMdict, Jitendex and KANJIDIC. Choose the languages of definitions and add word forms, frequencies, pronunciation or character dictionaries where available. Import Yomitan `.zip` archives, whole dictionary collections or settings exports.
 - **Dictionary entries.** See structured definitions, examples and images, inflections and pronunciation where supported. Look up Chinese by pinyin or Cantonese by Jyutping, tap characters for separate entries, and optionally color Japanese pitch accents or Chinese and Cantonese tones.
-- **Search and translation.** Type a word in Search or use “Look up in Screenlate” from another app's text selection menu. The popup can copy definitions and translate the sentence around a word.
+- **Search.** Type a word in Search or use “Look up in Screenlate” from another app's text selection menu. The popup can copy definitions.
 - **Pronunciation and Anki.** Play recordings or use the device's text-to-speech. Add cards through AnkiDroid with configurable fields, duplicate checks, audio, a screen capture or a crop from the original photo.
 - **Appearance and backups.** Customize the popup font, size, weight and CSS, or use light, dark or e-ink mode. Back up selected language profiles, settings, fonts, dictionaries and recognition models in one file. Check for app updates from About.
 
@@ -70,7 +70,7 @@ This README describes the current source tree. See the release notes for the cha
 
 - Android 11 or newer.
 - AnkiDroid, for Anki cards.
-- A network connection for sentence translation, online audio and downloads. Installed dictionaries, on-device recognition where a model is available, and text exposed by apps work offline.
+- A network connection for online audio and downloads. Installed dictionaries, on-device recognition where a model is available, and text exposed by apps work offline.
 
 ## Limitations
 
@@ -84,7 +84,6 @@ This README describes the current source tree. See the release notes for the cha
 - No accounts, ads or analytics.
 - Screen captures and photos are recognized on the device and never sent. Text exposed by apps is processed locally too.
 - Camera history stores photos and their recognized text in Screenlate's private storage. Saving a photo to the gallery makes a separate copy.
-- Sentence translation sends the sentence to an online translator when you ask for it in the popup or a note template uses it.
 - Audio sources receive the word being played. Dictionary downloads and update checks contact the dictionary hosts and GitHub.
 - The accessibility service reads the screen only when you scan. It also notices which app is in front, to hide the bubble in the apps you choose. The app shows this before opening the accessibility settings and under About.
 - The app's log never contains recognized text or looked-up words and leaves the phone only when shared by the user.
