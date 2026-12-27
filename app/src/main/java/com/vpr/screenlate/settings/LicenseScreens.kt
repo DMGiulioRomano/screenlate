@@ -9,6 +9,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -24,7 +25,19 @@ import kotlinx.coroutines.withContext
 /** Libraries the app is built with and their licenses, generated at build time. */
 @Composable
 fun LibrariesScreen(onBack: () -> Unit) {
-    val libraries by produceLibraries(R.raw.aboutlibraries)
+    val generatedLibraries by produceLibraries(R.raw.aboutlibraries)
+    val libraries = remember(generatedLibraries) {
+        generatedLibraries?.let { report ->
+            report.copy(libraries = report.libraries.map { library ->
+                // JitPack's POM includes the license for the full app. Screenlate ships its API module.
+                if (library.uniqueId == "com.github.ankidroid:Anki-Android") {
+                    library.copy(licenses = library.licenses.filterNot { it.spdxId == "GPL-3.0-only" }.toSet())
+                } else {
+                    library
+                }
+            })
+        }
+    }
     SettingsScaffold(stringResource(R.string.about_libraries), onBack) { padding ->
         LibrariesContainer(libraries, Modifier.fillMaxSize().padding(padding))
     }

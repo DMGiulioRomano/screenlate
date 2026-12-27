@@ -1,0 +1,10 @@
+{
+  "uniqueId": "tukaani:liblzma",
+  "name": "liblzma (XZ Utils)",
+  "artifactVersion": "5.8.5",
+  "description": "Native decoder for XZ-compressed offline audio archives.",
+  "website": "https://tukaani.org/xz/",
+  "licenses": [
+    "0BSD"
+  ]
+}

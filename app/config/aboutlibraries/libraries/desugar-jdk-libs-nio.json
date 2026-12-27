@@ -1,0 +1,10 @@
+{
+  "uniqueId": "com.android.tools:desugar_jdk_libs_nio",
+  "name": "Android Java library desugaring (NIO)",
+  "artifactVersion": "2.1.5",
+  "description": "Java library APIs for older Android versions.",
+  "website": "https://github.com/google/desugar_jdk_libs",
+  "licenses": [
+    "GPL-2.0-only WITH Classpath-exception-2.0"
+  ]
+}

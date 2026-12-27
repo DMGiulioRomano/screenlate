@@ -70,7 +70,7 @@ internal fun YomitanImportCard(
     SectionCard(
         title = stringResource(R.string.yomitan_import_title),
         modifier = modifier,
-        leadingContent = { YomitanHelpButton() },
+        trailingContent = { YomitanHelpButton() },
     ) {
         Text(stringResource(R.string.yomitan_import_settings), modifier = settingsAnchor, style = MaterialTheme.typography.titleSmall)
         when (val current = state) {

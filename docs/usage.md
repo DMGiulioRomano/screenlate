@@ -192,7 +192,8 @@ The ⟲ icon at the top of the Settings list resets every setting to its default
 The `?` icon in the top bar of Home and Settings opens Tips & gestures. It covers bubble gestures, popup actions,
 background work, and optional features. Its Yomitan import and backup tips open the corresponding sections of
 Backup and restore.
-The Yomitan tip and the import card also open a short explanation with a link to the project's website.
+The Yomitan tip and the question-mark button at the far end of the import card's title row
+open a short explanation with a link to the project's website.
 
 When something breaks outside Screenlate (AnkiDroid removed or its permission revoked, the note type or deck deleted, fields renamed, the accessibility service turned off, dictionary files missing, recognition model files damaged, audio sources failing, or a configured external AI or translator app uninstalled), the start screen says what and links to the fix; several missing dictionaries share one card, as do damaged models, and so do a language's failed audio sources. A failed audio source is listed under the language of the lookup it failed in; a source several languages use is listed under each language whose lookups it failed in. With several languages turned on, a note setup or audio problem names its language, and its button opens that language's settings. In the popup, ➕ turns grey; tapping it shows the reason and a button that opens the Anki settings of the popup's language (over a photo, the photo's recognition language).
 

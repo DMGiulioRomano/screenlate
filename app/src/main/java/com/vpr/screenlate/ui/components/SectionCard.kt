@@ -1,6 +1,7 @@
 package com.vpr.screenlate.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -19,8 +20,8 @@ import androidx.compose.ui.unit.dp
 import com.vpr.screenlate.R
 
 /**
- * A card with a [title]; [info] adds an ⓘ next to it with a longer explanation,
- * and optional [leadingContent] is placed before the title.
+ * A card with a [title] and optional [info] beside it. [leadingContent] appears
+ * before the title, and [trailingContent] is aligned to the end of the card.
  */
 @Composable
 fun SectionCard(
@@ -28,6 +29,7 @@ fun SectionCard(
     modifier: Modifier = Modifier,
     info: String? = null,
     leadingContent: (@Composable () -> Unit)? = null,
+    trailingContent: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Card(modifier = modifier.fillMaxWidth()) {
@@ -42,15 +44,20 @@ fun SectionCard(
                     LabelWithInfo(title, info, style = MaterialTheme.typography.titleMedium)
                 }
             }
-            if (leadingContent == null) {
+            if (leadingContent == null && trailingContent == null) {
                 titleContent()
             } else {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    leadingContent()
-                    titleContent()
+                    leadingContent?.invoke()
+                    if (trailingContent == null) {
+                        titleContent()
+                    } else {
+                        Box(Modifier.weight(1f)) { titleContent() }
+                        trailingContent()
+                    }
                 }
             }
             content()

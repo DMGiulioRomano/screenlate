@@ -220,7 +220,8 @@ authorization of the copyright holder.
 
 Offline audio archive format handling
 -------------------------------------
-Apache Commons Compress (Apache License 2.0), Copyright The Apache Software Foundation.
+Apache Commons Compress and its Apache Commons Codec, IO and Lang dependencies
+(Apache License 2.0), Copyright The Apache Software Foundation.
 https://commons.apache.org/proper/commons-compress/
 
 XZ for Java (BSD Zero Clause License), Copyright The XZ for Java authors and contributors.
@@ -232,6 +233,7 @@ Built from source (git submodule core/anki/src/main/cpp/xz) as a decoder-only st
 libscreenlate_xz.so for multi-threaded .tar.xz offline audio imports.
 
 Android Java library desugaring (NIO) provides Java library APIs on older Android versions.
+The artifact declares the GNU General Public License, version 2, with the Classpath Exception.
 https://github.com/google/desugar_jdk_libs
 
                                  Apache License

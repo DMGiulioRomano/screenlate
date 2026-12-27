@@ -1,5 +1,12 @@
 # Status
 
+## Yomitan import help and library licenses (2026-12-27)
+
+- Moved the help button to the trailing edge of the Yomitan import card header. On the API 30 emulator, the heading and button were on opposite ends of the same row, and tapping and dismissing the help dialog worked.
+- Compared the release library reports with the previous metadata update (`bb8616f3c`). Commons Compress, Commons Codec, Commons IO, Commons Lang and XZ for Java are new Maven entries. No entries were removed and no existing versions changed. Added entries for liblzma and NIO desugaring, which ship in the APK outside the regular Maven runtime report.
+- Kept the API module's LGPL attribution in the library screen and filtered the full AnkiDroid app's GPL tag from that entry.
+- The debug APK and release license report built successfully. Verified the new liblzma and desugaring rows and the corrected AnkiDroid API row on the API 30 emulator.
+
 ## Audio warnings when switching offline (2026-12-26)
 
 - The shared client marks pronunciation requests before cancelling them for Forced Offline Mode. Audio lookup reports the offline reason and keeps the existing source failure count. A streaming loopback-server regression test covers the interrupted response between two genuine failures and verifies that the warning appears only after the second genuine failure.
