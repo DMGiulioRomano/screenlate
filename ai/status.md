@@ -5,6 +5,7 @@
 - Added the popup menu's down chevron to the audio editor's existing scroll cue. It appears above the fixed playback controls while more content is below and keeps gestures available underneath the fade.
 - All 341 page tests passed. The Android 11 WebView touch test verified the chevron in the dark theme, checked that it disappears at the bottom, and scrolled back to verify that it returns.
 - Added a thinner upper fade without a chevron. The lower cue is unchanged. All 341 page tests passed again, and the Android 11 touch test verified both edges of the scroll area and the state with both fades visible.
+- Dev APK `testdata/local-research/builds/screenlate-dev-c6cca744-min.apk` (`1.2.0-c6cca744-min`, `com.vpr.screenlate.debug`, ARM64, R8-minified, debuggable with diagnostics) is 36,471,848 bytes. Verified the previous Dev certificate, APK v2 signature, ZIP alignment, packaged scroll assets, and DEX method size limit (largest method 27,219 code units). Saved R8 mappings as `mapping-c6cca744.txt` and `mapping-c6cca744.prt`. APK SHA-256 `6E2F535792E5C5C777BECA31CDE4AE336381BAC0251FB94AE38E510C4DB09F2A`.
 
 ## Primary actions in hold menus (2026-12-27)
 
