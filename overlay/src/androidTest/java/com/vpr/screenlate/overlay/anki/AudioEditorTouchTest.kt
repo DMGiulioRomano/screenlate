@@ -196,7 +196,19 @@ class AudioEditorTouchTest {
             delay(150)
             assertThat(js("!document.getElementById('sl-scrollbar').hidden")).isEqualTo("true")
             assertThat(js("!document.getElementById('sl-scroll-hint').hidden")).isEqualTo("true")
+            assertThat(js("""
+                (() => {
+                    const hint = document.getElementById('sl-scroll-hint');
+                    const arrow = getComputedStyle(hint, '::after');
+                    return parseFloat(arrow.width) > 0 && parseFloat(arrow.borderBottomWidth) > 0 &&
+                        arrow.transform !== 'none' && getComputedStyle(hint).pointerEvents === 'none';
+                })()
+            """.trimIndent())).isEqualTo("true")
             snapshot("touch-compact-scroll.png")
+            js("(() => { const body = document.getElementById('sl-editor-content'); body.scrollTop = body.scrollHeight; })()")
+            until("document.getElementById('sl-scroll-hint').hidden")
+            js("document.getElementById('sl-editor-content').scrollTop = 0; true")
+            until("!document.getElementById('sl-scroll-hint').hidden")
             js("document.getElementById('sl-action-accept-silence').scrollIntoView({block:'nearest'}); true")
             tap("sl-action-accept-silence")
             until("AudioEditor.state.cuts.length===1")

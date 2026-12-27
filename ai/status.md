@@ -1,5 +1,10 @@
 # Status
 
+## Audio editor scroll chevron (2026-12-27)
+
+- Added the popup menu's down chevron to the audio editor's existing scroll cue. It appears above the fixed playback controls while more content is below and keeps gestures available underneath the fade.
+- All 341 page tests passed. The Android 11 WebView touch test verified the chevron in the dark theme, checked that it disappears at the bottom, and scrolled back to verify that it returns.
+
 ## Primary actions in hold menus (2026-12-27)
 
 - Added Open in AnkiDroid as the first action for a newly saved note or a blocked duplicate, before Add anyway. The menu uses the book button's open path and releases the prepared add request.

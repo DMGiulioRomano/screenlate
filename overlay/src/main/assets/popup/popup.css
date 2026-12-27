@@ -1200,7 +1200,8 @@ button.dictionary-name {
     pointer-events: none;
 }
 
-.add-menu-scroll-cue::after {
+.add-menu-scroll-cue::after,
+.sl-scroll-hint::after {
     content: "";
     position: absolute;
     left: calc(50% - 4px);
