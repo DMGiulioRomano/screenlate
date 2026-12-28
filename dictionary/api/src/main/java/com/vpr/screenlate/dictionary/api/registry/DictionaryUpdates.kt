@@ -153,7 +153,8 @@ internal object RoutedUpdateChecker {
         entry = entry,
         route = DownloadRouteKind.ORIGINAL,
         indexUrl = entry?.indexUrl?.takeIf { outdated } ?: dictionary.indexUrl.orEmpty(),
-        fallbackDownloadUrl = entry?.downloadUrl ?: dictionary.downloadUrl,
+        // A carried archive is no update: its entry's address is the app's own copy.
+        fallbackDownloadUrl = entry?.takeUnless { it.isBundled }?.downloadUrl ?: dictionary.downloadUrl,
         outdated = outdated,
         opaqueAssumedNewer = true,
         strictMirrorHost = false,

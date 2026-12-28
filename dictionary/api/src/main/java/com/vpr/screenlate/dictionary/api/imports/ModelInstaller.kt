@@ -8,6 +8,9 @@ import java.io.File
  * the dictionary modules, so the app binds it.
  */
 interface ModelInstaller {
+    /** Whether [entry]'s model is installed, in any version. */
+    fun has(entry: CatalogEntry): Boolean
+
     /** Checks [archive] against [entry]'s checksum and installs it; the caller deletes [archive] afterwards. */
     suspend fun install(entry: CatalogEntry, archive: File)
 }

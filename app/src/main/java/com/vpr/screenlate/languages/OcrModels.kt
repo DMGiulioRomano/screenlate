@@ -21,6 +21,8 @@ import javax.inject.Singleton
 /** Catalog models go into the OCR model store. */
 @Singleton
 class OcrModelInstaller @Inject constructor(private val store: OcrModelStore) : ModelInstaller {
+    override fun has(entry: CatalogEntry): Boolean = entry.model?.let(store::model) != null
+
     override suspend fun install(entry: CatalogEntry, archive: File) {
         store.install(entry.modelSpec(), archive)
     }

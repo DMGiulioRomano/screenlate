@@ -70,7 +70,7 @@ class BundledDictionariesTest {
     private val titles = mapOf(jmdict to "JMdict [2026-09-27]", frequency to "Jiten [2026-09-01]", kanjidic to "KANJIDIC [2026-270]")
 
     private suspend fun alreadyPresent(pending: List<Asset>, installed: Set<String>, present: Set<String>) =
-        BundledDictionaries.alreadyPresent(pending, installed, { present }, { titles[it] })
+        BundledDictionaries.alreadyPresent(pending, installed, { present }) { titles[it] }
 
     @Test
     fun `a new archive whose dictionary the user already has is left out`() = runTest {
@@ -78,6 +78,28 @@ class BundledDictionariesTest {
         val present = setOf("JMdict [2026-09-27]", "KANJIDIC (English)")
         assertThat(alreadyPresent(listOf(kanjidic), installed, present)).containsExactly(kanjidic)
         assertThat(alreadyPresent(listOf(kanjidic), installed, setOf("JMdict [2026-09-27]", "KANJIDIC (French)"))).isEmpty()
+    }
+
+    @Test
+    fun `the Chinese dictionaries a user downloaded before the app carried them are left alone`() = runTest {
+        val shippedTitles = mapOf(
+            Asset("110-cc-cedict.zip", 1) to "CC-CEDICT [2026-12-27]",
+            Asset("120-wiktionary-zh-en.zip", 2) to "wty-zh-en",
+            Asset("130-wiktionary-zh-it-glossary.zip", 3) to "wty-zh-it-gloss",
+            Asset("140-cc-cedict-hanzi.zip", 4) to "CC-CEDICT Hanzi [2026-12-27]",
+            Asset("150-wordfreq-zh.msgpack", 5) to "wordfreq zh",
+        )
+        val former = mapOf("120-wiktionary-zh-en.zip" to listOf("kty-zh-en"))
+        suspend fun present(vararg titles: String) = BundledDictionaries.alreadyPresent(
+            shippedTitles.keys.toList(), emptySet(), { titles.toSet() }, former,
+        ) { shippedTitles[it] }.map { it.name }
+
+        assertThat(present("CC-CEDICT [2026-09-14]")).containsExactly("110-cc-cedict.zip")
+        assertThat(present("CC-CEDICT Hanzi [2026-09-14]", "wordfreq zh"))
+            .containsExactly("140-cc-cedict-hanzi.zip", "150-wordfreq-zh.msgpack")
+        assertThat(present("kty-zh-en")).containsExactly("120-wiktionary-zh-en.zip")
+        assertThat(present("wty-zh-en", "wty-ja-en")).containsExactly("120-wiktionary-zh-en.zip")
+        assertThat(present("wordfreq ja", "JMdict [2026-09-27]")).isEmpty()
     }
 
     @Test

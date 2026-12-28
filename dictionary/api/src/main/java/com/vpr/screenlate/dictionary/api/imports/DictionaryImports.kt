@@ -137,14 +137,16 @@ data class ImportTask(
 
     val finished: Boolean get() = state == State.SUCCEEDED || state == State.FAILED
 
-    /** The [name] to show: see [shownImportName]. */
-    fun shownName(entries: List<CatalogEntry>, locale: Locale = Locale.getDefault()): String =
-        shownImportName(name, catalogEntry, entries, locale)
+    /** The [name] to show: see [shownImportName]. The bundled install is named after the entry it is at. */
+    fun shownName(entries: List<CatalogEntry>, locale: Locale = Locale.getDefault()): String {
+        val entry = catalogEntry ?: entries.takeIf { source == SOURCE_BUNDLED }?.firstOrNull { it.title == name }?.id
+        return shownImportName(name, entry, entries, locale)
+    }
 }
 
 /**
  * A catalog download is named after its entry's own title, which other code matches; the user sees the entry's
- * display title, as the download screens list it. Updates, files and the bundled install keep their [name].
+ * display title, as the download screens list it. Updates and files keep their [name].
  */
 fun shownImportName(name: String, entryId: String?, entries: List<CatalogEntry>, locale: Locale = Locale.getDefault()): String =
     entryId?.let { id -> entries.firstOrNull { it.id == id && it.title == name } }?.displayTitle(locale) ?: name
@@ -381,6 +383,8 @@ class DictionaryImports constructor(
     suspend fun downloadModel(entry: CatalogEntry) = enqueueDownload(
         workDataOf(
             KEY_SOURCE to SOURCE_MODEL,
+            // Tells a model the app carries, which needs no network.
+            KEY_URL to entry.downloadUrl,
             KEY_ENTRY_ID to entry.id,
             KEY_NAME to entry.title,
         ),
@@ -535,6 +539,15 @@ class DictionaryImports constructor(
             val count = stops[id.toString()] ?: return@edit
             prefs[STOPPED] = writeStops(if (count > 1) stops + (id.toString() to count - 1) else stops - id.toString())
         }
+    }
+
+    /**
+     * Counts none of the [runs] of the task [id] before this one as one the app died in: the task has got further since,
+     * so whatever ended them does not end it again.
+     */
+    internal suspend fun forgiveRuns(id: UUID, runs: Int) {
+        if (runs <= 0) return
+        preferences.edit { prefs -> prefs[STOPPED] = writeStops(forgiven(readStops(prefs[STOPPED].orEmpty()), id, runs)) }
     }
 
     /** How often WorkManager stopped the task [id] while it ran; see [markStopped]. */
@@ -778,6 +791,10 @@ class DictionaryImports constructor(
         }.toMap()
 
         fun writeStops(stops: Map<String, Int>): Set<String> = stops.mapTo(hashSetOf()) { (id, count) -> "$id=$count" }
+
+        /** [stops] with every one of the task [id]'s first [runs] runs in it; see [forgiveRuns]. */
+        fun forgiven(stops: Map<String, Int>, id: UUID, runs: Int): Map<String, Int> =
+            stops + (id.toString() to maxOf(stops[id.toString()] ?: 0, runs))
 
         /** [ends] ([ENDED]) with the end of the task [id] recorded and those of tasks not [unfinished] dropped. */
         fun recordedEnds(ends: Set<String>, id: UUID, output: Data, unfinished: Set<String>): Set<String> =

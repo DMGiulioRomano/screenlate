@@ -408,6 +408,20 @@ class DictionaryCatalog internal constructor(
             .getOrDefault(emptyMap())
     }
 
+    /** The dictionaries and models in the app's assets; their entries install from there ([BundledFiles.applyTo]). */
+    private val carried: BundledFiles by lazy { BundledFiles.read(context) }
+
+    private fun read(text: String): Catalog? = parse(text, measuredSizes)?.let(carried::applyTo)
+
+    /**
+     * The entries of the files the app carries, as this version ships them: they fit the files whatever catalog was
+     * fetched since.
+     */
+    val shipped: Map<String, CatalogEntry> by lazy {
+        val ids = (carried.dictionaries + carried.models).mapTo(hashSetOf()) { it.entry }
+        bundled().entries.filter { it.id in ids }.associateBy { it.id }
+    }
+
     /** Emits the cached or bundled catalog at once, then the fetched one if it differs. */
     fun catalog(): Flow<Catalog> = flow {
         val local = withContext(Dispatchers.IO) { localCatalog() }
@@ -431,10 +445,10 @@ class DictionaryCatalog internal constructor(
     fun local(): List<CatalogEntry> = localCatalog().entries
 
     private fun bundled(): Catalog =
-        context.assets.open(ASSET).use { parse(it.readBytes().decodeToString(), measuredSizes) } ?: Catalog(emptyList())
+        context.assets.open(ASSET).use { read(it.readBytes().decodeToString()) } ?: Catalog(emptyList())
 
     private fun cached(): Catalog? =
-        runCatching { if (cacheFile.exists()) parse(cacheFile.readText(), measuredSizes) else null }.getOrNull()
+        runCatching { if (cacheFile.exists()) read(cacheFile.readText()) else null }.getOrNull()
 
     private suspend fun fetch(): Catalog? {
         if (isOffline()) return null
@@ -444,7 +458,7 @@ class DictionaryCatalog internal constructor(
                     httpClient.newCall(Request.Builder().url(remoteUrl).build()).execute().use { response ->
                         if (!response.isSuccessful) return@withContext null
                         val text = response.body.string()
-                        val catalog = parse(text, measuredSizes) ?: return@withContext null
+                        val catalog = read(text) ?: return@withContext null
                         synchronized(cacheLock) {
                             writeCacheFile(text)
                             parsed = cacheFile.lastModified() to catalog
