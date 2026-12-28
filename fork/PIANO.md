@@ -7,7 +7,7 @@ merge e la prova sul telefono.
 |---|---|---|
 | 0 | Fork, compilazione firmata, controllo privacy | fatto |
 | 1 | Prova sul telefono dell'app ancora com'è | in corso: provate le immagini generate, vedi sotto cosa resta |
-| 2 | Togliere ML Kit, servizi online e `INTERNET` | fatto, resta da misurare il traffico sul telefono |
+| 2 | Togliere ML Kit, servizi online e `INTERNET` | fatto, traffico misurato: 0 byte |
 | 2e | Aggiornamenti da un archivio F-Droid nostro | da fare |
 | 3 | Schermata "frase intera" | da fare |
 | 4 | Traduzione della frase sul telefono | da fare |
@@ -41,12 +41,15 @@ Una seconda causa si è vista dopo: all'avvio di una WebView, **Google Play Serv
 come traffico di Screenlate**. Togliere `INTERNET` da solo potrebbe quindi non bastare: il permesso ferma le connessioni
 dell'app, ma qui a collegarsi è Play Services, su richiesta di una libreria. Perciò il manifest spegne Safe Browsing e le
 statistiche di WebView e toglie l'avvio automatico di EmojiCompat, che chiede un font a Play Services;
-`fork/check_privacy.py` fallisce se una di queste impostazioni sparisce. Che basti va misurato sul telefono, ora che il
-passo 2d-2 è fatto.
+`fork/check_privacy.py` fallisce se una di queste impostazioni sparisce. Misurato sul telefono dopo il passo 2d-2: basta,
+vedi sotto.
 
 Una terza osservazione: dopo una reinstallazione, con il servizio di accessibilità spento, Android ha contato circa 230 KB
 ricevuti. Causa non accertata. Quella compatibile con i numeri: il catalogo dei dizionari (circa 104 KB compressi) veniva
 riscaricato da ogni schermata che lo mostrava, e dopo una reinstallazione la modalità offline era spenta.
+
+**Dopo il passo 2d-2 (28/12/2026):** Android conta **0 byte** a nome dell'app, sia dopo un aggiornamento sia dopo
+un'installazione da zero. È il valore da ritrovare dopo ogni passo.
 
 ## Passo 1: l'app com'è
 
