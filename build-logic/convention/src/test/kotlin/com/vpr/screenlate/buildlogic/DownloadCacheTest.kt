@@ -125,6 +125,31 @@ class DownloadCacheTest {
     }
 
     @Test
+    fun `a file with the expected checksum is kept`() {
+        serve("/data.txt") { it.reply(200, "abc".toByteArray()) }
+        repeat(2) { assertEquals("abc", cache.get("data.txt", url("/data.txt"), ABC_SHA256).readText()) }
+        assertEquals(listOf("/data.txt"), requests)
+    }
+
+    @Test
+    fun `a file with another checksum is refused and the one before is kept`() {
+        serve("/data.txt") { it.reply(200, "abc".toByteArray()) }
+        serve("/changed.txt") { it.reply(200, "abd".toByteArray()) }
+        cache.get("data.txt", url("/data.txt"), ABC_SHA256)
+        val error = assertThrows(IllegalStateException::class.java) { cache.get("data.txt", url("/changed.txt"), ABC_SHA256) }
+        assertTrue(error.message!!, error.message!!.contains(url("/changed.txt")))
+        assertEquals("abc", folder.root.resolve("cache/data.txt").readText())
+        assertFalse(folder.root.resolve("cache/data.txt.part").exists())
+    }
+
+    @Test
+    fun `a cached file that no longer has its checksum is downloaded again`() {
+        serve("/data.txt") { it.reply(200, "abc".toByteArray()) }
+        cache.get("data.txt", url("/data.txt"), ABC_SHA256).writeText("damaged")
+        assertEquals("abc", cache.get("data.txt", url("/data.txt"), ABC_SHA256).readText())
+    }
+
+    @Test
     fun `a stalled server times out`() {
         serve("/slow.zip") {
             Thread.sleep(5_000)
@@ -137,5 +162,6 @@ class DownloadCacheTest {
 
     private companion object {
         const val ENTRY_TIME = 1_700_000_000_000L
+        const val ABC_SHA256 = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
     }
 }

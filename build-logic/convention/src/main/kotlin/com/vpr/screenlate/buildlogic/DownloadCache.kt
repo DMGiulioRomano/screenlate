@@ -5,6 +5,7 @@ import java.net.HttpURLConnection
 import java.net.URI
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
+import java.security.MessageDigest
 import java.util.zip.ZipFile
 
 /**
@@ -12,20 +13,23 @@ import java.util.zip.ZipFile
  * cached from another URL is downloaded again. A `.zip` name must receive a readable zip archive.
  */
 internal class DownloadCache(private val dir: File, private val timeoutMillis: Int = TIMEOUT_MILLIS) {
-    /** The cached file [name] from [url]; [onDownload] is called before a download. */
-    fun get(name: String, url: String, onDownload: () -> Unit = {}): File {
+    /**
+     * The cached file [name] from [url]; [onDownload] is called before a download. With a [sha256] (lower case hex), a
+     * file with another one is never returned: a cached one is downloaded again, a downloaded one is an error.
+     */
+    fun get(name: String, url: String, sha256: String? = null, onDownload: () -> Unit = {}): File {
         dir.mkdirs()
         val file = File(dir, name)
         val source = File(dir, "$name.url")
-        if (!file.exists() || !source.exists() || source.readText() != url) {
+        if (!file.exists() || !source.exists() || source.readText() != url || !file.has(sha256)) {
             onDownload()
-            fetch(url, file)
+            fetch(url, file, sha256)
             source.writeText(url)
         }
         return file
     }
 
-    private fun fetch(url: String, destination: File) {
+    private fun fetch(url: String, destination: File, sha256: String?) {
         val partial = File(destination.parentFile, "${destination.name}.part")
         var location = url
         repeat(MAX_REDIRECTS) {
@@ -47,6 +51,11 @@ internal class DownloadCache(private val dir: File, private val timeoutMillis: I
                             partial.delete()
                             error("Download of $url is not a zip archive")
                         }
+                        if (!partial.has(sha256)) {
+                            val found = partial.sha256()
+                            partial.delete()
+                            error("Download of $url has the SHA-256 $found instead of $sha256")
+                        }
                         Files.move(partial.toPath(), destination.toPath(), StandardCopyOption.REPLACE_EXISTING)
                         return
                     }
@@ -58,6 +67,11 @@ internal class DownloadCache(private val dir: File, private val timeoutMillis: I
         }
         error("Too many redirects for $url")
     }
+
+    private fun File.has(sha256: String?): Boolean = sha256 == null || sha256() == sha256
+
+    private fun File.sha256(): String =
+        MessageDigest.getInstance("SHA-256").digest(readBytes()).joinToString("") { "%02x".format(it) }
 
     private fun isZip(file: File): Boolean = runCatching { ZipFile(file).use { it.size() > 0 } }.getOrDefault(false)
 
