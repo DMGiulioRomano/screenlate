@@ -100,6 +100,30 @@ class DictionaryRepositoryUpdateStatesTest {
         assertThat(d1.id).isNotEqualTo(d2.id)
     }
 
+    @Test
+    fun `a backup's revision of a dictionary the app brought replaces it in its place`() = runTest {
+        val dao = FakeDao()
+        val storage = DictionaryStorage(File(temp, "files"), File(temp, "nobackup"), File(temp, "cache"))
+        val repo = DictionaryRepository(dao, FakeEngine(), storage, MemoryStore(), DictionaryLanguageDetector(ContextWrapper(null)))
+        suspend fun restore(title: String, bundled: Boolean = false) =
+            repo.restore(testEntity(title).copy(bundled = bundled), storage.newStagingDirectory())
+
+        val carried = restore("CC-CEDICT [2026-12-27]", bundled = true)
+        val hanzi = restore("CC-CEDICT Hanzi [2026-12-27]", bundled = true)
+        dao.update(carried.copy(enabled = false))
+
+        val restored = restore("CC-CEDICT [2026-09-14]")
+
+        assertThat(repo.getAll().map { it.title }).containsExactly("CC-CEDICT [2026-09-14]", hanzi.title)
+        assertThat(restored.id).isEqualTo(carried.id)
+        assertThat(restored.priority).isEqualTo(carried.priority)
+        assertThat(restored.enabled).isFalse()
+        // Two revisions the user keeps side by side both come back.
+        restore("JMdict [2025-01-01]")
+        restore("JMdict [2026-01-01]")
+        assertThat(repo.getAll()).hasSize(4)
+    }
+
     private class MemoryStore : DataStore<Preferences> {
         private val flow = MutableStateFlow(emptyPreferences())
         override val data: Flow<Preferences> = flow

@@ -1,0 +1,51 @@
+{
+  "dictionaries": [
+    {
+      "file": "110-cc-cedict.zip",
+      "entry": "cc-cedict",
+      "url": "https://github.com/MarvNC/cc-cedict-yomitan/releases/download/2026-12-28/CC-CEDICT.zip",
+      "sha256": "19d2f438aec94188d8da0319bd536ca8a4b5630e12e48de94188c0e99b6d4b05"
+    },
+    {
+      "file": "120-wiktionary-zh-en.zip",
+      "entry": "wiktionary-zh-en",
+      "url": "https://huggingface.co/datasets/daxida/wty-release/resolve/5b99342dc0c3e05f1efb7ea1d6c78004a600096d/latest/dict/zh/en/wty-zh-en.zip",
+      "sha256": "21aa59928bb3e90f9ed3fbf6f43c7bda976daa59ecb907c294f70a847c96bee6",
+      "formerTitles": ["kty-zh-en"]
+    },
+    {
+      "file": "130-wiktionary-zh-it-glossary.zip",
+      "entry": "wiktionary-zh-it-glossary",
+      "url": "https://huggingface.co/datasets/daxida/wty-release/resolve/5b99342dc0c3e05f1efb7ea1d6c78004a600096d/latest/dict/zh/it/wty-zh-it-gloss.zip",
+      "sha256": "b8d1c21330a0f94d2216fd3e2dd0d99f490c0c579175e95166128ea6cf480b7c",
+      "formerTitles": ["kty-zh-it-gloss"]
+    },
+    {
+      "file": "140-cc-cedict-hanzi.zip",
+      "entry": "cc-cedict-hanzi",
+      "url": "https://github.com/MarvNC/cc-cedict-yomitan/releases/download/2026-12-28/CC-CEDICT.Hanzi.zip",
+      "sha256": "df370a84caed1877e8e17d18afc0a9b13305d79ed277ff4f68d0221a28b845c2"
+    },
+    {
+      "file": "150-wordfreq-zh.msgpack",
+      "entry": "wordfreq-zh",
+      "url": "https://raw.githubusercontent.com/rspeer/wordfreq/912caf64b657478d1dff1138efdc078947d54bb1/wordfreq/data/large_zh.msgpack.gz",
+      "sha256": "e079d7aaff1cfb92874850cb3ffbc7b611af939d9d671c1cbda932d968467cdd",
+      "title": "wordfreq zh"
+    }
+  ],
+  "models": [
+    {
+      "file": "paddle-detector-v6.zip",
+      "entry": "paddle-detector-v6-zh",
+      "url": "https://github.com/v1p3rrr/screenlate/releases/download/ocr-models-1/paddle-detector-v6.zip",
+      "sha256": "c46ad8ddd9ed2b79130851d32ea55bc8caebe1e44006d04ff6b269dd26f86101"
+    },
+    {
+      "file": "paddle-v6.zip",
+      "entry": "paddle-v6-zh",
+      "url": "https://github.com/v1p3rrr/screenlate/releases/download/ocr-models-1/paddle-v6.zip",
+      "sha256": "a79ef27d6e71e1de59488e4bf87e3bbad73d0e19d63e98c5fcb407adb12db405"
+    }
+  ]
+}

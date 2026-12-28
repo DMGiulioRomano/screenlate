@@ -49,6 +49,21 @@ class OcrModelListTest {
     }
 
     @Test
+    fun `a model needs no network when the app carries it with the models it requires`() {
+        fun option(vararg carried: String) = ocrModelLists(
+            listOf(Language.GERMAN),
+            entries.map { if (it.model in carried) it.copy(downloadUrl = "asset:///bundled/${it.model}.zip") else it },
+            emptyMap(), emptyMap(), engines, emptyList(),
+        ).single().options.first { it.id == "paddle-latin" }
+
+        assertThat(option("paddle-latin", "paddle-detector").bundled).isTrue()
+        assertThat(option("paddle-latin").bundled).isFalse()
+        assertThat(option().bundled).isFalse()
+        // Nothing is left to install.
+        assertThat(lists(mapOf("paddle-latin" to 1L, "paddle-detector" to 1L)).getValue(Language.GERMAN).options.first { it.installed }.bundled).isFalse()
+    }
+
+    @Test
     fun `without a choice, or with ml kit chosen before it went, a language reads with its default model`() {
         val installed = mapOf("paddle-detector" to 6L, "paddle-latin" to 11L, "tesseract-fast-eng" to 2L)
         assertThat(lists(installed).getValue(Language.ENGLISH).active?.id).isEqualTo("paddle-latin")

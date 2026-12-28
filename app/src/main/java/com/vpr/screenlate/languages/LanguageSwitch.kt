@@ -46,7 +46,7 @@ class LanguageSwitch @Inject constructor(
     private val imports: DictionaryImports,
     private val catalog: DictionaryCatalog,
 ) {
-    /** The language the first run preselects: Japanese, whose dictionaries earlier versions shipped with the app. */
+    /** The language the first run preselects: the one whose dictionaries the app carries. */
     val bundledLanguage: Language get() = bundled.language
 
     /**

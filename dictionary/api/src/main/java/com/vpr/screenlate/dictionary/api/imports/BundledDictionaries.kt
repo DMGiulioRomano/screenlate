@@ -11,6 +11,8 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import com.vpr.screenlate.core.common.Language
 import com.vpr.screenlate.core.common.log.Log
+import com.vpr.screenlate.dictionary.api.catalog.BundledFile
+import com.vpr.screenlate.dictionary.api.catalog.BundledFiles
 import com.vpr.screenlate.dictionary.api.registry.decodeIndexText
 import com.vpr.screenlate.dictionary.api.registry.dictionaryKey
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -32,7 +34,8 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Yomitan archives shipped in `assets/dictionaries/`, installed in file name order.
+ * The dictionaries the app carries ([BundledFiles]), installed in file name order: Yomitan archives, and lists the app
+ * builds a dictionary from.
  *
  * Each archive is installed once, identified by name and size; a different archive of the same name shipped by a later
  * app version replaces the dictionary only while it is still the copy Screenlate installed from that archive (title
@@ -42,6 +45,8 @@ import javax.inject.Singleton
  * elsewhere: theirs stays.
  * The numeric prefix is a slot: when a later version ships another dictionary in a slot whose earlier archive the
  * user already installed, the user keeps the earlier dictionary and the new one is not installed.
+ *
+ * The recognition models the app carries are installed with them, each once as well ([pendingModels]).
  */
 @Singleton
 class BundledDictionaries @Inject constructor(
@@ -49,7 +54,9 @@ class BundledDictionaries @Inject constructor(
     private val dataStore: DataStore<Preferences>,
 ) {
     /** The language of every shipped dictionary; they are installed while it is turned on. */
-    val language: Language = Language.JAPANESE
+    val language: Language = Language.CHINESE
+
+    private val files: BundledFiles by lazy { BundledFiles.read(context) }
 
     /** Indexes already read, by [Asset.key]; reading one inflates the archive up to its `index.json`. */
     private val indexes = ConcurrentHashMap<String, Copy>()
@@ -58,7 +65,7 @@ class BundledDictionaries @Inject constructor(
         val key: String get() = "$name:$size"
 
         /** File name without the ordering prefix and extension, e.g. `jitendex`. */
-        val displayName: String get() = name.removeSuffix(".zip").substringAfter('-')
+        val displayName: String get() = name.substringBeforeLast('.').substringAfter('-')
     }
 
     /** A dictionary's title and revision: an installed one, or the one Screenlate installed from an archive. */
@@ -85,7 +92,8 @@ class BundledDictionaries @Inject constructor(
         }
         val records = records(shipped, installed, prefs[RECORDS])
         val pending = pending(shipped, installed, declined).filterNot { it.name in repair }
-        val owned = alreadyPresent(pending, installed, { copies().mapTo(hashSetOf()) { it.title } }, ::titleOf)
+        val formerTitles = files.dictionaries.associate { it.file to it.formerTitles }
+        val owned = alreadyPresent(pending, installed, { copies().mapTo(hashSetOf()) { it.title } }, formerTitles, ::titleOf)
         val users = userCopies(pending, installed, records, ::copies, ::indexOf)
         if (owned.isNotEmpty() || users.isNotEmpty()) {
             dataStore.edit { prefs ->
@@ -119,14 +127,18 @@ class BundledDictionaries @Inject constructor(
     }
 
     suspend fun copy(asset: Asset, target: File) = withContext(Dispatchers.IO) {
-        context.assets.open("$ASSET_DIR/${asset.name}").use { input ->
+        context.assets.open(fileOf(asset).path).use { input ->
             target.outputStream().use { input.copyTo(it) }
         }
     }
 
-    /** Records [asset] as installed, with the [title] and [revision] the dictionary got from it. */
+    /**
+     * Records [asset] as installed, with the [title] and [revision] the dictionary got from it. One the user deleted and
+     * installed again is a shipped dictionary like the others from now on.
+     */
     suspend fun markInstalled(asset: Asset, title: String, revision: String) {
         dataStore.edit { prefs ->
+            prefs[DECLINED] = prefs[DECLINED].orEmpty() - asset.name
             prefs[INSTALLED] = withKeys(prefs[INSTALLED].orEmpty(), listOf(asset))
             prefs[RECORDS] = writeRecords(readRecords(prefs[RECORDS]) + (asset.name to Copy(title, revision)))
             prefs[REPAIR] = prefs[REPAIR].orEmpty() - asset.name
@@ -134,8 +146,8 @@ class BundledDictionaries @Inject constructor(
     }
 
     /**
-     * Brings every shipped archive back with the next bundled install, the deleted ones too: their language was turned
-     * on again with none of its dictionaries left.
+     * Brings every shipped archive and model back with the next bundled install, the deleted ones too: their language
+     * was turned on again with none of its dictionaries left.
      */
     suspend fun reinstallAll() {
         val names = all().map { it.name }
@@ -143,7 +155,22 @@ class BundledDictionaries @Inject constructor(
         dataStore.edit { prefs ->
             prefs[DECLINED] = prefs[DECLINED].orEmpty() - names.toSet()
             prefs[REPAIR] = prefs[REPAIR].orEmpty() + names
+            prefs.remove(MODELS)
         }
+    }
+
+    /**
+     * The shipped recognition models the install has not come to yet. Each is offered once ([markModelSettled]), so a
+     * model the user deletes stays away until the recognition settings or [reinstallAll] bring it back.
+     */
+    suspend fun pendingModels(): List<Asset> {
+        val settled = dataStore.data.first()[MODELS].orEmpty()
+        return withContext(Dispatchers.IO) { files.models.filter { it.file !in settled }.map(::asset) }
+    }
+
+    /** Records that the shipped [model] is installed, or that the user had it already. */
+    suspend fun markModelSettled(model: Asset) {
+        dataStore.edit { it[MODELS] = it[MODELS].orEmpty() + model.name }
     }
 
     /** Marks [assets] for the next bundled install, which imports them again whatever is installed. */
@@ -175,7 +202,7 @@ class BundledDictionaries @Inject constructor(
 
     /**
      * Forgets every install, deletion, record and [pauseUntilUpdate], so the next install brings every shipped archive
-     * as on a fresh install.
+     * as on a fresh install. The recognition models stay as they are.
      */
     suspend fun reset() {
         Log.i(TAG, "Bundled install state reset")
@@ -201,14 +228,21 @@ class BundledDictionaries @Inject constructor(
     }
 
     /** Every shipped archive. */
-    suspend fun all(): List<Asset> = withContext(Dispatchers.IO) {
-        context.assets.list(ASSET_DIR).orEmpty()
-            .filter { it.endsWith(".zip") }
-            .sorted()
-            .map { name -> Asset(name, context.assets.openFd("$ASSET_DIR/$name").use { it.length }) }
+    suspend fun all(): List<Asset> = withContext(Dispatchers.IO) { files.dictionaries.map(::asset).sortedBy { it.name } }
+
+    /** The shipped dictionary an entry of the catalog installs from [url]; null for any other address. */
+    suspend fun dictionaryAt(url: String?): Asset? = withContext(Dispatchers.IO) {
+        files.dictionaries.firstOrNull { it.assetUrl == url }?.let(::asset)
     }
 
-    /** The dictionary title in an archive's `index.json`. */
+    /** The id of the catalog entry [asset] is shipped for. */
+    fun entryOf(asset: Asset): String = fileOf(asset).entry
+
+    private fun asset(file: BundledFile): Asset = Asset(file.file, context.assets.openFd(file.path).use { it.length })
+
+    private fun fileOf(asset: Asset): BundledFile = (files.dictionaries + files.models).first { it.file == asset.name }
+
+    /** The dictionary title in an archive's `index.json`, or the one the dictionary built from the file gets. */
     suspend fun titleOf(asset: Asset): String? = indexOf(asset)?.title
 
     /**
@@ -218,8 +252,10 @@ class BundledDictionaries @Inject constructor(
     private suspend fun indexOf(asset: Asset): Copy? = indexes[asset.key] ?: readIndex(asset)?.also { indexes[asset.key] = it }
 
     private suspend fun readIndex(asset: Asset): Copy? = withContext(Dispatchers.IO) {
+        val file = fileOf(asset)
+        if (file.title != null) return@withContext Copy(file.title, revision = "")
         runCatching {
-            ZipInputStream(context.assets.open("$ASSET_DIR/${asset.name}").buffered()).use { zip ->
+            ZipInputStream(context.assets.open(file.path).buffered()).use { zip ->
                 val index = generateSequence { zip.nextEntry }
                     .firstOrNull { it.name == "index.json" }
                     ?.let { Json.parseToJsonElement(zip.readBytes().decodeToString()).jsonObject }
@@ -234,16 +270,18 @@ class BundledDictionaries @Inject constructor(
     /** Tag descriptions from the shipped archive whose title is [title]; null when none has it. */
     suspend fun tagNotesOf(title: String): Map<String, String>? = withContext(Dispatchers.IO) {
         val asset = all().firstOrNull { titleOf(it) == title } ?: return@withContext null
-        ZipInputStream(context.assets.open("$ASSET_DIR/${asset.name}").buffered()).use(TagBanks::read)
+        ZipInputStream(context.assets.open(fileOf(asset).path).buffered()).use(TagBanks::read)
     }
 
     internal companion object {
-        private const val ASSET_DIR = "dictionaries"
         private val INSTALLED = stringSetPreferencesKey("bundled_dictionaries_installed")
         private val DECLINED = stringSetPreferencesKey("bundled_dictionaries_declined")
         private val DECLINED_CHECKED = booleanPreferencesKey("bundled_dictionaries_declined_checked")
         private val RECORDS = stringPreferencesKey("bundled_dictionaries_records")
         private val REPAIR = stringSetPreferencesKey("bundled_dictionaries_repair")
+
+        /** File names of the shipped models that were offered; see [pendingModels]. */
+        private val MODELS = stringSetPreferencesKey("bundled_models_settled")
 
         /** The app's install time ([installTime]) when [pauseUntilUpdate] was called. */
         private val PAUSED_FOR = longPreferencesKey("bundled_dictionaries_paused_for")
@@ -306,12 +344,14 @@ class BundledDictionaries @Inject constructor(
          * The archives of [pending] that no version of was installed before and whose dictionary is already there under
          * another revision or title ([sameTitle]), from the catalog, a file or a Yomitan collection: the user's copy stays.
          * [present] gives the installed titles and [titleOf] an archive's title; neither is read without new archives or
-         * installed dictionaries, as on first launch.
+         * installed dictionaries, as on first launch. [formerTitles] are the names, by archive name, that a copy may have from
+         * before upstream renamed the dictionary.
          */
         suspend fun alreadyPresent(
             pending: List<Asset>,
             installed: Set<String>,
             present: suspend () -> Set<String>,
+            formerTitles: Map<String, List<String>> = emptyMap(),
             titleOf: suspend (Asset) -> String?,
         ): List<Asset> {
             val installedNames = installed.mapTo(hashSetOf()) { it.substringBeforeLast(':') }
@@ -319,7 +359,10 @@ class BundledDictionaries @Inject constructor(
             if (fresh.isEmpty()) return emptyList()
             val titles = present()
             if (titles.isEmpty()) return emptyList()
-            return fresh.filter { asset -> titleOf(asset)?.let { title -> titles.any { sameTitle(it, title) } } == true }
+            return fresh.filter { asset ->
+                val own = formerTitles[asset.name].orEmpty() + listOfNotNull(titleOf(asset))
+                titles.any { title -> own.any { sameTitle(title, it) } }
+            }
         }
 
         /**

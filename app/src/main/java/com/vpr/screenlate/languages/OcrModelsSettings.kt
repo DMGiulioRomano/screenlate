@@ -1,6 +1,8 @@
 package com.vpr.screenlate.languages
 
 import android.text.format.Formatter
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -57,7 +59,11 @@ fun OcrModelRows(
     val lists by viewModel.lists.collectAsStateWithLifecycle()
     val profiles by viewModel.profiles.collectAsStateWithLifecycle()
     val offlineMode by viewModel.offlineMode.collectAsStateWithLifecycle()
+    val importState by viewModel.importState.collectAsStateWithLifecycle()
     var opened by rememberSaveable { mutableStateOf(openLanguage) }
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) viewModel.importFrom(uri)
+    }
     LabelWithInfo(
         stringResource(R.string.ocr_models_heading),
         stringResource(R.string.ocr_models_info),
@@ -92,8 +98,14 @@ fun OcrModelRows(
             onChoose = { viewModel.choose(shown.language, it) },
             onDownload = viewModel::download,
             onDelete = viewModel::delete,
-            onDismiss = { opened = null },
-        )
+            onDismiss = {
+                opened = null
+                viewModel.dismissImport()
+            },
+        ) {
+            // Files of a recognised kind often come with no type, so every file can be picked.
+            ModelImportSection(importState, turnedOn = lists.orEmpty().map { it.language.code }) { picker.launch(arrayOf("*/*")) }
+        }
     }
 }
 
@@ -106,10 +118,11 @@ private fun OcrModelDialog(
     onDownload: (OcrModelOption) -> Unit,
     onDelete: (OcrModelOption) -> Unit,
     onDismiss: () -> Unit,
+    importSection: @Composable () -> Unit,
 ) {
     var deleting by remember { mutableStateOf<OcrModelOption?>(null) }
     InfoDialog(stringResource(R.string.ocr_models_dialog_title, list.language.displayName()), onDismiss) {
-        if (offlineMode && list.options.any { !it.installed }) {
+        if (offlineMode && list.options.any { !it.installed && !it.bundled }) {
             OfflineNoticeCard(stringResource(R.string.ocr_models_offline_notice))
         }
         if (list.options.isEmpty()) Text(stringResource(R.string.ocr_models_empty))
@@ -124,6 +137,7 @@ private fun OcrModelDialog(
             )
         }
         if (list.options.isNotEmpty()) Hint(stringResource(R.string.ocr_models_dialog_hint))
+        importSection()
         Hint(stringResource(R.string.ocr_models_third_party))
     }
     deleting?.let { option ->
@@ -171,6 +185,7 @@ private fun OcrModelRow(
                 if (option.recommended) add(stringResource(R.string.ocr_models_recommended))
                 val size = Formatter.formatShortFileSize(context, option.bytes)
                 add(if (option.installed) stringResource(R.string.ocr_models_installed_size, size) else size)
+                if (option.bundled) add(stringResource(R.string.bundled_included))
             }
             Hint(details.joinToString(" · "))
             if (option.entry.misreadsBusyScreens) Hint(stringResource(R.string.ocr_models_busy_screens))
@@ -186,7 +201,9 @@ private fun OcrModelRow(
                     CircularProgressIndicator(modifier = Modifier.size(24.dp))
                 }
             }
-            !option.installed -> TextButton(onClick = onDownload, enabled = !offlineMode) { Text(stringResource(R.string.dictionaries_download)) }
+            !option.installed -> TextButton(onClick = onDownload, enabled = !offlineMode || option.bundled) {
+                Text(stringResource(if (option.bundled) R.string.bundled_install else R.string.dictionaries_download))
+            }
             option.deletion is ModelDeletion.Allowed -> TextButton(onClick = onDelete) { Text(stringResource(R.string.action_delete)) }
         }
     }

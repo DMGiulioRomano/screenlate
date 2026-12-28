@@ -84,6 +84,10 @@ class DictionaryImportWorker @AssistedInject constructor(
     /** Languages for dictionaries whose index.json names none. */
     private val catalogEntries: List<CatalogEntry> by lazy { catalog.local() }
 
+    /** The entry of the carried file the bundled install is at; that task has no name of its own. */
+    @Volatile
+    private var carriedEntry: CatalogEntry? = null
+
     /** The notification shows no Cancel ([importArchive]). */
     private var cancelHidden = false
     @Volatile
@@ -224,9 +228,17 @@ class DictionaryImportWorker @AssistedInject constructor(
                     setProgress(workDataOf(KEY_NAME to name, KEY_STAGE to STAGE_DOWNLOAD))
                     val entry = inputData.getString(KEY_ENTRY_ID)?.let { id -> catalogEntries.firstOrNull { it.id == id } }
                     val replaces = inputData.getLong(KEY_REPLACE_ID, -1L).takeIf { it >= 0 }
-                    val existingRoute = replaces?.let { repository.get(it)?.installRoute }
-                    val routes = planRoutesForTask(inputData, entry, existingRoute, imports.downloadSource())
-                    runRoutedDownload(routes, entry, name)
+                    val carried = bundled.dictionaryAt(inputData.getString(KEY_URL))
+                    if (carried != null) {
+                        oneImportAtATime(name) {
+                            setProgress(workDataOf(KEY_NAME to name, KEY_STAGE to STAGE_IMPORT))
+                            listOf(installCarried(carried, name))
+                        }
+                    } else {
+                        val existingRoute = replaces?.let { repository.get(it)?.installRoute }
+                        val routes = planRoutesForTask(inputData, entry, existingRoute, imports.downloadSource())
+                        runRoutedDownload(routes, entry, name)
+                    }
                 }
                 SOURCE_MODEL -> {
                     setProgress(workDataOf(KEY_NAME to name, KEY_STAGE to STAGE_DOWNLOAD))
@@ -319,23 +331,22 @@ class DictionaryImportWorker @AssistedInject constructor(
         // Their language may be off, or not chosen yet on a first run; turning it on installs them.
         val wanted = !profiles.firstRunPending.first() && bundled.language in profiles.current().turnedOn
         if (!wanted) Log.i(TAG, "Bundled install skipped: their language is off")
+        val carriedModels = if (wanted) bundled.pendingModels() else emptyList()
         val pending = if (wanted) bundled.pending { repository.getAll().map { BundledDictionaries.Copy(it.title, it.revision) } } else emptyList()
-        return pending.map { asset ->
+        // The models come first: they take seconds, and nothing can be read off the screen without them.
+        return installEach(carriedModels + pending, ::nameOf) { asset, percent ->
+            val name = nameOf(asset)
             Log.i(TAG, "Installing ${asset.name} (${asset.size shr 10} KB)")
-            // The dictionary's own title, as the Dictionaries screen will list it; the file name only if unreadable.
-            val name = bundled.titleOf(asset) ?: asset.displayName
-            setProgress(workDataOf(KEY_NAME to name, KEY_STAGE to STAGE_IMPORT, KEY_SOURCE to SOURCE_BUNDLED))
-            val archive = storage.newArchiveFile()
-            try {
-                bundled.copy(asset, archive)
-                val started = System.currentTimeMillis()
-                val dictionary = importArchive(archive, isBundled = true)
-                bundled.markInstalled(asset, dictionary.title, dictionary.revision)
-                Log.i(TAG, "Installed ${dictionary.title} in ${System.currentTimeMillis() - started} ms")
-                dictionary.title
-            } finally {
-                archive.delete()
-            }
+            carriedEntry = catalog.shipped[bundled.entryOf(asset)]
+            if (cancelHidden) updateNotification(cancellable = true)
+            setProgress(workDataOf(KEY_NAME to name, KEY_STAGE to STAGE_IMPORT, KEY_SOURCE to SOURCE_BUNDLED, KEY_PERCENT to percent))
+            updateNotificationProgress(NOTIFY_STAGE_IMPORT_COLLECTION, percent)
+            val started = System.currentTimeMillis()
+            val title = if (asset in carriedModels) installCarriedModel(asset) else installCarried(asset, name, percent)
+            // Done for good: a run cut short continues with the next one, however often it was cut short before.
+            imports.forgiveRuns(id, runAttemptCount)
+            Log.i(TAG, "Installed ${asset.name} in ${System.currentTimeMillis() - started} ms")
+            title
         }.also {
             repository.fillBundledTagNotes(bundled::tagNotesOf)
             repository.decodeStoredTexts()
@@ -348,6 +359,56 @@ class DictionaryImportWorker @AssistedInject constructor(
                 Log.w(TAG, "Filling in languages failed", e)
             }
         }
+    }
+
+    /** What a file the app carries is called while it installs: the title of its catalog entry. */
+    private fun nameOf(asset: BundledDictionaries.Asset): String = catalog.shipped[bundled.entryOf(asset)]?.title ?: asset.displayName
+
+    /**
+     * Installs the dictionary the app carries as [asset], in place of the one this task updates or of a copy with its
+     * title, and records it as installed from the app.
+     */
+    private suspend fun installCarried(asset: BundledDictionaries.Asset, name: String, percent: Int = -1): String {
+        val entry = catalog.shipped[bundled.entryOf(asset)]
+        requireSpace(asset, entry)
+        val archive = storage.newArchiveFile()
+        try {
+            bundled.copy(asset, archive)
+            val dictionary = if (entry?.build != null) {
+                buildAndImport(entry, archive, name, isBundled = true, percent = percent)
+            } else {
+                importArchive(archive, isBundled = true, replaces = inputData.getLong(KEY_REPLACE_ID, -1).takeIf { it >= 0 })
+            }
+            bundled.markInstalled(asset, dictionary.title, dictionary.revision)
+            return dictionary.title
+        } finally {
+            archive.delete()
+        }
+    }
+
+    /** Installs the recognition model the app carries as [asset], unless the user has it already in any version. */
+    private suspend fun installCarriedModel(asset: BundledDictionaries.Asset): String {
+        val entry = requireNotNull(catalog.shipped[bundled.entryOf(asset)]) { "${asset.name} is not in the catalog" }
+        if (!models.has(entry)) {
+            requireSpace(asset, entry)
+            val archive = storage.newArchiveFile()
+            try {
+                bundled.copy(asset, archive)
+                models.install(entry, archive)
+            } finally {
+                archive.delete()
+            }
+        }
+        bundled.markModelSettled(asset)
+        return entry.title
+    }
+
+    /** Fails before writing anything when the copy of [asset] and what it becomes do not fit the storage. */
+    @SuppressLint("UsableSpace")
+    private fun requireSpace(asset: BundledDictionaries.Asset, entry: CatalogEntry?) {
+        val needed = asset.size + (entry?.installedBytesAtMost ?: asset.size)
+        val free = storage.root.apply { mkdirs() }.usableSpace
+        if (free < needed) throw NotEnoughSpaceException(needed, free)
     }
 
     private suspend fun importFile(archive: File): String {
@@ -551,7 +612,7 @@ class DictionaryImportWorker @AssistedInject constructor(
                     expectedSha256 = expectedSha256 ?: built.sha256,
                     expectedSize = expectedSize ?: built.downloadSize.takeIf { it > 0 },
                     installRoute = route.kind,
-                )
+                ).title
             } else {
                 importDownloaded(
                     archive = file,
@@ -696,9 +757,11 @@ class DictionaryImportWorker @AssistedInject constructor(
         expectedSha256: String? = entry.sha256,
         expectedSize: Long? = null,
         installRoute: DownloadRouteKind? = null,
-    ): String {
+        isBundled: Boolean = false,
+        percent: Int = -1,
+    ): DictionaryEntity {
         requireDownloadLengthAndChecksum(source, expectedSize, requireNotNull(expectedSha256))
-        setProgress(workDataOf(KEY_NAME to name, KEY_STAGE to STAGE_CONVERT))
+        setProgress(workDataOf(KEY_NAME to name, KEY_STAGE to STAGE_CONVERT, KEY_PERCENT to percent))
         val archive = storage.newArchiveFile()
         try {
             val started = System.currentTimeMillis()
@@ -709,13 +772,13 @@ class DictionaryImportWorker @AssistedInject constructor(
             }
             Log.i(TAG, "Built ${entry.id}: $words words, ${archive.length() shr 10} KB in ${System.currentTimeMillis() - started} ms")
             currentCoroutineContext().ensureActive()
-            setProgress(workDataOf(KEY_NAME to name, KEY_STAGE to STAGE_IMPORT))
+            setProgress(workDataOf(KEY_NAME to name, KEY_STAGE to STAGE_IMPORT, KEY_PERCENT to percent))
             val replaces = inputData.getLong(KEY_REPLACE_ID, -1).takeIf { it >= 0 }
-            val dictionary = importArchive(archive, replaces = replaces, installRoute = installRoute)
+            val dictionary = importArchive(archive, isBundled, replaces, installRoute = installRoute)
             if (dictionary.kind == DictionaryKind.FREQUENCY) {
                 Language.withDictionaries(entry.sourceLanguage).forEach { repository.preferSortDictionary(it, dictionary.id) }
             }
-            return dictionary.title
+            return dictionary
         } finally {
             archive.delete()
         }
@@ -771,8 +834,8 @@ class DictionaryImportWorker @AssistedInject constructor(
 
     override suspend fun getForegroundInfo(): ForegroundInfo = foregroundInfo(shownName())
 
-    private fun shownName(): String =
-        shownImportName(inputData.getString(KEY_NAME).orEmpty(), inputData.getString(KEY_ENTRY_ID), catalogEntries)
+    private fun shownName(): String = carriedEntry?.displayTitle()
+        ?: shownImportName(inputData.getString(KEY_NAME).orEmpty(), inputData.getString(KEY_ENTRY_ID), catalogEntries)
 
     private fun foregroundInfo(name: String, cancellable: Boolean = true, percent: Int = -1): ForegroundInfo {
         val notification = buildNotification(name, cancellable, percent)
@@ -976,6 +1039,37 @@ internal suspend fun importEach(
             null
         } finally {
             archive.delete()
+        }
+    }
+    if (failures.isNotEmpty()) throw DictionaryImportException(failures.joinToString("; "))
+    return titles
+}
+
+/**
+ * Installs the files the app carries in order; [install] gets each with the percent of all their bytes that is done
+ * before it. One that fails does not keep the others out, as in [importEach], but a full storage ends the install.
+ */
+internal suspend fun installEach(
+    assets: List<BundledDictionaries.Asset>,
+    nameOf: (BundledDictionaries.Asset) -> String,
+    install: suspend (asset: BundledDictionaries.Asset, percent: Int) -> String,
+): List<String> {
+    val total = assets.sumOf { it.size }.coerceAtLeast(1)
+    var done = 0L
+    val failures = mutableListOf<String>()
+    val titles = assets.mapNotNull { asset ->
+        try {
+            install(asset, (done * 100 / total).toInt())
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: NotEnoughSpaceException) {
+            throw e
+        } catch (e: Exception) {
+            Log.w("DictionaryImport", "Installing ${asset.name} failed", e)
+            failures += "${nameOf(asset)}: ${e.message ?: e.javaClass.simpleName}"
+            null
+        } finally {
+            done += asset.size
         }
     }
     if (failures.isNotEmpty()) throw DictionaryImportException(failures.joinToString("; "))

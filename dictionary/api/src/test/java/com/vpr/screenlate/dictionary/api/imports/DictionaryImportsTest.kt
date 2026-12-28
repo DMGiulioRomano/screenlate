@@ -22,6 +22,7 @@ import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companio
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.KEY_STAGE
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.KEY_TITLES
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.KEY_URL
+import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.SOURCE_BUNDLED
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.SOURCE_FILE
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.SOURCE_MODEL
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.SOURCE_URL
@@ -316,6 +317,58 @@ class DictionaryImportsTest {
     }
 
     @Test
+    fun `runs before a carried file was installed count no more as deaths`() {
+        val id = UUID.randomUUID()
+        val other = UUID.randomUUID().toString()
+        fun deaths(run: Int, stops: Map<String, Int>) = DictionaryImportWorker.interruptions(run, stops[id.toString()] ?: 0)
+
+        // The app died in the first run; the second one installs a file and dies in the next.
+        val forgiven = DictionaryImports.forgiven(mapOf(other to 1), id, runs = 1)
+        assertThat(forgiven).containsExactly(id.toString(), 1, other, 1)
+        assertThat(deaths(run = 2, forgiven)).isEqualTo(1)
+        // Two deaths with nothing installed in between end the task.
+        assertThat(deaths(run = 3, forgiven)).isEqualTo(2)
+        // Stops of the system, already left out, are not counted twice.
+        assertThat(DictionaryImports.forgiven(mapOf(id.toString() to 3), id, runs = 2)).containsExactly(id.toString(), 3)
+    }
+
+    @Test
+    fun `carried files install in order with the share of their bytes done, and a failed one keeps none out`() = runBlocking<Unit> {
+        val assets = listOf("a.zip" to 60L, "b.zip" to 30L, "c.zip" to 10L).map { (name, size) -> BundledDictionaries.Asset(name, size) }
+        val steps = mutableListOf<Pair<String, Int>>()
+
+        val error = runCatching {
+            installEach(assets, { it.name.uppercase() }) { asset, percent ->
+                steps += asset.name to percent
+                if (asset.name == "b.zip") throw DictionaryImportException("empty dictionary")
+                asset.name
+            }
+        }.exceptionOrNull()
+
+        assertThat(steps).containsExactly("a.zip" to 0, "b.zip" to 60, "c.zip" to 90).inOrder()
+        assertThat(error).hasMessageThat().isEqualTo("B.ZIP: empty dictionary")
+        assertThat(installEach(assets, { it.name }) { asset, _ -> asset.name }).containsExactly("a.zip", "b.zip", "c.zip").inOrder()
+        assertThat(installEach(emptyList(), { it.name }) { asset, _ -> asset.name }).isEmpty()
+    }
+
+    @Test
+    fun `carried files stop installing when the storage is full or the task is cancelled`() = runBlocking<Unit> {
+        val assets = listOf("a.zip", "b.zip").map { BundledDictionaries.Asset(it, 1) }
+        for (reason in listOf(NotEnoughSpaceException(2, 1), CancellationException("stopped"))) {
+            val installed = mutableListOf<String>()
+            val error = runCatching {
+                installEach(assets, { it.name }) { asset, _ ->
+                    installed += asset.name
+                    throw reason
+                }
+            }.exceptionOrNull()
+
+            assertThat(error).isSameInstanceAs(reason)
+            assertThat(installed).containsExactly("a.zip")
+        }
+    }
+
+    @Test
     fun `stops are stored per task and read back`() {
         val id = UUID.randomUUID().toString()
         val other = UUID.randomUUID().toString()
@@ -471,6 +524,11 @@ class DictionaryImportsTest {
         assertThat(shownImportName("my.zip", null, entries, Locale.ENGLISH)).isEqualTo("my.zip")
         assertThat(shownImportName("Old title", entry.id, entries, Locale.ENGLISH)).isEqualTo("Old title")
         assertThat(shownImportName(entry.title, entry.id, emptyList(), Locale.ENGLISH)).isEqualTo(entry.title)
+        // The bundled install has no entry of its own: it says which one it is at.
+        val bundled = ImportTask(UUID.randomUUID(), entry.title, ImportTask.State.IMPORTING, 0, emptyList(), null, source = SOURCE_BUNDLED)
+        assertThat(bundled.shownName(entries, Locale.ENGLISH)).isEqualTo("Wiktionary: short translations (en–de)")
+        assertThat(bundled.copy(source = null).shownName(entries, Locale.ENGLISH)).isEqualTo(entry.title)
+        assertThat(bundled.copy(name = "").shownName(entries, Locale.ENGLISH)).isEmpty()
     }
 
     @Test

@@ -53,7 +53,11 @@ class BackupViewModel @Inject constructor(
                 if (state is BackupState.Loaded && state.uri != loaded) mutableRestoreChoice.value = BackupChoice.ALL
                 loaded = (state as? BackupState.Loaded)?.uri
                 // A restore can add fonts and dictionaries.
-                if (state is BackupState.Restored) loadFiles()
+                if (state is BackupState.Restored) {
+                    loadFiles()
+                    // It can also turn on the language whose dictionaries the app carries; what is there already stays.
+                    imports.installBundled()
+                }
             }
         }
     }

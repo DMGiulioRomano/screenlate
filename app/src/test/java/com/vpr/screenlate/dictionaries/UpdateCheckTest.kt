@@ -94,6 +94,13 @@ class UpdateCheckTest {
         assertThat(canRepairDictionary(bundledAvailable = false, hasCatalogEntry = true, offlineMode = true)).isFalse()
         assertThat(canRepairDictionary(bundledAvailable = false, hasCatalogEntry = true, offlineMode = false)).isTrue()
         assertThat(canRepairDictionary(bundledAvailable = false, hasCatalogEntry = false, offlineMode = false)).isFalse()
+
+        // A copy downloaded before the app carried the dictionary is repaired from the app too.
+        val item = DamagedDictionary(update("wty-zh-en").dictionary, catalogEntry = null, bundledAvailable = false)
+        val entry = CatalogEntry(id = "wiktionary-zh-en", title = "Wiktionary", kind = DictionaryKind.TERM, sourceLanguage = "zh", downloadUrl = "https://example.org/a.zip")
+        assertThat(item.carried).isFalse()
+        assertThat(item.copy(catalogEntry = entry).carried).isFalse()
+        assertThat(item.copy(catalogEntry = entry.copy(downloadUrl = "asset:///bundled/a.zip")).carried).isTrue()
     }
 
     @Test
