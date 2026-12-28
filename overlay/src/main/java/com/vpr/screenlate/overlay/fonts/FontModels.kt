@@ -16,7 +16,7 @@ import kotlinx.serialization.Serializable
 data class FontFile(val name: String, val weight: String = "400")
 
 /**
- * A font the user downloaded from the catalog or added from a file.
+ * A font the user added from a file, or downloaded from the catalog with an earlier version.
  *
  * @param family the CSS family name, also usable in custom CSS.
  * @param catalogId the catalog entry it was downloaded from; null for the user's own files.
@@ -33,7 +33,7 @@ data class InstalledFont(
 data class CatalogFontFile(val url: String, val weight: String = "400")
 
 /**
- * A freely licensed font offered for download.
+ * A freely licensed font that earlier versions offered for download; it tells which languages the font is for.
  *
  * @param languages the codes of the languages whose pages alone offer it (`Language.code`), Mukta's Hindi and
  *   Marathi; empty for a font offered by the letters it has.

@@ -10,7 +10,6 @@ import java.io.DataOutputStream
 import java.io.File
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
-import okhttp3.OkHttpClient
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
@@ -29,7 +28,7 @@ class PopupFontsTest {
         directory.deleteRecursively()
         sources.deleteRecursively()
         sources.mkdirs()
-        fonts = PopupFonts(context, OkHttpClient())
+        fonts = PopupFonts(context)
     }
 
     @After

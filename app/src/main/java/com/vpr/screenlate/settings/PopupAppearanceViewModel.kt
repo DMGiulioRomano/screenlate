@@ -14,7 +14,6 @@ import com.vpr.screenlate.core.common.settings.LanguageProfiles
 import com.vpr.screenlate.languages.ShownLanguage
 import com.vpr.screenlate.overlay.fonts.CatalogFont
 import com.vpr.screenlate.overlay.fonts.CssCheck
-import com.vpr.screenlate.overlay.fonts.FontDownload
 import com.vpr.screenlate.overlay.fonts.FontImport
 import com.vpr.screenlate.overlay.fonts.InstalledFont
 import com.vpr.screenlate.overlay.fonts.PageFonts
@@ -73,8 +72,6 @@ class PopupAppearanceViewModel @Inject constructor(
         overlaySettings.settings.stateIn(viewModelScope, SharingStarted.Eagerly, overlaySettings.cachedSettings)
 
     val installed: StateFlow<List<InstalledFont>> = fonts.installed
-    val downloads: StateFlow<Map<String, FontDownload>> = fonts.downloads
-    val catalog: List<CatalogFont> get() = fonts.catalog.filter { it.isOfferedFor(shown.language.value) }
 
     /** The installed fonts the shown language's list offers, see [fontsFor]. */
     fun fontsFor(language: Language, installed: List<InstalledFont>, chosen: String?): List<InstalledFont> =
@@ -183,8 +180,6 @@ class PopupAppearanceViewModel @Inject constructor(
     fun setVideoAutoPause(enabled: Boolean) = launch { overlaySettings.setVideoAutoPause(enabled) }
 
     fun setVideoAutoResume(enabled: Boolean) = launch { overlaySettings.setVideoAutoResume(enabled) }
-
-    fun download(font: CatalogFont) = fonts.download(font)
 
     /** Deletes [font]; a language that used it goes back to the phone's font. */
     fun delete(font: InstalledFont) = launch {
@@ -341,7 +336,7 @@ class PopupAppearanceViewModel @Inject constructor(
 
         /**
          * Syntax problems of [css], the fonts it names that the page cannot show for [language], then the files it
-         * loads from the internet.
+         * asks from the internet, which the page blocks.
          */
         fun cssIssues(css: String, language: Language, installed: List<InstalledFont>): List<CssCheck.Issue> {
             if (css.isBlank()) return emptyList()

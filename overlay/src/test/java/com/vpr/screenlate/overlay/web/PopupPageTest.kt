@@ -15,14 +15,13 @@ class PopupPageTest {
         .orEmpty()
 
     @Test
-    fun `only stylesheets and fonts come from the internet`() {
+    fun `nothing comes from the internet`() {
         assertThat(policy["default-src"]).containsExactly("'self'")
         assertThat(policy["script-src"]).containsExactly("'self'")
-        assertThat(policy["style-src"]).contains("https:")
-        assertThat(policy["font-src"]).contains("https:")
-        listOf("img-src", "media-src", "connect-src").forEach { directive ->
+        listOf("style-src", "font-src", "img-src", "media-src", "connect-src").forEach { directive ->
             assertThat(policy[directive]).isNotNull()
-            assertThat(policy[directive].orEmpty().filter { it.startsWith("http") || it == "*" }).isEmpty()
         }
+        val sources = policy.values.flatten()
+        assertThat(sources.filter { "http" in it || "*" in it || it.startsWith("ws") }).isEmpty()
     }
 }

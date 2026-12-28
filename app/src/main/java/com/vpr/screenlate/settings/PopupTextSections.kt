@@ -5,14 +5,12 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.annotation.StringRes
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -20,7 +18,6 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -31,7 +28,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
@@ -49,20 +45,16 @@ import com.vpr.screenlate.languages.LanguageCard
 import com.vpr.screenlate.languages.PronunciationColorStrings
 import com.vpr.screenlate.languages.fontStrings
 import com.vpr.screenlate.languages.pronunciationColorStrings
-import com.vpr.screenlate.overlay.fonts.CatalogFont
 import com.vpr.screenlate.overlay.fonts.CssCheck
-import com.vpr.screenlate.overlay.fonts.FontDownload
 import com.vpr.screenlate.overlay.fonts.FontImport
 import com.vpr.screenlate.overlay.fonts.InstalledFont
 import com.vpr.screenlate.overlay.settings.PopupAppearance
 import com.vpr.screenlate.ui.components.ConfirmDelete
 import com.vpr.screenlate.ui.components.Hint
-import com.vpr.screenlate.ui.components.InfoButton
 import com.vpr.screenlate.ui.components.LabelWithInfo
 import com.vpr.screenlate.ui.components.SectionCard
 import com.vpr.screenlate.ui.components.SwitchRow
 import com.vpr.screenlate.ui.components.TooltipIconButton
-import com.vpr.screenlate.ui.components.ownDirection
 import com.vpr.screenlate.ui.theme.AccentDefaults
 import kotlin.math.roundToInt
 
@@ -112,7 +104,7 @@ fun PopupTextSections(viewModel: PopupAppearanceViewModel = hiltViewModel()) {
             }
             Text(stringResource(R.string.popup_font_title), style = MaterialTheme.typography.labelLarge)
             FontChoice(current, installed, shown, viewModel)
-            FontSources(installed, shown, viewModel)
+            FontSources(viewModel)
             HorizontalDivider()
             CssRows(current.customCss, installed, shown, viewModel)
         }
@@ -123,7 +115,7 @@ fun PopupTextSections(viewModel: PopupAppearanceViewModel = hiltViewModel()) {
             TextSizes(current, shown.fontStrings.weightInfo, viewModel)
             Preview(previewTypeface, current, shown)
             HorizontalDivider()
-            FontSources(installed, shown, viewModel)
+            FontSources(viewModel)
         }
         SectionCard(title = stringResource(R.string.popup_css_title)) {
             CssRows(current.customCss, installed, shown, viewModel)
@@ -214,26 +206,12 @@ private fun FontChoice(
     )
 }
 
-/** Free fonts for [language] to download, when there are any, and adding a font file. */
+/** Adding a font file. */
 @Composable
-private fun FontSources(installed: List<InstalledFont>, language: Language, viewModel: PopupAppearanceViewModel) {
-    val downloads by viewModel.downloads.collectAsStateWithLifecycle()
+private fun FontSources(viewModel: PopupAppearanceViewModel) {
     val lastImport by viewModel.lastImport.collectAsStateWithLifecycle()
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) viewModel.import(uri)
-    }
-    val catalog = viewModel.catalog
-    if (catalog.isNotEmpty()) {
-        val info = language.fontStrings.catalogInfo
-        if (info != null) {
-            LabelWithInfo(stringResource(R.string.popup_font_catalog), stringResource(info))
-        } else {
-            Text(stringResource(R.string.popup_font_catalog), style = MaterialTheme.typography.labelLarge)
-        }
-        val installedIds = installed.mapNotNull { it.catalogId }.toSet()
-        catalog.filter { it.id !in installedIds }.forEach { font ->
-            CatalogRow(font, downloads[font.id]) { viewModel.download(font) }
-        }
     }
     OutlinedButton(onClick = { picker.launch(FONT_TYPES) }, modifier = Modifier.fillMaxWidth()) {
         Text(stringResource(R.string.popup_font_add_file), textAlign = TextAlign.Center)
@@ -360,30 +338,6 @@ private fun Preview(typeface: Typeface?, appearance: PopupAppearance, language: 
     }
 }
 
-@Composable
-private fun CatalogRow(font: CatalogFont, download: FontDownload?, onDownload: () -> Unit) {
-    val locale = LocalConfiguration.current.locales[0]
-    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(font.family, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-            InfoButton(font.family) {
-                Text(ownDirection(font.description(locale)))
-                Text(stringResource(R.string.popup_font_license, font.license), style = MaterialTheme.typography.bodySmall)
-                Text(font.homepage, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
-            }
-        }
-        when (download) {
-            is FontDownload.Running -> LinearProgressIndicator(progress = { download.fraction }, modifier = Modifier.fillMaxWidth(), color = AccentDefaults.progress)
-            else -> {
-                if (download == FontDownload.Failed) ErrorText(stringResource(R.string.popup_font_download_failed))
-                TextButton(onClick = onDownload) {
-                    Text(stringResource(R.string.popup_font_download, String.format(locale, "%.1f", font.sizeMb)))
-                }
-            }
-        }
-    }
-}
-
 /** [language]'s custom CSS with the problems found in it. */
 @Composable
 private fun CssRows(saved: String, installed: List<InstalledFont>, language: Language, viewModel: PopupAppearanceViewModel) {
@@ -422,7 +376,7 @@ private fun issueText(issue: CssCheck.Issue): String = stringResource(
         CssCheck.Problem.EMPTY_FONT_NAME -> R.string.css_problem_empty_font_name
         CssCheck.Problem.OUTSIDE_RULE -> R.string.css_problem_outside_rule
         CssCheck.Problem.UNKNOWN_FONT -> R.string.css_problem_unknown_font
-        CssCheck.Problem.REMOTE_FILE -> R.string.css_problem_remote_file
+        CssCheck.Problem.REMOTE_FILE -> R.string.css_problem_blocked_file
     },
     issue.line,
     issue.detail,

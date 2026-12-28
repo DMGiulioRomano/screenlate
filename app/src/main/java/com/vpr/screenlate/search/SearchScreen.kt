@@ -201,7 +201,6 @@ fun SearchScreen(
                 }
             },
             embedded = true,
-            isOffline = viewModel.isOffline,
         ).also {
             holder.page = it
             webViewAvailable = it.webViewAvailable

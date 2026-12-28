@@ -22,4 +22,6 @@
     <string name="audio_local_regions_hint">The order in which the popup shows the transcriptions of each region.</string>
     <string name="audio_local_other_busy">An audio collection is being imported for another language.</string>
     <string name="audio_local_help_general">Other formats: select a Forvo archive (.zip, .tar.xz, .tar.gz, .tar.bz2 or .tar) or a ready-made SQLite database (android.db) as a single file, without unpacking it, on the tab of the matching language. The app does not download anything: get the file with the browser or copy it to the phone.</string>
+    <string name="css_problem_blocked_file">Line %1$d: a file from %2$s is not loaded, because the popup never uses the internet. Add the font as a file instead.</string>
+    <string name="popup_font_japanese_missing">No Japanese system font detected; kanji may render with Chinese glyphs. Add a Japanese font file, such as Noto Sans JP, below.</string>
 </resources>

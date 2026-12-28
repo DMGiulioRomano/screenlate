@@ -429,7 +429,7 @@ class BackupManagerTest {
             preferences = store,
             dictionaries = repo,
             storage = storage,
-            fonts = PopupFonts(ctx, http),
+            fonts = PopupFonts(ctx),
             appSettings = appSettings,
             eInkSizes = EInkSizes(appSettings, OverlaySettingsRepository(store), PopupAppearanceRepository(store)),
             profiles = LanguageProfiles(store),

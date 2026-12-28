@@ -12,7 +12,6 @@ import com.vpr.screenlate.core.common.Language
  * @property scriptOnly the switch that keeps an installed font to the language's text.
  * @property systemMissing the warning when the phone declares no font for the language; null where the page keeps the
  *   phone's default font.
- * @property catalogInfo the ⓘ next to the downloadable fonts; null for none.
  * @property weightInfo the ⓘ of the text weight while this is the only language.
  */
 class FontStrings(
@@ -20,7 +19,6 @@ class FontStrings(
     @param:StringRes val scriptOnly: Int,
     @param:StringRes val scriptOnlyHint: Int,
     @param:StringRes val systemMissing: Int?,
-    @param:StringRes val catalogInfo: Int?,
     @param:StringRes val weightInfo: Int,
 )
 
@@ -140,8 +138,7 @@ val Language.fontStrings: FontStrings
             system = R.string.popup_font_system,
             scriptOnly = R.string.popup_font_script_only,
             scriptOnlyHint = R.string.popup_font_script_only_hint,
-            systemMissing = R.string.popup_font_system_missing,
-            catalogInfo = R.string.popup_font_proprietary,
+            systemMissing = R.string.popup_font_japanese_missing,
             weightInfo = R.string.popup_text_weight_info,
         )
         Language.ENGLISH -> FontStrings(
@@ -149,7 +146,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_en,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.CHINESE -> FontStrings(
@@ -157,7 +153,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_zh,
             scriptOnlyHint = R.string.popup_font_script_only_hint,
             systemMissing = null,
-            catalogInfo = R.string.popup_font_proprietary_zh,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.KOREAN -> FontStrings(
@@ -165,7 +160,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_ko,
             scriptOnlyHint = R.string.popup_font_script_only_hint,
             systemMissing = null,
-            catalogInfo = R.string.popup_font_proprietary_ko,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.SPANISH -> FontStrings(
@@ -173,7 +167,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_es,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.FRENCH -> FontStrings(
@@ -181,7 +174,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_fr,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.GERMAN -> FontStrings(
@@ -189,7 +181,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_de,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.ITALIAN -> FontStrings(
@@ -197,7 +188,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_it,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.PORTUGUESE -> FontStrings(
@@ -205,7 +195,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_pt,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.POLISH -> FontStrings(
@@ -213,7 +202,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_pl,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.TURKISH -> FontStrings(
@@ -221,7 +209,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_tr,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.LATVIAN -> FontStrings(
@@ -229,7 +216,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_lv,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.DUTCH -> FontStrings(
@@ -237,7 +223,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_nl,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.CZECH -> FontStrings(
@@ -245,7 +230,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_cs,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.INDONESIAN -> FontStrings(
@@ -253,7 +237,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_id,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.MALAY -> FontStrings(
@@ -261,7 +244,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_ms,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.FILIPINO -> FontStrings(
@@ -269,7 +251,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_tl,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.VIETNAMESE -> FontStrings(
@@ -277,7 +258,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_vi,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.RUSSIAN -> FontStrings(
@@ -285,7 +265,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_ru,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.CROATIAN -> FontStrings(
@@ -293,7 +272,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_hr,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.SERBIAN -> FontStrings(
@@ -301,7 +279,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_sr,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.UKRAINIAN -> FontStrings(
@@ -309,7 +286,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_uk,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.BELARUSIAN -> FontStrings(
@@ -317,7 +293,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_be,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.GREEK -> FontStrings(
@@ -325,7 +300,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_el,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.HINDI -> FontStrings(
@@ -333,7 +307,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_hi,
             scriptOnlyHint = R.string.popup_font_script_only_hint,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.BENGALI -> FontStrings(
@@ -341,7 +314,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_bn,
             scriptOnlyHint = R.string.popup_font_script_only_hint,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.GEORGIAN -> FontStrings(
@@ -349,7 +321,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_ka,
             scriptOnlyHint = R.string.popup_font_script_only_hint,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.ARMENIAN -> FontStrings(
@@ -357,7 +328,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_hy,
             scriptOnlyHint = R.string.popup_font_script_only_hint,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.THAI -> FontStrings(
@@ -365,7 +335,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_th,
             scriptOnlyHint = R.string.popup_font_script_only_hint,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.KHMER -> FontStrings(
@@ -373,7 +342,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_km,
             scriptOnlyHint = R.string.popup_font_script_only_hint,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.ARABIC -> FontStrings(
@@ -381,7 +349,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_ar,
             scriptOnlyHint = R.string.popup_font_script_only_hint,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.PERSIAN -> FontStrings(
@@ -389,7 +356,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_fa,
             scriptOnlyHint = R.string.popup_font_script_only_hint,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.HEBREW -> FontStrings(
@@ -397,7 +363,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_he,
             scriptOnlyHint = R.string.popup_font_script_only_hint,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.KAZAKH -> FontStrings(
@@ -405,7 +370,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_kk,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.KYRGYZ -> FontStrings(
@@ -413,7 +377,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_ky,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.SWEDISH -> FontStrings(
@@ -421,7 +384,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_sv,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.NORWEGIAN -> FontStrings(
@@ -429,7 +391,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_no,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.DANISH -> FontStrings(
@@ -437,7 +398,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_da,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.ROMANIAN -> FontStrings(
@@ -445,7 +405,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_ro,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.LATIN -> FontStrings(
@@ -453,7 +412,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_la,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.LITHUANIAN -> FontStrings(
@@ -461,7 +419,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_lt,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.SLOVAK -> FontStrings(
@@ -469,7 +426,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_sk,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.SLOVENIAN -> FontStrings(
@@ -477,7 +433,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_sl,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.ESPERANTO -> FontStrings(
@@ -485,7 +440,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_eo,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.ALBANIAN -> FontStrings(
@@ -493,7 +447,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_sq,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.SWAHILI -> FontStrings(
@@ -501,7 +454,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_sw,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.WELSH -> FontStrings(
@@ -509,7 +461,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_cy,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.IRISH -> FontStrings(
@@ -517,7 +468,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_ga,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.SCOTTISH_GAELIC -> FontStrings(
@@ -525,7 +475,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_gd,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.FINNISH -> FontStrings(
@@ -533,7 +482,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_fi,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.HUNGARIAN -> FontStrings(
@@ -541,7 +489,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_hu,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.ESTONIAN -> FontStrings(
@@ -549,7 +496,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_et,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.AZERBAIJANI -> FontStrings(
@@ -557,7 +503,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_az,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.UZBEK -> FontStrings(
@@ -565,7 +510,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_uz,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.BULGARIAN -> FontStrings(
@@ -573,7 +517,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_bg,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.MACEDONIAN -> FontStrings(
@@ -581,7 +524,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_mk,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.MONGOLIAN -> FontStrings(
@@ -589,7 +531,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_mn,
             scriptOnlyHint = R.string.popup_font_script_only_hint_any,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.MARATHI -> FontStrings(
@@ -597,7 +538,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_mr,
             scriptOnlyHint = R.string.popup_font_script_only_hint,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.TAMIL -> FontStrings(
@@ -605,7 +545,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_ta,
             scriptOnlyHint = R.string.popup_font_script_only_hint,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.TELUGU -> FontStrings(
@@ -613,7 +552,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_te,
             scriptOnlyHint = R.string.popup_font_script_only_hint,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.KANNADA -> FontStrings(
@@ -621,7 +559,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_kn,
             scriptOnlyHint = R.string.popup_font_script_only_hint,
             systemMissing = null,
-            catalogInfo = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.CANTONESE -> FontStrings(
@@ -629,7 +566,6 @@ val Language.fontStrings: FontStrings
             scriptOnly = R.string.popup_font_script_only_yue,
             scriptOnlyHint = R.string.popup_font_script_only_hint,
             systemMissing = null,
-            catalogInfo = R.string.popup_font_proprietary_zh,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.TATAR -> defaultFontStrings(R.string.popup_font_script_only_tt)
@@ -650,6 +586,5 @@ val Language.fontStrings: FontStrings
         scriptOnly = scriptOnly,
         scriptOnlyHint = scriptOnlyHint,
         systemMissing = null,
-        catalogInfo = null,
         weightInfo = R.string.popup_text_weight_info_languages,
     )

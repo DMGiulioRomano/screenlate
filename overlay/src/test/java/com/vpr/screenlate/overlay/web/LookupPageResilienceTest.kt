@@ -5,10 +5,11 @@ import org.junit.Test
 
 class LookupPageResilienceTest {
     @Test
-    fun blocksUnresolvedHttpRequestsWhileOffline() {
-        assertThat(LookupPage.shouldBlockOfflineRequest("https", offline = true)).isTrue()
-        assertThat(LookupPage.shouldBlockOfflineRequest("http", offline = true)).isTrue()
-        assertThat(LookupPage.shouldBlockOfflineRequest("https", offline = false)).isFalse()
-        assertThat(LookupPage.shouldBlockOfflineRequest("data", offline = true)).isFalse()
+    fun requestsThatTheAppDoesNotAnswerAreRefused() {
+        assertThat(LookupPage.isNetworkRequest("https")).isTrue()
+        assertThat(LookupPage.isNetworkRequest("HTTP")).isTrue()
+        assertThat(LookupPage.isNetworkRequest("data")).isFalse()
+        assertThat(LookupPage.isNetworkRequest("blob")).isFalse()
+        assertThat(LookupPage.isNetworkRequest(null)).isFalse()
     }
 }

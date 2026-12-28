@@ -34,7 +34,6 @@ class PopupController(
     private val context: Context,
     private val windowManager: WindowManager,
     private val callbacks: LookupPage.Callbacks,
-    isOffline: () -> Boolean = { false },
 ) {
     private val density = context.resources.displayMetrics.density
     private val powerManager = context.getSystemService(PowerManager::class.java)
@@ -136,7 +135,7 @@ class PopupController(
             hide()
             callbacks.onClose()
         }
-    }, isOffline = isOffline)
+    })
 
     init {
         page.setOnSelecting { setFocusable(it || isAudioEditorActive) }

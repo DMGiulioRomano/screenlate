@@ -106,7 +106,7 @@ internal class LanguageTestFixture : AutoCloseable {
         return SearchViewModel(
             lookup, AnkiDroid(context), AnkiNotes(ReadOnlyAnki(), ankiSettings), AudioFinder(audioSettings, collections),
             audioSettings, AudioPlayer(context, audioSettings, PlaybackCoordinator()),
-            NoSentenceTranslation(), appSettings, PageAppearance(PopupAppearanceRepository(preferences), PopupFonts(context, client), appSettings, context), profiles,
+            NoSentenceTranslation(), appSettings, PageAppearance(PopupAppearanceRepository(preferences), PopupFonts(context), appSettings, context), profiles,
             LanguageInstallation(repository, imports, catalog, bundled, models, DeviceOcr(emptySet(), models, CatalogLanguageModels(catalog), OcrModelChoices(preferences)), OverlaySettingsRepository(preferences), appSettings),
         ).also { viewModels.put("search", it) }
     }

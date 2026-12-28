@@ -21,4 +21,6 @@
     <string name="audio_local_regions_hint">L’ordine in cui il popup mostra le trascrizioni di ogni regione.</string>
     <string name="audio_local_other_busy">È in corso l’importazione di una raccolta audio per un’altra lingua.</string>
     <string name="audio_local_help_general">Altri formati: seleziona un archivio Forvo (.zip, .tar.xz, .tar.gz, .tar.bz2 o .tar) o un database SQLite pronto (android.db) come file unico, senza scompattarlo, nella scheda della lingua corrispondente. L’app non scarica nulla: procurati il file con il browser o copialo sul telefono.</string>
+    <string name="css_problem_blocked_file">Riga %1$d: un file di %2$s non viene caricato, perché il popup non usa mai Internet. Aggiungi il carattere come file.</string>
+    <string name="popup_font_japanese_missing">Il telefono non ha un carattere giapponese: i kanji possono apparire con le forme cinesi. Aggiungi qui sotto un file di carattere giapponese, per esempio Noto Sans JP.</string>
 </resources>
