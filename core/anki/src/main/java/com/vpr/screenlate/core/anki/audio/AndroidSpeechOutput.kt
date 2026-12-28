@@ -30,6 +30,12 @@ internal interface TtsEngine {
     fun setLanguage(locale: Locale): Int
     fun setOfflineLanguage(locale: Locale): Boolean
     fun hasOfflineVoice(): Boolean
+
+    /** Whether the phone still has as its default the engine this one connected to. */
+    fun isDefault(): Boolean
+
+    /** False once the engine has closed: every call then fails, and an accepted request never reports its end. */
+    fun isConnected(): Boolean
     fun setAudioAttributes(attributes: AudioAttributes?)
     fun synthesizeToFile(text: String, params: Bundle, file: File, utteranceId: String): Int
     fun speak(text: String, queueMode: Int, params: Bundle, utteranceId: String): Int
@@ -39,6 +45,8 @@ internal interface TtsEngine {
 
 private class PlatformTtsEngine(context: Context, onInit: (Int) -> Unit) : TtsEngine {
     private val tts = TextToSpeech(context, onInit)
+    // TextToSpeech connects to the default engine once, when it is created.
+    private val connectedEngine: String? = tts.defaultEngine
     override fun setOnUtteranceProgressListener(listener: UtteranceProgressListener) {
         tts.setOnUtteranceProgressListener(listener)
     }
@@ -56,6 +64,8 @@ private class PlatformTtsEngine(context: Context, onInit: (Int) -> Unit) : TtsEn
         }
 
     override fun hasOfflineVoice(): Boolean = tts.voice?.isInstalledOffline() == true
+    override fun isDefault(): Boolean = tts.defaultEngine == connectedEngine
+    override fun isConnected(): Boolean = tts.voices != null
 
     private fun Voice.isInstalledOffline(): Boolean =
         !isNetworkConnectionRequired && TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED !in features.orEmpty()
@@ -98,8 +108,14 @@ internal class AndroidSpeechOutput internal constructor(
     private val utterance = AtomicReference<Utterance?>()
 
     override suspend fun prepare(language: Language, canStart: () -> Boolean): Boolean {
+        synchronized(control) { stopping = null }
+        // The second attempt connects to the default engine anew, in place of the discarded one.
+        return prepareEngine(language, canStart) ?: prepareEngine(language, canStart) ?: false
+    }
+
+    /** Null if the engine has closed or is no longer the default; it is discarded then. */
+    private suspend fun prepareEngine(language: Language, canStart: () -> Boolean): Boolean? {
         val attempt = synchronized(control) {
-            stopping = null
             initialized ?: Initialization().also { started ->
                 initialized = started
                 try {
@@ -121,15 +137,23 @@ internal class AndroidSpeechOutput internal constructor(
             discard(attempt)
             return false
         }
-        return native {
+        var outdated = false
+        val prepared = native {
             if (!canStart()) return@native false
             val tts = engine?.takeIf { engineOwner === attempt } ?: return@native false
+            if (!tts.isDefault()) {
+                outdated = true
+                return@native false
+            }
             val locales = (listOf(language.support.speechTag) + language.support.otherSpeechTags).map(Locale::forLanguageTag)
             val available = if (isOffline()) locales.any(tts::setOfflineLanguage)
             else locales.any { tts.setLanguage(it) >= TextToSpeech.LANG_AVAILABLE }
-            if (available) tts.setAudioAttributes(audioAttributes())
+            if (available) tts.setAudioAttributes(audioAttributes()) else outdated = !tts.isConnected()
             available
         }
+        if (!outdated) return prepared
+        discard(attempt)
+        return null
     }
 
     @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
@@ -174,6 +198,15 @@ internal class AndroidSpeechOutput internal constructor(
             // If the queue is full, its pending operations also retire stale engines before using the lane.
             try { lane.execute(::retireStaleEngine) } catch (_: RejectedExecutionException) { }
         }
+    }
+
+    /** On the native lane. A closed engine reads nothing, so [request] ends here. False if the engine is still there. */
+    private fun releaseClosedEngine(request: Utterance?): Boolean {
+        if (engine?.isConnected() != false) return false
+        synchronized(control) { if (initialized === engineOwner) initialized = null }
+        retireStaleEngine()
+        request?.let { finish(it.id, false) }
+        return true
     }
 
     private fun retireStaleEngine() {
@@ -224,7 +257,11 @@ internal class AndroidSpeechOutput internal constructor(
                     lane.execute {
                         retireStaleEngine()
                         val stopped = runCatching { engine?.stop() != TextToSpeech.ERROR }.getOrDefault(false)
-                        if (!stopped) { stopFailed = true; result.complete(false) }
+                        if (!stopped) {
+                            val closed = runCatching { releaseClosedEngine(request) }.getOrDefault(false)
+                            stopFailed = !closed
+                            result.complete(closed)
+                        }
                         else if (request == null) result.complete(true)
                         else {
                             if (!request.submitted.get()) finish(request.id, false)
@@ -235,7 +272,10 @@ internal class AndroidSpeechOutput internal constructor(
             }
         }
         // Timeout does not cancel queued/in-flight Stop or admit another engine around it.
-        return withTimeoutOrNull(2000) { pending.await() } == true
+        val stopped = withTimeoutOrNull(2000) { pending.await() }
+        // The next Stop asks again: the engine may have closed after accepting this one.
+        if (stopped == null) stopFailed = true
+        return stopped == true
     }
 
     private fun finish(id: String?, success: Boolean) {

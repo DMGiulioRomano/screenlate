@@ -21,7 +21,14 @@ class AndroidSpeechOutputTest {
     private class FakeTtsEngine(
         private val rejectListener: Boolean = false,
         private val offlineAvailable: Boolean = false,
+        private val supportsLanguages: Boolean = true,
     ) : TtsEngine {
+        /** The phone's default engine is another one now. */
+        @Volatile var replaced = false
+
+        /** The engine's process is gone: calls fail and nothing is reported any more. */
+        @Volatile var closed = false
+        val spoken = CopyOnWriteArrayList<String>()
         val shutdowns = AtomicInteger(0)
         val languagesSet = CopyOnWriteArrayList<Locale>()
         val offlineLanguagesSet = CopyOnWriteArrayList<Locale>()
@@ -33,18 +40,24 @@ class AndroidSpeechOutputTest {
         override fun setLanguage(locale: Locale): Int {
             languagesSet += locale
             selectedOfflineVoice = false
-            return TextToSpeech.LANG_AVAILABLE
+            return if (supportsLanguages && !closed) TextToSpeech.LANG_AVAILABLE else TextToSpeech.LANG_NOT_SUPPORTED
         }
         override fun setOfflineLanguage(locale: Locale): Boolean {
             offlineLanguagesSet += locale
-            selectedOfflineVoice = offlineAvailable
+            selectedOfflineVoice = offlineAvailable && !closed
             return selectedOfflineVoice
         }
         override fun hasOfflineVoice(): Boolean = selectedOfflineVoice
+        override fun isDefault(): Boolean = !replaced
+        override fun isConnected(): Boolean = !closed
         override fun setAudioAttributes(attributes: AudioAttributes?) = Unit
-        override fun synthesizeToFile(text: String, params: Bundle, file: File, utteranceId: String): Int = TextToSpeech.SUCCESS
-        override fun speak(text: String, queueMode: Int, params: Bundle, utteranceId: String): Int = TextToSpeech.SUCCESS
-        override fun stop(): Int = TextToSpeech.SUCCESS
+        override fun synthesizeToFile(text: String, params: Bundle, file: File, utteranceId: String): Int = result()
+        override fun speak(text: String, queueMode: Int, params: Bundle, utteranceId: String): Int {
+            spoken += text
+            return result()
+        }
+        override fun stop(): Int = result()
+        private fun result() = if (closed) TextToSpeech.ERROR else TextToSpeech.SUCCESS
         override fun shutdown() {
             shutdowns.incrementAndGet()
         }
@@ -139,5 +152,129 @@ class AndroidSpeechOutputTest {
         assertThat(created).hasSize(2)
         assertThat(created[0].shutdowns.get()).isAtLeast(1)
         assertThat(created[1].languagesSet).isNotEmpty()
+    }
+
+    /** Speech output whose engines are kept in the order they were created. */
+    private class Engines(
+        private val offline: Boolean = false,
+        private val create: () -> FakeTtsEngine = { FakeTtsEngine() },
+    ) {
+        val created = CopyOnWriteArrayList<FakeTtsEngine>()
+        val output = AndroidSpeechOutput(
+            createEngine = { onInit -> create().also { created += it; onInit(TextToSpeech.SUCCESS) } },
+            maxInputLength = { 4000 },
+            audioAttributes = { null },
+            isOffline = { offline },
+        )
+
+        suspend fun prepare() = withTimeoutOrNull(2000) { output.prepare(Language.CHINESE) { true } }
+        suspend fun speak(finished: () -> Unit = {}) = withTimeoutOrNull(2000) { output.speak("sample", 1f, { true }, finished) }
+    }
+
+    @Test
+    fun `one engine serves every reading while it stays the default`() = runBlocking {
+        val engines = Engines()
+
+        repeat(3) { assertThat(engines.prepare()).isTrue() }
+
+        assertThat(engines.created).hasSize(1)
+        assertThat(engines.created.single().shutdowns.get()).isEqualTo(0)
+    }
+
+    @Test
+    fun `after the default engine changes the next reading uses the new one`() = runBlocking {
+        val engines = Engines()
+        assertThat(engines.prepare()).isTrue()
+
+        engines.created.single().replaced = true
+        assertThat(engines.prepare()).isTrue()
+        assertThat(engines.speak()).isTrue()
+
+        val (old, new) = engines.created
+        assertThat(old.shutdowns.get()).isEqualTo(1)
+        assertThat(old.spoken).isEmpty()
+        assertThat(new.spoken).isEqualTo(listOf("sample"))
+    }
+
+    @Test
+    fun `after the engine closes the next reading connects again`() = runBlocking {
+        val engines = Engines()
+        assertThat(engines.prepare()).isTrue()
+
+        engines.created.single().closed = true
+        assertThat(engines.prepare()).isTrue()
+        assertThat(engines.speak()).isTrue()
+
+        val (old, new) = engines.created
+        assertThat(old.shutdowns.get()).isEqualTo(1)
+        assertThat(old.spoken).isEmpty()
+        assertThat(new.spoken).isEqualTo(listOf("sample"))
+    }
+
+    @Test
+    fun `an engine that keeps closing is tried again only once per reading`() = runBlocking {
+        val engines = Engines { FakeTtsEngine().apply { closed = true } }
+
+        assertThat(engines.prepare()).isFalse()
+
+        assertThat(engines.created).hasSize(2)
+    }
+
+    @Test
+    fun `a language the engine cannot read does not restart it`() = runBlocking {
+        val engines = Engines { FakeTtsEngine(supportsLanguages = false) }
+
+        assertThat(engines.prepare()).isFalse()
+
+        assertThat(engines.created).hasSize(1)
+        assertThat(engines.created.single().shutdowns.get()).isEqualTo(0)
+    }
+
+    @Test
+    fun `an engine replaced offline still reads only with installed offline voices`() = runBlocking {
+        val changes = listOf<FakeTtsEngine.() -> Unit>({ replaced = true }, { closed = true })
+        for (change in changes) for (installed in listOf(false, true)) {
+            var first = true
+            val engines = Engines(offline = true) {
+                FakeTtsEngine(offlineAvailable = first || installed).also { first = false }
+            }
+            assertThat(engines.prepare()).isTrue()
+
+            engines.created.single().change()
+            assertThat(engines.prepare()).isEqualTo(installed)
+            assertThat(engines.speak()).isEqualTo(installed)
+
+            assertThat(engines.created).hasSize(2)
+            assertThat(engines.created.last().offlineLanguagesSet).isNotEmpty()
+            engines.created.forEach { assertThat(it.languagesSet).isEmpty() }
+        }
+    }
+
+    @Test
+    fun `stopping an engine that closed while reading ends the reading`() = runBlocking {
+        val engines = Engines()
+        val finished = AtomicInteger()
+        assertThat(engines.prepare()).isTrue()
+        assertThat(engines.speak { finished.incrementAndGet() }).isTrue()
+
+        engines.created.single().closed = true
+
+        assertThat(withTimeoutOrNull(1000) { engines.output.stop() }).isTrue()
+        assertThat(finished.get()).isEqualTo(1)
+        assertThat(engines.prepare()).isTrue()
+        assertThat(engines.created).hasSize(2)
+    }
+
+    @Test
+    fun `an engine that closes after accepting stop does not block later readings`() = runBlocking {
+        val engines = Engines()
+        assertThat(engines.prepare()).isTrue()
+        assertThat(engines.speak()).isTrue()
+        // The fake never reports the end of the reading, as an engine that closed right after Stop.
+        assertThat(engines.output.stop()).isFalse()
+
+        engines.created.single().closed = true
+
+        assertThat(withTimeoutOrNull(1000) { engines.output.stop() }).isTrue()
     }
 }
