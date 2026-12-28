@@ -1,0 +1,18 @@
+Screenlate Offline reads the Chinese text on the screen and shows its pinyin and meaning in a pop-up, over the app you are using: comics, games, subtitles burnt into a video, photos.
+
+Everything happens on the phone. The app has no network permission and holds no trackers, accounts or online services.
+
+What it does:
+
+* recognizes horizontal and vertical text on the screen, in images and with the camera
+* looks up the word you point at, with pinyin, meaning, frequency and the composition of its characters
+* includes the recognition model and the CC-CEDICT, CC-CEDICT Hanzi and Wiktionary dictionaries (English, and a short Italian one), so there is nothing to download
+* imports more Yomitan dictionaries and recognition models from files, also for other languages
+* pronounces words with the voice of the phone
+* adds cards to AnkiDroid
+
+The bubble over the other apps needs the accessibility service, which you turn on yourself.
+
+A button of the pop-up can open the word on a website in your browser. The site receives the word only when you tap its name, and the button can be hidden.
+
+This is a modified version of Screenlate (https://github.com/v1p3rrr/screenlate), not published by the original project.

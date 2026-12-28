@@ -1,0 +1,9 @@
+Categories:
+  - Reading
+  - Science & Education
+License: GPL-3.0-or-later
+SourceCode: https://github.com/DMGiulioRomano/screenlate
+Changelog: https://github.com/DMGiulioRomano/screenlate/commits/main
+
+# SHA-256 of the certificate that signs the APK (job "sign" of offline-apk.yml). No other APK is ever published.
+AllowedAPKSigningKeys: e62f2480913aac5dc10276cf7cd15a4b9ee2726a14fab26da89e2eeee7181b22
