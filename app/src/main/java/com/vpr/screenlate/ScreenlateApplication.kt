@@ -23,6 +23,7 @@ import com.vpr.screenlate.dictionary.api.imports.DictionaryRepair
 import com.vpr.screenlate.dictionary.api.imports.DictionaryReset
 import com.vpr.screenlate.dictionary.api.registry.DictionaryRepository
 import com.vpr.screenlate.logs.AppLogs
+import com.vpr.screenlate.settings.RemovedNetworkFiles
 import com.vpr.screenlate.settings.RemovedSettings
 import dagger.hilt.android.HiltAndroidApp
 import javax.inject.Inject
@@ -106,6 +107,8 @@ class ScreenlateApplication : Application(), Configuration.Provider {
             launch {
                 runCatching { RemovedSettings.clear(preferences, noBackupFilesDir) }
                     .onFailure { Log.w(TAG, "Deleting removed settings failed: ${it.javaClass.simpleName}") }
+                runCatching { RemovedNetworkFiles.clear(this@ScreenlateApplication) }
+                    .onFailure { Log.w(TAG, "Deleting network files failed: ${it.javaClass.simpleName}") }
             }
             launch {
                 // The user confirmed it; a reset the process died in is run once more, and reported when that dies too.

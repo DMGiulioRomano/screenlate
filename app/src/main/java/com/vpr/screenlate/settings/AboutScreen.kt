@@ -50,14 +50,12 @@ import com.vpr.screenlate.ui.components.InfoButton
 import com.vpr.screenlate.ui.components.SectionCard
 import com.vpr.screenlate.ui.components.SettingsScaffold
 import com.vpr.screenlate.ui.components.ownDirection
-import com.vpr.screenlate.update.AboutUpdateCard
-import com.vpr.screenlate.update.UpdateViewModel
 import kotlinx.coroutines.launch
 
 const val SOURCE_URL = "https://github.com/DMGiulioRomano/screenlate"
 
 /**
- * Version and updates, source code, what the accessibility service reads and sends, licenses, dictionary attributions
+ * Version, source code, what the accessibility service reads and sends, licenses, dictionary attributions
  * and logs.
  */
 @Composable
@@ -66,7 +64,6 @@ fun AboutScreen(
     onOpenLibraries: () -> Unit,
     onOpenNotices: () -> Unit,
     viewModel: AboutViewModel = hiltViewModel(),
-    updates: UpdateViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
     val density = LocalDensity.current
@@ -123,7 +120,6 @@ fun AboutScreen(
                 }
                 if (showDisclosure) AccessibilityDisclosureDialog(onDismiss = { showDisclosure = false })
             }
-            AboutUpdateCard(updates, versionName(context))
             SectionCard(title = stringResource(R.string.about_licenses)) {
                 Hint(stringResource(R.string.about_licenses_hint))
                 OutlinedButton(onClick = onOpenLibraries, modifier = Modifier.fillMaxWidth()) {

@@ -46,7 +46,7 @@ class SettingsReset internal constructor(
         audioSettings = audioSettings,
         runWhenBackupIdle = backupManager::runWhenIdle,
     )
-    /** Every section of every language, update announcements and the one-time hints. */
+    /** Every section of every language and the one-time hints. */
     suspend fun resetAll() = reset(SettingsSection.entries.toSet(), everything = true, language = null)
 
     /** The page's shared settings and [language]'s own; other languages keep theirs. */
@@ -81,8 +81,6 @@ const val SHOW_SOURCE_TEXT_KEY = "overlay_show_source_text"
 object SettingsKeys {
     /** Kept in the settings file but changed only on the About page or once by the app itself. */
     private val globalOnly = setOf(
-        "update_announce",
-        "update_announced_tag",
         "e_ink_hint_seen",
         "background_tip_seen",
         "onboarding_sentence_audio_seen",

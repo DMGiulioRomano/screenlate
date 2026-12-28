@@ -65,8 +65,6 @@ import com.vpr.screenlate.ui.components.SectionCard
 import com.vpr.screenlate.ui.components.TooltipIconButton
 import com.vpr.screenlate.ui.components.listSeparator
 import com.vpr.screenlate.ui.theme.AccentDefaults
-import com.vpr.screenlate.update.UpdateAnnouncementCard
-import com.vpr.screenlate.update.UpdateViewModel
 
 /** The languages, the accessibility service, and whatever broke; search and settings have their own tabs. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -80,7 +78,6 @@ fun HomeScreen(
     onOpenOcrModels: (Language) -> Unit = {},
     onOpenTips: () -> Unit = {},
     viewModel: HomeViewModel = hiltViewModel(),
-    updates: UpdateViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
     val dictionaries by viewModel.dictionaries.collectAsStateWithLifecycle()
@@ -97,7 +94,6 @@ fun HomeScreen(
         onGranted = { if (keepAliveEnabled) BubbleKeepAliveService.repost(context) },
     )
     val openAccessibilitySettings = rememberOpenAccessibilitySettings()
-    LaunchedEffect(Unit) { updates.checkIfDue() }
     LaunchedEffect(context) {
         NotificationAccess.changes.collect {
             notificationAccessGranted = NotificationAccess.isGranted(context)
@@ -137,7 +133,6 @@ fun HomeScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            UpdateAnnouncementCard(updates)
             EInkHint(onOpenAppText)
             if (resetGaveUpUntold) {
                 ResetGaveUpDialog(
