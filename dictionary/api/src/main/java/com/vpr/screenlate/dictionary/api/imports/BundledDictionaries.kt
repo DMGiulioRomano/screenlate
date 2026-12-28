@@ -235,6 +235,10 @@ class BundledDictionaries @Inject constructor(
         files.dictionaries.firstOrNull { it.assetUrl == url }?.let(::asset)
     }
 
+    /** The title and revision of every shipped dictionary, by the id of its catalog entry. */
+    suspend fun shippedCopies(): Map<String, Copy> =
+        all().mapNotNull { asset -> indexOf(asset)?.let { entryOf(asset) to it } }.toMap()
+
     /** The id of the catalog entry [asset] is shipped for. */
     fun entryOf(asset: Asset): String = fileOf(asset).entry
 

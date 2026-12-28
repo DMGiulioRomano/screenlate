@@ -185,8 +185,6 @@
     <string name="search_title">単語を調べる</string>
     <string name="search_hint">単語または文章</string>
     <string name="process_text_label">Screenlate で調べる</string>
-    <string name="dictionaries_update">更新</string>
-    <string name="dictionaries_outdated_copy">古いバージョン（%1$s）がインストール済みです。更新すると置き換えられます。</string>
     <string name="dictionaries_check_integrity">整合性を確認</string>
     <string name="dictionaries_checking_integrity">辞書の整合性を確認中…</string>
     <string name="dictionaries_integrity_ok">すべての辞書が検証に合格しました（%1$d）。</string>

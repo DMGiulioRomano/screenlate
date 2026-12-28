@@ -177,8 +177,6 @@
     <string name="search_title">ค้นหาคำ</string>
     <string name="search_hint">คำหรือข้อความ</string>
     <string name="process_text_label">ค้นหาใน Screenlate</string>
-    <string name="dictionaries_update">อัปเดต</string>
-    <string name="dictionaries_outdated_copy">มีเวอร์ชันเก่ากว่าติดตั้งอยู่ (%1$s) การอัปเดตจะแทนที่เวอร์ชันเดิม</string>
     <string name="dictionaries_check_integrity">ตรวจสอบความสมบูรณ์</string>
     <string name="dictionaries_checking_integrity">กำลังตรวจสอบความสมบูรณ์ของพจนานุกรม…</string>
     <string name="dictionaries_integrity_ok">พจนานุกรมทั้งหมดผ่านการตรวจสอบแล้ว (%1$d)</string>

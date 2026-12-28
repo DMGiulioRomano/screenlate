@@ -185,8 +185,6 @@
     <string name="search_title">查词</string>
     <string name="search_hint">词语或文本</string>
     <string name="process_text_label">在 Screenlate 中查词</string>
-    <string name="dictionaries_update">更新</string>
-    <string name="dictionaries_outdated_copy">已安装旧版本（%1$s），更新将替换该版本。</string>
     <string name="dictionaries_check_integrity">检查完整性</string>
     <string name="dictionaries_checking_integrity">正在检查词典完整性…</string>
     <string name="dictionaries_integrity_ok">全部词典已通过验证（%1$d）。</string>

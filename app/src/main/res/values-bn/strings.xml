@@ -179,8 +179,6 @@
     <string name="search_title">শব্দ খুঁজুন</string>
     <string name="search_hint">শব্দ বা লেখা</string>
     <string name="process_text_label">Screenlate-এ খুঁজুন</string>
-    <string name="dictionaries_update">হালনাগাদ</string>
-    <string name="dictionaries_outdated_copy">একটি পুরোনো সংস্করণ ইনস্টল করা আছে (%1$s); হালনাগাদ করলে এটি প্রতিস্থাপিত হবে।</string>
     <string name="dictionaries_check_integrity">অখণ্ডতা যাচাই করুন</string>
     <string name="dictionaries_checking_integrity">অভিধানের অখণ্ডতা যাচাই করা হচ্ছে…</string>
     <string name="dictionaries_integrity_ok">সব অভিধান যাচাইয়ে উত্তীর্ণ হয়েছে (%1$d)।</string>

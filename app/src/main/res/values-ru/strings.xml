@@ -192,8 +192,6 @@
     <string name="search_title">Поиск слов</string>
     <string name="search_hint">Слово или текст</string>
     <string name="process_text_label">Найти в Screenlate</string>
-    <string name="dictionaries_update">Обновить</string>
-    <string name="dictionaries_outdated_copy">Установлена устаревшая версия (%1$s); обновление заменит её.</string>
     <string name="dictionaries_check_integrity">Проверить целостность</string>
     <string name="dictionaries_checking_integrity">Проверка целостности словарей…</string>
     <string name="dictionaries_integrity_ok">Все словари (%1$d) прошли проверку.</string>

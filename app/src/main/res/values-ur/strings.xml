@@ -179,8 +179,6 @@
     <string name="search_title">الفاظ تلاش کریں</string>
     <string name="search_hint">لفظ یا متن</string>
     <string name="process_text_label">Screenlate میں تلاش کریں</string>
-    <string name="dictionaries_update">اپ ڈیٹ</string>
-    <string name="dictionaries_outdated_copy">پرانا ورژن (%1$s) انسٹال ہے؛ اپ ڈیٹ کرنے سے اس کی جگہ نیا ورژن آ جائے گا۔</string>
     <string name="dictionaries_check_integrity">سالمیت کی جانچ کریں</string>
     <string name="dictionaries_checking_integrity">لغات کی سالمیت کی جانچ ہو رہی ہے…</string>
     <string name="dictionaries_integrity_ok">تمام لغات جانچ میں کامیاب رہیں (%1$d)۔</string>

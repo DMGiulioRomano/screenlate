@@ -177,8 +177,6 @@
     <string name="search_title">Cari kata</string>
     <string name="search_hint">Kata atau teks</string>
     <string name="process_text_label">Cari di Screenlate</string>
-    <string name="dictionaries_update">Perbarui</string>
-    <string name="dictionaries_outdated_copy">Versi lama terpasang (%1$s); pembaruan akan menggantikannya.</string>
     <string name="dictionaries_check_integrity">Periksa integritas</string>
     <string name="dictionaries_checking_integrity">Memeriksa integritas kamus…</string>
     <string name="dictionaries_integrity_ok">Semua kamus lolos verifikasi (%1$d).</string>

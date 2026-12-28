@@ -31,4 +31,6 @@
     <string name="language_setup_import_models">Non incluso nell’app: da importare da file. Basta un modello di lettura; quello di PaddleOCR richiede anche il rilevatore.</string>
     <string name="ocr_models_importable">Modelli che puoi importare da file:</string>
     <string name="ocr_models_choice_hint">Un modello legge quando lo selezioni. Passa a un altro modello prima di eliminare quello attivo.</string>
+    <string name="dictionaries_older_than_included">Installata: %1$s. Inclusa nell’app: %2$s. Posizione, stato acceso o spento e impostazioni non cambiano.</string>
+    <string name="dictionaries_use_included">Passa alla versione inclusa</string>
 </resources>

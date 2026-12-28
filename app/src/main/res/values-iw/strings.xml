@@ -176,8 +176,6 @@
     <string name="search_title">חיפוש מילים</string>
     <string name="search_hint">מילה או טקסט</string>
     <string name="process_text_label">חיפוש ב-Screenlate</string>
-    <string name="dictionaries_update">עדכון</string>
-    <string name="dictionaries_outdated_copy">מותקנת גרסה ישנה יותר (%1$s); העדכון יחליף אותה.</string>
     <string name="dictionaries_check_integrity">בדיקת תקינות</string>
     <string name="dictionaries_checking_integrity">בדיקת תקינות המילונים…</string>
     <string name="dictionaries_integrity_ok">כל המילונים עברו את הבדיקה (%1$d).</string>

@@ -5,11 +5,9 @@ import com.vpr.screenlate.core.common.Language
 import com.vpr.screenlate.core.common.language.support
 import com.vpr.screenlate.core.common.languageName
 import com.vpr.screenlate.core.common.log.Log
-import com.vpr.screenlate.dictionary.api.imports.RevisionOrder
 import com.vpr.screenlate.dictionary.api.registry.DictionaryEntity
 import com.vpr.screenlate.dictionary.api.registry.DictionaryKind
 import com.vpr.screenlate.dictionary.api.registry.isFormsOnly
-import com.vpr.screenlate.dictionary.api.registry.updatesItself
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -250,24 +248,6 @@ data class CatalogEntry(
     fun isCutFrom(entry: CatalogEntry): Boolean =
         build == BUILD_FORMS && entry.build != BUILD_FORMS && entry.kind == kind && indexUrl != null &&
             entry.indexUrl == indexUrl
-
-    /** Whether this entry points to a checksum-verified unique archive without an upstream `indexUrl` or mirror. */
-    val isPinnedBuild: Boolean
-        get() = !isModel && build == null && indexUrl == null && !hasMirror && !sha256.isNullOrBlank() && !revision.isNullOrBlank()
-
-    /**
-     * The copy among [copies] (copies of this entry) to replace with this entry's current build: an old one that cannot
-     * update itself, as long as no copy can and either this entry has an update address to take the current build from
-     * or every copy is older than this entry's pinned [revision].
-     */
-    fun outdatedCopy(copies: List<DictionaryEntity>): DictionaryEntity? {
-        if (copies.isEmpty() || copies.any(DictionaryEntity::updatesItself)) return null
-        if (indexUrl != null) return copies.first()
-        val targetRevision = revision?.takeIf { isPinnedBuild } ?: return null
-        return copies.takeIf { list ->
-            list.all { RevisionOrder.isNewer(it.revision, targetRevision, opaqueAssumedNewer = true) }
-        }?.first()
-    }
 }
 
 private const val MIB = 1024L * 1024L
@@ -324,12 +304,6 @@ fun localeKey(locale: Locale): String = when {
 }
 
 private val TRADITIONAL_CHINESE_REGIONS = setOf("TW", "HK", "MO")
-
-/** Installed copies to replace with the current build of a catalog entry, see [CatalogEntry.outdatedCopy]. */
-fun outdatedCopies(entries: List<CatalogEntry>, dictionaries: List<DictionaryEntity>): Map<DictionaryEntity, CatalogEntry> =
-    entries.mapNotNull { entry ->
-        entry.outdatedCopy(dictionaries.filter(entry::matches))?.let { it to entry }
-    }.toMap()
 
 /** The catalog: its entries and the categories a language cannot work without. */
 data class Catalog(

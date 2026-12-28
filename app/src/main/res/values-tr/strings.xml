@@ -187,8 +187,6 @@
     <string name="search_title">Kelime ara</string>
     <string name="search_hint">Kelime veya metin</string>
     <string name="process_text_label">Screenlate’te ara</string>
-    <string name="dictionaries_update">Güncelle</string>
-    <string name="dictionaries_outdated_copy">Eski sürüm yüklü (%1$s); güncelleme mevcut sürümün yerini alır.</string>
     <string name="dictionaries_check_integrity">Bütünlüğü denetle</string>
     <string name="dictionaries_checking_integrity">Sözlük bütünlüğü denetleniyor…</string>
     <string name="dictionaries_integrity_ok">Tüm sözlükler doğrulamayı geçti (%1$d).</string>

@@ -49,10 +49,6 @@ data class DictionaryEntity(
     val installRoute: DownloadRouteKind? = null,
 )
 
-/** Whether the dictionary names a Yomitan `indexUrl` to update itself from. */
-val DictionaryEntity.updatesItself: Boolean
-    get() = isUpdatable && !indexUrl.isNullOrBlank()
-
 /** Whether the dictionary is for words of [language]; one that does not say its language is used for any. */
 fun DictionaryEntity.isFor(language: Language): Boolean = sourceLanguage == null || sourceLanguage == language.dictionaryCode
 

@@ -185,8 +185,6 @@
     <string name="search_title">Tra từ</string>
     <string name="search_hint">Từ hoặc văn bản</string>
     <string name="process_text_label">Tra trong Screenlate</string>
-    <string name="dictionaries_update">Cập nhật</string>
-    <string name="dictionaries_outdated_copy">Đã cài phiên bản cũ hơn (%1$s); cập nhật sẽ thay thế bản này.</string>
     <string name="dictionaries_check_integrity">Kiểm tra tính toàn vẹn</string>
     <string name="dictionaries_checking_integrity">Đang kiểm tra tính toàn vẹn của từ điển…</string>
     <string name="dictionaries_integrity_ok">Tất cả từ điển đã đạt kiểm tra (%1$d).</string>

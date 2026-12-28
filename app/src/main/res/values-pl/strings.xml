@@ -191,8 +191,6 @@
     <string name="search_title">Wyszukaj słowa</string>
     <string name="search_hint">Słowo lub tekst</string>
     <string name="process_text_label">Wyszukaj w Screenlate</string>
-    <string name="dictionaries_update">Aktualizuj</string>
-    <string name="dictionaries_outdated_copy">Zainstalowano starszą wersję (%1$s); aktualizacja ją zastąpi.</string>
     <string name="dictionaries_check_integrity">Sprawdź integralność</string>
     <string name="dictionaries_checking_integrity">Sprawdzanie integralności słowników…</string>
     <string name="dictionaries_integrity_ok">Wszystkie słowniki (%1$d) przeszły weryfikację.</string>

@@ -195,8 +195,6 @@
     <string name="search_title">البحث عن الكلمات</string>
     <string name="search_hint">كلمة أو نص</string>
     <string name="process_text_label">البحث في Screenlate</string>
-    <string name="dictionaries_update">تحديث</string>
-    <string name="dictionaries_outdated_copy">الإصدار المثبّت أقدم (%1$s)؛ سيستبدله التحديث.</string>
     <string name="dictionaries_check_integrity">التحقق من السلامة</string>
     <string name="dictionaries_checking_integrity">جارٍ التحقق من سلامة القواميس…</string>
     <string name="dictionaries_integrity_ok">اجتازت جميع القواميس (%1$d) الفحص.</string>

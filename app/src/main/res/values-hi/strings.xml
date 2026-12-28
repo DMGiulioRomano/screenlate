@@ -179,8 +179,6 @@
     <string name="search_title">शब्द खोजें</string>
     <string name="search_hint">शब्द या टेक्स्ट</string>
     <string name="process_text_label">Screenlate में खोजें</string>
-    <string name="dictionaries_update">अपडेट करें</string>
-    <string name="dictionaries_outdated_copy">पुराना संस्करण इंस्टॉल है (%1$s); अपडेट करने पर यह बदल जाएगा।</string>
     <string name="dictionaries_check_integrity">अखंडता जांचें</string>
     <string name="dictionaries_checking_integrity">शब्दकोश अखंडता जांची जा रही है…</string>
     <string name="dictionaries_integrity_ok">सभी शब्दकोश सत्यापन में सफल रहे (%1$d)।</string>

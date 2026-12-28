@@ -22,6 +22,7 @@ import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker
 import com.vpr.screenlate.dictionary.api.imports.DictionaryRepair
 import com.vpr.screenlate.dictionary.api.imports.DictionaryReset
 import com.vpr.screenlate.dictionary.api.imports.ImportTask
+import com.vpr.screenlate.dictionary.api.imports.olderThanShipped
 import com.vpr.screenlate.dictionary.api.registry.DictionaryEntity
 import com.vpr.screenlate.dictionary.api.registry.DictionaryKind
 import com.vpr.screenlate.dictionary.api.registry.DictionaryRepository
@@ -44,6 +45,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -55,32 +57,35 @@ import kotlinx.coroutines.withContext
 
 /**
  * A catalog entry with its state relative to the installed dictionaries and running imports; [task] is its queued or
- * running install. [outdated] is an old copy to replace with the current
- * build ([CatalogEntry.outdatedCopy]); the entry does not count as installed then.
+ * running install. [outdated] is an installed copy older than the one the app carries, of the version [shipped]
+ * ([olderThanShipped]); the entry does not count as installed then.
  */
 data class CatalogItem(
     val entry: CatalogEntry,
     val installed: Boolean,
     val task: ImportTask? = null,
     val outdated: DictionaryEntity? = null,
+    val shipped: BundledDictionaries.Copy? = null,
 )
 
 /**
  * The entries the app carries ([CatalogEntry.isBundled]) with their installed state and the unfinished import named after
- * each, if any. The catalog's other dictionaries come from files of the user's and are not listed.
+ * each, if any; [shipped] is what the app carries for each, by entry id ([BundledDictionaries.shippedCopies]). The
+ * catalog's other dictionaries come from files of the user's and are not listed.
  */
 internal fun catalogItems(
     entries: List<CatalogEntry>,
     dictionaries: List<DictionaryEntity>,
     tasks: List<ImportTask>,
+    shipped: Map<String, BundledDictionaries.Copy> = emptyMap(),
 ): List<CatalogItem> {
     val running = tasks.filter { !it.finished }.associateBy { it.name }
     return entries.filter { it.isBundled }.map { entry ->
         val copies = dictionaries.filter(entry::matches)
         // An install is named after the entry, one of an earlier version after the installed dictionary it replaces.
         val task = running[entry.title] ?: copies.firstNotNullOfOrNull { running[it.title] }
-        val outdated = entry.outdatedCopy(copies)
-        CatalogItem(entry, installed = copies.isNotEmpty() && outdated == null, task = task, outdated = outdated)
+        val outdated = olderThanShipped(copies, shipped[entry.id])
+        CatalogItem(entry, copies.isNotEmpty() && outdated == null, task, outdated, shipped[entry.id])
     }
 }
 
@@ -229,7 +234,8 @@ class DictionariesViewModel @Inject constructor(
     val state: StateFlow<DictionariesState> = combine(
         repository.dictionaries,
         imports.tasks,
-        catalog.entries(),
+        // Reading the versions the app carries opens its archives; the list does not wait for them.
+        catalog.entries().combine(flow { emit(bundled.shippedCopies()) }.onStart { emit(emptyMap()) }, ::Pair),
         combine(repository.sortDictionaryIds(), profiles.state, shownLanguage.language, ::Triple),
         // Reading the styles loads the engine and checking files takes a moment; the list does not wait for them.
         combine(
@@ -260,8 +266,8 @@ class DictionariesViewModel @Inject constructor(
                     } ?: FileChecks(),
                 )
             },
-    ) { dictionaries, tasks, entries, (sortIds, profileState, shown), checks ->
-        val items = catalogItems(entries, dictionaries, tasks)
+    ) { dictionaries, tasks, (entries, shipped), (sortIds, profileState, shown), checks ->
+        val items = catalogItems(entries, dictionaries, tasks, shipped)
         val shownDictionaries = dictionaries.filter { it.isReadBy(shown) }
         val damagedDictionaries = checks.withoutFiles.mapNotNull { id -> dictionaries.firstOrNull { it.id == id } }
         DictionariesState(

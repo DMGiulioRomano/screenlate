@@ -63,6 +63,7 @@ class DictionaryImportWorker @AssistedInject constructor(
     private val imports: DictionaryImports,
     private val profiles: LanguageProfiles,
     private val models: ModelInstaller,
+    private val titleSettings: DictionaryTitleSettings,
 ) : CoroutineWorker(context, params) {
     /** Languages for dictionaries whose index.json names none. */
     private val catalogEntries: List<CatalogEntry> by lazy { catalog.local() }
@@ -539,7 +540,8 @@ class DictionaryImportWorker @AssistedInject constructor(
 
     /**
      * [DictionaryRepository.import] whose notification has no Cancel while the dictionary is registered: a cancel then
-     * comes too late, and the dictionary would be installed anyway. The task's next import shows Cancel again.
+     * comes too late, and the dictionary would be installed anyway. The task's next import shows Cancel again. A dictionary
+     * that got another title takes its settings along ([DictionaryTitleSettings]).
      */
     private suspend fun importArchive(
         archive: File,
@@ -547,7 +549,13 @@ class DictionaryImportWorker @AssistedInject constructor(
         replaces: Long? = null,
     ): DictionaryEntity {
         if (cancelHidden) updateNotification(cancellable = true)
-        return repository.import(archive, isBundled, replaces, catalogEntries, onRegister = { updateNotification(cancellable = false) })
+        val titles = repository.getAll().associate { it.id to it.title }
+        val dictionary = repository.import(archive, isBundled, replaces, catalogEntries, onRegister = { updateNotification(cancellable = false) })
+        // The dictionary is in place: its settings follow it, also when the task is cancelled now.
+        titles[dictionary.id]?.takeIf { it != dictionary.title }?.let { old ->
+            withContext(NonCancellable) { titleSettings.renamed(old, dictionary.title) }
+        }
+        return dictionary
     }
 
     private suspend fun updateNotification(cancellable: Boolean) {

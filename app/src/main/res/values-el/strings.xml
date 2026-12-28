@@ -179,8 +179,6 @@
     <string name="search_title">Αναζήτηση λέξεων</string>
     <string name="search_hint">Λέξη ή κείμενο</string>
     <string name="process_text_label">Εύρεση στο Screenlate</string>
-    <string name="dictionaries_update">Ενημέρωση</string>
-    <string name="dictionaries_outdated_copy">Υπάρχει παλαιότερη εγκατεστημένη έκδοση (%1$s)· η ενημέρωση θα την αντικαταστήσει.</string>
     <string name="dictionaries_check_integrity">Έλεγχος ακεραιότητας</string>
     <string name="dictionaries_checking_integrity">Έλεγχος ακεραιότητας λεξικών…</string>
     <string name="dictionaries_integrity_ok">Όλα τα λεξικά πέρασαν τον έλεγχο (%1$d).</string>

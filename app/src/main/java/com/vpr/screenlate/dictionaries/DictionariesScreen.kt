@@ -978,6 +978,11 @@ private fun CatalogCard(
     }
     // ✕ takes the place of Install, so the second tap of a double tap would cancel at once; it waits a moment first.
     var cancelFrom by remember { mutableLongStateOf(0L) }
+    val request = {
+        cancelFrom = SystemClock.uptimeMillis() + CANCEL_GUARD_MS
+        requested = true
+        onInstall(item)
+    }
     Card(modifier = Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 16.dp, end = 4.dp)) {
             Column(
@@ -1004,10 +1009,12 @@ private fun CatalogCard(
                 val outdated = item.outdated
                 if (outdated != null && task == null && !requested) {
                     Text(
-                        stringResource(R.string.dictionaries_outdated_copy, outdated.revision.ifBlank { outdated.displayTitle() }),
+                        stringResource(R.string.dictionaries_older_than_included, outdated.revision, item.shipped?.revision.orEmpty()),
                         style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.primary,
                     )
+                    TextButton(onClick = request, contentPadding = PaddingValues(0.dp)) {
+                        Text(stringResource(R.string.dictionaries_use_included))
+                    }
                 }
                 if (task != null || requested) {
                     Text(taskStage(task), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
@@ -1024,14 +1031,10 @@ private fun CatalogCard(
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.padding(12.dp),
                 )
-                else -> TooltipIconButton(
-                    if (item.outdated != null) R.drawable.ic_update else R.drawable.ic_download,
-                    stringResource(if (item.outdated != null) R.string.dictionaries_update else R.string.bundled_install),
-                    onClick = {
-                        cancelFrom = SystemClock.uptimeMillis() + CANCEL_GUARD_MS
-                        requested = true
-                        onInstall(item)
-                    },
+                item.outdated == null -> TooltipIconButton(
+                    R.drawable.ic_download,
+                    stringResource(R.string.bundled_install),
+                    onClick = request,
                 )
             }
         }
