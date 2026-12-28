@@ -147,7 +147,8 @@ def online_code():
 
 
 def check(apk, commit):
-    certificates = set(re.findall(r"certificate SHA-256 digest: ([0-9a-f]{64})", tool("apksigner", "verify", "--print-certs", str(apk))))
+    printed = tool("apksigner", "verify", "--print-certs", str(apk))
+    certificates = set(re.findall(r"certificate SHA-256 digest: ([0-9a-f]{64})", printed))
     if certificates != {apk_certificate()}:
         raise Refused(f"The APK is signed by {sorted(certificates) or 'nobody'}, not the fork's key {apk_certificate()}.")
     name, code, version = badging(apk)

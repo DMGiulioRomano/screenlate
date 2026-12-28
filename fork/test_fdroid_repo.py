@@ -137,7 +137,11 @@ class FindTest(Refusals):
         self.assertRefused("holds no", fr.signed_artifact, [artifact(name="unsigned")], COMMIT)
 
     def find(self, main, runs):
-        answers = {"commits/main": {"sha": main}, "runs?": {"workflow_runs": runs}, "/artifacts": {"artifacts": [artifact()]}}
+        answers = {
+            "commits/main": {"sha": main},
+            "runs?": {"workflow_runs": runs},
+            "/artifacts": {"artifacts": [artifact()]},
+        }
         with mock.patch.object(fr, "github", lambda path: next(v for k, v in answers.items() if k in path)):
             return fr.find("owner/repo", COMMIT)
 
