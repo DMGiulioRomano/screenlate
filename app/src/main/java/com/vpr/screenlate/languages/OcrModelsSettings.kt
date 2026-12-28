@@ -41,7 +41,6 @@ import com.vpr.screenlate.ui.components.Hint
 import com.vpr.screenlate.ui.components.InfoButton
 import com.vpr.screenlate.ui.components.InfoDialog
 import com.vpr.screenlate.ui.components.LabelWithInfo
-import com.vpr.screenlate.ui.components.OfflineNoticeCard
 import com.vpr.screenlate.ui.components.listSeparator
 import com.vpr.screenlate.ui.components.ownDirection
 
@@ -58,7 +57,6 @@ fun OcrModelRows(
 ) {
     val lists by viewModel.lists.collectAsStateWithLifecycle()
     val profiles by viewModel.profiles.collectAsStateWithLifecycle()
-    val offlineMode by viewModel.offlineMode.collectAsStateWithLifecycle()
     val importState by viewModel.importState.collectAsStateWithLifecycle()
     var opened by rememberSaveable { mutableStateOf(openLanguage) }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -94,9 +92,8 @@ fun OcrModelRows(
     if ((enabled || allowOpen) && shown != null) {
         OcrModelDialog(
             shown,
-            offlineMode = offlineMode,
             onChoose = { viewModel.choose(shown.language, it) },
-            onDownload = viewModel::download,
+            onInstall = viewModel::install,
             onDelete = viewModel::delete,
             onDismiss = {
                 opened = null
@@ -109,34 +106,33 @@ fun OcrModelRows(
     }
 }
 
-/** A language's models of the catalog, each to choose, download or delete. */
+/** A language's models of the catalog, each to choose, install from the app or delete, and the files it can be given ([LanguageModelList.importable]). */
 @Composable
 private fun OcrModelDialog(
     list: LanguageModelList,
-    offlineMode: Boolean,
     onChoose: (OcrModelOption) -> Unit,
-    onDownload: (OcrModelOption) -> Unit,
+    onInstall: (OcrModelOption) -> Unit,
     onDelete: (OcrModelOption) -> Unit,
     onDismiss: () -> Unit,
     importSection: @Composable () -> Unit,
 ) {
     var deleting by remember { mutableStateOf<OcrModelOption?>(null) }
     InfoDialog(stringResource(R.string.ocr_models_dialog_title, list.language.displayName()), onDismiss) {
-        if (offlineMode && list.options.any { !it.installed && !it.bundled }) {
-            OfflineNoticeCard(stringResource(R.string.ocr_models_offline_notice))
-        }
         if (list.options.isEmpty()) Text(stringResource(R.string.ocr_models_empty))
-        list.options.forEach { option ->
+        list.shown.forEach { option ->
             OcrModelRow(
                 list.language,
                 option,
-                offlineMode = offlineMode,
                 onChoose = { onChoose(option) },
-                onDownload = { onDownload(option) },
+                onInstall = { onInstall(option) },
                 onDelete = { deleting = option },
             )
         }
-        if (list.options.isNotEmpty()) Hint(stringResource(R.string.ocr_models_dialog_hint))
+        if (list.shown.isNotEmpty()) Hint(stringResource(R.string.ocr_models_choice_hint))
+        if (list.importable.isNotEmpty()) {
+            Text(stringResource(R.string.ocr_models_importable), style = MaterialTheme.typography.titleSmall)
+            list.importable.forEach { Hint("• ${it.displayTitle()} (${it.fileName})") }
+        }
         importSection()
         Hint(stringResource(R.string.ocr_models_third_party))
     }
@@ -162,9 +158,8 @@ private fun OcrModelDialog(
 private fun OcrModelRow(
     language: Language,
     option: OcrModelOption,
-    offlineMode: Boolean,
     onChoose: () -> Unit,
-    onDownload: () -> Unit,
+    onInstall: () -> Unit,
     onDelete: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -193,7 +188,7 @@ private fun OcrModelRow(
             if (users.isNotEmpty()) Hint(stringResource(R.string.ocr_models_in_use, users.joinToString(listSeparator()) { it.displayName() }))
         }
         when {
-            option.downloading -> Box(modifier = Modifier.padding(12.dp)) {
+            option.installing -> Box(modifier = Modifier.padding(12.dp)) {
                 val percent = option.percent ?: -1
                 if (percent >= 0) {
                     CircularProgressIndicator(progress = { percent / 100f }, modifier = Modifier.size(24.dp))
@@ -201,9 +196,7 @@ private fun OcrModelRow(
                     CircularProgressIndicator(modifier = Modifier.size(24.dp))
                 }
             }
-            !option.installed -> TextButton(onClick = onDownload, enabled = !offlineMode || option.bundled) {
-                Text(stringResource(if (option.bundled) R.string.bundled_install else R.string.dictionaries_download))
-            }
+            option.bundled -> TextButton(onClick = onInstall) { Text(stringResource(R.string.bundled_install)) }
             option.deletion is ModelDeletion.Allowed -> TextButton(onClick = onDelete) { Text(stringResource(R.string.action_delete)) }
         }
     }

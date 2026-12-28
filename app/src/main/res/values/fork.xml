@@ -24,4 +24,12 @@
     <string name="audio_local_help_general">Other formats: select a Forvo archive (.zip, .tar.xz, .tar.gz, .tar.bz2 or .tar) or a ready-made SQLite database (android.db) as a single file, without unpacking it, on the tab of the matching language. The app does not download anything: get the file with the browser or copy it to the phone.</string>
     <string name="css_problem_blocked_file">Line %1$d: a file from %2$s is not loaded, because the popup never uses the internet. Add the font as a file instead.</string>
     <string name="popup_font_japanese_missing">No Japanese system font detected; kanji may render with Chinese glyphs. Add a Japanese font file, such as Noto Sans JP, below.</string>
+    <string name="dictionaries_included">Included in the app</string>
+    <string name="dictionaries_included_none">The app carries no dictionary for %1$s and downloads nothing: import the dictionaries from files with the button above.</string>
+    <string name="language_setup_import">The app carries dictionaries for Chinese only and downloads nothing. To read %1$s, import its files after turning it on: the dictionaries in Yomitan format (.zip) from the Dictionaries screen, and the recognition model from Settings → Text recognition when it is not listed here.</string>
+    <string name="language_setup_import_category">Not in the app: to import from a file.</string>
+    <string name="language_setup_import_forms">This language also needs its word forms: a complete Wiktionary dictionary, such as %1$s, holds them.</string>
+    <string name="language_setup_import_models">Not in the app: to import from a file. One reader is enough; a PaddleOCR reader also needs the detector.</string>
+    <string name="ocr_models_importable">Models you can import from a file:</string>
+    <string name="ocr_models_choice_hint">A model reads once you select it. Switch to another model before deleting an active one.</string>
 </resources>

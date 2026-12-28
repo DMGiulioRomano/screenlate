@@ -25,6 +25,8 @@ class RemovedNetworkFilesTest {
             cache.with("updates/screenlate.apk"),
             cache.with("audio/4b1f_9c2e.mp3"),
             cache.with("audio/4b1f_9c2e.meta"),
+            files.with("catalog.json"),
+            files.with("catalog-v2.json"),
             noBackup.with("offline-audio-catalog.json"),
             noBackup.with("audio-downloads/zh-pack.partial"),
         )

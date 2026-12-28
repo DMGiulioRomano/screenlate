@@ -41,7 +41,6 @@
     <string name="action_delete">Удалить</string>
     <string name="action_cancel">Отмена</string>
     <string name="action_next">Далее</string>
-    <string name="action_resume">Возобновить</string>
     <string name="action_dismiss">Скрыть</string>
     <string name="action_ok">ОК</string>
 
@@ -102,40 +101,24 @@
     <string name="catalog_category_glossary">Краткие переводы</string>
     <string name="catalog_category_characters">Иероглифы</string>
     <string name="catalog_category_ocr_model">Распознавание на устройстве</string>
-    <string name="language_setup_hint">Выберите словари для загрузки. Управлять ими можно позже в разделе «Словари».</string>
-    <string name="language_setup_glosses">Языки толкований</string>
-    <string name="language_setup_glosses_hint">Словари с толкованиями на выбранных языках.</string>
-    <string name="language_setup_gloss_add">Другой язык…</string>
-    <string name="language_setup_gloss_none">Нет</string>
-    <string name="language_setup_none_available">Нет словарей для выбранных языков.</string>
     <string name="language_setup_choose_one">Выберите хотя бы один.</string>
     <string name="language_setup_fallback">Запасной словарь (%1$s)</string>
     <string name="language_setup_pronunciation_info">Фонетическая транскрипция, напр.: %1$s</string>
-    <string name="language_setup_download">Скачать (%1$s)</string>
     <string name="language_setup_turn_on">Включить</string>
-    <string name="language_setup_missing">Не выбрано: %1$s</string>
     <string name="language_setup_no_space">Недостаточно места: требуется ~%1$s, доступно %2$s.</string>
     <string name="language_setup_after_import">После импорта потребуется ~%1$s</string>
-    <string name="language_setup_mobile_title">Скачать по мобильной сети?</string>
-    <string name="language_setup_mobile_text">Через мобильный интернет будет скачано %1$s.</string>
     <string name="first_run_question">Выберите изучаемый язык</string>
     <string name="first_run_hint">Дополнительные языки можно добавить на главном экране.</string>
     <string name="first_run_continue">Продолжить</string>
     <string name="dictionaries_bundled">встроенные словари</string>
     <string name="dictionaries_task_queued">В очереди: %1$s</string>
-    <string name="dictionaries_task_downloading">Загрузка: %1$s</string>
-    <string name="dictionaries_task_retrying">Повтор загрузки (%2$d/%3$d): %1$s</string>
-    <string name="dictionaries_task_no_network">Ожидание сети: %1$s</string>
     <string name="dictionaries_tasks_waiting">В очереди (%1$d): %2$s</string>
     <string name="dictionaries_tasks_waiting_count">В очереди (%1$d)</string>
     <string name="dictionaries_tasks_cancel_all">Отменить все</string>
     <string name="dictionaries_tasks_show">Показать список</string>
     <string name="dictionaries_tasks_hide">Скрыть список</string>
-    <string name="dictionaries_download_stopped">%1$s: загрузка остановлена — %2$s</string>
-    <string name="dictionaries_connection_lost">соединение прервалось</string>
     <string name="dictionaries_task_importing">Импорт: %1$s</string>
     <string name="dictionaries_installed_mark">Установлено</string>
-    <string name="dictionaries_download">Скачать</string>
     <string name="dictionaries_section_terms">Словари</string>
     <string name="dictionaries_catalog_other_targets">Другие языки</string>
     <string name="dictionaries_catalog_supplementary">Дополнительные словари</string>
@@ -209,12 +192,7 @@
     <string name="search_title">Поиск слов</string>
     <string name="search_hint">Слово или текст</string>
     <string name="process_text_label">Найти в Screenlate</string>
-    <string name="dictionaries_check_updates">Проверить обновления</string>
-    <string name="dictionaries_check_updates_offline">Проверка обновлений отключена в принудительном офлайн-режиме.</string>
-    <string name="dictionaries_checking_updates">Проверка обновлений…</string>
-    <string name="dictionaries_up_to_date">Все словари актуальны.</string>
     <string name="dictionaries_update">Обновить</string>
-    <string name="dictionaries_update_all">Обновить все</string>
     <string name="dictionaries_outdated_copy">Установлена устаревшая версия (%1$s); обновление заменит её.</string>
     <string name="dictionaries_check_integrity">Проверить целостность</string>
     <string name="dictionaries_checking_integrity">Проверка целостности словарей…</string>
@@ -256,8 +234,6 @@
     <string name="dictionaries_task_converting">Распаковка: %1$s</string>
     <string name="dictionaries_task_checking_space">Проверка свободного места: %1$s</string>
     <string name="dictionaries_stage_queued">В очереди</string>
-    <string name="dictionaries_stage_no_network">Ожидание сети</string>
-    <string name="dictionaries_stage_downloading">Загрузка</string>
     <string name="dictionaries_stage_checking_space">Проверка свободного места</string>
     <string name="dictionaries_stage_converting">Распаковка</string>
     <string name="dictionaries_stage_importing">Импорт</string>
@@ -299,7 +275,6 @@
     <string name="settings_title">Настройки</string>
     <string name="settings_offline_mode">Принудительный офлайн-режим</string>
     <string name="settings_offline_mode_hint">Блокирует сетевые подключения за пределами устройства. Использует локальные аудиоисточники.</string>
-    <string name="dictionaries_catalog_offline_notice">Включён принудительный офлайн-режим. Загрузка из каталога отключена; импорт локальных файлов словарей остаётся доступен.</string>
     <string name="settings_bubble_summary">Прицел, сторона, размер, скрытие в приложениях</string>
     <string name="lookup_title">Поиск</string>
     <string name="settings_lookup_summary">Длина скана, число статей, ромадзи, иероглифы слова</string>
@@ -359,7 +334,6 @@
     <string name="problems_open_anki">Открыть настройки Anki</string>
     <string name="problems_dictionaries_missing">Словари с отсутствующими файлами:</string>
     <string name="problems_models_damaged">Повреждённые модели распознавания:</string>
-    <string name="problems_download_again">Скачать заново</string>
     <string name="problems_import_again">Повторно импортируйте файл.</string>
     <string name="problems_remove">Удалить</string>
     <string name="problems_no_dictionaries">Не включён ни один словарь с определениями.</string>
@@ -835,7 +809,6 @@
     <string name="ocr_models_none">Нет</string>
     <string name="ocr_models_dialog_title">%1$s: модель на устройстве</string>
     <string name="ocr_models_empty">Ни одна модель на устройстве не поддерживает этот язык.</string>
-    <string name="ocr_models_dialog_hint">Скачанные модели активируются после выбора. Перед удалением активной модели переключитесь на другую.</string>
     <string name="ocr_models_recommended">Рекомендуется</string>
     <string name="ocr_models_busy_screens">Пониженная точность на сложном фоне.</string>
     <string name="ocr_models_installed_size">Установлена · %1$s</string>
@@ -953,7 +926,6 @@
         <item quantity="many">%1$d из %2$d областей</item>
         <item quantity="other">%1$d из %2$d области</item>
     </plurals>
-    <string name="ocr_models_offline_notice">Включён принудительный офлайн-режим. Загрузка моделей на устройство отключена.</string>
     <string name="dictionaries_sort_harmonic">Гармоническое среднее</string>
     <string name="dictionaries_sort_average">Среднее арифметическое</string>
     <string name="dictionaries_sort_aggregate_hint">Объединяет частотные словари с рангом и показывает итоговое значение первым в попапе.</string>
@@ -980,10 +952,7 @@
     <string name="popup_font_script_only_ur">Только для текста на урду</string>
     <string name="popup_font_script_only_sa">Только для санскритского текста</string>
     <string name="dictionaries_download_source_label">Источник загрузки</string>
-    <string name="dictionaries_download_source_original">Оригинал</string>
-    <string name="dictionaries_download_source_screenlate">Screenlate</string>
     <string name="dictionaries_download_source_hint_original">Загрузка с исходного сервера; при недоступности — с зеркала Screenlate (применимо только к некоторым источникам).</string>
-    <string name="dictionaries_download_source_hint_screenlate">Загрузка сразу с зеркал Screenlate — при недоступности или низкой скорости оригинального источника (применимо только к некоторым источникам).</string>
     <string name="sentence_recording_card_title">Запись предложений</string>
     <string name="sentence_recording_unsupported_hint">Запись предложений требует Android 10 или новее.</string>
     <string name="sentence_recording_toggle">Запись звука приложений</string>
@@ -1059,8 +1028,6 @@
     <string name="backup_cancel_imports_title">Отменить активные загрузки?</string>
     <string name="backup_cancel_imports_message">Активные загрузки словарей и моделей распознавания будут отменены перед восстановлением резервной копии.</string>
     <string name="backup_cancel_imports_confirm">Отменить и восстановить</string>
-    <string name="language_setup_offline_mode">Включён принудительный офлайн-режим. Отключите его или снимите отметки загрузок, чтобы продолжить.</string>
-    <string name="language_setup_no_network">Нет подключения к интернету. Подключитесь к сети или снимите отметки загрузок, чтобы продолжить.</string>
     <string name="sentence_recording_audio_permission_blocked">Разрешение на запись звука заблокировано. Включите его в настройках приложения.</string>
     <string name="audio_pack_help_title">Справка по импорту аудио</string>
     <string name="audio_pack_help_ja">Японский (Local Audio): выберите архив local-yomichan-audio-collection (.tar.xz, .tar.gz, .tar.bz2, .tar или .zip) целиком без распаковки. В нём есть Forvo, JapanesePod101, NHK 2016 и Shinmeikai 8. Оставьте примерно на 1/3 больше свободного места, чем размер архива; конвертация идёт в фоне.</string>

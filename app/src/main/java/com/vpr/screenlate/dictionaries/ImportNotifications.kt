@@ -48,8 +48,8 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 /*
- * Imports and downloads show their progress in a foreground notification, which Android 13+ shows only with the
- * notification permission; so does the bubble's keep-alive service. The first import, download or keep-alive switch
+ * Imports show their progress in a foreground notification, which Android 13+ shows only with the
+ * notification permission; so does the bubble's keep-alive service. The first import or keep-alive switch
  * asks for it once; the Dictionaries screen and the keep-alive card offer it again while it is missing. Every request
  * comes after a dialog that says what the permission is for.
  */

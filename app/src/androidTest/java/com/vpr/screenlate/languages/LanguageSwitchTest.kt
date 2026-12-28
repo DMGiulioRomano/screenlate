@@ -37,7 +37,6 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
-import okhttp3.OkHttpClient
 import org.junit.Test
 import org.junit.runner.RunWith
 
@@ -56,7 +55,7 @@ class LanguageSwitchTest {
         val storage = DictionaryStorage(isolatedContext)
         val repository = DictionaryRepository(database.dictionaryDao(), UnusedEngine(), storage, preferences,
             DictionaryLanguageDetector(context))
-        val catalog = DictionaryCatalog(isolatedContext, OkHttpClient())
+        val catalog = DictionaryCatalog(isolatedContext)
         val imports = DictionaryImports(context, storage, preferences)
         val profiles = LanguageProfiles(preferences)
         val bundled = BundledDictionaries(context, preferences)

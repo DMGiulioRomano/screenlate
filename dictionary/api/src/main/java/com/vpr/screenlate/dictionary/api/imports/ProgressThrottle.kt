@@ -4,7 +4,7 @@ import android.os.SystemClock
 
 /**
  * Lets a progress percent through when it changed and [intervalMs] has passed since the last one let through. Every
- * update is a WorkManager database write that the screens showing the tasks rebuild from, and a fast download moves a
+ * update is a WorkManager database write that the screens showing the tasks rebuild from, and a fast import moves a
  * percent many times a second.
  */
 internal class ProgressThrottle(

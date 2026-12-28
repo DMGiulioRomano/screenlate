@@ -1,10 +1,8 @@
 package com.vpr.screenlate.languages
 
-import android.net.ConnectivityManager
 import android.text.format.Formatter
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,27 +12,21 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -53,17 +45,12 @@ import com.vpr.screenlate.core.common.language.support
 import com.vpr.screenlate.core.common.languageName
 import com.vpr.screenlate.dictionaries.rememberImportNotificationsAsk
 import com.vpr.screenlate.dictionary.api.catalog.CatalogCategory
+import com.vpr.screenlate.dictionary.api.catalog.CatalogEntry
 import com.vpr.screenlate.ui.components.BackButton
 import com.vpr.screenlate.ui.components.Hint
 import com.vpr.screenlate.ui.components.SectionCard
-import com.vpr.screenlate.ui.components.listSeparator
 import com.vpr.screenlate.ui.components.ownDirection
 import com.vpr.screenlate.ui.theme.AccentDefaults
-import java.util.Locale
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.foundation.layout.width
 
 @get:StringRes
 val CatalogCategory.label: Int
@@ -78,24 +65,22 @@ val CatalogCategory.label: Int
     }
 
 /**
- * The dictionaries to download for a language being turned on: gloss languages, a card per category with the
- * recommended ones ticked, and the totals at the bottom. [onDone] runs once the language is on and the downloads are
- * queued.
+ * What a language being turned on still needs: the files the app carries or has already, a card per category, and the
+ * ones the user has to import ([LanguageSetupState.missing], [LanguageSetupState.modelsToImport]). [onDone] runs once the
+ * language is on and the installs are queued.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LanguageSetupScreen(onBack: () -> Unit, onDone: () -> Unit, viewModel: LanguageSetupViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val flagCountry by viewModel.flagCountry.collectAsStateWithLifecycle()
-    val context = LocalContext.current
-    var askMobileData by rememberSaveable { mutableStateOf(false) }
     val confirmation by viewModel.confirmed.collectAsStateWithLifecycle()
-    // The screen closes once the downloads are queued and the notification question, if asked, is answered. A
+    // The screen closes once the installs are queued and the notification question, if asked, is answered. A
     // recreated screen has lost the question's explanation dialog, so it does not wait for it.
     var asking by remember { mutableStateOf(false) }
     val askNotifications = rememberImportNotificationsAsk(onAnswered = { asking = false })
     val confirm = {
-        asking = askNotifications()
+        if (state.installs.isNotEmpty()) asking = askNotifications()
         viewModel.confirm()
     }
     // The permission's answer arrives before the screen is resumed, and navigation waits for that.
@@ -121,10 +106,7 @@ fun LanguageSetupScreen(onBack: () -> Unit, onDone: () -> Unit, viewModel: Langu
             ConfirmBar(
                 state = state,
                 enabled = state.canConfirm && confirmation == LanguageSetupViewModel.Confirmation.NONE,
-                onConfirm = {
-                    val metered = context.getSystemService(ConnectivityManager::class.java)?.isActiveNetworkMetered == true
-                    if (metered && state.totals.downloadBytes > MOBILE_DATA_ASK_BYTES) askMobileData = true else confirm()
-                },
+                onConfirm = confirm,
             )
         },
     ) { padding ->
@@ -136,79 +118,13 @@ fun LanguageSetupScreen(onBack: () -> Unit, onDone: () -> Unit, viewModel: Langu
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            Hint(stringResource(R.string.language_setup_hint))
-            Hint(stringResource(R.string.language_setup_third_party))
-            GlossCard(state, viewModel::chooseGloss)
+            Text(stringResource(R.string.language_setup_import, state.language.displayName()))
             state.categories.forEach { category ->
                 CategoryCard(state, category, onTick = viewModel::tick, onMain = viewModel::setMain)
             }
-        }
-    }
-    if (askMobileData) {
-        AlertDialog(
-            onDismissRequest = { askMobileData = false },
-            title = { Text(stringResource(R.string.language_setup_mobile_title)) },
-            text = { Text(stringResource(R.string.language_setup_mobile_text, Formatter.formatShortFileSize(context, state.totals.downloadBytes))) },
-            confirmButton = {
-                TextButton(onClick = {
-                    askMobileData = false
-                    confirm()
-                }) { Text(stringResource(R.string.dictionaries_download)) }
-            },
-            dismissButton = { TextButton(onClick = { askMobileData = false }) { Text(stringResource(R.string.action_cancel)) } },
-        )
-    }
-}
-
-@Composable
-private fun GlossCard(state: LanguageSetupState, onChoose: (String?) -> Unit) {
-    SectionCard(title = stringResource(R.string.language_setup_glosses)) {
-        Hint(stringResource(R.string.language_setup_glosses_hint))
-        state.glosses.forEachIndexed { index, code ->
-            if (index == state.choosable) {
-                GlossPicker(code, state.glossChoices, onChoose)
-            } else if (code != null) {
-                Text(titledLanguageName(code), style = MaterialTheme.typography.bodyLarge)
-            }
-        }
-    }
-}
-
-@Composable
-private fun GlossPicker(chosen: String?, choices: List<String>, onChoose: (String?) -> Unit) {
-    var open by remember { mutableStateOf(false) }
-    // The menu is as wide as the button rather than its shortest language names.
-    var width by remember { mutableIntStateOf(0) }
-    Box {
-        OutlinedButton(onClick = { open = true }, modifier = Modifier.fillMaxWidth().onSizeChanged { width = it.width }) {
-            Text(
-                chosen?.let { titledLanguageName(it) } ?: stringResource(R.string.language_setup_gloss_add),
-                modifier = Modifier.weight(1f),
-                textAlign = TextAlign.Start,
-            )
-            Text("▾")
-        }
-        DropdownMenu(
-            expanded = open,
-            onDismissRequest = { open = false },
-            modifier = Modifier.width(with(LocalDensity.current) { width.toDp() }),
-        ) {
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.language_setup_gloss_none)) },
-                onClick = {
-                    open = false
-                    onChoose(null)
-                },
-            )
-            choices.forEach { code ->
-                DropdownMenuItem(
-                    text = { Text(titledLanguageName(code)) },
-                    onClick = {
-                        open = false
-                        onChoose(code)
-                    },
-                )
-            }
+            if (state.needsForms) Hint(stringResource(R.string.language_setup_import_forms, "wty-${state.language.dictionaryCode}-en"))
+            if (state.modelsToImport.isNotEmpty()) ModelsToImportCard(state.modelsToImport)
+            if (state.categories.any { it.items.isNotEmpty() }) Hint(stringResource(R.string.language_setup_third_party))
         }
     }
 }
@@ -247,7 +163,7 @@ private fun CategoryCard(
         }
         when {
             category.items.isEmpty() -> Text(
-                stringResource(R.string.language_setup_none_available),
+                stringResource(R.string.language_setup_import_category),
                 color = MaterialTheme.colorScheme.error,
                 style = MaterialTheme.typography.bodyMedium,
             )
@@ -257,6 +173,15 @@ private fun CategoryCard(
                 style = MaterialTheme.typography.bodyMedium,
             )
         }
+    }
+}
+
+/** The model files of which one, with the detector its title names, lets the language be read off the screen. */
+@Composable
+private fun ModelsToImportCard(models: List<CatalogEntry>) {
+    SectionCard(title = stringResource(CatalogCategory.OCR_MODEL.label)) {
+        Text(stringResource(R.string.language_setup_import_models), style = MaterialTheme.typography.bodyMedium)
+        models.forEach { Hint("• ${it.displayTitle()} (${it.fileName})") }
     }
 }
 
@@ -296,7 +221,7 @@ private fun SetupItemRow(
             val size = if (item.installed) {
                 stringResource(R.string.dictionaries_installed_mark)
             } else {
-                Formatter.formatShortFileSize(LocalContext.current, item.downloadBytes)
+                Formatter.formatShortFileSize(LocalContext.current, item.fileBytes)
             }
             Text(
                 listOf(size, entry.license).filter { it.isNotEmpty() }.joinToString(" · "),
@@ -314,7 +239,7 @@ private fun SetupItemRow(
     }
 }
 
-/** The confirm button with the download total, the space after import, and why it is disabled. */
+/** The confirm button with the space the installs take, or why it is disabled. */
 @Composable
 private fun ConfirmBar(state: LanguageSetupState, enabled: Boolean, onConfirm: () -> Unit) {
     val context = LocalContext.current
@@ -328,38 +253,16 @@ private fun ConfirmBar(state: LanguageSetupState, enabled: Boolean, onConfirm: (
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             Button(onClick = onConfirm, enabled = enabled, modifier = Modifier.fillMaxWidth(), colors = AccentDefaults.buttonColors()) {
-                Text(
-                    if (state.downloads.all { it.isBundled }) {
-                        stringResource(R.string.language_setup_turn_on)
-                    } else {
-                        stringResource(R.string.language_setup_download, size(state.totals.downloadBytes))
-                    },
-                    textAlign = TextAlign.Center,
-                )
+                Text(stringResource(R.string.language_setup_turn_on), textAlign = TextAlign.Center)
             }
             when {
-                state.missing.isNotEmpty() -> Hint(
-                    stringResource(
-                        R.string.language_setup_missing,
-                        state.missing.map { stringResource(it.label) }.joinToString(listSeparator()),
-                    ),
-                )
                 !state.enoughSpace -> Text(
                     stringResource(R.string.language_setup_no_space, size(state.totals.neededBytes), size(state.freeBytes)),
                     color = MaterialTheme.colorScheme.error,
                     style = MaterialTheme.typography.bodySmall,
                 )
-                state.blockedByOffline -> Text(
-                    stringResource(if (state.offlineMode) R.string.language_setup_offline_mode else R.string.language_setup_no_network),
-                    color = MaterialTheme.colorScheme.error,
-                    style = MaterialTheme.typography.bodySmall,
-                )
-                state.downloads.isNotEmpty() -> Hint(stringResource(R.string.language_setup_after_import, size(state.totals.installedBytes)))
+                state.installs.isNotEmpty() -> Hint(stringResource(R.string.language_setup_after_import, size(state.totals.installedBytes)))
             }
         }
     }
 }
-
-/** A gloss language's name in the interface language, capitalized as a list item. */
-private fun titledLanguageName(code: String): String =
-    languageName(code).replaceFirstChar { it.titlecase(Locale.getDefault()) }

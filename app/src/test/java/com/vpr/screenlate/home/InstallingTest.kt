@@ -21,7 +21,7 @@ class InstallingTest {
         sourceLanguage = "ja", downloadUrl = "https://example.org/$id.zip",
     )
 
-    private fun task(entry: String?, source: String, state: ImportTask.State = ImportTask.State.DOWNLOADING) =
+    private fun task(entry: String?, source: String, state: ImportTask.State = ImportTask.State.IMPORTING) =
         ImportTask(UUID.randomUUID(), entry.orEmpty(), state, null, emptyList(), null, source = source, language = "ja", catalogEntry = entry)
 
     private fun status(missing: Set<CatalogCategory>, tasks: List<ImportTask>) = InstallationStatus(
@@ -44,7 +44,7 @@ class InstallingTest {
     }
 
     @Test
-    fun `a model download alone does not install dictionaries`() {
+    fun `a model alone does not install dictionaries`() {
         assertThat(installsDictionaries(listOf(task("paddle-v6", SOURCE_MODEL)))).isFalse()
         assertThat(installsDictionaries(listOf(task("paddle-v6", SOURCE_MODEL), task("jitendex", SOURCE_URL)))).isTrue()
         assertThat(installsDictionaries(listOf(task("jitendex", SOURCE_URL, ImportTask.State.SUCCEEDED)))).isFalse()

@@ -12,7 +12,6 @@ import com.vpr.screenlate.core.anki.settings.AnkiSettings
 import com.vpr.screenlate.core.anki.settings.AnkiSettingsRepository
 import com.vpr.screenlate.core.common.Language
 import com.vpr.screenlate.core.common.log.Log
-import com.vpr.screenlate.core.common.settings.AppSettingsRepository
 import com.vpr.screenlate.core.common.settings.LanguageProfiles
 import com.vpr.screenlate.core.common.settings.LanguageProfilesState
 import com.vpr.screenlate.core.ocr.model.InstalledOcrModel
@@ -59,32 +58,32 @@ data class AnkiSummary(val deck: String, val model: String)
 data class MissingDictionary(val dictionary: DictionaryEntity, val catalogEntry: CatalogEntry?)
 
 /**
- * The [missing] dictionaries whose catalog entry is not being downloaded: a download queued or running brings their
- * files back, so the card leaves them out until it ends.
+ * The [missing] dictionaries whose catalog entry is not being installed: an install queued or running brings their files
+ * back, so the card leaves them out until it ends.
  */
-internal fun missingNotDownloading(missing: List<MissingDictionary>, tasks: List<ImportTask>): List<MissingDictionary> {
-    val downloading = tasks.filter { !it.finished }.mapNotNullTo(hashSetOf()) { it.catalogEntry }
-    return missing.filter { it.catalogEntry?.id !in downloading }
+internal fun missingNotReinstalling(missing: List<MissingDictionary>, tasks: List<ImportTask>): List<MissingDictionary> {
+    val installing = tasks.filter { !it.finished }.mapNotNullTo(hashSetOf()) { it.catalogEntry }
+    return missing.filter { it.catalogEntry?.id !in installing }
 }
 
-/** A downloaded recognition model whose files are damaged; [catalogEntry] downloads it again. */
+/** A recognition model whose files are damaged; [catalogEntry] names it, and installs it again when the app carries it. */
 data class DamagedModel(val id: String, val catalogEntry: CatalogEntry?)
 
-/** The [damaged] models with an entry of [entries] that downloads each again; a model downloading again is left out. */
+/** The [damaged] models with their entry of [entries]; a model being installed again is left out. */
 internal fun damagedModels(damaged: List<InstalledOcrModel>, entries: List<CatalogEntry>, tasks: List<ImportTask>): List<DamagedModel> {
-    val downloading = tasks.filter { !it.finished }.mapNotNullTo(hashSetOf()) { it.catalogEntry }
+    val installing = tasks.filter { !it.finished }.mapNotNullTo(hashSetOf()) { it.catalogEntry }
     return damaged.mapNotNull { model ->
         val its = entries.filter { it.isModel && it.model == model.id }
-        if (its.any { it.id in downloading }) null else DamagedModel(model.id, its.firstOrNull())
+        if (its.any { it.id in installing }) null else DamagedModel(model.id, its.firstOrNull())
     }
 }
 
-/** Whether an unfinished task of [tasks] installs dictionaries; a recognition model's download does not. */
+/** Whether an unfinished task of [tasks] installs dictionaries; a recognition model's does not. */
 internal fun installsDictionaries(tasks: List<ImportTask>): Boolean = tasks.any { !it.finished && it.source != SOURCE_MODEL }
 
 /**
  * The categories [status] lacks that none of its unfinished tasks installs; the others show as its install progress.
- * A task without a catalog entry (the bundled install, a file, an update) may install any of them.
+ * A task without a catalog entry (the bundled install, a file) may install any of them.
  */
 internal fun missingNotInstalling(status: InstallationStatus, entries: List<CatalogEntry>): Set<CatalogCategory> {
     if (status.tasks.any { it.catalogEntry == null }) return emptySet()
@@ -106,10 +105,10 @@ sealed interface HomeProblem {
     /** A broken note setup; [language] names whose setup while several languages are turned on. */
     data class Anki(val problem: AnkiProblem, val language: Language? = null) : HomeProblem
 
-    /** Downloaded or imported dictionaries whose files are gone, in one card. */
+    /** Dictionaries whose files are gone, in one card. */
     data class MissingDictionaries(val dictionaries: List<MissingDictionary>) : HomeProblem
 
-    /** Downloaded recognition models whose files are damaged or gone, in one card. */
+    /** Recognition models whose files are damaged or gone, in one card. */
     data class DamagedModels(val models: List<DamagedModel>) : HomeProblem
 
     /**
@@ -147,15 +146,11 @@ class HomeViewModel @Inject constructor(
     private val profiles: LanguageProfiles,
     private val installs: LanguageInstallation,
     private val models: OcrModelStore,
-    private val appSettings: AppSettingsRepository,
 ) : ViewModel() {
-    val offlineMode: StateFlow<Boolean> = appSettings.offlineMode
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), appSettings.cachedOfflineMode ?: false)
-
     val installation: StateFlow<InstallationStatus?> = profiles.active.flatMapLatest(installs::observe)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
-    /** For the names of catalog downloads; the local catalog, without network access. */
+    /** For the names of catalog entries being installed. */
     val catalogEntries: StateFlow<List<CatalogEntry>> = flow { emit(withContext(Dispatchers.IO) { catalog.local() }) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
     val languages: StateFlow<LanguageProfilesState> = profiles.state
@@ -221,8 +216,8 @@ class HomeViewModel @Inject constructor(
     private val checked = MutableStateFlow<List<HomeProblem>>(emptyList())
     private var refreshJob: Job? = null
 
-    /** Dictionaries downloaded again from the card; their files stay missing until the download ends. */
-    private val downloading = mutableMapOf<Long, java.util.UUID>()
+    /** Dictionaries installed again from the card; their files stay missing until the install ends. */
+    private val reinstalling = mutableMapOf<Long, java.util.UUID>()
 
     private val mutableRemoveError = MutableStateFlow<String?>(null)
 
@@ -242,7 +237,7 @@ class HomeViewModel @Inject constructor(
                 when (problem) {
                     is HomeProblem.NoTermDictionaries -> null
                     is HomeProblem.MissingDictionaries ->
-                        missingNotDownloading(problem.dictionaries, tasks).takeIf { it.isNotEmpty() }?.let(HomeProblem::MissingDictionaries)
+                        missingNotReinstalling(problem.dictionaries, tasks).takeIf { it.isNotEmpty() }?.let(HomeProblem::MissingDictionaries)
                     else -> problem
                 }
             } + listOfNotNull(broken, noTerms)
@@ -262,7 +257,7 @@ class HomeViewModel @Inject constructor(
                 }
             }
             val activeTaskIds = imports.tasks.first().filterNot { it.finished }.mapTo(hashSetOf()) { it.id }
-            downloading.entries.removeAll { (_, taskId) -> taskId !in activeTaskIds }
+            reinstalling.entries.removeAll { (_, taskId) -> taskId !in activeTaskIds }
             val missing = try {
                 repair.repair()
             } catch (e: CancellationException) {
@@ -270,7 +265,7 @@ class HomeViewModel @Inject constructor(
             } catch (e: Exception) {
                 Log.w(TAG, "Dictionary check failed: ${e.javaClass.simpleName}")
                 emptyList()
-            }.filterNot { it.id in downloading.keys }
+            }.filterNot { it.id in reinstalling.keys }
             try {
                 models.recheck()
             } catch (e: CancellationException) {
@@ -297,19 +292,11 @@ class HomeViewModel @Inject constructor(
         }
     }
 
-    fun downloadAgain(missing: MissingDictionary) {
-        val entry = missing.catalogEntry ?: return
+    /** Installs [missing] again from the app, which carries it ([CatalogEntry.isBundled]). */
+    fun installAgain(missing: MissingDictionary) {
+        val entry = missing.catalogEntry?.takeIf { it.isBundled } ?: return
         viewModelScope.launch {
-            if (!entry.isBundled && appSettings.offlineMode.first()) return@launch
-            val taskId = imports.download(
-                entry.downloadUrl,
-                entry.title,
-                indexUrl = entry.indexUrl.takeIf { entry.resolveLatest },
-                replaces = missing.dictionary.id,
-                entry = entry,
-                allowRouteFallback = true,
-            )
-            downloading[missing.dictionary.id] = taskId
+            reinstalling[missing.dictionary.id] = imports.install(entry, replaces = missing.dictionary.id)
             resolved(missing)
         }
     }
@@ -336,12 +323,10 @@ class HomeViewModel @Inject constructor(
         }
     }
 
-    fun downloadAgain(model: DamagedModel) {
-        val entry = model.catalogEntry ?: return
-        viewModelScope.launch {
-            if (!entry.isBundled && appSettings.offlineMode.first()) return@launch
-            imports.downloadModel(entry)
-        }
+    /** Installs [model] again from the app, which carries it ([CatalogEntry.isBundled]). */
+    fun installAgain(model: DamagedModel) {
+        val entry = model.catalogEntry?.takeIf { it.isBundled } ?: return
+        viewModelScope.launch { imports.installModel(entry) }
     }
 
     fun remove(model: DamagedModel) {

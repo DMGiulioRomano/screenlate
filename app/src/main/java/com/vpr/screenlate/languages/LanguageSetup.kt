@@ -10,8 +10,8 @@ import com.vpr.screenlate.dictionary.api.catalog.CatalogEntry
 import com.vpr.screenlate.dictionary.api.registry.DictionaryEntity
 
 /**
- * A catalog entry on the download screen; an [installed] one stays ticked and is not downloaded again. [requires] are
- * the models it reads only together with (the Paddle detector), downloaded with it when missing and not listed. An
+ * A catalog entry on the setup screen; an [installed] one stays ticked and is not installed again. [requires] are the
+ * models it reads only together with (the Paddle detector), installed with it when missing and not listed. An
  * [ownEdition] is a dictionary of the language's own Wiktionary edition listed although the language is not among the
  * chosen gloss languages; it is not ticked by default. A [fallback] item is a dictionary of the language its lookups
  * fall back to (Czech for Slovak, `LanguageSupport.fallbackLanguage`): not ticked by default, and it does not count
@@ -24,12 +24,12 @@ data class SetupItem(
     val ownEdition: Boolean = false,
     val fallback: Boolean = false,
 ) {
-    /** What ticking it downloads: the entry and the missing models it requires. */
-    val downloadBytes: Long get() = entry.downloadBytes + requires.filterNot { it.installed }.sumOf { it.entry.downloadBytes }
+    /** The files that ticking it installs: the entry and the missing models it requires. */
+    val fileBytes: Long get() = entry.downloadBytes + requires.filterNot { it.installed }.sumOf { it.entry.downloadBytes }
 }
 
 /**
- * One category of the download screen. A [mandatory] category needs a ticked item; its only item is a preselected
+ * One category of the setup screen. A [mandatory] category needs a ticked item; its only item is a preselected
  * radio button ([fixed]).
  */
 data class SetupCategory(
@@ -57,39 +57,38 @@ data class SetupCategory(
     }
 }
 
-/** Archive bytes to download, the typical bytes after import, and the space the downloads need at most. */
-data class SetupTotals(val downloadBytes: Long, val installedBytes: Long, val neededBytes: Long)
-
-/** Above this total the download screen asks before downloading over mobile data. */
-const val MOBILE_DATA_ASK_BYTES = 50_000_000L
+/** The typical bytes after the installs, and the space they need at most. */
+data class SetupTotals(val installedBytes: Long, val neededBytes: Long)
 
 /**
- * The gloss languages offered first for [language]: the interface language and English. The interface language's
- * slot is null, for the user to fill, when it is English, [language] itself, or not among the [available] gloss
- * languages of [language]'s dictionaries.
+ * [catalog] with the entries the setup screen can offer: those the app carries and the [installed] ones, a model only
+ * together with all it requires. Every other dictionary or model comes from a file the user imports.
  */
-internal fun glossSlots(language: String, interfaceLanguage: String, available: Collection<String>): List<String?> =
-    listOf(interfaceLanguage.takeUnless { it == "en" || it == language || it !in available }, "en")
+internal fun availableCatalog(
+    catalog: Catalog,
+    installed: List<DictionaryEntity>,
+    modelInstalled: (CatalogEntry) -> Boolean,
+): Catalog {
+    fun available(entry: CatalogEntry) = entry.isBundled ||
+        if (entry.isModel) modelInstalled(entry) else installed.any { entry.matches(it) || entry.isCutFrom(it) }
+    val entries = catalog.entries.filter(::available)
+    val models = entries.mapNotNullTo(hashSetOf()) { it.model }
+    return catalog.copy(entries = entries.filter { models.containsAll(it.requires) })
+}
 
 /**
- * The gloss languages of the dictionaries of [language] (a [Language.dictionaryCode]) in the catalog, for the slot the
- * user fills; [taken] are left out.
+ * The model files the user can import for [language], while the app can offer it none ([available], see
+ * [availableCatalog]); [engines] are the engines the app has.
  */
-internal fun glossChoices(
-    entries: List<CatalogEntry>,
-    language: String,
-    taken: Collection<String>,
-    order: Comparator<String?>,
-): List<String> = entries.asSequence()
-    .filter { it.sourceLanguage == language }
-    .mapNotNull { it.targetLanguage }
-    .distinct()
-    .filterNot { it in taken }
-    .sortedWith(order)
-    .toList()
+internal fun modelsToImport(catalog: Catalog, available: Catalog, language: Language, engines: Set<String>): List<CatalogEntry> {
+    // A model that others require (a text detector) reads nothing alone.
+    val required = catalog.entries.flatMapTo(hashSetOf()) { it.requires }
+    if (available.entries.any { it.isModel && it.isFor(language) && it.model !in required }) return emptyList()
+    return catalog.entries.filter { it.isModel && it.isFor(language) && it.engine in engines && it !in available.entries }
+}
 
 /**
- * The categories of [language]'s download screen with the gloss languages [glosses]: dictionaries into one of them or
+ * The categories of [language]'s setup screen with the gloss languages [glosses]: dictionaries into one of them or
  * into [language] itself (its own Wiktionary edition, after the others), and those without a gloss language
  * (frequency, transcription, the entry's own recognition models). The word forms of a dictionary ([BUILD_FORMS]) are
  * listed only while the whole dictionary is not ticked ([choices]; English, their gloss language, is always offered),
@@ -182,7 +181,7 @@ internal fun mainModel(candidates: List<CatalogEntry>, pick: String?): String? =
 
 private fun List<CatalogEntry>.defaultModel(): CatalogEntry? = minByOrNull { defaultModelRank(it.recommended, it.engine) }
 
-/** Mandatory categories without a ticked item; Confirm stays disabled while there are any. */
+/** Mandatory categories without a ticked item: the user has to import a file for each. */
 internal fun missingChoices(categories: List<SetupCategory>, choices: Map<String, Boolean>): List<CatalogCategory> =
     categories.filter { category ->
         category.mandatory && category.items.none { !it.fallback && category.ticked(it, choices) }
@@ -190,10 +189,10 @@ internal fun missingChoices(categories: List<SetupCategory>, choices: Map<String
         .map { it.category }
 
 /**
- * The ticked entries to download with the missing models they require, by category and within one the smallest
- * first, so the language works soonest; a model shared by several is downloaded once.
+ * The ticked entries to install with the missing models they require, by category and within one the smallest
+ * first, so the language works soonest; a model shared by several is installed once.
  */
-internal fun setupDownloads(categories: List<SetupCategory>, choices: Map<String, Boolean>): List<CatalogEntry> =
+internal fun setupInstalls(categories: List<SetupCategory>, choices: Map<String, Boolean>): List<CatalogEntry> =
     categories.flatMap { category ->
         category.items.filter { category.ticked(it, choices) }
             .flatMap { item -> (listOf(item) + item.requires).filterNot { it.installed }.map { it.entry } }
@@ -201,7 +200,7 @@ internal fun setupDownloads(categories: List<SetupCategory>, choices: Map<String
             .sortedBy { it.downloadBytes }
     }
 
-/** Installed copies of ticked entries to enable on confirmation; no archive is downloaded for them. */
+/** Installed copies of ticked entries to enable on confirmation; nothing is installed for them. */
 internal fun setupInstalled(
     categories: List<SetupCategory>,
     choices: Map<String, Boolean>,
@@ -215,11 +214,10 @@ internal fun setupInstalled(
 
 /**
  * The space after import is the typical one ([CatalogEntry.installedBytes]); the space needed takes the most each
- * dictionary may take ([CatalogEntry.installedBytesAtMost]). Downloads come one at a time: the largest archive lies
- * next to everything imported before it is unpacked. Archives the app carries count for space, not for the download.
+ * dictionary may take ([CatalogEntry.installedBytesAtMost]). Installs come one at a time: the largest archive lies next to
+ * everything imported before it is unpacked.
  */
-internal fun setupTotals(downloads: List<CatalogEntry>): SetupTotals = SetupTotals(
-    downloadBytes = downloads.filterNot { it.isBundled }.sumOf { it.downloadBytes },
-    installedBytes = downloads.sumOf { it.installedBytes },
-    neededBytes = downloads.sumOf { it.installedBytesAtMost } + (downloads.maxOfOrNull { it.downloadBytes } ?: 0L),
+internal fun setupTotals(installs: List<CatalogEntry>): SetupTotals = SetupTotals(
+    installedBytes = installs.sumOf { it.installedBytes },
+    neededBytes = installs.sumOf { it.installedBytesAtMost } + (installs.maxOfOrNull { it.downloadBytes } ?: 0L),
 )

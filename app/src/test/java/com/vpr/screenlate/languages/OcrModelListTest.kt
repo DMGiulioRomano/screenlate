@@ -49,7 +49,7 @@ class OcrModelListTest {
     }
 
     @Test
-    fun `a model needs no network when the app carries it with the models it requires`() {
+    fun `a model installs from the app when it carries it with the models it requires`() {
         fun option(vararg carried: String) = ocrModelLists(
             listOf(Language.GERMAN),
             entries.map { if (it.model in carried) it.copy(downloadUrl = "asset:///bundled/${it.model}.zip") else it },
@@ -64,6 +64,24 @@ class OcrModelListTest {
     }
 
     @Test
+    fun `a model that is neither installed nor carried is only named with the files to import`() {
+        val carried = setOf("tesseract-fast-deu")
+        fun german(installed: Map<String, Long>) = ocrModelLists(
+            listOf(Language.GERMAN),
+            entries.map { if (it.model in carried) it.copy(downloadUrl = "asset:///bundled/${it.model}.traineddata") else it },
+            installed, emptyMap(), engines, emptyList(),
+        ).single()
+
+        assertThat(german(emptyMap()).shown.map { it.id }).containsExactly("tesseract-fast-deu")
+        assertThat(german(emptyMap()).importable.map { it.id }).containsExactly("de-paddle-latin", "de-paddle-detector").inOrder()
+        // An imported model that lacks its detector can be deleted; only the detector is still to import.
+        val withoutDetector = german(mapOf("paddle-latin" to 10L))
+        assertThat(withoutDetector.shown.map { it.id }).containsExactly("paddle-latin", "tesseract-fast-deu").inOrder()
+        assertThat(withoutDetector.importable.map { it.fileName }).containsExactly("paddle-detector")
+        assertThat(german(mapOf("paddle-latin" to 10L, "paddle-detector" to 5L)).importable).isEmpty()
+    }
+
+    @Test
     fun `without a choice, or with ml kit chosen before it went, a language reads with its default model`() {
         val installed = mapOf("paddle-detector" to 6L, "paddle-latin" to 11L, "tesseract-fast-eng" to 2L)
         assertThat(lists(installed).getValue(Language.ENGLISH).active?.id).isEqualTo("paddle-latin")
@@ -73,20 +91,20 @@ class OcrModelListTest {
     }
 
     @Test
-    fun `a missing model downloads with the models it requires`() {
+    fun `a missing model comes with the models it requires`() {
         val latin = lists().getValue(Language.ENGLISH).options.single { it.id == "paddle-latin" }
         assertThat(latin.installed).isFalse()
-        assertThat(latin.downloads.map { it.id }).containsExactly("en-paddle-latin", "en-paddle-detector").inOrder()
+        assertThat(latin.missing.map { it.id }).containsExactly("en-paddle-latin", "en-paddle-detector").inOrder()
         assertThat(latin.bytes).isEqualTo(15)
 
         val withDetector = lists(installed = mapOf("paddle-detector" to 6)).getValue(Language.ENGLISH).options.single { it.id == "paddle-latin" }
-        assertThat(withDetector.downloads.map { it.id }).containsExactly("en-paddle-latin")
+        assertThat(withDetector.missing.map { it.id }).containsExactly("en-paddle-latin")
         assertThat(withDetector.bytes).isEqualTo(10)
 
-        val task = ImportTask(UUID.randomUUID(), "x", ImportTask.State.DOWNLOADING, 40, emptyList(), null, catalogEntry = "en-paddle-detector")
+        val task = ImportTask(UUID.randomUUID(), "x", ImportTask.State.IMPORTING, 40, emptyList(), null, catalogEntry = "en-paddle-detector")
         assertThat(lists(tasks = listOf(task)).getValue(Language.ENGLISH).options.single { it.id == "paddle-latin" }.percent).isEqualTo(40)
         val done = task.copy(state = ImportTask.State.SUCCEEDED)
-        assertThat(lists(tasks = listOf(done)).getValue(Language.ENGLISH).options.single { it.id == "paddle-latin" }.downloading).isFalse()
+        assertThat(lists(tasks = listOf(done)).getValue(Language.ENGLISH).options.single { it.id == "paddle-latin" }.installing).isFalse()
     }
 
     @Test

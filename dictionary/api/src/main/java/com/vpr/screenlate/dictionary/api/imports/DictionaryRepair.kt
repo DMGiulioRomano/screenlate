@@ -16,14 +16,14 @@ class DictionaryRepair @Inject constructor(
 ) {
     /**
      * Queues bundled dictionaries with missing files for reinstallation from the APK (they keep their position and
-     * enabled state). Returns the other dictionaries with missing files: those need the user to download or import
+     * enabled state). Returns the other dictionaries with missing files: those need the user to install or import
      * them again, including dictionaries an earlier version bundled and this APK no longer ships.
      */
     suspend fun repair(): List<DictionaryEntity> = repairBundled(repository.missingFiles())
 
     /**
      * Reinstalls any bundled entries in [damaged] shipped by this APK, returning the remaining damaged entries that
-     * need catalog re-download or manual re-import.
+     * need the install of their catalog entry or a new import.
      */
     suspend fun repairBundled(damaged: List<DictionaryEntity>): List<DictionaryEntity> {
         val bundledTitles = damaged.filter { it.bundled }.map { it.title }.toSet()

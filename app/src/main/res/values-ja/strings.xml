@@ -41,7 +41,6 @@
     <string name="action_delete">削除</string>
     <string name="action_cancel">キャンセル</string>
     <string name="action_next">次へ</string>
-    <string name="action_resume">再開</string>
     <string name="action_dismiss">閉じる</string>
     <string name="action_ok">OK</string>
 
@@ -96,40 +95,24 @@
     <string name="catalog_category_glossary">簡易訳</string>
     <string name="catalog_category_characters">漢字</string>
     <string name="catalog_category_ocr_model">端末上の認識</string>
-    <string name="language_setup_hint">ダウンロードする辞書を選択してください。後から「辞書」画面で管理できます。</string>
-    <string name="language_setup_glosses">定義の言語</string>
-    <string name="language_setup_glosses_hint">選択した言語の定義を含む辞書です。</string>
-    <string name="language_setup_gloss_add">別の言語…</string>
-    <string name="language_setup_gloss_none">なし</string>
-    <string name="language_setup_none_available">選択した言語に対応する辞書がありません。</string>
     <string name="language_setup_choose_one">1 つ以上選択してください。</string>
     <string name="language_setup_fallback">予備の辞書（%1$s）</string>
     <string name="language_setup_pronunciation_info">発音記号による表記（例：%1$s）</string>
-    <string name="language_setup_download">ダウンロード（%1$s）</string>
     <string name="language_setup_turn_on">有効にする</string>
-    <string name="language_setup_missing">未選択：%1$s</string>
     <string name="language_setup_no_space">空き容量不足：約 %1$s 必要、空き %2$s。</string>
     <string name="language_setup_after_import">インポート後の必要容量：約 %1$s</string>
-    <string name="language_setup_mobile_title">モバイルデータでダウンロードしますか？</string>
-    <string name="language_setup_mobile_text">モバイルデータで %1$s をダウンロードします。</string>
     <string name="first_run_question">学習言語を選択</string>
     <string name="first_run_hint">ほかの言語は後からホーム画面で追加できます。</string>
     <string name="first_run_continue">続ける</string>
     <string name="dictionaries_bundled">同梱の辞書</string>
     <string name="dictionaries_task_queued">待機中：%1$s</string>
-    <string name="dictionaries_task_downloading">%1$s をダウンロード中</string>
-    <string name="dictionaries_task_retrying">ダウンロードを再試行中（%2$d/%3$d）：%1$s</string>
-    <string name="dictionaries_task_no_network">ネットワーク待機中：%1$s</string>
     <string name="dictionaries_tasks_waiting">待機中（%1$d）：%2$s</string>
     <string name="dictionaries_tasks_waiting_count">待機中（%1$d）</string>
     <string name="dictionaries_tasks_cancel_all">すべてキャンセル</string>
     <string name="dictionaries_tasks_show">一覧を表示</string>
     <string name="dictionaries_tasks_hide">一覧を非表示</string>
-    <string name="dictionaries_download_stopped">%1$s：ダウンロードが停止しました（%2$s）</string>
-    <string name="dictionaries_connection_lost">接続が切れました</string>
     <string name="dictionaries_task_importing">%1$s をインポート中</string>
     <string name="dictionaries_installed_mark">インストール済み</string>
-    <string name="dictionaries_download">ダウンロード</string>
     <string name="dictionaries_section_terms">辞書</string>
     <string name="dictionaries_catalog_other_targets">その他の言語</string>
     <string name="dictionaries_catalog_supplementary">補助辞書</string>
@@ -202,12 +185,7 @@
     <string name="search_title">単語を調べる</string>
     <string name="search_hint">単語または文章</string>
     <string name="process_text_label">Screenlate で調べる</string>
-    <string name="dictionaries_check_updates">更新を確認</string>
-    <string name="dictionaries_check_updates_offline">強制オフラインモード中は更新確認が無効です。</string>
-    <string name="dictionaries_checking_updates">更新を確認中…</string>
-    <string name="dictionaries_up_to_date">すべての辞書が最新です。</string>
     <string name="dictionaries_update">更新</string>
-    <string name="dictionaries_update_all">すべて更新</string>
     <string name="dictionaries_outdated_copy">古いバージョン（%1$s）がインストール済みです。更新すると置き換えられます。</string>
     <string name="dictionaries_check_integrity">整合性を確認</string>
     <string name="dictionaries_checking_integrity">辞書の整合性を確認中…</string>
@@ -249,8 +227,6 @@
     <string name="dictionaries_task_converting">%1$s を展開中</string>
     <string name="dictionaries_task_checking_space">%1$s の空き容量を確認中</string>
     <string name="dictionaries_stage_queued">待機中</string>
-    <string name="dictionaries_stage_no_network">ネットワーク待機中</string>
-    <string name="dictionaries_stage_downloading">ダウンロード中</string>
     <string name="dictionaries_stage_checking_space">空き容量を確認中</string>
     <string name="dictionaries_stage_converting">展開中</string>
     <string name="dictionaries_stage_importing">インポート中</string>
@@ -287,7 +263,6 @@
     <string name="settings_title">設定</string>
     <string name="settings_offline_mode">強制オフラインモード</string>
     <string name="settings_offline_mode_hint">端末外へのネットワークアクセスを遮断します。ローカル音声を使用します。</string>
-    <string name="dictionaries_catalog_offline_notice">強制オフラインモードが有効です。カタログからのダウンロードは無効ですが、ローカル辞書ファイルのインポートは利用できます。</string>
     <string name="settings_bubble_summary">照準、寄せる側、サイズ、非表示のアプリ</string>
     <string name="lookup_title">検索</string>
     <string name="settings_lookup_summary">スキャン長、結果、ローマ字、語の漢字</string>
@@ -344,7 +319,6 @@
     <string name="problems_open_anki">Anki の設定を開く</string>
     <string name="problems_dictionaries_missing">ファイルが欠落している辞書：</string>
     <string name="problems_models_damaged">破損した認識モデル：</string>
-    <string name="problems_download_again">再ダウンロード</string>
     <string name="problems_import_again">ファイルを再インポートしてください。</string>
     <string name="problems_remove">削除</string>
     <string name="problems_no_dictionaries">定義のある辞書が 1 つも有効になっていません。</string>
@@ -795,7 +769,6 @@
     <string name="ocr_models_none">なし</string>
     <string name="ocr_models_dialog_title">%1$s：端末上のモデル</string>
     <string name="ocr_models_empty">この言語に対応する端末上のモデルはありません。</string>
-    <string name="ocr_models_dialog_hint">ダウンロード済みモデルは選択すると有効になります。使用中のモデルを削除するには先に別モデルへ切り替えてください。</string>
     <string name="ocr_models_recommended">推奨</string>
     <string name="ocr_models_busy_screens">複雑な背景では精度が低下します。</string>
     <string name="ocr_models_installed_size">インストール済み · %1$s</string>
@@ -898,7 +871,6 @@
     <plurals name="camera_status_regions">
         <item quantity="other">%1$d/%2$d 領域</item>
     </plurals>
-    <string name="ocr_models_offline_notice">強制オフラインモードが有効です。端末上のモデルのダウンロードは無効になっています。</string>
     <string name="dictionaries_sort_harmonic">調和平均</string>
     <string name="dictionaries_sort_average">算術平均</string>
     <string name="dictionaries_sort_aggregate_hint">順位ベースの頻度辞書を組み合わせ、計算値をポップアップの先頭に表示します。</string>
@@ -940,10 +912,7 @@
     <string name="popup_font_script_only_ur">ウルドゥー語の文字だけに使う</string>
     <string name="popup_font_script_only_sa">サンスクリット語の文字だけに使う</string>
     <string name="dictionaries_download_source_label">ダウンロード元</string>
-    <string name="dictionaries_download_source_original">オリジナル</string>
-    <string name="dictionaries_download_source_screenlate">Screenlate</string>
     <string name="dictionaries_download_source_hint_original">元のサーバーから先にダウンロードし、利用できない場合は Screenlate ミラーを使います（一部の取得元のみ対象）。</string>
-    <string name="dictionaries_download_source_hint_screenlate">先に Screenlate ミラーからダウンロード — 元の取得元が利用できない、または遅い場合（一部の取得元のみ対象）。</string>
     <string name="sentence_recording_card_title">例文音声の録音</string>
     <string name="sentence_recording_unsupported_hint">例文音声の録音には Android 10 以降が必要です。</string>
     <string name="sentence_recording_toggle">再生音声を録音</string>
@@ -1019,8 +988,6 @@
     <string name="backup_cancel_imports_title">進行中のダウンロードをキャンセルしますか？</string>
     <string name="backup_cancel_imports_message">バックアップを復元する前に、進行中の辞書または認識モデルのダウンロードがキャンセルされます。</string>
     <string name="backup_cancel_imports_confirm">キャンセルして復元</string>
-    <string name="language_setup_offline_mode">オフラインモードが有効です。続行するにはオフラインモードを無効にするか、ダウンロードの選択を外してください。</string>
-    <string name="language_setup_no_network">インターネットに接続されていません。続行するにはネットワークに接続するか、ダウンロードの選択を外してください。</string>
     <string name="sentence_recording_audio_permission_blocked">録音の権限がブロックされています。アプリ設定で有効にしてください。</string>
     <string name="audio_pack_help_title">音声のインポート方法</string>
     <string name="audio_pack_help_ja">日本語（Local Audio）：local-yomichan-audio-collection のアーカイブ（.tar.xz、.tar.gz、.tar.bz2、.tar、.zip）を展開せずそのまま選択します。Forvo、JapanesePod101、NHK 2016、Shinmeikai 8 が含まれます。アーカイブ容量に加えて約 1/3 の空き容量が必要です。変換はバックグラウンドで進みます。</string>

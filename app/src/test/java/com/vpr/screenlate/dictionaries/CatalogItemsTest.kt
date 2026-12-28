@@ -14,7 +14,7 @@ import org.junit.Test
 class CatalogItemsTest {
     private fun entry(title: String) = CatalogEntry(
         id = title, title = title, installedTitle = title, kind = DictionaryKind.TERM, sourceLanguage = "ja",
-        downloadUrl = "https://example.org/$title.zip",
+        downloadUrl = "asset:///bundled/$title.zip",
     )
 
     private fun dictionary(title: String) = DictionaryEntity(
@@ -29,14 +29,14 @@ class CatalogItemsTest {
 
     @Test
     fun `an entry gets its unfinished import, finished ones are left out`() {
-        val downloading = task("A", ImportTask.State.DOWNLOADING, 40)
+        val installing = task("A", ImportTask.State.IMPORTING, 40)
         val items = catalogItems(
             entries = listOf(entry("A"), entry("B"), entry("C")),
             dictionaries = listOf(dictionary("B")),
-            tasks = listOf(downloading, task("B", ImportTask.State.SUCCEEDED), task("C", ImportTask.State.FAILED)),
+            tasks = listOf(installing, task("B", ImportTask.State.SUCCEEDED), task("C", ImportTask.State.FAILED)),
         )
 
-        assertEquals(downloading, items[0].task)
+        assertEquals(installing, items[0].task)
         assertFalse(items[0].installed)
         assertNull(items[1].task)
         assertTrue(items[1].installed)
@@ -44,8 +44,16 @@ class CatalogItemsTest {
     }
 
     @Test
-    fun `an update of an installed dictionary shows on its entry too`() {
-        // Updates are named after the installed dictionary, whose title differs from the entry's.
+    fun `a dictionary the app does not carry is not listed`() {
+        val other = entry("Own").copy(downloadUrl = "https://example.org/own.zip")
+        val items = catalogItems(listOf(other, entry("A")), listOf(dictionary("Own")), listOf(task("Own", ImportTask.State.QUEUED)))
+
+        assertEquals(listOf("A"), items.map { it.entry.title })
+    }
+
+    @Test
+    fun `a replacement queued by an earlier version shows on its entry too`() {
+        // Those are named after the installed dictionary, whose title differs from the entry's.
         val entry = entry("Wiktionary (ja–en)").copy(installedTitle = "wty-ja-en")
         val update = task("wty-ja-en", ImportTask.State.QUEUED)
         val item = catalogItems(listOf(entry), listOf(dictionary("wty-ja-en")), listOf(update)).single()
@@ -63,7 +71,7 @@ class CatalogItemsTest {
         assertFalse(item.installed)
         assertEquals(old, item.outdated)
 
-        val replacing = task("JMdict", ImportTask.State.DOWNLOADING)
+        val replacing = task("JMdict", ImportTask.State.IMPORTING)
         assertEquals(replacing, catalogItems(listOf(entry), listOf(old), listOf(replacing)).single().task)
 
         // Next to a current copy the old one is left alone.
@@ -76,9 +84,9 @@ class CatalogItemsTest {
     @Test
     fun `the ring is empty while queued, fills with a known percent and spins otherwise`() {
         assertEquals(0f, ringProgress(task("A", ImportTask.State.QUEUED, 30)))
-        assertEquals(0.45f, ringProgress(task("A", ImportTask.State.DOWNLOADING, 45))!!, 0.0001f)
+        assertEquals(0.45f, ringProgress(task("A", ImportTask.State.IMPORTING, 45))!!, 0.0001f)
         assertEquals(1f, ringProgress(task("A", ImportTask.State.CONVERTING, 130))!!, 0.0001f)
-        assertNull(ringProgress(task("A", ImportTask.State.DOWNLOADING)))
+        assertNull(ringProgress(task("A", ImportTask.State.IMPORTING)))
         assertNull(ringProgress(task("A", ImportTask.State.IMPORTING)))
     }
 
@@ -96,7 +104,7 @@ class CatalogItemsTest {
         assertFalse(outdatedItem.installed)
         assertEquals(old, outdatedItem.outdated)
 
-        val replacing = task("BKRS", ImportTask.State.DOWNLOADING)
+        val replacing = task("BKRS", ImportTask.State.IMPORTING)
         assertEquals(replacing, catalogItems(listOf(bkrs), listOf(old), listOf(replacing)).single().task)
 
         val current = dictionary("BKRS").copy(sourceLanguage = "zh", revision = "2026-12-07")

@@ -41,7 +41,6 @@
     <string name="action_delete">حذف</string>
     <string name="action_cancel">إلغاء</string>
     <string name="action_next">التالي</string>
-    <string name="action_resume">استئناف</string>
     <string name="action_dismiss">تجاهل</string>
     <string name="action_ok">حسنًا</string>
 
@@ -106,40 +105,24 @@
     <string name="catalog_category_glossary">ترجمات قصيرة</string>
     <string name="catalog_category_characters">الرموز</string>
     <string name="catalog_category_ocr_model">التعرّف داخل الجهاز</string>
-    <string name="language_setup_hint">حدّد القواميس المراد تنزيلها. يمكن إدارتها لاحقًا من «القواميس».</string>
-    <string name="language_setup_glosses">لغات التعريفات</string>
-    <string name="language_setup_glosses_hint">قواميس تحتوي على تعريفات باللغات المحددة.</string>
-    <string name="language_setup_gloss_add">لغة أخرى…</string>
-    <string name="language_setup_gloss_none">لا شيء</string>
-    <string name="language_setup_none_available">لا توجد قواميس للغات المحددة.</string>
     <string name="language_setup_choose_one">حدّد عنصرًا واحدًا على الأقل.</string>
     <string name="language_setup_fallback">قاموس احتياطي (%1$s)</string>
     <string name="language_setup_pronunciation_info">الكتابة الصوتية، مثل: %1$s</string>
-    <string name="language_setup_download">تنزيل (%1$s)</string>
     <string name="language_setup_turn_on">تفعيل</string>
-    <string name="language_setup_missing">لم يُحدَّد شيء في: %1$s</string>
     <string name="language_setup_no_space">مساحة التخزين غير كافية: المطلوب نحو %1$s، والمتاح %2$s.</string>
     <string name="language_setup_after_import">المطلوب بعد الاستيراد نحو %1$s</string>
-    <string name="language_setup_mobile_title">التنزيل عبر بيانات الجوّال؟</string>
-    <string name="language_setup_mobile_text">سيُنزَّل %1$s عبر بيانات الجوّال.</string>
     <string name="first_run_question">اختر لغة الدراسة</string>
     <string name="first_run_hint">يمكن إضافة لغات أخرى من «الرئيسية».</string>
     <string name="first_run_continue">متابعة</string>
     <string name="dictionaries_bundled">القواميس المضمّنة</string>
     <string name="dictionaries_task_queued">في الانتظار: %1$s</string>
-    <string name="dictionaries_task_downloading">جارٍ تنزيل %1$s</string>
-    <string name="dictionaries_task_retrying">إعادة محاولة التنزيل (%2$d/%3$d): %1$s</string>
-    <string name="dictionaries_task_no_network">في انتظار الشبكة: %1$s</string>
     <string name="dictionaries_tasks_waiting">في الانتظار (%1$d): %2$s</string>
     <string name="dictionaries_tasks_waiting_count">في الانتظار (%1$d)</string>
     <string name="dictionaries_tasks_cancel_all">إلغاء الكل</string>
     <string name="dictionaries_tasks_show">عرض القائمة</string>
     <string name="dictionaries_tasks_hide">إخفاء القائمة</string>
-    <string name="dictionaries_download_stopped">%1$s: توقف التنزيل — %2$s</string>
-    <string name="dictionaries_connection_lost">انقطع الاتصال</string>
     <string name="dictionaries_task_importing">جارٍ استيراد %1$s</string>
     <string name="dictionaries_installed_mark">مثبّت</string>
-    <string name="dictionaries_download">تنزيل</string>
     <string name="dictionaries_section_terms">القواميس</string>
     <string name="dictionaries_catalog_other_targets">لغات أخرى</string>
     <string name="dictionaries_catalog_supplementary">قواميس إضافية</string>
@@ -212,12 +195,7 @@
     <string name="search_title">البحث عن الكلمات</string>
     <string name="search_hint">كلمة أو نص</string>
     <string name="process_text_label">البحث في Screenlate</string>
-    <string name="dictionaries_check_updates">البحث عن تحديثات</string>
-    <string name="dictionaries_check_updates_offline">فحص التحديثات معطّل في وضع عدم الاتصال الإجباري.</string>
-    <string name="dictionaries_checking_updates">جارٍ البحث عن تحديثات…</string>
-    <string name="dictionaries_up_to_date">كل القواميس محدّثة.</string>
     <string name="dictionaries_update">تحديث</string>
-    <string name="dictionaries_update_all">تحديث الكل</string>
     <string name="dictionaries_outdated_copy">الإصدار المثبّت أقدم (%1$s)؛ سيستبدله التحديث.</string>
     <string name="dictionaries_check_integrity">التحقق من السلامة</string>
     <string name="dictionaries_checking_integrity">جارٍ التحقق من سلامة القواميس…</string>
@@ -259,8 +237,6 @@
     <string name="dictionaries_task_converting">جارٍ فك ضغط %1$s</string>
     <string name="dictionaries_task_checking_space">جارٍ التحقق من المساحة المتاحة لـ %1$s</string>
     <string name="dictionaries_stage_queued">في قائمة الانتظار</string>
-    <string name="dictionaries_stage_no_network">في انتظار الشبكة</string>
-    <string name="dictionaries_stage_downloading">جارٍ التنزيل</string>
     <string name="dictionaries_stage_checking_space">جارٍ التحقق من المساحة المتاحة</string>
     <string name="dictionaries_stage_converting">جارٍ فك الضغط</string>
     <string name="dictionaries_stage_importing">جارٍ الاستيراد</string>
@@ -297,7 +273,6 @@
     <string name="settings_title">الإعدادات</string>
     <string name="settings_offline_mode">وضع عدم الاتصال الإجباري</string>
     <string name="settings_offline_mode_hint">يحظر الوصول إلى الشبكة خارج هذا الجهاز. يستخدم الصوت المحلي.</string>
-    <string name="dictionaries_catalog_offline_notice">وضع عدم الاتصال الإجباري نشط. التنزيل من الدليل معطّل؛ يبقى استيراد ملفات القواميس المحلية متاحًا.</string>
     <string name="settings_bubble_summary">التصويب، والجانب، والحجم، والتطبيقات المخفية</string>
     <string name="lookup_title">البحث في القواميس</string>
     <string name="settings_lookup_summary">طول المسح، والنتائج، والروماجي، ورموز الكلمة</string>
@@ -359,7 +334,6 @@
     <string name="problems_open_anki">فتح إعدادات Anki</string>
     <string name="problems_dictionaries_missing">قواميس ذات ملفات مفقودة:</string>
     <string name="problems_models_damaged">نماذج تعرّف تالفة:</string>
-    <string name="problems_download_again">التنزيل من جديد</string>
     <string name="problems_import_again">أعد استيراد الملف.</string>
     <string name="problems_remove">إزالة</string>
     <string name="problems_no_dictionaries">لم يُفعَّل أي قاموس يحتوي على تعريفات.</string>
@@ -835,7 +809,6 @@
     <string name="ocr_models_none">لا شيء</string>
     <string name="ocr_models_dialog_title">%1$s: النموذج داخل الجهاز</string>
     <string name="ocr_models_empty">لا يوجد نموذج داخل الجهاز يدعم هذه اللغة.</string>
-    <string name="ocr_models_dialog_hint">تُفعَّل النماذج المُنزَّلة فور اختيارها. بدّل إلى نموذج آخر قبل حذف النموذج النشط.</string>
     <string name="ocr_models_recommended">مُوصى به</string>
     <string name="ocr_models_busy_screens">دقة أقل على الخلفيات المعقدة.</string>
     <string name="ocr_models_installed_size">مثبّت · %1$s</string>
@@ -963,7 +936,6 @@
         <item quantity="many">%1$d من %2$d منطقة</item>
         <item quantity="other">%1$d من %2$d منطقة</item>
     </plurals>
-    <string name="ocr_models_offline_notice">وضع عدم الاتصال الإجباري مفعّل. تنزيل النماذج داخل الجهاز معطّل.</string>
     <string name="dictionaries_sort_harmonic">المتوسط التوافقي</string>
     <string name="dictionaries_sort_average">المتوسط الحسابي</string>
     <string name="dictionaries_sort_aggregate_hint">يدمج قواميس التكرار المعتمدة على الترتيب ويعرض القيمة المجمّعة أولًا في النافذة المنبثقة.</string>
@@ -1005,10 +977,7 @@
     <string name="popup_font_script_only_ur">للنص الأردي فقط</string>
     <string name="popup_font_script_only_sa">للنص السنسكريتي فقط</string>
     <string name="dictionaries_download_source_label">مصدر التنزيل</string>
-    <string name="dictionaries_download_source_original">الأصل</string>
-    <string name="dictionaries_download_source_screenlate">Screenlate</string>
     <string name="dictionaries_download_source_hint_original">التنزيل من المضيف الأصلي أولًا، ومن مرآة Screenlate عند تعذّره (ينطبق على بعض المصادر فقط).</string>
-    <string name="dictionaries_download_source_hint_screenlate">التنزيل من مرايا Screenlate أولًا — عند تعذّر المضيف الأصلي أو بطئه (ينطبق على بعض المصادر فقط).</string>
     <string name="sentence_recording_card_title">تسجيل الجمل</string>
     <string name="sentence_recording_unsupported_hint">يتطلب تسجيل صوت الجمل نظام Android 10 أو أحدث.</string>
     <string name="sentence_recording_toggle">تسجيل صوت التشغيل</string>
@@ -1084,8 +1053,6 @@
     <string name="backup_cancel_imports_title">إلغاء التنزيلات النشطة؟</string>
     <string name="backup_cancel_imports_message">سيتم إلغاء تنزيلات القواميس أو نماذج التعرف النشطة قبل استعادة النسخة الاحتياطية.</string>
     <string name="backup_cancel_imports_confirm">إلغاء التنزيلات والاستعادة</string>
-    <string name="language_setup_offline_mode">وضع عدم الاتصال مفعّل. أوقفه أو ألغِ تحديد التنزيلات للمتابعة.</string>
-    <string name="language_setup_no_network">لا يوجد اتصال بالإنترنت. اتصل بالشبكة أو ألغِ تحديد التنزيلات للمتابعة.</string>
     <string name="sentence_recording_audio_permission_blocked">إذن تسجيل الصوت محظور. فعّله من إعدادات التطبيق.</string>
     <string name="audio_pack_help_title">كيفية استيراد الصوت</string>
     <string name="audio_pack_help_ja">اليابانية (Local Audio): اختر أرشيف local-yomichan-audio-collection (.tar.xz, .tar.gz, .tar.bz2, .tar, .zip) كملف واحد دون فك الضغط. يشمل Forvo وJapanesePod101 وNHK 2016 وShinmeikai 8. وفّر مساحة حرة إضافية بنحو ثلث حجم الأرشيف؛ يعمل التحويل في الخلفية.</string>

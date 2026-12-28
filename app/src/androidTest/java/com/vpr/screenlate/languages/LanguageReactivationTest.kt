@@ -22,7 +22,7 @@ class LanguageReactivationTest {
             fixture.profiles.turnOn(Language.ENGLISH)
             fixture.switch.turnOff(Language.ENGLISH, deleteFiles = false)
             listOf(main, other, japanese).forEach { fixture.repository.setEnabled(it.id, false) }
-            assertThat(fixture.switch.needsDownloads(Language.ENGLISH)).isTrue()
+            assertThat(fixture.switch.needsSetup(Language.ENGLISH)).isTrue()
             val categories = setupCategories(catalog, Language.ENGLISH, listOf("en"), fixture.repository.getAll())
             val selected = setupInstalled(categories, emptyMap(), fixture.repository.getAll())
             val before = fixture.imports.tasks.first()
@@ -30,7 +30,7 @@ class LanguageReactivationTest {
             fixture.switch.turnOn(Language.ENGLISH, enableDictionaries = selected + japanese.id)
 
             assertThat(fixture.profiles.current().active).isEqualTo(Language.ENGLISH)
-            assertThat(fixture.switch.needsDownloads(Language.ENGLISH)).isFalse()
+            assertThat(fixture.switch.needsSetup(Language.ENGLISH)).isFalse()
             assertThat(fixture.repository.hasTermDictionaries(Language.ENGLISH)).isTrue()
             val installed = fixture.repository.getAll().associateBy { it.id }
             assertThat(installed.getValue(main.id).enabled).isTrue()

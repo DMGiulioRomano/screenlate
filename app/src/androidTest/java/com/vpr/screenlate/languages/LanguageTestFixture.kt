@@ -57,7 +57,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
-import okhttp3.OkHttpClient
 
 /** Isolated settings and registry; every network request and Anki collection write fails the test. */
 internal class LanguageTestFixture : AutoCloseable {
@@ -76,8 +75,7 @@ internal class LanguageTestFixture : AutoCloseable {
     val lookupCalls: Int get() = engine.calls
     val storage = DictionaryStorage(context)
     val repository = DictionaryRepository(database.dictionaryDao(), engine, storage, preferences, DictionaryLanguageDetector(context))
-    private val client = OkHttpClient.Builder().addInterceptor { error("No network request expected") }.build()
-    val catalog = DictionaryCatalog(context, client)
+    val catalog = DictionaryCatalog(context)
     val imports = DictionaryImports(target, storage, preferences)
     val profiles = LanguageProfiles(preferences)
     private val bundled = BundledDictionaries(context, preferences)

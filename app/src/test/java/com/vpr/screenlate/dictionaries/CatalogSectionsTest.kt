@@ -12,9 +12,9 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class CatalogSectionsTest {
-    private fun item(title: String, task: ImportTask? = null, outdated: DictionaryEntity? = null) = CatalogItem(
-        CatalogEntry(id = title, title = title, installedTitle = title, kind = DictionaryKind.TERM, sourceLanguage = "ja", downloadUrl = "https://example.org/$title.zip"),
-        installed = false,
+    private fun item(title: String, installed: Boolean = true, task: ImportTask? = null, outdated: DictionaryEntity? = null) = CatalogItem(
+        CatalogEntry(id = title, title = title, installedTitle = title, kind = DictionaryKind.TERM, sourceLanguage = "ja", downloadUrl = "asset:///bundled/$title.zip"),
+        installed = installed,
         task = task,
         outdated = outdated,
     )
@@ -40,16 +40,16 @@ class CatalogSectionsTest {
     }
 
     @Test
-    fun `a section with a download under way or an update waiting starts open`() {
-        val downloading = ImportTask(UUID.randomUUID(), "B", ImportTask.State.DOWNLOADING, 10, titles = emptyList(), error = null)
+    fun `a section with an install under way or an old copy to replace starts open`() {
+        val installing = ImportTask(UUID.randomUUID(), "B", ImportTask.State.IMPORTING, 10, titles = emptyList(), error = null)
 
-        assertTrue(CatalogSection(DictionaryKind.TERM, "en", listOf(item("A"), item("B", task = downloading))).openByDefault("ru"))
+        assertTrue(CatalogSection(DictionaryKind.TERM, "en", listOf(item("A"), item("B", task = installing))).openByDefault("ru"))
         assertTrue(CatalogSection(DictionaryKind.PITCH, null, listOf(item("C", outdated = old))).openByDefault("ru"))
     }
 
     @Test
     fun `a section starts open while a dictionary the app carries is not installed`() {
-        val carried = item("A").let { it.copy(entry = it.entry.copy(downloadUrl = "asset:///bundled/a.zip")) }
+        val carried = item("A", installed = false)
 
         assertTrue(CatalogSection(DictionaryKind.KANJI, null, listOf(carried)).openByDefault("ru"))
         assertFalse(CatalogSection(DictionaryKind.KANJI, null, listOf(carried.copy(installed = true))).openByDefault("ru"))
@@ -78,10 +78,10 @@ class CatalogSectionsTest {
     }
 
     @Test
-    fun `the other languages open by themselves only for a download or an update in one of them`() {
-        val downloading = ImportTask(UUID.randomUUID(), "B", ImportTask.State.DOWNLOADING, 10, titles = emptyList(), error = null)
+    fun `the other languages open by themselves only for an install or an old copy in one of them`() {
+        val installing = ImportTask(UUID.randomUUID(), "B", ImportTask.State.IMPORTING, 10, titles = emptyList(), error = null)
         val quiet = CatalogGroup("ja", listOf(CatalogSection(DictionaryKind.TERM, "es", listOf(item("A")))))
-        val busy = CatalogGroup("ja", listOf(CatalogSection(DictionaryKind.TERM, "es", listOf(item("A"), item("B", task = downloading)))))
+        val busy = CatalogGroup("ja", listOf(CatalogSection(DictionaryKind.TERM, "es", listOf(item("A"), item("B", task = installing)))))
 
         assertFalse(quiet.layout("ru").otherTargetsOpenByDefault("ru"))
         assertTrue(busy.layout("ru").otherTargetsOpenByDefault("ru"))

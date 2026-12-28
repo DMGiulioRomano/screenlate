@@ -33,7 +33,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
-import okhttp3.OkHttpClient
 import org.junit.After
 import org.junit.Test
 
@@ -64,7 +63,7 @@ class LanguageFilesOfflineAudioTest {
             languageDetector = DictionaryLanguageDetector(ctx),
         )
         val bundled = BundledDictionaries(ctx, store)
-        val catalog = DictionaryCatalog(ctx, OkHttpClient())
+        val catalog = DictionaryCatalog(ctx)
         val modelStore = OcrModelStore(ctx)
 
         val jaPack = Json.decodeFromString<OfflineAudioCollection>(

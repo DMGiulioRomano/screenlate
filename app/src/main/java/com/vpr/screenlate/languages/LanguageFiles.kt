@@ -59,8 +59,8 @@ internal fun leftoverCode(code: String, turnedOn: Collection<Language>): String 
 }
 
 /**
- * Unfinished [tasks] that would bring the files with [codes] ([fileCodes]) back once they are deleted: downloads of
- * their catalog entries, updates of the [installed] dictionaries, and the bundled install for [bundledLanguage].
+ * Unfinished [tasks] that would bring the files with [codes] ([fileCodes]) back once they are deleted: the installs of
+ * their catalog entries, those that replace the [installed] dictionaries, and the bundled install for [bundledLanguage].
  */
 internal fun downloadsOf(
     codes: Set<String>,
@@ -238,7 +238,7 @@ class LanguageFiles internal constructor(
         )
     }
 
-    /** Whether the language has no files or unfinished downloads that could install them. */
+    /** Whether the language has no files or unfinished installs that could install them. */
     suspend fun isEmpty(language: Language): Boolean {
         val (codes, kept) = codesOf(language)
         val installed = dictionaries(codes, kept)
@@ -269,7 +269,7 @@ class LanguageFiles internal constructor(
 
     /**
      * Deletes the files with [codes], except the dictionaries a [kept] language reads, and cancels their unfinished
-     * downloads first, dismissing the stopped ones; a bundled dictionary is remembered as deleted, as a single delete
+     * installs first, dismissing the failed ones; a bundled dictionary is remembered as deleted, as a single delete
      * does.
      */
     private suspend fun delete(codes: Set<String>, kept: Collection<Language>) {
@@ -278,7 +278,6 @@ class LanguageFiles internal constructor(
         val tasks = listImportTasks()
         val downloads = downloadsOf(codes, tasks, catalog, installed, bundled.language)
         downloads.forEach { imports?.cancelAndAwait(it.id) }
-        // Stopped downloads keep what they got for a resume.
         tasks.filter { it.resumable && it.language in codes }.forEach { imports?.dismiss(it.id) }
         // An import may have registered a dictionary just before cancellation; include it in the deletion.
         val dictionaries = dictionaries(codes, kept)
@@ -294,7 +293,7 @@ class LanguageFiles internal constructor(
         Log.i(
             TAG,
             "Deleted the files of ${codes.joinToString()}: ${dictionaries.size} dictionaries, ${models.size} models, " +
-                "${audioPacks.size} audio collections, ${downloads.size} downloads cancelled",
+                "${audioPacks.size} audio collections, ${downloads.size} installs cancelled",
         )
     }
 

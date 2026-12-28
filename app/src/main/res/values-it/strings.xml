@@ -41,7 +41,6 @@
     <string name="action_delete">Elimina</string>
     <string name="action_cancel">Annulla</string>
     <string name="action_next">Avanti</string>
-    <string name="action_resume">Riprendi</string>
     <string name="action_dismiss">Ignora</string>
     <string name="action_ok">OK</string>
 
@@ -100,40 +99,24 @@
     <string name="catalog_category_glossary">Traduzioni brevi</string>
     <string name="catalog_category_characters">Caratteri</string>
     <string name="catalog_category_ocr_model">Riconoscimento sul dispositivo</string>
-    <string name="language_setup_hint">Seleziona i dizionari da scaricare. Gestiscili in seguito in Dizionari.</string>
-    <string name="language_setup_glosses">Lingue delle definizioni</string>
-    <string name="language_setup_glosses_hint">Dizionari con definizioni nelle lingue selezionate.</string>
-    <string name="language_setup_gloss_add">Altra lingua…</string>
-    <string name="language_setup_gloss_none">Nessuna</string>
-    <string name="language_setup_none_available">Nessun dizionario per le lingue selezionate.</string>
     <string name="language_setup_choose_one">Seleziona almeno un elemento.</string>
     <string name="language_setup_fallback">Dizionario di riserva (%1$s)</string>
     <string name="language_setup_pronunciation_info">Trascrizione fonetica, es. %1$s</string>
-    <string name="language_setup_download">Scarica (%1$s)</string>
     <string name="language_setup_turn_on">Attiva</string>
-    <string name="language_setup_missing">Nessuna selezione in: %1$s</string>
     <string name="language_setup_no_space">Spazio di archiviazione insufficiente: ~%1$s richiesti, %2$s disponibili.</string>
     <string name="language_setup_after_import">~%1$s richiesti dopo l’importazione</string>
-    <string name="language_setup_mobile_title">Scaricare con i dati mobili?</string>
-    <string name="language_setup_mobile_text">Verranno scaricati %1$s con i dati mobili.</string>
     <string name="first_run_question">Seleziona la lingua di studio</string>
     <string name="first_run_hint">Altre lingue possono essere aggiunte dalla schermata Home.</string>
     <string name="first_run_continue">Continua</string>
     <string name="dictionaries_bundled">dizionari inclusi</string>
     <string name="dictionaries_task_queued">In attesa: %1$s</string>
-    <string name="dictionaries_task_downloading">Download di %1$s</string>
-    <string name="dictionaries_task_retrying">Nuovo tentativo di download (%2$d/%3$d): %1$s</string>
-    <string name="dictionaries_task_no_network">In attesa della rete: %1$s</string>
     <string name="dictionaries_tasks_waiting">In attesa (%1$d): %2$s</string>
     <string name="dictionaries_tasks_waiting_count">In attesa (%1$d)</string>
     <string name="dictionaries_tasks_cancel_all">Annulla tutto</string>
     <string name="dictionaries_tasks_show">Mostra elenco</string>
     <string name="dictionaries_tasks_hide">Nascondi elenco</string>
-    <string name="dictionaries_download_stopped">%1$s: download interrotto — %2$s</string>
-    <string name="dictionaries_connection_lost">connessione interrotta</string>
     <string name="dictionaries_task_importing">Importazione di %1$s</string>
     <string name="dictionaries_installed_mark">Installato</string>
-    <string name="dictionaries_download">Scarica</string>
     <string name="dictionaries_section_terms">Dizionari</string>
     <string name="dictionaries_catalog_other_targets">Altre lingue</string>
     <string name="dictionaries_catalog_supplementary">Dizionari complementari</string>
@@ -206,12 +189,7 @@
     <string name="search_title">Cerca parole</string>
     <string name="search_hint">Parola o testo</string>
     <string name="process_text_label">Cerca in Screenlate</string>
-    <string name="dictionaries_check_updates">Controlla aggiornamenti</string>
-    <string name="dictionaries_check_updates_offline">Il controllo degli aggiornamenti è disattivato in modalità offline forzata.</string>
-    <string name="dictionaries_checking_updates">Controllo degli aggiornamenti…</string>
-    <string name="dictionaries_up_to_date">Tutti i dizionari sono aggiornati.</string>
     <string name="dictionaries_update">Aggiorna</string>
-    <string name="dictionaries_update_all">Aggiorna tutti</string>
     <string name="dictionaries_outdated_copy">È installata una versione precedente (%1$s); l’aggiornamento la sostituirà.</string>
     <string name="dictionaries_check_integrity">Verifica integrità</string>
     <string name="dictionaries_checking_integrity">Verifica dell’integrità dei dizionari…</string>
@@ -253,8 +231,6 @@
     <string name="dictionaries_task_converting">Estrazione di %1$s</string>
     <string name="dictionaries_task_checking_space">Controllo dello spazio libero per %1$s</string>
     <string name="dictionaries_stage_queued">In coda</string>
-    <string name="dictionaries_stage_no_network">In attesa della rete</string>
-    <string name="dictionaries_stage_downloading">Download</string>
     <string name="dictionaries_stage_checking_space">Controllo dello spazio libero</string>
     <string name="dictionaries_stage_converting">Estrazione</string>
     <string name="dictionaries_stage_importing">Importazione</string>
@@ -291,7 +267,6 @@
     <string name="settings_title">Impostazioni</string>
     <string name="settings_offline_mode">Modalità offline forzata</string>
     <string name="settings_offline_mode_hint">Blocca l’accesso alla rete fuori da questo dispositivo. Usa l’audio locale.</string>
-    <string name="dictionaries_catalog_offline_notice">La modalità offline forzata è attiva. I download dal catalogo sono disattivati; l’importazione di dizionari locali resta disponibile.</string>
     <string name="settings_bubble_summary">Punto di mira, lato, dimensione, app nascoste</string>
     <string name="lookup_title">Ricerca</string>
     <string name="settings_lookup_summary">Lunghezza di scansione, risultati, romaji, caratteri della parola</string>
@@ -350,7 +325,6 @@
     <string name="problems_open_anki">Apri le impostazioni di Anki</string>
     <string name="problems_dictionaries_missing">Dizionari con file mancanti:</string>
     <string name="problems_models_damaged">Modelli di riconoscimento danneggiati:</string>
-    <string name="problems_download_again">Scarica di nuovo</string>
     <string name="problems_import_again">Reimporta il file.</string>
     <string name="problems_remove">Rimuovi</string>
     <string name="problems_no_dictionaries">Nessun dizionario con definizioni è attivo.</string>
@@ -811,7 +785,6 @@
     <string name="ocr_models_none">Nessuno</string>
     <string name="ocr_models_dialog_title">%1$s: modello sul dispositivo</string>
     <string name="ocr_models_empty">Nessun modello sul dispositivo supporta questa lingua.</string>
-    <string name="ocr_models_dialog_hint">I modelli scaricati si attivano alla selezione. Seleziona un altro modello prima di eliminare quello attivo.</string>
     <string name="ocr_models_recommended">Consigliato</string>
     <string name="ocr_models_busy_screens">Precisione inferiore su sfondi complessi.</string>
     <string name="ocr_models_installed_size">Installato · %1$s</string>
@@ -924,7 +897,6 @@
         <item quantity="many">%1$d di %2$d aree</item>
         <item quantity="other">%1$d di %2$d aree</item>
     </plurals>
-    <string name="ocr_models_offline_notice">La modalità offline forzata è attiva. Il download dei modelli sul dispositivo è disabilitato.</string>
     <string name="dictionaries_sort_harmonic">Media armonica</string>
     <string name="dictionaries_sort_average">Media aritmetica</string>
     <string name="dictionaries_sort_aggregate_hint">Combina i dizionari di frequenza basati sul rango e mostra il valore combinato per primo nel popup.</string>
@@ -966,10 +938,7 @@
     <string name="popup_font_script_only_ur">Solo per testo urdu</string>
     <string name="popup_font_script_only_sa">Solo per testo sanscrito</string>
     <string name="dictionaries_download_source_label">Origine download</string>
-    <string name="dictionaries_download_source_original">Originale</string>
-    <string name="dictionaries_download_source_screenlate">Screenlate</string>
     <string name="dictionaries_download_source_hint_original">Scarica prima dal server originale; se non raggiungibile, dal mirror Screenlate (valido solo per alcune fonti).</string>
-    <string name="dictionaries_download_source_hint_screenlate">Scarica prima dai mirror Screenlate — quando la fonte originale è irraggiungibile o lenta (valido solo per alcune fonti).</string>
     <string name="sentence_recording_card_title">Registrazione frasi</string>
     <string name="sentence_recording_unsupported_hint">La registrazione dell’audio delle frasi richiede Android 10 o versioni successive.</string>
     <string name="sentence_recording_toggle">Registra audio multimediale</string>
@@ -1045,8 +1014,6 @@
     <string name="backup_cancel_imports_title">Annullare i download attivi?</string>
     <string name="backup_cancel_imports_message">I download attivi di dizionari o modelli di riconoscimento verranno annullati prima del ripristino del backup.</string>
     <string name="backup_cancel_imports_confirm">Annulla download e ripristina</string>
-    <string name="language_setup_offline_mode">La modalità offline è attiva. Disattivala o deseleziona i download per continuare.</string>
-    <string name="language_setup_no_network">Nessuna connessione Internet. Connettiti a una rete o deseleziona i download per continuare.</string>
     <string name="sentence_recording_audio_permission_blocked">L’autorizzazione per registrare l’audio è bloccata. Attivala nelle impostazioni dell’app.</string>
     <string name="audio_pack_help_title">Come importare l’audio</string>
     <string name="audio_pack_help_ja">Giapponese (Local Audio): seleziona l’archivio local-yomichan-audio-collection (.tar.xz, .tar.gz, .tar.bz2, .tar o .zip) come singolo file senza estrarlo. Include Forvo, JapanesePod101, NHK 2016 e Shinmeikai 8. Lascia circa 1/3 di spazio libero in più rispetto all’archivio; la conversione avviene in background.</string>

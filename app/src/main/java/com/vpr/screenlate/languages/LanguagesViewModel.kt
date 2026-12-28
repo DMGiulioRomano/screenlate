@@ -108,13 +108,13 @@ class LanguagesViewModel @Inject constructor(
 
     private val setupRequests = Channel<Language>(Channel.BUFFERED)
 
-    /** Languages whose download screen should open, each delivered once (see `HomeViewModel.languageSetup`). */
+    /** Languages whose setup screen should open, each delivered once (see `HomeViewModel.languageSetup`). */
     val languageSetup: Flow<Language> = setupRequests.receiveAsFlow()
 
-    /** Turns [language] on and makes it active at once when its dictionaries are installed; otherwise asks for its download screen. */
+    /** Turns [language] on and makes it active at once when its dictionaries are installed; otherwise asks for its setup screen. */
     fun turnOn(language: Language) {
         viewModelScope.launch {
-            if (switch.needsDownloads(language)) setupRequests.send(language) else switch.turnOn(language)
+            if (switch.needsSetup(language)) setupRequests.send(language) else switch.turnOn(language)
         }
     }
 

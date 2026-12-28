@@ -57,6 +57,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
+import com.vpr.screenlate.core.common.displayName
 import com.vpr.screenlate.ui.components.Hint
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
@@ -65,14 +66,11 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.vpr.screenlate.R
 import com.vpr.screenlate.core.common.languageName
-import com.vpr.screenlate.core.common.settings.DownloadSourcePreference
 import com.vpr.screenlate.dictionary.api.FrequencySort
-import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker
 import com.vpr.screenlate.dictionary.api.imports.DictionaryReset
 import com.vpr.screenlate.dictionary.api.imports.ImportTask
 import com.vpr.screenlate.dictionary.api.registry.DictionaryEntity
 import com.vpr.screenlate.dictionary.api.registry.DictionaryKind
-import com.vpr.screenlate.dictionary.api.registry.DictionaryUpdate
 import com.vpr.screenlate.dictionary.api.registry.displayTitle
 import com.vpr.screenlate.dictionary.api.registry.formatDictionaryDisplayTitle
 import com.vpr.screenlate.dictionary.api.registry.isLastTermDictionary
@@ -81,7 +79,6 @@ import com.vpr.screenlate.languages.dictionaryStrings
 import com.vpr.screenlate.ui.components.BackButton
 import com.vpr.screenlate.ui.components.ReorderableColumn
 import com.vpr.screenlate.ui.components.IconButtonProgress
-import com.vpr.screenlate.ui.components.Segments
 import com.vpr.screenlate.ui.components.TooltipIconButton
 import com.vpr.screenlate.ui.components.listSeparator
 import com.vpr.screenlate.ui.components.ownDirection
@@ -90,7 +87,7 @@ import java.util.Locale
 import java.util.UUID
 import kotlinx.coroutines.delay
 
-/** Installed dictionaries (order, enable, delete), running imports and the download catalog. */
+/** Installed dictionaries (order, enable, delete), running imports and the dictionaries the app carries. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DictionariesScreen(
@@ -102,7 +99,6 @@ fun DictionariesScreen(
     val context = LocalContext.current
     val state by viewModel.state.collectAsStateWithLifecycle()
     val importError by viewModel.importError.collectAsStateWithLifecycle()
-    val updateCheck by viewModel.updateState.collectAsStateWithLifecycle()
     val integrityState by viewModel.integrityState.collectAsStateWithLifecycle()
     val resetPhase by viewModel.resetPhase.collectAsStateWithLifecycle()
     val resetError by viewModel.resetError.collectAsStateWithLifecycle()
@@ -136,24 +132,14 @@ fun DictionariesScreen(
         val interfaceLanguage = LocalConfiguration.current.locales[0].language
         val turnedOn = remember(state.languages) { state.languages.map { it.code } }
         val tasks = remember(state.tasks) { taskItems(state.tasks) }
-        val download = remember(askNotifications, viewModel) {
+        val install = remember(askNotifications, viewModel) {
             { item: CatalogItem ->
                 askNotifications()
                 val outdated = item.outdated
-                if (outdated != null) viewModel.replace(item.entry, outdated) else viewModel.download(item.entry)
+                if (outdated != null) viewModel.replace(item.entry, outdated) else viewModel.install(item.entry)
             }
         }
-        val offline = state.offlineMode
-        val waitingForNetwork = state.waitingForNetwork
-        val card = @Composable { item: CatalogItem ->
-            CatalogCard(
-                item,
-                noNetwork = item.task?.let { it.id in waitingForNetwork } == true,
-                offline = offline,
-                onDownload = download,
-                onCancel = viewModel::cancel,
-            )
-        }
+        val card = @Composable { item: CatalogItem -> CatalogCard(item, onInstall = install, onCancel = viewModel::cancel) }
         LazyColumn(
             modifier = Modifier.fillMaxSize().padding(padding),
             contentPadding = PaddingValues(16.dp),
@@ -183,27 +169,6 @@ fun DictionariesScreen(
                 OutlinedButton(onClick = onOpenYomitanImport, modifier = Modifier.fillMaxWidth()) {
                     Text(stringResource(R.string.dictionaries_import_yomitan_backup), textAlign = TextAlign.Center)
                 }
-                OutlinedButton(
-                    onClick = viewModel::checkUpdates,
-                    enabled = !state.offlineMode && (updateCheck?.updates != null || updateCheck == null),
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Text(stringResource(R.string.dictionaries_check_updates), textAlign = TextAlign.Center)
-                }
-                if (state.offlineMode) {
-                    Hint(stringResource(R.string.dictionaries_check_updates_offline))
-                }
-                updateCheck?.let { check ->
-                    UpdatesCard(
-                        check,
-                        turnedOn = turnedOn,
-                        onUpdate = { items, models ->
-                            askNotifications()
-                            viewModel.update(items, models)
-                        },
-                    )
-                }
-
                 importError?.let { error ->
                     ErrorCard(stringResource(R.string.dictionaries_import_failed, error), viewModel::dismissImportError)
                 }
@@ -213,14 +178,12 @@ fun DictionariesScreen(
                     is TaskItem.Waiting -> WaitingTasksCard(
                         item.tasks,
                         state.taskNames,
-                        noNetwork = item.tasks.any { it.id in state.waitingForNetwork },
                         onCancel = viewModel::cancel,
                         onCancelAll = { viewModel.cancelAll(item.tasks) },
                     )
                     is TaskItem.One -> TaskCard(
                         item.task,
                         name = state.taskNames[item.task.id] ?: formatDictionaryDisplayTitle(item.task.name),
-                        noNetwork = item.task.id in state.waitingForNetwork,
                         onDismiss = { viewModel.dismiss(item.task) },
                         onCancel = { viewModel.cancel(item.task) },
                         onResume = {
@@ -266,7 +229,6 @@ fun DictionariesScreen(
                     integrityState?.let { check ->
                         IntegrityCheckCard(
                             state = check,
-                            offlineMode = state.offlineMode,
                             repairingIds = state.repairingIds,
                             onRepair = { dictionary ->
                                 askNotifications()
@@ -337,17 +299,8 @@ fun DictionariesScreen(
                             links = state.links[dictionary.id],
                             remoteHosts = state.remoteCss[dictionary.title].orEmpty(),
                             damaged = dictionary.id in state.withoutFiles,
-                            repairEnabled = dictionary.id !in state.repairingIds && canRepairDictionary(
-                                dictionary.id in state.bundledRepairableIds,
-                                dictionary.id in state.repairableIds,
-                                state.offlineMode,
-                            ),
-                            repairLabel = if (dictionary.id in state.bundledRepairableIds) {
-                                R.string.dictionaries_repair
-                            } else {
-                                R.string.problems_download_again
-                            },
-                            onRepair = if (dictionary.id in state.repairableIds) {
+                            repairEnabled = dictionary.id !in state.repairingIds,
+                            onRepair = if (dictionary.id in state.bundledRepairableIds) {
                                 {
                                     askNotifications()
                                     viewModel.repairDictionary(dictionary)
@@ -368,18 +321,12 @@ fun DictionariesScreen(
             if (state.others.isNotEmpty()) item("other-languages") { OtherLanguagesCard(state.others, onOpenLanguages) }
 
             formItem("catalog-header") {
-                SectionTitle(stringResource(R.string.dictionaries_catalog))
-                Hint(stringResource(R.string.dictionaries_catalog_third_party))
-                if (state.offlineMode) {
-                    com.vpr.screenlate.ui.components.OfflineNoticeCard(
-                        message = stringResource(R.string.dictionaries_catalog_offline_notice),
-                        modifier = Modifier.padding(vertical = 4.dp),
-                    )
+                SectionTitle(stringResource(R.string.dictionaries_included))
+                if (state.catalog.isEmpty()) {
+                    Hint(stringResource(R.string.dictionaries_included_none, state.shown.displayName()))
+                } else {
+                    Hint(stringResource(R.string.dictionaries_catalog_third_party))
                 }
-                DownloadSourceSection(
-                    selected = state.downloadSource,
-                    onSelect = viewModel::setDownloadSource,
-                )
             }
             state.catalog.forEach { group ->
                 item("catalog-language:${group.sourceLanguage}", contentType = "catalog-language") {
@@ -441,35 +388,6 @@ fun DictionariesScreen(
             dismissButton = {
                 TextButton(onClick = { pendingDelete = null }) { Text(stringResource(R.string.action_cancel)) }
             },
-        )
-    }
-}
-
-@Composable
-private fun DownloadSourceSection(
-    selected: DownloadSourcePreference,
-    onSelect: (DownloadSourcePreference) -> Unit,
-) {
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(stringResource(R.string.dictionaries_download_source_label), style = MaterialTheme.typography.titleSmall)
-        Segments(
-            options = DownloadSourcePreference.entries,
-            selected = selected,
-            label = { option ->
-                when (option) {
-                    DownloadSourcePreference.ORIGINAL_FIRST -> stringResource(R.string.dictionaries_download_source_original)
-                    DownloadSourcePreference.SCREENLATE_FIRST -> stringResource(R.string.dictionaries_download_source_screenlate)
-                }
-            },
-            onSelect = onSelect,
-        )
-        Hint(
-            stringResource(
-                when (selected) {
-                    DownloadSourcePreference.ORIGINAL_FIRST -> R.string.dictionaries_download_source_hint_original
-                    DownloadSourcePreference.SCREENLATE_FIRST -> R.string.dictionaries_download_source_hint_screenlate
-                },
-            ),
         )
     }
 }
@@ -610,7 +528,6 @@ private fun DictionaryCard(
     remoteHosts: List<String> = emptyList(),
     damaged: Boolean = false,
     repairEnabled: Boolean = true,
-    repairLabel: Int = R.string.dictionaries_repair,
     onRepair: (() -> Unit)? = null,
     sort: SortChoice? = null,
 ) {
@@ -658,7 +575,7 @@ private fun DictionaryCard(
                     )
                     if (onRepair != null) {
                         OutlinedButton(onClick = onRepair, enabled = repairEnabled, modifier = Modifier.padding(top = 4.dp)) {
-                            Text(stringResource(repairLabel))
+                            Text(stringResource(R.string.dictionaries_repair))
                         }
                     } else {
                         Hint(stringResource(R.string.problems_import_again))
@@ -764,69 +681,11 @@ private fun AggregateFrequencySortCard(selectedId: Long?, onSelect: (Long) -> Un
 }
 
 @Composable
-private fun UpdatesCard(check: UpdateCheck, turnedOn: List<String>, onUpdate: (List<DictionaryUpdate>, List<ModelUpdate>) -> Unit) {
-    Card(modifier = Modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            val updates = check.updates
-            when {
-                updates == null -> {
-                    Text(stringResource(R.string.dictionaries_checking_updates))
-                    LinearProgressIndicator(modifier = Modifier.fillMaxWidth(), color = AccentDefaults.progress)
-                }
-                updates.isEmpty() && check.models.isEmpty() -> Text(stringResource(R.string.dictionaries_up_to_date))
-                else -> {
-                    updates.forEach { update ->
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(update.dictionary.displayTitle(), style = MaterialTheme.typography.bodyLarge)
-                                Text(
-                                    "${update.dictionary.revision} → ${update.revision}",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                            TextButton(onClick = { onUpdate(listOf(update), emptyList()) }) {
-                                Text(stringResource(R.string.dictionaries_update))
-                            }
-                        }
-                    }
-                    check.models.forEach { update ->
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(update.entry.displayTitle(), style = MaterialTheme.typography.bodyLarge)
-                                // Model versions are build hashes; the size says more. A model many languages read with
-                                // names the turned-on ones.
-                                val languages = update.languages.filter { it in turnedOn }.ifEmpty { update.languages }
-                                Text(
-                                    (languages.map(::languageName) + Formatter.formatShortFileSize(LocalContext.current, update.entry.downloadBytes))
-                                        .joinToString(" · "),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                            TextButton(onClick = { onUpdate(emptyList(), listOf(update)) }) {
-                                Text(stringResource(R.string.dictionaries_update))
-                            }
-                        }
-                    }
-                    if (updates.size + check.models.size > 1) {
-                        Button(onClick = { onUpdate(updates, check.models) }, modifier = Modifier.fillMaxWidth(), colors = AccentDefaults.buttonColors()) {
-                            Text(stringResource(R.string.dictionaries_update_all), textAlign = TextAlign.Center)
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
 private fun IntegrityCheckCard(
     state: IntegrityCheckState,
-    offlineMode: Boolean,
     repairingIds: Set<Long>,
     onRepair: (DictionaryEntity) -> Unit,
-    onRepairAll: (List<DamagedDictionary>) -> Unit,
+    onRepairAll: (List<DictionaryEntity>) -> Unit,
     onDismiss: () -> Unit,
 ) {
     Card(modifier = Modifier.fillMaxWidth()) {
@@ -870,7 +729,7 @@ private fun IntegrityCheckCard(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(item.dictionary.displayTitle(), style = MaterialTheme.typography.bodyLarge)
-                                if (!item.bundledAvailable && item.catalogEntry == null) {
+                                if (!item.repairable) {
                                     Text(
                                         stringResource(R.string.problems_import_again),
                                         style = MaterialTheme.typography.bodySmall,
@@ -878,25 +737,14 @@ private fun IntegrityCheckCard(
                                     )
                                 }
                             }
-                            if (item.bundledAvailable || item.catalogEntry != null) {
-                                TextButton(
-                                    onClick = { onRepair(item.dictionary) },
-                                    enabled = item.dictionary.id !in repairingIds &&
-                                        canRepairDictionary(item.carried, item.catalogEntry != null, offlineMode),
-                                ) {
-                                    Text(
-                                        stringResource(
-                                            if (item.carried) R.string.dictionaries_repair else R.string.problems_download_again,
-                                        ),
-                                    )
+                            if (item.repairable) {
+                                TextButton(onClick = { onRepair(item.dictionary) }, enabled = item.dictionary.id !in repairingIds) {
+                                    Text(stringResource(R.string.dictionaries_repair))
                                 }
                             }
                         }
                     }
-                    val repairable = state.damaged.filter {
-                        it.dictionary.id !in repairingIds &&
-                            canRepairDictionary(it.carried, it.catalogEntry != null, offlineMode)
-                    }
+                    val repairable = state.damaged.filter { it.repairable && it.dictionary.id !in repairingIds }.map { it.dictionary }
                     FlowRow(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
@@ -954,7 +802,6 @@ private fun kindLabel(kind: DictionaryKind, code: String?): Int = when (kind) {
 private fun TaskCard(
     task: ImportTask,
     name: String,
-    noNetwork: Boolean,
     onDismiss: () -> Unit,
     onCancel: () -> Unit,
     onResume: () -> Unit,
@@ -978,24 +825,16 @@ private fun TaskCard(
             )
         } else {
             val shown = name.ifEmpty { stringResource(R.string.dictionaries_bundled) }
-            val error = if (task.connectionLost) stringResource(R.string.dictionaries_connection_lost) else task.error
-            // The name tells which of several queued imports failed, e.g. after "Update all".
+            val error = task.error
+            // The name tells which of several queued imports failed.
             if (error != null) {
-                val text = if (task.downloadStopped) R.string.dictionaries_download_stopped else R.string.dictionaries_import_failed_named
-                stringResource(text, shown, error)
+                stringResource(R.string.dictionaries_import_failed_named, shown, error)
             } else {
                 stringResource(R.string.dictionaries_import_failed, shown)
             }
         }
         if (task.resumable) {
-            // A stopped download: Cancel deletes what it got, Resume continues it.
-            ErrorCard(
-                message,
-                onDismiss = onDismiss,
-                onRetry = onResume,
-                dismissLabel = stringResource(R.string.action_cancel),
-                retryLabel = stringResource(R.string.action_resume),
-            )
+            ErrorCard(message, onDismiss = onDismiss, onRetry = onResume)
         } else {
             ErrorCard(message, onDismiss)
         }
@@ -1005,20 +844,12 @@ private fun TaskCard(
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             val status = when (task.state) {
-                ImportTask.State.QUEUED -> if (task.retries > 0) {
-                    stringResource(R.string.dictionaries_task_retrying, shown, task.retries, DictionaryImportWorker.MAX_RETRIES)
-                } else if (noNetwork) {
-                    stringResource(R.string.dictionaries_task_no_network, shown)
-                } else {
-                    stringResource(R.string.dictionaries_task_queued, shown)
-                }
-                ImportTask.State.DOWNLOADING -> stringResource(R.string.dictionaries_task_downloading, shown)
+                ImportTask.State.QUEUED -> stringResource(R.string.dictionaries_task_queued, shown)
                 ImportTask.State.CHECKING_SPACE -> stringResource(R.string.dictionaries_task_checking_space, shown)
                 ImportTask.State.CONVERTING -> stringResource(R.string.dictionaries_task_converting, shown)
                 else -> stringResource(R.string.dictionaries_task_importing, shown)
             }
             Text(status, style = MaterialTheme.typography.bodyMedium)
-            if (noNetwork && task.retries > 0) NoNetworkLine()
             val percent = task.percent
             if (percent != null) {
                 LinearProgressIndicator(progress = { percent / 100f }, modifier = Modifier.fillMaxWidth(), color = AccentDefaults.progress)
@@ -1032,23 +863,11 @@ private fun TaskCard(
     }
 }
 
-/** Under a waiting card's title: its downloads wait for a network. */
-@Composable
-private fun NoNetworkLine() {
-    Text(
-        stringResource(R.string.dictionaries_stage_no_network),
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(top = 4.dp, end = 8.dp),
-    )
-}
-
 /** The tasks that wait for their turn, named in one line; the list shows each with its own Cancel. */
 @Composable
 private fun WaitingTasksCard(
     tasks: List<ImportTask>,
     names: Map<UUID, String>,
-    noNetwork: Boolean,
     onCancel: (ImportTask) -> Unit,
     onCancelAll: () -> Unit,
 ) {
@@ -1063,7 +882,6 @@ private fun WaitingTasksCard(
                 stringResource(R.string.dictionaries_tasks_waiting, tasks.size, shown.joinToString(listSeparator()))
             }
             Text(title, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(end = 8.dp))
-            if (noNetwork) NoNetworkLine()
             if (expanded) {
                 tasks.forEachIndexed { index, task ->
                     key(task.id) {
@@ -1143,14 +961,12 @@ private fun ErrorCard(
 @Composable
 private fun CatalogCard(
     item: CatalogItem,
-    noNetwork: Boolean,
-    offline: Boolean = false,
-    onDownload: (CatalogItem) -> Unit,
+    onInstall: (CatalogItem) -> Unit,
     onCancel: (ImportTask) -> Unit,
 ) {
     val entry = item.entry
     val task = item.task
-    // The ring replaces Download at the tap, before the queued task shows up, so a double tap cannot queue it twice.
+    // The ring replaces Install at the tap, before the queued task shows up, so a double tap cannot queue it twice.
     var requested by remember { mutableStateOf(false) }
     LaunchedEffect(requested, task != null) {
         if (task != null) {
@@ -1160,7 +976,7 @@ private fun CatalogCard(
             requested = false
         }
     }
-    // ✕ takes the place of Download, so the second tap of a double tap would cancel at once; it waits a moment first.
+    // ✕ takes the place of Install, so the second tap of a double tap would cancel at once; it waits a moment first.
     var cancelFrom by remember { mutableLongStateOf(0L) }
     Card(modifier = Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 16.dp, end = 4.dp)) {
@@ -1177,7 +993,7 @@ private fun CatalogCard(
                         languages,
                         Formatter.formatShortFileSize(LocalContext.current, entry.downloadBytes),
                         entry.license,
-                        if (entry.isBundled) stringResource(R.string.bundled_included) else "",
+                        stringResource(R.string.bundled_included),
                     )
                         .filter { it.isNotEmpty() }
                         .joinToString(" · "),
@@ -1194,7 +1010,7 @@ private fun CatalogCard(
                     )
                 }
                 if (task != null || requested) {
-                    Text(taskStage(task, noNetwork), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                    Text(taskStage(task), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                 }
             }
             when {
@@ -1210,18 +1026,11 @@ private fun CatalogCard(
                 )
                 else -> TooltipIconButton(
                     if (item.outdated != null) R.drawable.ic_update else R.drawable.ic_download,
-                    stringResource(
-                        when {
-                            item.outdated != null -> R.string.dictionaries_update
-                            entry.isBundled -> R.string.bundled_install
-                            else -> R.string.dictionaries_download
-                        },
-                    ),
-                    enabled = !offline || entry.isBundled,
+                    stringResource(if (item.outdated != null) R.string.dictionaries_update else R.string.bundled_install),
                     onClick = {
                         cancelFrom = SystemClock.uptimeMillis() + CANCEL_GUARD_MS
                         requested = true
-                        onDownload(item)
+                        onInstall(item)
                     },
                 )
             }
@@ -1229,20 +1038,19 @@ private fun CatalogCard(
     }
 }
 
-/** Taps on a catalog card's ✕ within this time after its Download was tapped are ignored. */
+/** Taps on a catalog card's ✕ within this time after its Install was tapped are ignored. */
 private const val CANCEL_GUARD_MS = 1_000L
 
-/** How long a tapped Download shows the ring while its task has not shown up; then Download comes back. */
+/** How long a tapped Install shows the ring while its task has not shown up; then Install comes back. */
 private const val REQUEST_SHOWN_MS = 5_000L
 
-/** What a catalog card's import is doing, with the percent when it is known; null is a download just requested. */
+/** What a catalog card's import is doing, with the percent when it is known; null is an install just requested. */
 @Composable
-private fun taskStage(task: ImportTask?, noNetwork: Boolean): String {
+private fun taskStage(task: ImportTask?): String {
     if (task == null) return stringResource(R.string.dictionaries_stage_queued)
     val stage = stringResource(
         when (task.state) {
-            ImportTask.State.QUEUED -> if (noNetwork) R.string.dictionaries_stage_no_network else R.string.dictionaries_stage_queued
-            ImportTask.State.DOWNLOADING -> R.string.dictionaries_stage_downloading
+            ImportTask.State.QUEUED -> R.string.dictionaries_stage_queued
             ImportTask.State.CHECKING_SPACE -> R.string.dictionaries_stage_checking_space
             ImportTask.State.CONVERTING -> R.string.dictionaries_stage_converting
             else -> R.string.dictionaries_stage_importing
@@ -1256,7 +1064,7 @@ private fun taskStage(task: ImportTask?, noNetwork: Boolean): String {
     }
 }
 
-/** The import's progress around a ✕ that cancels it; see [ringProgress]. Empty for a download just requested. */
+/** The import's progress around a ✕ that cancels it; see [ringProgress]. Empty for an install just requested. */
 @Composable
 private fun TaskRing(task: ImportTask?, onCancel: () -> Unit) {
     Box(contentAlignment = Alignment.Center, modifier = Modifier.size(48.dp)) {

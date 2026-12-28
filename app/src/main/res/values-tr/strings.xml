@@ -41,7 +41,6 @@
     <string name="action_delete">Sil</string>
     <string name="action_cancel">İptal</string>
     <string name="action_next">İleri</string>
-    <string name="action_resume">Sürdür</string>
     <string name="action_dismiss">Kapat</string>
     <string name="action_ok">Tamam</string>
 
@@ -98,40 +97,24 @@
     <string name="catalog_category_glossary">Kısa çeviriler</string>
     <string name="catalog_category_characters">Karakterler</string>
     <string name="catalog_category_ocr_model">Cihazda tanıma</string>
-    <string name="language_setup_hint">İndirilecek sözlükleri seçin. Daha sonra Sözlükler bölümünden yönetilebilir.</string>
-    <string name="language_setup_glosses">Tanım dilleri</string>
-    <string name="language_setup_glosses_hint">Seçili dillerde tanım içeren sözlükler.</string>
-    <string name="language_setup_gloss_add">Başka bir dil…</string>
-    <string name="language_setup_gloss_none">Yok</string>
-    <string name="language_setup_none_available">Seçili diller için sözlük yok.</string>
     <string name="language_setup_choose_one">En az birini seçin.</string>
     <string name="language_setup_fallback">Yedek sözlük (%1$s)</string>
     <string name="language_setup_pronunciation_info">Fonetik transkripsiyon, örn. %1$s</string>
-    <string name="language_setup_download">İndir (%1$s)</string>
     <string name="language_setup_turn_on">Etkinleştir</string>
-    <string name="language_setup_missing">Seçili öğe yok: %1$s</string>
     <string name="language_setup_no_space">Depolama alanı yetersiz: ~%1$s gerekli, %2$s kullanılabilir.</string>
     <string name="language_setup_after_import">İçe aktarma sonrası ~%1$s gerekli</string>
-    <string name="language_setup_mobile_title">Mobil veriyle indirilsin mi?</string>
-    <string name="language_setup_mobile_text">Mobil veriyle %1$s indirilecek.</string>
     <string name="first_run_question">Öğrenilecek dili seçin</string>
     <string name="first_run_hint">Ek diller Ana sayfa üzerinden eklenebilir.</string>
     <string name="first_run_continue">Devam</string>
     <string name="dictionaries_bundled">yerleşik sözlükler</string>
     <string name="dictionaries_task_queued">Bekliyor: %1$s</string>
-    <string name="dictionaries_task_downloading">İndiriliyor: %1$s</string>
-    <string name="dictionaries_task_retrying">İndirme yeniden deneniyor (%2$d/%3$d): %1$s</string>
-    <string name="dictionaries_task_no_network">Ağ bekleniyor: %1$s</string>
     <string name="dictionaries_tasks_waiting">Sırada (%1$d): %2$s</string>
     <string name="dictionaries_tasks_waiting_count">Sırada (%1$d)</string>
     <string name="dictionaries_tasks_cancel_all">Tümünü iptal et</string>
     <string name="dictionaries_tasks_show">Listeyi göster</string>
     <string name="dictionaries_tasks_hide">Listeyi gizle</string>
-    <string name="dictionaries_download_stopped">%1$s: indirme durdu — %2$s</string>
-    <string name="dictionaries_connection_lost">bağlantı kesildi</string>
     <string name="dictionaries_task_importing">İçe aktarılıyor: %1$s</string>
     <string name="dictionaries_installed_mark">Yüklü</string>
-    <string name="dictionaries_download">İndir</string>
     <string name="dictionaries_section_terms">Sözlükler</string>
     <string name="dictionaries_catalog_other_targets">Diğer diller</string>
     <string name="dictionaries_catalog_supplementary">Tamamlayıcı sözlükler</string>
@@ -204,12 +187,7 @@
     <string name="search_title">Kelime ara</string>
     <string name="search_hint">Kelime veya metin</string>
     <string name="process_text_label">Screenlate’te ara</string>
-    <string name="dictionaries_check_updates">Güncellemeleri denetle</string>
-    <string name="dictionaries_check_updates_offline">Zorunlu çevrimdışı modda güncelleme denetimi devre dışıdır.</string>
-    <string name="dictionaries_checking_updates">Güncellemeler denetleniyor…</string>
-    <string name="dictionaries_up_to_date">Tüm sözlükler güncel.</string>
     <string name="dictionaries_update">Güncelle</string>
-    <string name="dictionaries_update_all">Tümünü güncelle</string>
     <string name="dictionaries_outdated_copy">Eski sürüm yüklü (%1$s); güncelleme mevcut sürümün yerini alır.</string>
     <string name="dictionaries_check_integrity">Bütünlüğü denetle</string>
     <string name="dictionaries_checking_integrity">Sözlük bütünlüğü denetleniyor…</string>
@@ -251,8 +229,6 @@
     <string name="dictionaries_task_converting">Arşivden çıkarılıyor: %1$s</string>
     <string name="dictionaries_task_checking_space">%1$s için boş alan denetleniyor</string>
     <string name="dictionaries_stage_queued">Sırada</string>
-    <string name="dictionaries_stage_no_network">Ağ bekleniyor</string>
-    <string name="dictionaries_stage_downloading">İndiriliyor</string>
     <string name="dictionaries_stage_checking_space">Boş alan denetleniyor</string>
     <string name="dictionaries_stage_converting">Arşivden çıkarılıyor</string>
     <string name="dictionaries_stage_importing">İçe aktarılıyor</string>
@@ -289,7 +265,6 @@
     <string name="settings_title">Ayarlar</string>
     <string name="settings_offline_mode">Zorunlu çevrimdışı mod</string>
     <string name="settings_offline_mode_hint">Bu cihaz dışındaki ağ erişimini engeller. Yerel ses kullanır.</string>
-    <string name="dictionaries_catalog_offline_notice">Zorunlu çevrimdışı mod etkin. Katalog indirmeleri devre dışı; yerel sözlük içe aktarma kullanılabilir.</string>
     <string name="settings_bubble_summary">Nişan noktası, kenar, boyut, gizlenen uygulamalar</string>
     <string name="lookup_title">Arama</string>
     <string name="settings_lookup_summary">Tarama uzunluğu, sonuçlar, romaji, kelimenin karakterleri</string>
@@ -347,7 +322,6 @@
     <string name="problems_open_anki">Anki ayarlarını aç</string>
     <string name="problems_dictionaries_missing">Dosyaları eksik sözlükler:</string>
     <string name="problems_models_damaged">Bozuk tanıma modelleri:</string>
-    <string name="problems_download_again">Yeniden indir</string>
     <string name="problems_import_again">Dosyayı yeniden içe aktarın.</string>
     <string name="problems_remove">Kaldır</string>
     <string name="problems_no_dictionaries">Tanım içeren hiçbir sözlük etkin değil.</string>
@@ -803,7 +777,6 @@
     <string name="ocr_models_none">Yok</string>
     <string name="ocr_models_dialog_title">%1$s: cihazdaki model</string>
     <string name="ocr_models_empty">Bu dili destekleyen cihaz içi model yok.</string>
-    <string name="ocr_models_dialog_hint">İndirilen modeller seçildiğinde etkinleşir. Etkin bir modeli silmeden önce başka bir modele geçin.</string>
     <string name="ocr_models_recommended">Önerilen</string>
     <string name="ocr_models_busy_screens">Karmaşık arka planlarda daha düşük doğruluk.</string>
     <string name="ocr_models_installed_size">Yüklü · %1$s</string>
@@ -911,7 +884,6 @@
         <item quantity="one">%1$d/%2$d bölge</item>
         <item quantity="other">%1$d/%2$d bölge</item>
     </plurals>
-    <string name="ocr_models_offline_notice">Zorunlu çevrimdışı mod etkin. Cihazda tanıma modellerini indirme devre dışı bırakıldı.</string>
     <string name="dictionaries_sort_harmonic">Harmonik ortalama</string>
     <string name="dictionaries_sort_average">Ortalama</string>
     <string name="dictionaries_sort_aggregate_hint">Sıra tabanlı sıklık sözlüklerini birleştirir ve birleşik değeri açılır pencerede ilk sırada gösterir.</string>
@@ -953,10 +925,7 @@
     <string name="popup_font_script_only_ur">Yalnızca Urduca metin için</string>
     <string name="popup_font_script_only_sa">Yalnızca Sanskritçe metin için</string>
     <string name="dictionaries_download_source_label">İndirme kaynağı</string>
-    <string name="dictionaries_download_source_original">Orijinal</string>
-    <string name="dictionaries_download_source_screenlate">Screenlate</string>
     <string name="dictionaries_download_source_hint_original">Önce orijinal sunucudan indirir; erişilemezse Screenlate yansısını kullanır (yalnızca bazı kaynaklar için geçerlidir).</string>
-    <string name="dictionaries_download_source_hint_screenlate">Önce Screenlate yansılarından indirir — orijinal kaynak erişilemez veya yavaşsa (yalnızca bazı kaynaklar için geçerlidir).</string>
     <string name="sentence_recording_card_title">Cümle kaydı</string>
     <string name="sentence_recording_unsupported_hint">Cümle ses kaydı Android 10 veya üzerini gerektirir.</string>
     <string name="sentence_recording_toggle">Oynatma sesini kaydet</string>
@@ -1032,8 +1001,6 @@
     <string name="backup_cancel_imports_title">Etkin indirmeler iptal edilsin mi?</string>
     <string name="backup_cancel_imports_message">Yedek geri yüklenmeden önce etkin sözlük veya tanıma modeli indirmeleri iptal edilecektir.</string>
     <string name="backup_cancel_imports_confirm">İndirmeleri iptal et ve geri yükle</string>
-    <string name="language_setup_offline_mode">Çevrimdışı mod etkin. Devam etmek için devre dışı bırakın veya indirmelerin işaretini kaldırın.</string>
-    <string name="language_setup_no_network">İnternet bağlantısı yok. Devam etmek için bir ağa bağlanın veya indirmelerin işaretini kaldırın.</string>
     <string name="sentence_recording_audio_permission_blocked">Ses kaydı izni engellendi. Uygulama ayarlarından etkinleştirin.</string>
     <string name="audio_pack_help_title">Ses nasıl içe aktarılır</string>
     <string name="audio_pack_help_ja">Japonca (Local Audio): local-yomichan-audio-collection arşivini (.tar.xz, .tar.gz, .tar.bz2, .tar veya .zip) açmadan tek dosya olarak seçin. Forvo, JapanesePod101, NHK 2016 ve Shinmeikai 8 içerir. Arşiv boyutunun yaklaşık 1/3’ü kadar ek boş alan bırakın; dönüştürme arka planda çalışır.</string>

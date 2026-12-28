@@ -41,7 +41,6 @@
     <string name="action_delete">刪除</string>
     <string name="action_cancel">取消</string>
     <string name="action_next">下一步</string>
-    <string name="action_resume">繼續</string>
     <string name="action_dismiss">忽略</string>
     <string name="action_ok">確定</string>
 
@@ -96,40 +95,24 @@
     <string name="catalog_category_glossary">簡短翻譯</string>
     <string name="catalog_category_characters">漢字</string>
     <string name="catalog_category_ocr_model">裝置端辨識</string>
-    <string name="language_setup_hint">選擇要下載的詞典，日後可於「詞典」頁面管理。</string>
-    <string name="language_setup_glosses">釋義語言</string>
-    <string name="language_setup_glosses_hint">提供所選語言釋義的詞典。</string>
-    <string name="language_setup_gloss_add">其他語言…</string>
-    <string name="language_setup_gloss_none">無</string>
-    <string name="language_setup_none_available">所選語言沒有可用詞典。</string>
     <string name="language_setup_choose_one">至少選擇一項。</string>
     <string name="language_setup_fallback">備用詞典（%1$s）</string>
     <string name="language_setup_pronunciation_info">音標標註，例如：%1$s</string>
-    <string name="language_setup_download">下載（%1$s）</string>
     <string name="language_setup_turn_on">啟用</string>
-    <string name="language_setup_missing">尚未選取：%1$s</string>
     <string name="language_setup_no_space">儲存空間不足：約需 %1$s，可用 %2$s。</string>
     <string name="language_setup_after_import">匯入後約需 %1$s</string>
-    <string name="language_setup_mobile_title">要使用行動數據下載嗎？</string>
-    <string name="language_setup_mobile_text">將使用行動數據下載 %1$s。</string>
     <string name="first_run_question">選擇學習語言</string>
     <string name="first_run_hint">可於首頁新增其他語言。</string>
     <string name="first_run_continue">繼續</string>
     <string name="dictionaries_bundled">內建詞典</string>
     <string name="dictionaries_task_queued">等待中：%1$s</string>
-    <string name="dictionaries_task_downloading">正在下載 %1$s</string>
-    <string name="dictionaries_task_retrying">正在重試下載（%2$d/%3$d）：%1$s</string>
-    <string name="dictionaries_task_no_network">等待網路連線：%1$s</string>
     <string name="dictionaries_tasks_waiting">等待中（%1$d）：%2$s</string>
     <string name="dictionaries_tasks_waiting_count">等待中（%1$d）</string>
     <string name="dictionaries_tasks_cancel_all">全部取消</string>
     <string name="dictionaries_tasks_show">顯示清單</string>
     <string name="dictionaries_tasks_hide">隱藏清單</string>
-    <string name="dictionaries_download_stopped">%1$s：下載已停止（%2$s）</string>
-    <string name="dictionaries_connection_lost">連線中斷</string>
     <string name="dictionaries_task_importing">正在匯入 %1$s</string>
     <string name="dictionaries_installed_mark">已安裝</string>
-    <string name="dictionaries_download">下載</string>
     <string name="dictionaries_section_terms">詞典</string>
     <string name="dictionaries_catalog_other_targets">其他語言</string>
     <string name="dictionaries_catalog_supplementary">輔助詞典</string>
@@ -202,12 +185,7 @@
     <string name="search_title">查詞</string>
     <string name="search_hint">單字或文字</string>
     <string name="process_text_label">在 Screenlate 中查詞</string>
-    <string name="dictionaries_check_updates">檢查更新</string>
-    <string name="dictionaries_check_updates_offline">強制離線模式下已停用更新檢查。</string>
-    <string name="dictionaries_checking_updates">正在檢查更新…</string>
-    <string name="dictionaries_up_to_date">所有詞典均為最新。</string>
     <string name="dictionaries_update">更新</string>
-    <string name="dictionaries_update_all">全部更新</string>
     <string name="dictionaries_outdated_copy">已安裝舊版（%1$s），更新時將會取代。</string>
     <string name="dictionaries_check_integrity">檢查完整性</string>
     <string name="dictionaries_checking_integrity">正在檢查詞典完整性…</string>
@@ -249,8 +227,6 @@
     <string name="dictionaries_task_converting">正在解壓縮 %1$s</string>
     <string name="dictionaries_task_checking_space">正在檢查 %1$s 所需的剩餘空間</string>
     <string name="dictionaries_stage_queued">佇列中</string>
-    <string name="dictionaries_stage_no_network">等待網路連線</string>
-    <string name="dictionaries_stage_downloading">正在下載</string>
     <string name="dictionaries_stage_checking_space">正在檢查剩餘空間</string>
     <string name="dictionaries_stage_converting">正在解壓縮</string>
     <string name="dictionaries_stage_importing">正在匯入</string>
@@ -287,7 +263,6 @@
     <string name="settings_title">設定</string>
     <string name="settings_offline_mode">強制離線模式</string>
     <string name="settings_offline_mode_hint">封鎖對裝置外部的網路存取。使用本機音訊。</string>
-    <string name="dictionaries_catalog_offline_notice">強制離線模式已啟用。目錄下載已停用，仍可匯入本機詞典檔案。</string>
     <string name="settings_bubble_summary">瞄準、停靠邊、大小、隱藏的應用程式</string>
     <string name="lookup_title">查詞</string>
     <string name="settings_lookup_summary">掃描長度、結果、羅馬字、詞中的漢字</string>
@@ -344,7 +319,6 @@
     <string name="problems_open_anki">開啟 Anki 設定</string>
     <string name="problems_dictionaries_missing">缺少檔案的詞典：</string>
     <string name="problems_models_damaged">損壞的辨識模型：</string>
-    <string name="problems_download_again">重新下載</string>
     <string name="problems_import_again">重新匯入檔案。</string>
     <string name="problems_remove">移除</string>
     <string name="problems_no_dictionaries">沒有啟用任何含釋義的詞典。</string>
@@ -795,7 +769,6 @@
     <string name="ocr_models_none">無</string>
     <string name="ocr_models_dialog_title">%1$s：裝置端模型</string>
     <string name="ocr_models_empty">沒有支援此語言的裝置端模型。</string>
-    <string name="ocr_models_dialog_hint">下載的模型在選取後生效。刪除使用中的模型前，先切換至其他模型。</string>
     <string name="ocr_models_recommended">建議</string>
     <string name="ocr_models_busy_screens">複雜背景準確度較低。</string>
     <string name="ocr_models_installed_size">已安裝 · %1$s</string>
@@ -898,7 +871,6 @@
     <plurals name="camera_status_regions">
         <item quantity="other">%1$d/%2$d 個區域</item>
     </plurals>
-    <string name="ocr_models_offline_notice">強制離線模式已啟用。已停用下載裝置端模型。</string>
     <string name="dictionaries_sort_harmonic">調和平均數</string>
     <string name="dictionaries_sort_average">算術平均數</string>
     <string name="dictionaries_sort_aggregate_hint">合併按排名統計的詞頻詞典，並在彈出視窗中優先顯示合併結果。</string>
@@ -940,10 +912,7 @@
     <string name="popup_font_script_only_ur">僅用於烏爾都語文字</string>
     <string name="popup_font_script_only_sa">僅用於梵語文字</string>
     <string name="dictionaries_download_source_label">下載來源</string>
-    <string name="dictionaries_download_source_original">原始來源</string>
-    <string name="dictionaries_download_source_screenlate">Screenlate</string>
     <string name="dictionaries_download_source_hint_original">先從原始伺服器下載，無法存取時改用 Screenlate 鏡像（僅適用於部分來源）。</string>
-    <string name="dictionaries_download_source_hint_screenlate">優先從 Screenlate 鏡像下載 —— 適用於原始來源無法存取或速度較慢的情況（僅適用於部分來源）。</string>
     <string name="sentence_recording_card_title">句子錄音</string>
     <string name="sentence_recording_unsupported_hint">句子音訊錄製需要 Android 10 或更新版本。</string>
     <string name="sentence_recording_toggle">錄製播放音訊</string>
@@ -1019,8 +988,6 @@
     <string name="backup_cancel_imports_title">取消進行中的下載？</string>
     <string name="backup_cancel_imports_message">還原備份前將取消進行中的詞典或辨識模型下載。</string>
     <string name="backup_cancel_imports_confirm">取消下載並還原</string>
-    <string name="language_setup_offline_mode">已啟用離線模式。請停用離線模式或取消勾選下載項目後繼續。</string>
-    <string name="language_setup_no_network">無網路連線。請連線至網路或取消勾選下載項目後繼續。</string>
     <string name="sentence_recording_audio_permission_blocked">錄音權限已遭封鎖。請在應用程式設定中開啟。</string>
     <string name="audio_pack_help_title">如何匯入音訊</string>
     <string name="audio_pack_help_ja">日語（Local Audio）：直接選擇整個 local-yomichan-audio-collection 壓縮檔（.tar.xz、.tar.gz、.tar.bz2、.tar 或 .zip），無需解壓縮。包含 Forvo、JapanesePod101、NHK 2016 與 Shinmeikai 8。請預留約為壓縮檔大小 1/3 的額外空間；轉換在背景進行。</string>

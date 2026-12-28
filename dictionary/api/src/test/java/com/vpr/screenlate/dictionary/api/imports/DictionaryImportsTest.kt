@@ -1,13 +1,9 @@
 package com.vpr.screenlate.dictionary.api.imports
 
 import com.google.common.truth.Truth.assertThat
-import com.vpr.screenlate.core.common.network.OfflineModeException
-import com.vpr.screenlate.core.common.settings.DownloadSourcePreference
 import com.vpr.screenlate.dictionary.api.catalog.CatalogEntry
 import com.vpr.screenlate.dictionary.api.DictionaryImportException
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.KEY_CANCELLED
-import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.KEY_CONNECTION_LOST
-import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.KEY_DOWNLOAD_STOPPED
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.KEY_ERROR
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.KEY_FREE_BYTES
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.KEY_INTERRUPTED
@@ -15,7 +11,6 @@ import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companio
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.KEY_ENTRY_ID
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.KEY_PAUSED
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.KEY_PATH
-import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.KEY_REPLACE_ID
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.KEY_REQUEUED
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.KEY_RESUMABLE
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.KEY_SOURCE
@@ -26,11 +21,8 @@ import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companio
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.SOURCE_FILE
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.SOURCE_MODEL
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.SOURCE_URL
-import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.STAGE_DOWNLOAD
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.STAGE_WAIT
-import androidx.work.Constraints
 import androidx.work.Data
-import androidx.work.NetworkType
 import androidx.work.WorkInfo
 import androidx.work.workDataOf
 import java.io.File
@@ -40,7 +32,6 @@ import java.security.MessageDigest
 import java.util.Locale
 import java.util.UUID
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
 import org.junit.After
@@ -67,8 +58,6 @@ class DictionaryImportsTest {
         entry: String? = null,
         download: String? = null,
         chain: Int? = null,
-        retry: Int? = null,
-        constraints: Constraints = Constraints.NONE,
     ) = WorkInfo(
         id = UUID.randomUUID(),
         state = state,
@@ -82,11 +71,9 @@ class DictionaryImportsTest {
             entry?.let { DictionaryImports.ENTRY_TAG_PREFIX + it },
             download?.let { DictionaryImports.DOWNLOAD_TAG_PREFIX + it },
             chain?.let { DictionaryImports.CHAIN_TAG_PREFIX + it },
-            retry?.let { DictionaryImports.RETRY_TAG_PREFIX + it },
         ),
         outputData = output,
         progress = progress,
-        constraints = constraints,
     )
 
     @Test
@@ -116,7 +103,7 @@ class DictionaryImportsTest {
         val works = listOf(
             work("C", WorkInfo.State.ENQUEUED, order = 1_000_002),
             work("A", WorkInfo.State.SUCCEEDED, order = 1_000_000),
-            work("B", WorkInfo.State.RUNNING, order = 1_000_001, progress = workDataOf(KEY_STAGE to STAGE_DOWNLOAD)),
+            work("B", WorkInfo.State.RUNNING, order = 1_000_001, progress = workDataOf(KEY_STAGE to STAGE_WAIT)),
             // Queued before the order was kept.
             work("Old", WorkInfo.State.SUCCEEDED, order = null),
         )
@@ -127,7 +114,7 @@ class DictionaryImportsTest {
         assertThat(tasks.map { it.state }).containsExactly(
             ImportTask.State.SUCCEEDED,
             ImportTask.State.SUCCEEDED,
-            ImportTask.State.DOWNLOADING,
+            ImportTask.State.QUEUED,
             ImportTask.State.QUEUED,
         ).inOrder()
     }
@@ -252,43 +239,31 @@ class DictionaryImportsTest {
             work("file", WorkInfo.State.ENQUEUED, order = 1, archive = "a.zip"),
             work("collection", WorkInfo.State.RUNNING, order = 2, archive = "b.zip"),
             work("done", WorkInfo.State.SUCCEEDED, order = 3, archive = "c.zip"),
-            work("download", WorkInfo.State.ENQUEUED, order = 4, archive = ""),
+            work("bundled", WorkInfo.State.ENQUEUED, order = 4, archive = ""),
         )
 
         assertThat(archivesInUse(works)).containsExactly("a.zip", "b.zip")
     }
 
     @Test
-    fun `a stopped download keeps its archive for a resume`() {
-        val works = listOf(
-            work("stopped", WorkInfo.State.SUCCEEDED, order = 1, archive = "a.zip", output = workDataOf(KEY_RESUMABLE to true)),
-            work("failed", WorkInfo.State.SUCCEEDED, order = 2, archive = "b.zip", output = workDataOf(KEY_ERROR to "x")),
-        )
+    fun `failed installs of carried files can be resumed, dismissed tasks are left out`() {
+        val failed = work("Broken", WorkInfo.State.SUCCEEDED, 1, output = workDataOf(KEY_ERROR to "no space", KEY_URL to "asset:///bundled/a.zip", KEY_RESUMABLE to true))
+        val file = work("File", WorkInfo.State.SUCCEEDED, 2, output = workDataOf(KEY_ERROR to "bad zip"))
+        val dismissed = work("Dismissed", WorkInfo.State.SUCCEEDED, 3, output = workDataOf(KEY_ERROR to "x"))
 
-        assertThat(archivesInUse(works)).containsExactly("a.zip")
+        val tasks = importTasks(listOf(failed, file, dismissed), dismissed = setOf(dismissed.id.toString()))
+
+        assertThat(tasks.map { it.name }).containsExactly("Broken", "File").inOrder()
+        assertThat(tasks.map { it.resumable }).containsExactly(true, false).inOrder()
     }
 
     @Test
-    fun `stopped downloads can be resumed, dismissed tasks are left out`() {
-        val stopped = work(
-            "Stopped",
-            WorkInfo.State.SUCCEEDED,
-            1,
-            output = workDataOf(KEY_ERROR to "timeout", KEY_RESUMABLE to true, KEY_DOWNLOAD_STOPPED to true, KEY_CONNECTION_LOST to true),
-            retry = 3,
-        )
-        val importFailed = work("Broken", WorkInfo.State.SUCCEEDED, 2, output = workDataOf(KEY_ERROR to "bad zip", KEY_RESUMABLE to true))
-        val dismissed = work("Dismissed", WorkInfo.State.SUCCEEDED, 3, output = workDataOf(KEY_ERROR to "x"))
-        val retrying = work("Retrying", WorkInfo.State.ENQUEUED, 4, retry = 2)
+    fun `downloads that earlier versions stopped or queued again are left out`() {
+        val stopped = work("Jiten", WorkInfo.State.SUCCEEDED, 1, output = workDataOf(KEY_ERROR to "timeout", KEY_URL to "https://example.org/a.zip", KEY_RESUMABLE to true))
+        val requeued = work("Jiten", WorkInfo.State.SUCCEEDED, 2, output = workDataOf(KEY_REQUEUED to true))
+        val downloaded = work("Wiktionary", WorkInfo.State.SUCCEEDED, 3, output = workDataOf(KEY_TITLES to arrayOf("wty-zh-en")))
 
-        val tasks = importTasks(listOf(stopped, importFailed, dismissed, retrying), dismissed = setOf(dismissed.id.toString()))
-
-        assertThat(tasks.map { it.name }).containsExactly("Stopped", "Broken", "Retrying").inOrder()
-        assertThat(tasks.map { it.resumable }).containsExactly(true, true, false).inOrder()
-        assertThat(tasks.map { it.downloadStopped }).containsExactly(true, false, false).inOrder()
-        assertThat(tasks.map { it.connectionLost }).containsExactly(true, false, false).inOrder()
-        // Retries show only while the task is waiting for its next try.
-        assertThat(tasks.map { it.retries }).containsExactly(0, 0, 2).inOrder()
+        assertThat(importTasks(listOf(stopped, requeued, downloaded)).map { it.name }).containsExactly("Wiktionary")
     }
 
     @Test
@@ -381,8 +356,6 @@ class DictionaryImportsTest {
 
     @Test
     fun `a stop by WorkManager is logged with what follows it`() {
-        assertThat(DictionaryImportWorker.afterStop(WorkInfo.STOP_REASON_CONSTRAINT_CONNECTIVITY))
-            .isEqualTo("waits for a network, then runs again")
         assertThat(DictionaryImportWorker.afterStop(WorkInfo.STOP_REASON_CANCELLED_BY_APP)).isEqualTo("cancelled")
         listOf(
             WorkInfo.STOP_REASON_TIMEOUT,
@@ -401,11 +374,9 @@ class DictionaryImportsTest {
         val finished = UUID.randomUUID()
         val output = workDataOf(
             KEY_SOURCE to SOURCE_URL,
-            KEY_URL to "https://example.org/a.zip",
+            KEY_URL to "asset:///bundled/a.zip",
             KEY_ERROR to "timeout",
             KEY_RESUMABLE to true,
-            KEY_DOWNLOAD_STOPPED to true,
-            KEY_CONNECTION_LOST to true,
             KEY_TITLES to arrayOf("Jitendex"),
         )
         val unfinished = setOf(stopped, requeued).mapTo(hashSetOf()) { it.toString() }
@@ -415,7 +386,7 @@ class DictionaryImportsTest {
 
         val kept = DictionaryImports.endIn(ends, stopped)!!
         assertThat(kept.keyValueMap.keys).isEqualTo(output.keyValueMap.keys)
-        assertThat(kept.getBoolean(KEY_CONNECTION_LOST, false)).isTrue()
+        assertThat(kept.getBoolean(KEY_RESUMABLE, false)).isTrue()
         assertThat(kept.getString(KEY_ERROR)).isEqualTo("timeout")
         assertThat(kept.getStringArray(KEY_TITLES)).asList().containsExactly("Jitendex")
         assertThat(DictionaryImports.endIn(ends, requeued)!!.getBoolean(KEY_REQUEUED, false)).isTrue()
@@ -434,38 +405,6 @@ class DictionaryImportsTest {
     }
 
     @Test
-    fun `a failed read with the network up is a break-off, and no wait for the network follows`() = runTest {
-        var waited = false
-
-        val failure = failedRead(ensureActive = {}, networkLost = { false }, awaitNetwork = { waited = true; true })
-
-        assertThat(failure).isEqualTo(FailedRead.BROKE_OFF)
-        assertThat(waited).isFalse()
-    }
-
-    @Test
-    fun `a failed read as the network goes waits for it`() = runTest {
-        assertThat(failedRead(ensureActive = {}, networkLost = { true }, awaitNetwork = { true })).isEqualTo(FailedRead.NETWORK_BACK)
-        assertThat(failedRead(ensureActive = {}, networkLost = { true }, awaitNetwork = { false })).isEqualTo(FailedRead.NO_NETWORK)
-    }
-
-    @Test
-    fun `a failed read after WorkManager stopped the task checks nothing more`() {
-        var checked = false
-
-        assertThrows(CancellationException::class.java) {
-            runBlocking {
-                failedRead(
-                    ensureActive = { throw CancellationException("stopped") },
-                    networkLost = { checked = true; false },
-                    awaitNetwork = { checked = true; true },
-                )
-            }
-        }
-        assertThat(checked).isFalse()
-    }
-
-    @Test
     fun `a task reads its own input, not the output of the task before it in its chain`() {
         val own = workDataOf(KEY_SOURCE to SOURCE_URL, KEY_URL to "https://example.org/es-tr.zip", KEY_ENTRY_ID to "wiktionary-es-tr")
         val stoppedBefore = workDataOf(
@@ -473,41 +412,12 @@ class DictionaryImportsTest {
             KEY_URL to "https://example.org/es-tr-gloss.zip",
             KEY_ENTRY_ID to "wiktionary-es-tr-glossary",
             KEY_RESUMABLE to true,
-            KEY_DOWNLOAD_STOPPED to true,
         )
 
         val input = OwnInputMerger().merge(listOf(own, stoppedBefore, workDataOf(KEY_REQUEUED to true)))
 
         assertThat(input.keyValueMap).isEqualTo(own.keyValueMap)
         assertThat(OwnInputMerger().merge(emptyList())).isEqualTo(Data.EMPTY)
-    }
-
-    @Test
-    fun `a download WorkManager stopped for the lost network waits for it, not stopped`() {
-        val network = Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
-        // Stopped by WorkManager at its third retry: it is enqueued again, without an output.
-        val stopped = WorkInfo(
-            id = UUID.randomUUID(),
-            state = WorkInfo.State.ENQUEUED,
-            tags = setOf(DictionaryImports.TAG, DictionaryImports.NAME_TAG_PREFIX + "Jiten", DictionaryImports.ORDER_TAG_PREFIX + 1,
-                DictionaryImports.RETRY_TAG_PREFIX + 3, DictionaryImports.SOURCE_TAG_PREFIX + SOURCE_URL),
-            runAttemptCount = 1,
-            constraints = network,
-            stopReason = WorkInfo.STOP_REASON_CONSTRAINT_CONNECTIVITY,
-        )
-
-        val task = importTasks(listOf(stopped)).single()
-
-        assertThat(task.state).isEqualTo(ImportTask.State.QUEUED)
-        assertThat(task.needsNetwork).isTrue()
-        assertThat(task.retries).isEqualTo(3)
-        assertThat(task.resumable).isFalse()
-        assertThat(task.downloadStopped).isFalse()
-        assertThat(task.connectionLost).isFalse()
-        assertThat(task.error).isNull()
-        // Its partial file stays for the run after the network is back.
-        val archive = work("Jiten", WorkInfo.State.ENQUEUED, 1, archive = "part.zip", constraints = network)
-        assertThat(archivesInUse(listOf(archive))).containsExactly("part.zip")
     }
 
     @Test
@@ -532,56 +442,15 @@ class DictionaryImportsTest {
     }
 
     @Test
-    fun `a download queued again for a retry leaves the list, the retry shows while it waits`() {
-        val requeued = work("Jiten", WorkInfo.State.SUCCEEDED, 1, output = workDataOf(KEY_REQUEUED to true))
-        val waiting = work("Jiten", WorkInfo.State.BLOCKED, 3, retry = 1)
-        val downloading = work("Model", WorkInfo.State.RUNNING, 2, retry = 2, progress = workDataOf(KEY_STAGE to STAGE_DOWNLOAD))
-        val downloaded = work("Wiktionary", WorkInfo.State.RUNNING, 4, progress = workDataOf(KEY_STAGE to STAGE_WAIT))
-
-        val tasks = importTasks(listOf(requeued, waiting, downloading, downloaded))
-
-        assertThat(tasks.map { it.name }).containsExactly("Model", "Jiten", "Wiktionary").inOrder()
-        assertThat(tasks.map { it.state })
-            .containsExactly(ImportTask.State.DOWNLOADING, ImportTask.State.QUEUED, ImportTask.State.QUEUED).inOrder()
-        // A running try is not a waiting retry.
-        assertThat(tasks.map { it.retries }).containsExactly(0, 1, 0).inOrder()
-    }
-
-    @Test
-    fun `a download needs a network until it starts`() {
-        val network = Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
-        val waiting = work("Jiten", WorkInfo.State.ENQUEUED, 1, constraints = network)
-        val behind = work("Wiktionary", WorkInfo.State.BLOCKED, 2, constraints = network)
-        val running = work("Model", WorkInfo.State.RUNNING, 3, constraints = network, progress = workDataOf(KEY_STAGE to STAGE_WAIT))
-        val file = work("File", WorkInfo.State.ENQUEUED, 4)
-
-        val tasks = importTasks(listOf(waiting, behind, running, file))
-
-        assertThat(tasks.map { it.name to it.needsNetwork }).containsExactly(
-            "Model" to false,
-            "Jiten" to true,
-            "Wiktionary" to true,
-            "File" to false,
-        )
-    }
-
-    @Test
-    fun `downloads of one entry or URL share a key, other imports have none`() {
-        val entry = workDataOf(KEY_SOURCE to SOURCE_URL, KEY_URL to "https://example.org/a.zip", KEY_ENTRY_ID to "jiten-global")
+    fun `installs of one entry share a key, other imports have none`() {
+        val entry = workDataOf(KEY_SOURCE to SOURCE_URL, KEY_URL to "asset:///bundled/a.zip", KEY_ENTRY_ID to "jiten-global")
         assertThat(downloadKey(entry)).isEqualTo("entry:jiten-global")
         assertThat(downloadKey(workDataOf(KEY_SOURCE to SOURCE_MODEL, KEY_ENTRY_ID to "paddle"))).isEqualTo("entry:paddle")
-        assertThat(downloadKey(workDataOf(KEY_SOURCE to SOURCE_URL, KEY_URL to "https://example.org/a.zip")))
-            .isEqualTo("url:https://example.org/a.zip")
-        // One file may update a dictionary and its forms only.
-        assertThat(downloadKey(workDataOf(KEY_SOURCE to SOURCE_URL, KEY_URL to "https://example.org/a.zip", KEY_REPLACE_ID to 7L)))
-            .isEqualTo("url:https://example.org/a.zip replacing 7")
-        assertThat(downloadKey(workDataOf(KEY_SOURCE to SOURCE_URL, KEY_URL to "https://example.org/a.zip", KEY_REPLACE_ID to -1L)))
-            .isEqualTo("url:https://example.org/a.zip")
         assertThat(downloadKey(workDataOf(KEY_SOURCE to SOURCE_FILE, KEY_PATH to "/a.zip"))).isNull()
     }
 
     @Test
-    fun `the same download is the unfinished task, else the last stopped one`() {
+    fun `the same install is the unfinished task, else the last failed one`() {
         val key = "entry:jiten-global"
         val resumable = workDataOf(KEY_ERROR to "timeout", KEY_RESUMABLE to true)
         val installed = work("Jiten", WorkInfo.State.SUCCEEDED, 1, download = key)
@@ -595,7 +464,7 @@ class DictionaryImportsTest {
         val dismissedIds = setOf(dismissed.id.toString())
 
         assertThat(sameDownload(works, key, cancelledIds, dismissedIds)).isEqualTo(stoppedLast)
-        val queued = work("Jiten", WorkInfo.State.BLOCKED, 7, download = key, retry = 1)
+        val queued = work("Jiten", WorkInfo.State.BLOCKED, 7, download = key)
         assertThat(sameDownload(works + queued, key, cancelledIds, dismissedIds)).isEqualTo(queued)
         assertThat(sameDownload(listOf(installed, other), key, emptySet(), emptySet())).isNull()
         assertThat(sameDownload(works, null, emptySet(), emptySet())).isNull()
@@ -613,74 +482,16 @@ class DictionaryImportsTest {
         assertThat(leastLoadedChain(listOf(old, first, second, done, cancelled), setOf(cancelled.id.toString()))).isEqualTo(1)
         assertThat(leastLoadedChain(listOf(first, second, done), emptySet())).isEqualTo(0)
         assertThat(leastLoadedChain(listOf(first, second, cancelled), emptySet())).isEqualTo(0)
-        // A task queued again leaves itself out.
-        assertThat(leastLoadedChain(listOf(old, first, second), emptySet(), exclude = second.id)).isEqualTo(1)
         assertThat(leastLoadedChain(emptyList(), emptySet())).isEqualTo(0)
     }
 
     @Test
-    fun `pinned downloads verify their checksum and reject mismatched archives`() {
-        val archive = File(directory, "dict.zip").apply { writeText("dictionary bytes") }
-        val digest = MessageDigest.getInstance("SHA-256").digest("dictionary bytes".toByteArray())
-            .joinToString("") { "%02x".format(it) }
-        val pinned = CatalogEntry(
-            id = "monwn-mn-en",
-            title = "MonWN (mn–en)",
-            sourceLanguage = "mn",
-            targetLanguage = "en",
-            downloadUrl = "https://huggingface.co/datasets/vprlol/screenlate-dictionaries/resolve/abc/monwn.zip?download=true",
-            sha256 = digest,
-        )
+    fun `a file that does not match its checksum is refused`() {
+        val file = File(directory, "words.msgpack").apply { writeText("words") }
+        val digest = MessageDigest.getInstance("SHA-256").digest("words".toByteArray()).joinToString("") { "%02x".format(it) }
 
-        assertThat(
-            planDownloadRoutes(pinned, pinned.downloadUrl, fallbackIndexUrl = null, DownloadSourcePreference.ORIGINAL_FIRST)
-                .single().expectedSha256,
-        ).isEqualTo(digest)
-        assertThat(
-            planDownloadRoutes(pinned, pinned.downloadUrl, fallbackIndexUrl = "https://example.org/index.json", DownloadSourcePreference.ORIGINAL_FIRST)
-                .single().expectedSha256,
-        ).isNull()
-        assertThat(
-            planDownloadRoutes(pinned, "https://example.org/other.zip", fallbackIndexUrl = null, DownloadSourcePreference.ORIGINAL_FIRST)
-                .single().expectedSha256,
-        ).isNull()
-        assertThat(
-            planDownloadRoutes(null, pinned.downloadUrl, fallbackIndexUrl = null, DownloadSourcePreference.ORIGINAL_FIRST)
-                .single().expectedSha256,
-        ).isNull()
-
-        requireDownloadChecksum(archive, digest.uppercase())
-        requireDownloadChecksum(archive, null)
-        val mismatch = assertThrows(IOException::class.java) {
-            requireDownloadChecksum(archive, "0".repeat(64))
-        }
-        assertThat(mismatch.message).contains("checksum")
-    }
-
-    @Test
-    fun `zero-settle network check inspects live online state without timing out`() = runBlocking {
-        assertThat(isNetworkLost(offline = false, online = flowOf(false), settleMs = 0L)).isTrue()
-        assertThat(isNetworkLost(offline = false, online = flowOf(true), settleMs = 0L)).isFalse()
-        assertThat(isNetworkLost(offline = true, online = flowOf(true), settleMs = 0L)).isTrue()
-    }
-
-    @Test
-    fun `resume keys preserve expected revision, planned route and checksums`() {
-        assertThat(DictionaryImports.RESUME_KEYS).containsAtLeast(
-            DictionaryImportWorker.KEY_EXPECTED_REVISION,
-            DictionaryImportWorker.KEY_ROUTE,
-            DictionaryImportWorker.KEY_EXPECTED_SHA256,
-            DictionaryImportWorker.KEY_EXPECTED_SIZE,
-            DictionaryImportWorker.KEY_ALLOW_ROUTE_FALLBACK,
-        )
-    }
-
-    @Test
-    fun `offline mode and permanent download errors abort without entering retry loop`() {
-        assertThat(isFatalDownloadError(OfflineModeException())).isTrue()
-        assertThat(isFatalDownloadError(RouteViolationException("off mirror"))).isTrue()
-        assertThat(isFatalDownloadError(ResumableDownload.FinalStatusException(404))).isTrue()
-        assertThat(isFatalDownloadError(IOException("transient reset"))).isFalse()
+        requireChecksum(file, digest)
+        assertThat(assertThrows(IOException::class.java) { requireChecksum(file, "0".repeat(64)) }).hasMessageThat().contains("checksum")
     }
 
     @Test

@@ -434,7 +434,7 @@ class BackupManagerTest {
             eInkSizes = EInkSizes(appSettings, OverlaySettingsRepository(store), PopupAppearanceRepository(store)),
             profiles = LanguageProfiles(store),
             models = OcrModelStore(ctx),
-            catalog = DictionaryCatalog(ctx, http),
+            catalog = DictionaryCatalog(ctx),
             cancelActiveImports = {},
         )
     }

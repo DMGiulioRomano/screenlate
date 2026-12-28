@@ -5,10 +5,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.vpr.screenlate.core.common.Language
 import com.vpr.screenlate.core.common.language.support
-import com.vpr.screenlate.core.common.languageCode
-import com.vpr.screenlate.core.common.settings.AppSettingsRepository
 import com.vpr.screenlate.core.common.settings.LanguageProfiles
 import com.vpr.screenlate.core.common.settings.LanguageProfilesState
+import com.vpr.screenlate.core.ocr.model.ModelOcrEngine
 import com.vpr.screenlate.core.ocr.model.OcrModelChoices
 import com.vpr.screenlate.core.ocr.model.OcrModelStore
 import com.vpr.screenlate.dictionaries.catalogTargetOrder
@@ -16,7 +15,6 @@ import com.vpr.screenlate.dictionary.api.catalog.Catalog
 import com.vpr.screenlate.dictionary.api.catalog.CatalogCategory
 import com.vpr.screenlate.dictionary.api.catalog.CatalogEntry
 import com.vpr.screenlate.dictionary.api.catalog.DictionaryCatalog
-import com.vpr.screenlate.dictionary.api.imports.DictionaryImports
 import com.vpr.screenlate.dictionary.api.registry.DictionaryEntity
 import com.vpr.screenlate.dictionary.api.registry.DictionaryRepository
 import com.vpr.screenlate.dictionary.api.registry.DictionaryStorage
@@ -35,38 +33,34 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * @property glosses the gloss language slots; the one at [choosable] is the user's to fill, null for none.
+ * @property missing the mandatory categories the user has to import a file for once the language is on.
+ * @property needsForms the language also needs a dictionary with its word forms, which none installed holds.
+ * @property modelsToImport the recognition models a file can be imported of, while the app has none for the language.
+ * @property installs the entries of the app's own files to install.
  * @property choices the user's ticks by entry id; unset items follow [SetupCategory.ticked].
  * @property mainCandidates the ticked models with a "main" switch, by model id; [mainModel] is the one switched on.
  */
 data class LanguageSetupState(
     val language: Language,
-    val glosses: List<String?> = emptyList(),
-    val choosable: Int? = null,
-    val glossChoices: List<String> = emptyList(),
     val categories: List<SetupCategory> = emptyList(),
     val choices: Map<String, Boolean> = emptyMap(),
     val missing: List<CatalogCategory> = emptyList(),
-    val downloads: List<CatalogEntry> = emptyList(),
+    val needsForms: Boolean = false,
+    val modelsToImport: List<CatalogEntry> = emptyList(),
+    val installs: List<CatalogEntry> = emptyList(),
     val enableDictionaries: Set<Long> = emptySet(),
     val mainCandidates: List<String> = emptyList(),
     val mainModel: String? = null,
-    val totals: SetupTotals = SetupTotals(0, 0, 0),
+    val totals: SetupTotals = SetupTotals(0, 0),
     val freeBytes: Long = Long.MAX_VALUE,
-    val offlineMode: Boolean = false,
-    val online: Boolean = true,
     val loaded: Boolean = false,
 ) {
     val enoughSpace: Boolean get() = totals.neededBytes <= freeBytes
 
-    val needsNetwork: Boolean get() = downloads.any { !it.isBundled }
-
-    val blockedByOffline: Boolean get() = needsNetwork && (offlineMode || !online)
-
-    val canConfirm: Boolean get() = loaded && missing.isEmpty() && enoughSpace && !blockedByOffline
+    val canConfirm: Boolean get() = loaded && enoughSpace
 }
 
-/** The download screen of a language being turned on (route arguments `code` and `firstRun`). */
+/** The setup screen of a language being turned on (route arguments `code` and `firstRun`). */
 @HiltViewModel
 class LanguageSetupViewModel @Inject constructor(
     savedState: SavedStateHandle,
@@ -77,8 +71,7 @@ class LanguageSetupViewModel @Inject constructor(
     private val models: OcrModelStore,
     private val modelChoices: OcrModelChoices,
     profiles: LanguageProfiles,
-    appSettings: AppSettingsRepository,
-    imports: DictionaryImports,
+    engines: Set<@JvmSuppressWildcards ModelOcrEngine>,
 ) : ViewModel() {
     val language: Language = requireNotNull(Language.of(savedState.get<String>(ARG_CODE)))
 
@@ -87,72 +80,46 @@ class LanguageSetupViewModel @Inject constructor(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), language.support.flagCountries.first())
 
     private val firstRun: Boolean = savedState.get<Boolean>(ARG_FIRST_RUN) ?: false
-    private val interfaceLanguage = Locale.getDefault().languageCode
+    private val engineIds = engines.mapTo(hashSetOf()) { it.id }
 
-    /** The user's pick for the slot they fill, [GlossPick.code] null for none; null until they pick. */
-    private val chosenGloss = MutableStateFlow<GlossPick?>(null)
     private val picks = MutableStateFlow(Picks())
 
     /** The user's ticks by entry id and main model. */
     private data class Picks(val ticks: Map<String, Boolean> = emptyMap(), val main: String? = null)
 
-    private val connectivity = combine(appSettings.offlineMode, imports.online, ::Pair)
-
     val state: StateFlow<LanguageSetupState> = combine(
         combine(catalog.catalog(), repository.dictionaries, models.models, ::Triple),
-        chosenGloss,
         picks,
-        connectivity,
-    ) { (catalog, installed, _), chosen, picks, (offlineMode, online) ->
-        build(catalog, installed, chosen, picks, offlineMode, online)
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), LanguageSetupState(language))
+    ) { (catalog, installed, _), picks -> build(catalog, installed, picks) }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), LanguageSetupState(language))
 
-    private fun build(
-        catalog: Catalog,
-        installed: List<DictionaryEntity>,
-        chosen: GlossPick?,
-        picks: Picks,
-        offlineMode: Boolean,
-        online: Boolean,
-    ): LanguageSetupState {
+    private fun build(catalog: Catalog, installed: List<DictionaryEntity>, picks: Picks): LanguageSetupState {
         val choices = picks.ticks
-        val order = catalogTargetOrder(language.dictionaryCode, Locale.getDefault())
-        val available = glossChoices(catalog.entries, language.dictionaryCode, taken = emptyList(), order)
-        val slots = glossSlots(language.dictionaryCode, interfaceLanguage, available)
-        val choosable = slots.indexOf(null).takeIf { it >= 0 }
-        val glosses = if (choosable == null || chosen == null) slots else slots.toMutableList().also { it[choosable] = chosen.code }
-        val categories = setupCategories(catalog, language, glosses.filterNotNull(), installed, choices) {
-            it.isInstalledIn(models)
-        }
-        val downloads = setupDownloads(categories, choices)
+        val available = availableCatalog(catalog, installed) { it.isInstalledIn(models) }
+        // Installed dictionaries are listed whatever they translate into.
+        val glosses = available.entries.mapNotNull { it.targetLanguage }.distinct()
+            .sortedWith(catalogTargetOrder(language.dictionaryCode, Locale.getDefault()))
+        val categories = setupCategories(available, language, glosses, installed, choices) { it.isInstalledIn(models) }
+        val installs = setupInstalls(categories, choices)
         val candidates = mainModelCandidates(categories, choices, catalog.entries.flatMapTo(hashSetOf()) { it.requires })
         return LanguageSetupState(
             language = language,
-            glosses = glosses,
-            choosable = choosable,
-            glossChoices = choosable?.let { index -> available.filterNot { it in glosses.filterIndexed { i, _ -> i != index } } }
-                .orEmpty(),
             categories = categories,
             choices = choices,
             missing = missingChoices(categories, choices),
-            downloads = downloads,
+            needsForms = CatalogCategory.FORMS in missingCategories(language, installed, catalog),
+            modelsToImport = modelsToImport(catalog, available, language, engineIds),
+            installs = installs,
             enableDictionaries = setupInstalled(categories, choices, installed),
             mainCandidates = candidates.mapNotNull { it.model },
             mainModel = mainModel(candidates, picks.main),
-            totals = setupTotals(downloads),
+            totals = setupTotals(installs),
             freeBytes = freeBytes(),
-            offlineMode = offlineMode,
-            online = online,
             loaded = true,
         )
     }
 
     private fun freeBytes(): Long = generateSequence(storage.root) { it.parentFile }.first { it.exists() }.usableSpace
-
-    /** Fills the user's gloss language slot; null leaves it empty. */
-    fun chooseGloss(code: String?) {
-        chosenGloss.value = GlossPick(code)
-    }
 
     fun tick(item: SetupItem, ticked: Boolean) {
         picks.update { it.copy(ticks = it.ticks + (item.entry.id to ticked)) }
@@ -169,7 +136,7 @@ class LanguageSetupViewModel @Inject constructor(
     val confirmed: StateFlow<Confirmation> = confirmation
 
     /**
-     * Enables ticked installed dictionaries, queues the other choices and makes the main model the language's, once;
+     * Enables ticked installed dictionaries, queues the installs of the other choices and makes the main model the language's, once;
      * later calls do nothing.
      */
     fun confirm() {
@@ -178,7 +145,7 @@ class LanguageSetupViewModel @Inject constructor(
         if (!confirmation.compareAndSet(Confirmation.NONE, Confirmation.TURNING_ON)) return
         viewModelScope.launch {
             withContext(NonCancellable) {
-                switch.turnOn(language, selected.downloads, firstRun, selected.enableDictionaries)
+                switch.turnOn(language, selected.installs, firstRun, selected.enableDictionaries)
                 selected.mainModel?.let { modelChoices.choose(language, it) }
             }
             confirmation.value = Confirmation.QUEUED
@@ -186,8 +153,6 @@ class LanguageSetupViewModel @Inject constructor(
     }
 
     enum class Confirmation { NONE, TURNING_ON, QUEUED }
-
-    private data class GlossPick(val code: String?)
 
     companion object {
         const val ARG_CODE = "code"

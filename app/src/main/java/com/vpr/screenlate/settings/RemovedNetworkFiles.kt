@@ -23,6 +23,10 @@ object RemovedNetworkFiles {
         val leftovers = listOf(
             // Downloaded versions of the app.
             File(cache, "updates"),
+            // Newer copies of the dictionary catalog; the app now reads its own.
+            File(files, "catalog.json"),
+            File(files, "catalog-v2.json"),
+            File(files, "catalog-v2.json.tmp"),
             // The list of audio collections to download, and unfinished downloads of them.
             File(noBackup, "offline-audio-catalog.json"),
             File(noBackup, "offline-audio-catalog.json.tmp"),

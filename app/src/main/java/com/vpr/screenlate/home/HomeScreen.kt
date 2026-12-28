@@ -84,7 +84,6 @@ fun HomeScreen(
     val videoAutoPauseEnabled by viewModel.videoAutoPauseEnabled.collectAsStateWithLifecycle()
     val keepAliveEnabled by viewModel.keepAliveEnabled.collectAsStateWithLifecycle()
     val resetGaveUpUntold by viewModel.resetGaveUpUntold.collectAsStateWithLifecycle()
-    val offlineMode by viewModel.offlineMode.collectAsStateWithLifecycle()
     var notificationAccessGranted by remember(context) { mutableStateOf(NotificationAccess.isGranted(context)) }
     val notificationsPermission = rememberNotificationsPermission(
         onGranted = { if (keepAliveEnabled) BubbleKeepAliveService.repost(context) },
@@ -143,7 +142,6 @@ fun HomeScreen(
                 ProblemsCard(
                     problems = displayedProblems,
                     viewModel = viewModel,
-                    offlineMode = offlineMode,
                     onOpenDictionaries = onOpenDictionaries,
                     onOpenAnki = onOpenAnki,
                     onRequestNotifications = notificationsPermission.request,
@@ -318,7 +316,6 @@ private fun BubbleControls(
 private fun ProblemsCard(
     problems: List<HomeProblem>,
     viewModel: HomeViewModel,
-    offlineMode: Boolean,
     onOpenDictionaries: () -> Unit,
     onOpenAnki: (Language?) -> Unit,
     onRequestNotifications: () -> Unit,
@@ -348,15 +345,14 @@ private fun ProblemsCard(
                             problem.dictionaries.forEach { missing ->
                                 Text("• " + missing.dictionary.displayTitle(), style = MaterialTheme.typography.bodyMedium)
                                 Row {
-                                    if (missing.catalogEntry != null) {
+                                    if (missing.catalogEntry?.isBundled == true) {
                                         TextButton(
                                             onClick = {
                                                 askNotifications()
-                                                viewModel.downloadAgain(missing)
+                                                viewModel.installAgain(missing)
                                             },
-                                            enabled = !offlineMode || missing.catalogEntry.isBundled,
                                         ) {
-                                            Text(stringResource(R.string.problems_download_again))
+                                            Text(stringResource(R.string.dictionaries_repair))
                                         }
                                     } else {
                                         Hint(stringResource(R.string.problems_import_again), modifier = Modifier.weight(1f))
@@ -379,16 +375,17 @@ private fun ProblemsCard(
                             problem.models.forEach { model ->
                                 Text("• " + (model.catalogEntry?.displayTitle() ?: model.id), style = MaterialTheme.typography.bodyMedium)
                                 Row {
-                                    if (model.catalogEntry != null) {
+                                    if (model.catalogEntry?.isBundled == true) {
                                         TextButton(
                                             onClick = {
                                                 askNotifications()
-                                                viewModel.downloadAgain(model)
+                                                viewModel.installAgain(model)
                                             },
-                                            enabled = !offlineMode || model.catalogEntry.isBundled,
                                         ) {
-                                            Text(stringResource(R.string.problems_download_again))
+                                            Text(stringResource(R.string.dictionaries_repair))
                                         }
+                                    } else {
+                                        Hint(stringResource(R.string.problems_import_again), modifier = Modifier.weight(1f))
                                     }
                                     TextButton(onClick = { viewModel.remove(model) }) {
                                         Text(stringResource(R.string.problems_remove))

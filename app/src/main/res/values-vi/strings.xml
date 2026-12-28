@@ -41,7 +41,6 @@
     <string name="action_delete">Xóa</string>
     <string name="action_cancel">Hủy</string>
     <string name="action_next">Tiếp</string>
-    <string name="action_resume">Tiếp tục</string>
     <string name="action_dismiss">Bỏ qua</string>
     <string name="action_ok">OK</string>
 
@@ -96,40 +95,24 @@
     <string name="catalog_category_glossary">Bản dịch ngắn</string>
     <string name="catalog_category_characters">Chữ Hán</string>
     <string name="catalog_category_ocr_model">Nhận dạng trên thiết bị</string>
-    <string name="language_setup_hint">Chọn từ điển để tải xuống. Quản lý sau trong mục Từ điển.</string>
-    <string name="language_setup_glosses">Ngôn ngữ định nghĩa</string>
-    <string name="language_setup_glosses_hint">Từ điển có định nghĩa bằng các ngôn ngữ đã chọn.</string>
-    <string name="language_setup_gloss_add">Ngôn ngữ khác…</string>
-    <string name="language_setup_gloss_none">Không có</string>
-    <string name="language_setup_none_available">Không có từ điển cho các ngôn ngữ đã chọn.</string>
     <string name="language_setup_choose_one">Chọn ít nhất một mục.</string>
     <string name="language_setup_fallback">Từ điển dự phòng (%1$s)</string>
     <string name="language_setup_pronunciation_info">Phiên âm ngữ âm, ví dụ: %1$s</string>
-    <string name="language_setup_download">Tải xuống (%1$s)</string>
     <string name="language_setup_turn_on">Bật</string>
-    <string name="language_setup_missing">Chưa chọn trong: %1$s</string>
     <string name="language_setup_no_space">Không đủ dung lượng: cần ~%1$s, còn %2$s.</string>
     <string name="language_setup_after_import">Cần ~%1$s sau khi nhập</string>
-    <string name="language_setup_mobile_title">Tải xuống qua dữ liệu di động?</string>
-    <string name="language_setup_mobile_text">Sẽ tải xuống %1$s bằng dữ liệu di động.</string>
     <string name="first_run_question">Chọn ngôn ngữ học</string>
     <string name="first_run_hint">Có thể thêm ngôn ngữ khác từ Trang chủ.</string>
     <string name="first_run_continue">Tiếp tục</string>
     <string name="dictionaries_bundled">từ điển đi kèm</string>
     <string name="dictionaries_task_queued">Đang chờ: %1$s</string>
-    <string name="dictionaries_task_downloading">Đang tải %1$s</string>
-    <string name="dictionaries_task_retrying">Đang thử tải lại (%2$d/%3$d): %1$s</string>
-    <string name="dictionaries_task_no_network">Đang chờ mạng: %1$s</string>
     <string name="dictionaries_tasks_waiting">Đang chờ (%1$d): %2$s</string>
     <string name="dictionaries_tasks_waiting_count">Đang chờ (%1$d)</string>
     <string name="dictionaries_tasks_cancel_all">Hủy tất cả</string>
     <string name="dictionaries_tasks_show">Hiện danh sách</string>
     <string name="dictionaries_tasks_hide">Ẩn danh sách</string>
-    <string name="dictionaries_download_stopped">%1$s: đã dừng tải — %2$s</string>
-    <string name="dictionaries_connection_lost">mất kết nối</string>
     <string name="dictionaries_task_importing">Đang nhập %1$s</string>
     <string name="dictionaries_installed_mark">Đã cài</string>
-    <string name="dictionaries_download">Tải xuống</string>
     <string name="dictionaries_section_terms">Từ điển</string>
     <string name="dictionaries_catalog_other_targets">Ngôn ngữ khác</string>
     <string name="dictionaries_catalog_supplementary">Từ điển bổ trợ</string>
@@ -202,12 +185,7 @@
     <string name="search_title">Tra từ</string>
     <string name="search_hint">Từ hoặc văn bản</string>
     <string name="process_text_label">Tra trong Screenlate</string>
-    <string name="dictionaries_check_updates">Kiểm tra cập nhật</string>
-    <string name="dictionaries_check_updates_offline">Kiểm tra cập nhật bị tắt trong Chế độ ngoại tuyến bắt buộc.</string>
-    <string name="dictionaries_checking_updates">Đang kiểm tra cập nhật…</string>
-    <string name="dictionaries_up_to_date">Tất cả từ điển đều đã là phiên bản mới nhất.</string>
     <string name="dictionaries_update">Cập nhật</string>
-    <string name="dictionaries_update_all">Cập nhật tất cả</string>
     <string name="dictionaries_outdated_copy">Đã cài phiên bản cũ hơn (%1$s); cập nhật sẽ thay thế bản này.</string>
     <string name="dictionaries_check_integrity">Kiểm tra tính toàn vẹn</string>
     <string name="dictionaries_checking_integrity">Đang kiểm tra tính toàn vẹn của từ điển…</string>
@@ -249,8 +227,6 @@
     <string name="dictionaries_task_converting">Đang giải nén %1$s</string>
     <string name="dictionaries_task_checking_space">Đang kiểm tra dung lượng trống cho %1$s</string>
     <string name="dictionaries_stage_queued">Đang chờ xử lý</string>
-    <string name="dictionaries_stage_no_network">Đang chờ mạng</string>
-    <string name="dictionaries_stage_downloading">Đang tải</string>
     <string name="dictionaries_stage_checking_space">Đang kiểm tra dung lượng trống</string>
     <string name="dictionaries_stage_converting">Đang giải nén</string>
     <string name="dictionaries_stage_importing">Đang nhập</string>
@@ -287,7 +263,6 @@
     <string name="settings_title">Cài đặt</string>
     <string name="settings_offline_mode">Chế độ ngoại tuyến bắt buộc</string>
     <string name="settings_offline_mode_hint">Chặn truy cập mạng bên ngoài thiết bị này. Dùng âm thanh cục bộ.</string>
-    <string name="dictionaries_catalog_offline_notice">Chế độ ngoại tuyến bắt buộc đang bật. Tải xuống từ danh mục bị tắt; vẫn có thể nhập tệp từ điển cục bộ.</string>
     <string name="settings_bubble_summary">Điểm ngắm, cạnh màn hình, kích thước, ứng dụng ẩn bong bóng</string>
     <string name="lookup_title">Tra cứu</string>
     <string name="settings_lookup_summary">Độ dài quét, kết quả, romaji, chữ Hán của từ</string>
@@ -344,7 +319,6 @@
     <string name="problems_open_anki">Mở cài đặt Anki</string>
     <string name="problems_dictionaries_missing">Từ điển thiếu tệp:</string>
     <string name="problems_models_damaged">Mô hình nhận dạng bị hỏng:</string>
-    <string name="problems_download_again">Tải lại</string>
     <string name="problems_import_again">Nhập lại tệp.</string>
     <string name="problems_remove">Gỡ bỏ</string>
     <string name="problems_no_dictionaries">Không có từ điển định nghĩa nào đang bật.</string>
@@ -795,7 +769,6 @@
     <string name="ocr_models_none">Không có</string>
     <string name="ocr_models_dialog_title">%1$s: mô hình trên thiết bị</string>
     <string name="ocr_models_empty">Không có mô hình trên thiết bị hỗ trợ ngôn ngữ này.</string>
-    <string name="ocr_models_dialog_hint">Mô hình đã tải kích hoạt ngay khi được chọn. Chuyển sang mô hình khác trước khi xóa mô hình đang dùng.</string>
     <string name="ocr_models_recommended">Khuyến nghị</string>
     <string name="ocr_models_busy_screens">Độ chính xác thấp hơn trên nền phức tạp.</string>
     <string name="ocr_models_installed_size">Đã cài · %1$s</string>
@@ -898,7 +871,6 @@
     <plurals name="camera_status_regions">
         <item quantity="other">%1$d/%2$d vùng</item>
     </plurals>
-    <string name="ocr_models_offline_notice">Chế độ ngoại tuyến bắt buộc đang bật. Việc tải xuống mô hình trên thiết bị đã bị tắt.</string>
     <string name="dictionaries_sort_harmonic">Trung bình điều hòa</string>
     <string name="dictionaries_sort_average">Trung bình cộng</string>
     <string name="dictionaries_sort_aggregate_hint">Kết hợp các từ điển tần suất theo thứ hạng và hiển thị giá trị tổng hợp đầu tiên trong cửa sổ bật lên.</string>
@@ -940,10 +912,7 @@
     <string name="popup_font_script_only_ur">Chỉ dành cho văn bản tiếng Urdu</string>
     <string name="popup_font_script_only_sa">Chỉ dành cho văn bản tiếng Phạn</string>
     <string name="dictionaries_download_source_label">Nguồn tải xuống</string>
-    <string name="dictionaries_download_source_original">Bản gốc</string>
-    <string name="dictionaries_download_source_screenlate">Screenlate</string>
     <string name="dictionaries_download_source_hint_original">Tải từ máy chủ gốc trước; dùng bản sao Screenlate nếu không truy cập được (chỉ áp dụng cho một số nguồn).</string>
-    <string name="dictionaries_download_source_hint_screenlate">Tải từ bản sao Screenlate trước — khi nguồn gốc không truy cập được hoặc chậm (chỉ áp dụng cho một số nguồn).</string>
     <string name="sentence_recording_card_title">Ghi âm câu</string>
     <string name="sentence_recording_unsupported_hint">Ghi âm câu yêu cầu Android 10 trở lên.</string>
     <string name="sentence_recording_toggle">Ghi âm phát lại</string>
@@ -1019,8 +988,6 @@
     <string name="backup_cancel_imports_title">Hủy các lượt tải đang chạy?</string>
     <string name="backup_cancel_imports_message">Các lượt tải từ điển hoặc mô hình nhận dạng đang chạy sẽ bị hủy trước khi khôi phục bản sao lưu.</string>
     <string name="backup_cancel_imports_confirm">Hủy tải và khôi phục</string>
-    <string name="language_setup_offline_mode">Chế độ ngoại tuyến đang bật. Hãy tắt chế độ này hoặc bỏ chọn các mục tải xuống để tiếp tục.</string>
-    <string name="language_setup_no_network">Không có kết nối internet. Hãy kết nối mạng hoặc bỏ chọn các mục tải xuống để tiếp tục.</string>
     <string name="sentence_recording_audio_permission_blocked">Quyền ghi âm đã bị chặn. Hãy bật quyền này trong Cài đặt ứng dụng.</string>
     <string name="audio_pack_help_title">Cách nhập âm thanh</string>
     <string name="audio_pack_help_ja">Tiếng Nhật (Local Audio): chọn nguyên tệp nén local-yomichan-audio-collection (.tar.xz, .tar.gz, .tar.bz2, .tar hoặc .zip) mà không giải nén. Gồm Forvo, JapanesePod101, NHK 2016 và Shinmeikai 8. Chừa thêm khoảng 1/3 dung lượng trống so với tệp nén; quá trình chuyển đổi chạy ở nền.</string>

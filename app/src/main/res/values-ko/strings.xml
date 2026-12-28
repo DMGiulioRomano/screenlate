@@ -41,7 +41,6 @@
     <string name="action_delete">삭제</string>
     <string name="action_cancel">취소</string>
     <string name="action_next">다음</string>
-    <string name="action_resume">이어받기</string>
     <string name="action_dismiss">닫기</string>
     <string name="action_ok">확인</string>
 
@@ -96,40 +95,24 @@
     <string name="catalog_category_glossary">간단한 번역</string>
     <string name="catalog_category_characters">한자</string>
     <string name="catalog_category_ocr_model">기기 내 인식</string>
-    <string name="language_setup_hint">다운로드할 사전을 선택하세요. 나중에 ‘사전’에서 관리할 수 있습니다.</string>
-    <string name="language_setup_glosses">뜻풀이 언어</string>
-    <string name="language_setup_glosses_hint">선택한 언어로 뜻풀이를 제공하는 사전입니다.</string>
-    <string name="language_setup_gloss_add">다른 언어…</string>
-    <string name="language_setup_gloss_none">없음</string>
-    <string name="language_setup_none_available">선택한 언어에 해당하는 사전이 없습니다.</string>
     <string name="language_setup_choose_one">하나 이상 선택하세요.</string>
     <string name="language_setup_fallback">예비 사전(%1$s)</string>
     <string name="language_setup_pronunciation_info">발음 기호 표기(예: %1$s)</string>
-    <string name="language_setup_download">다운로드 (%1$s)</string>
     <string name="language_setup_turn_on">활성화</string>
-    <string name="language_setup_missing">선택 항목 없음: %1$s</string>
     <string name="language_setup_no_space">저장 공간 부족: 약 %1$s 필요, %2$s 사용 가능.</string>
     <string name="language_setup_after_import">가져온 후 약 %1$s 필요</string>
-    <string name="language_setup_mobile_title">모바일 데이터로 다운로드할까요?</string>
-    <string name="language_setup_mobile_text">모바일 데이터로 %1$s 분량을 다운로드합니다.</string>
     <string name="first_run_question">학습 언어 선택</string>
     <string name="first_run_hint">추가 언어는 홈에서 추가할 수 있습니다.</string>
     <string name="first_run_continue">계속</string>
     <string name="dictionaries_bundled">기본 제공 사전</string>
     <string name="dictionaries_task_queued">대기 중: %1$s</string>
-    <string name="dictionaries_task_downloading">%1$s 다운로드 중</string>
-    <string name="dictionaries_task_retrying">다운로드 재시도 중(%2$d/%3$d): %1$s</string>
-    <string name="dictionaries_task_no_network">네트워크 대기 중: %1$s</string>
     <string name="dictionaries_tasks_waiting">대기 중(%1$d): %2$s</string>
     <string name="dictionaries_tasks_waiting_count">대기 중(%1$d)</string>
     <string name="dictionaries_tasks_cancel_all">모두 취소</string>
     <string name="dictionaries_tasks_show">목록 보기</string>
     <string name="dictionaries_tasks_hide">목록 숨기기</string>
-    <string name="dictionaries_download_stopped">%1$s: 다운로드 중지됨 — %2$s</string>
-    <string name="dictionaries_connection_lost">연결 끊김</string>
     <string name="dictionaries_task_importing">%1$s 가져오는 중</string>
     <string name="dictionaries_installed_mark">설치됨</string>
-    <string name="dictionaries_download">다운로드</string>
     <string name="dictionaries_section_terms">사전</string>
     <string name="dictionaries_catalog_other_targets">기타 언어</string>
     <string name="dictionaries_catalog_supplementary">보조 사전</string>
@@ -202,12 +185,7 @@
     <string name="search_title">단어 찾기</string>
     <string name="search_hint">단어 또는 텍스트</string>
     <string name="process_text_label">Screenlate에서 찾기</string>
-    <string name="dictionaries_check_updates">업데이트 확인</string>
-    <string name="dictionaries_check_updates_offline">강제 오프라인 모드에서는 업데이트 확인이 비활성화됩니다.</string>
-    <string name="dictionaries_checking_updates">업데이트 확인 중…</string>
-    <string name="dictionaries_up_to_date">모든 사전이 최신 상태입니다.</string>
     <string name="dictionaries_update">업데이트</string>
-    <string name="dictionaries_update_all">모두 업데이트</string>
     <string name="dictionaries_outdated_copy">이전 버전(%1$s)이 설치되어 있습니다. 업데이트 시 대체됩니다.</string>
     <string name="dictionaries_check_integrity">무결성 검사</string>
     <string name="dictionaries_checking_integrity">사전 무결성 검사 중…</string>
@@ -249,8 +227,6 @@
     <string name="dictionaries_task_converting">%1$s 압축 해제 중</string>
     <string name="dictionaries_task_checking_space">%1$s의 여유 공간 확인 중</string>
     <string name="dictionaries_stage_queued">대기 중</string>
-    <string name="dictionaries_stage_no_network">네트워크 대기 중</string>
-    <string name="dictionaries_stage_downloading">다운로드 중</string>
     <string name="dictionaries_stage_checking_space">여유 공간 확인 중</string>
     <string name="dictionaries_stage_converting">압축 해제 중</string>
     <string name="dictionaries_stage_importing">가져오는 중</string>
@@ -287,7 +263,6 @@
     <string name="settings_title">설정</string>
     <string name="settings_offline_mode">강제 오프라인 모드</string>
     <string name="settings_offline_mode_hint">이 기기 외부의 네트워크 접속을 차단합니다. 로컬 오디오를 사용합니다.</string>
-    <string name="dictionaries_catalog_offline_notice">강제 오프라인 모드가 활성화되어 있습니다. 카탈로그 다운로드는 비활성화되지만 로컬 사전 가져오기는 사용할 수 있습니다.</string>
     <string name="settings_bubble_summary">조준점, 가장자리, 크기, 숨길 앱</string>
     <string name="lookup_title">검색</string>
     <string name="settings_lookup_summary">스캔 길이, 결과, 로마자, 단어의 한자</string>
@@ -344,7 +319,6 @@
     <string name="problems_open_anki">Anki 설정 열기</string>
     <string name="problems_dictionaries_missing">파일이 누락된 사전:</string>
     <string name="problems_models_damaged">손상된 인식 모델:</string>
-    <string name="problems_download_again">다시 다운로드</string>
     <string name="problems_import_again">파일을 다시 가져오세요.</string>
     <string name="problems_remove">제거</string>
     <string name="problems_no_dictionaries">활성화된 뜻풀이 사전이 없습니다.</string>
@@ -795,7 +769,6 @@
     <string name="ocr_models_none">없음</string>
     <string name="ocr_models_dialog_title">%1$s: 기기 내 모델</string>
     <string name="ocr_models_empty">이 언어를 지원하는 기기 내 모델이 없습니다.</string>
-    <string name="ocr_models_dialog_hint">다운로드한 모델은 선택 시 활성화됩니다. 사용 중인 모델을 삭제하려면 먼저 다른 모델로 전환하세요.</string>
     <string name="ocr_models_recommended">권장</string>
     <string name="ocr_models_busy_screens">복잡한 배경에서는 정확도가 낮습니다.</string>
     <string name="ocr_models_installed_size">설치됨 · %1$s</string>
@@ -898,7 +871,6 @@
     <plurals name="camera_status_regions">
         <item quantity="other">%1$d/%2$d개 영역</item>
     </plurals>
-    <string name="ocr_models_offline_notice">강제 오프라인 모드가 활성화되어 있습니다. 기기 내 모델 다운로드가 비활성화되었습니다.</string>
     <string name="dictionaries_sort_harmonic">조화 평균</string>
     <string name="dictionaries_sort_average">산술 평균</string>
     <string name="dictionaries_sort_aggregate_hint">순위 기반 빈도 사전을 합산해 계산된 값을 팝업에 먼저 표시합니다.</string>
@@ -940,10 +912,7 @@
     <string name="popup_font_script_only_ur">우르두어 글자에만 사용</string>
     <string name="popup_font_script_only_sa">산스크리트어 글자에만 사용</string>
     <string name="dictionaries_download_source_label">다운로드 출처</string>
-    <string name="dictionaries_download_source_original">원본</string>
-    <string name="dictionaries_download_source_screenlate">Screenlate</string>
     <string name="dictionaries_download_source_hint_original">원본 서버에서 먼저 다운로드하며, 접속할 수 없으면 Screenlate 미러를 사용합니다(일부 출처에만 적용).</string>
-    <string name="dictionaries_download_source_hint_screenlate">Screenlate 미러에서 먼저 다운로드 — 원본에 접속할 수 없거나 느릴 때(일부 출처에만 적용).</string>
     <string name="sentence_recording_card_title">문장 오디오 녹음</string>
     <string name="sentence_recording_unsupported_hint">문장 오디오 녹음은 Android 10 이상이 필요합니다.</string>
     <string name="sentence_recording_toggle">재생 오디오 녹음</string>
@@ -1019,8 +988,6 @@
     <string name="backup_cancel_imports_title">진행 중인 다운로드를 취소할까요?</string>
     <string name="backup_cancel_imports_message">백업을 복원하기 전에 진행 중인 사전 또는 인식 모델 다운로드가 취소됩니다.</string>
     <string name="backup_cancel_imports_confirm">다운로드 취소 및 복원</string>
-    <string name="language_setup_offline_mode">오프라인 모드가 켜져 있습니다. 계속하려면 오프라인 모드를 끄거나 다운로드 선택을 해제하세요.</string>
-    <string name="language_setup_no_network">인터넷 연결이 없습니다. 계속하려면 네트워크에 연결하거나 다운로드 선택을 해제하세요.</string>
     <string name="sentence_recording_audio_permission_blocked">오디오 녹음 권한이 차단되었습니다. 앱 설정에서 허용해 주세요.</string>
     <string name="audio_pack_help_title">오디오 가져오기 방법</string>
     <string name="audio_pack_help_ja">일본어(Local Audio): 압축을 풀지 말고 local-yomichan-audio-collection 아카이브(.tar.xz, .tar.gz, .tar.bz2, .tar 또는 .zip)를 파일 하나로 선택하세요. Forvo, JapanesePod101, NHK 2016, Shinmeikai 8이 포함되어 있습니다. 아카이브 크기 외에 약 1/3의 여유 공간을 확보하세요. 변환은 백그라운드에서 진행됩니다.</string>
