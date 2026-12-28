@@ -253,8 +253,6 @@
     <string name="anki_mode_prepend">Στην αρχή</string>
     <string name="audio_volume">Ένταση: %1$d%%</string>
     <string name="settings_title">Ρυθμίσεις</string>
-    <string name="settings_offline_mode">Αναγκαστική λειτουργία εκτός σύνδεσης</string>
-    <string name="settings_offline_mode_hint">Αποκλείει την πρόσβαση στο δίκτυο εκτός αυτής της συσκευής. Χρησιμοποιεί τοπικό ήχο.</string>
     <string name="settings_bubble_summary">Στόχευση, πλευρά, μέγεθος, απόκρυψη σε εφαρμογές</string>
     <string name="lookup_title">Εύρεση</string>
     <string name="settings_lookup_summary">Μήκος σάρωσης, αποτελέσματα, ρομάτζι, χαρακτήρες της λέξης</string>
@@ -914,8 +912,6 @@
     <string name="popup_font_script_only_gl">Μόνο για γαλικιανό κείμενο</string>
     <string name="popup_font_script_only_ur">Μόνο για κείμενο Ούρντου</string>
     <string name="popup_font_script_only_sa">Μόνο για σανσκριτικό κείμενο</string>
-    <string name="dictionaries_download_source_label">Πηγή λήψης</string>
-    <string name="dictionaries_download_source_hint_original">Λήψη πρώτα από τον αρχικό διακομιστή· αν δεν είναι διαθέσιμος, από το αντίγραφο του Screenlate (ισχύει μόνο για ορισμένες πηγές).</string>
     <string name="sentence_recording_card_title">Εγγραφή προτάσεων</string>
     <string name="sentence_recording_unsupported_hint">Η εγγραφή ήχου προτάσεων απαιτεί Android 10 ή νεότερη έκδοση.</string>
     <string name="sentence_recording_toggle">Εγγραφή ήχου αναπαραγωγής</string>

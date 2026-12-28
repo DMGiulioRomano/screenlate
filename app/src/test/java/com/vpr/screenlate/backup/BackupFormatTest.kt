@@ -30,7 +30,6 @@ class BackupFormatTest {
     fun `keys belong to their sections and app state is left out`() {
         assertThat(BackupPreferences.sectionOf("theme_mode")).isEqualTo(BackupSection.GENERAL)
         assertThat(BackupPreferences.sectionOf("e_ink")).isEqualTo(BackupSection.GENERAL)
-        assertThat(BackupPreferences.sectionOf("download_source")).isEqualTo(BackupSection.GENERAL)
         assertThat(BackupPreferences.sectionOf("overlay_hidden_packages")).isEqualTo(BackupSection.BUBBLE)
         assertThat(BackupPreferences.sectionOf("overlay_aim_cycle")).isEqualTo(BackupSection.BUBBLE)
         assertThat(BackupPreferences.sectionOf("lookup_scan_length")).isEqualTo(BackupSection.LOOKUP)
@@ -51,7 +50,7 @@ class BackupFormatTest {
             // Likewise the switches of the popup's removed links.
             "popup_external_google_images", "popup_external_jpdb", "popup_external_nadeshiko", "popup_external_immersion_kit",
             // Likewise the settings of what used the network.
-            "update_announce", "update_announced_tag", "update_last_check", "update_pending",
+            "update_announce", "update_announced_tag", "update_last_check", "update_pending", "download_source", "offline_mode",
         ).forEach { assertThat(BackupPreferences.sectionOf(it)).isNull() }
     }
 

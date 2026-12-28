@@ -41,7 +41,7 @@ import org.junit.runner.RunWith
 /** File-backed reset/restore checks against the production recorder in an isolated application. */
 @RunWith(AndroidJUnit4::class)
 class RecordingSettingsDeviceTest {
-    private val unrelatedKey = booleanPreferencesKey("offline_mode")
+    private val unrelatedKey = booleanPreferencesKey("e_ink_hint_seen")
 
     @Test
     fun audioResetPreservesCaptureUnrelatedSettingsAndExistingScanLimits() = runBlocking {

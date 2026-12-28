@@ -261,8 +261,6 @@
     <string name="anki_mode_prepend">Başa ekle</string>
     <string name="audio_volume">Ses düzeyi: %%%1$d</string>
     <string name="settings_title">Ayarlar</string>
-    <string name="settings_offline_mode">Zorunlu çevrimdışı mod</string>
-    <string name="settings_offline_mode_hint">Bu cihaz dışındaki ağ erişimini engeller. Yerel ses kullanır.</string>
     <string name="settings_bubble_summary">Nişan noktası, kenar, boyut, gizlenen uygulamalar</string>
     <string name="lookup_title">Arama</string>
     <string name="settings_lookup_summary">Tarama uzunluğu, sonuçlar, romaji, kelimenin karakterleri</string>
@@ -922,8 +920,6 @@
     <string name="popup_font_script_only_gl">Yalnızca Galiçyaca metin için</string>
     <string name="popup_font_script_only_ur">Yalnızca Urduca metin için</string>
     <string name="popup_font_script_only_sa">Yalnızca Sanskritçe metin için</string>
-    <string name="dictionaries_download_source_label">İndirme kaynağı</string>
-    <string name="dictionaries_download_source_hint_original">Önce orijinal sunucudan indirir; erişilemezse Screenlate yansısını kullanır (yalnızca bazı kaynaklar için geçerlidir).</string>
     <string name="sentence_recording_card_title">Cümle kaydı</string>
     <string name="sentence_recording_unsupported_hint">Cümle ses kaydı Android 10 veya üzerini gerektirir.</string>
     <string name="sentence_recording_toggle">Oynatma sesini kaydet</string>

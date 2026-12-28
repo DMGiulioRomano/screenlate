@@ -11,7 +11,6 @@
     <string name="overlay_error_secure">اس ایپ نے اسکرین شاٹ مسدود کر رکھے ہیں۔</string>
     <string name="overlay_error_capture">اسکرین شاٹ لینے میں ناکامی۔</string>
     <string name="overlay_error_ocr">متن کی شناخت ناکام۔</string>
-    <string name="overlay_error_no_device_ocr">اس زبان کے لیے کوئی ڈیوائس ماڈل نہیں۔ “متن کی شناخت” ترتیبات میں ماڈل ڈاؤن لوڈ کریں۔</string>
     <string name="overlay_open_ocr_models">ڈیوائس پر ماڈل</string>
     <string name="overlay_no_results">لغت میں کوئی اندراج نہیں ملا۔</string>
     <string name="overlay_no_dictionaries">لغات انسٹال ہو رہی ہیں۔ تھوڑی دیر بعد کوشش کریں۔</string>
@@ -93,7 +92,6 @@
     <string name="translation_no_sentence">ترجمے کے لیے کوئی جملہ نہیں۔</string>
     <string name="crop_whole_photo">پوری تصویر</string>
     <string name="crop_remember_area">حصہ یاد رکھیں</string>
-    <string name="overlay_error_no_device_ocr_offline">اس زبان کے لیے ڈیوائس پر کوئی ماڈل موجود نہیں ہے۔ ماڈل ڈاؤن لوڈ کرنے کے لیے لازمی آف لائن موڈ بند کریں۔</string>
     <string name="overlay_freq_harmonic">ہارمونک</string>
     <string name="overlay_freq_average">اوسط</string>
     <string name="diagnostics_hud_header">تشخیص</string>

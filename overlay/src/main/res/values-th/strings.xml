@@ -11,7 +11,6 @@
     <string name="overlay_error_secure">แอปนี้ไม่อนุญาตให้จับภาพหน้าจอ</string>
     <string name="overlay_error_capture">จับภาพหน้าจอไม่สำเร็จ</string>
     <string name="overlay_error_ocr">การรู้จำข้อความล้มเหลว</string>
-    <string name="overlay_error_no_device_ocr">ไม่มีโมเดลบนอุปกรณ์สำหรับภาษานี้ ดาวน์โหลดโมเดลในการตั้งค่าการรู้จำข้อความ</string>
     <string name="overlay_open_ocr_models">โมเดลบนอุปกรณ์</string>
     <string name="overlay_no_results">ไม่พบรายการในพจนานุกรม</string>
     <string name="overlay_no_dictionaries">กำลังติดตั้งพจนานุกรม ลองอีกครั้งในอีกสักครู่</string>
@@ -93,7 +92,6 @@
     <string name="translation_no_sentence">ไม่มีประโยคที่จะแปล</string>
     <string name="crop_whole_photo">ทั้งรูปภาพ</string>
     <string name="crop_remember_area">จำพื้นที่นี้</string>
-    <string name="overlay_error_no_device_ocr_offline">ภาษานี้ไม่มีโมเดลบนอุปกรณ์ โปรดปิดโหมดออฟไลน์บังคับเพื่อดาวน์โหลดโมเดล</string>
     <string name="overlay_freq_harmonic">ฮาร์ม.</string>
     <string name="overlay_freq_average">เฉลี่ย</string>
     <string name="diagnostics_hud_header">การวินิจฉัย</string>

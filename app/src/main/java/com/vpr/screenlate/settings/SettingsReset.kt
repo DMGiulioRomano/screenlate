@@ -86,8 +86,6 @@ object SettingsKeys {
         "onboarding_sentence_audio_seen",
         "notification_permission_asked",
         "accessibility_agreed",
-        "offline_mode",
-        "download_source",
     ) + BackupChoiceStore.KEYS
 
     /**

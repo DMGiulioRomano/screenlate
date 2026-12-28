@@ -257,8 +257,6 @@
     <string name="anki_mode_prepend">На початок</string>
     <string name="audio_volume">Гучність: %1$d%%</string>
     <string name="settings_title">Налаштування</string>
-    <string name="settings_offline_mode">Примусовий офлайн-режим</string>
-    <string name="settings_offline_mode_hint">Блокує доступ до мережі поза цим пристроєм. Використовує локальний звук.</string>
     <string name="settings_bubble_summary">Приціл, край екрана, розмір, приховані застосунки</string>
     <string name="lookup_title">Пошук у словнику</string>
     <string name="settings_lookup_summary">Довжина скану, результати, ромадзі, символи слова</string>
@@ -940,8 +938,6 @@
     <string name="popup_font_script_only_gl">Лише для галісійського тексту</string>
     <string name="popup_font_script_only_ur">Лише для тексту урду</string>
     <string name="popup_font_script_only_sa">Лише для санскритського тексту</string>
-    <string name="dictionaries_download_source_label">Джерело завантаження</string>
-    <string name="dictionaries_download_source_hint_original">Завантаження спочатку з вихідного сервера; за недоступності — із дзеркала Screenlate (стосується лише частини джерел).</string>
     <string name="sentence_recording_card_title">Запис реплік</string>
     <string name="sentence_recording_unsupported_hint">Запис аудіо реплік вимагає Android 10 або новішої версії.</string>
     <string name="sentence_recording_toggle">Запис звуку програм</string>

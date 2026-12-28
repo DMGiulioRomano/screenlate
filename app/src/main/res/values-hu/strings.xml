@@ -253,8 +253,6 @@
     <string name="anki_mode_prepend">Elejére</string>
     <string name="audio_volume">Hangerő: %1$d%%</string>
     <string name="settings_title">Beállítások</string>
-    <string name="settings_offline_mode">Kényszerített offline mód</string>
-    <string name="settings_offline_mode_hint">Letiltja az eszközön kívüli hálózati hozzáférést. Helyi hangot használ.</string>
     <string name="settings_bubble_summary">Célpont, oldal, méret, kizárt alkalmazások</string>
     <string name="lookup_title">Szótárazás</string>
     <string name="settings_lookup_summary">Beolvasási hossz, találatok, romadzsi, a szó írásjegyei</string>
@@ -914,8 +912,6 @@
     <string name="popup_font_script_only_gl">Csak galíciai szöveghez</string>
     <string name="popup_font_script_only_ur">Csak urdu szöveghez</string>
     <string name="popup_font_script_only_sa">Csak szanszkrit szöveghez</string>
-    <string name="dictionaries_download_source_label">Letöltési forrás</string>
-    <string name="dictionaries_download_source_hint_original">Letöltés először az eredeti szerverről; elérhetetlenség esetén a Screenlate tükörről (csak egyes forrásokra érvényes).</string>
     <string name="sentence_recording_card_title">Mondatok felvétele</string>
     <string name="sentence_recording_unsupported_hint">A mondatok hangfelvételéhez Android 10 vagy újabb verzió szükséges.</string>
     <string name="sentence_recording_toggle">Lejátszott hang felvétele</string>

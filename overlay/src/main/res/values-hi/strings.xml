@@ -11,7 +11,6 @@
     <string name="overlay_error_secure">इस ऐप ने स्क्रीनशॉट अवरुद्ध किए हैं।</string>
     <string name="overlay_error_capture">स्क्रीनशॉट लेना विफल रहा।</string>
     <string name="overlay_error_ocr">टेक्स्ट पहचान विफल रही।</string>
-    <string name="overlay_error_no_device_ocr">इस भाषा के लिए कोई डिवाइस पर मॉडल नहीं है। टेक्स्ट पहचान सेटिंग्स में मॉडल डाउनलोड करें।</string>
     <string name="overlay_open_ocr_models">डिवाइस पर मॉडल</string>
     <string name="overlay_no_results">कोई शब्दकोश प्रविष्टि नहीं मिली।</string>
     <string name="overlay_no_dictionaries">शब्दकोश इंस्टॉल हो रहे हैं। थोड़ी देर बाद पुनः प्रयास करें।</string>
@@ -93,7 +92,6 @@
     <string name="translation_no_sentence">अनुवाद के लिए कोई वाक्य नहीं है।</string>
     <string name="crop_whole_photo">पूरा फ़ोटो</string>
     <string name="crop_remember_area">क्षेत्र याद रखें</string>
-    <string name="overlay_error_no_device_ocr_offline">इस भाषा के लिए डिवाइस पर कोई मॉडल नहीं है। मॉडल डाउनलोड करने के लिए बाध्यकारी ऑफ़लाइन मोड बंद करें।</string>
     <string name="overlay_freq_harmonic">हरा.</string>
     <string name="overlay_freq_average">औसत</string>
     <string name="diagnostics_hud_header">निदान</string>

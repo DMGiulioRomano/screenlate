@@ -259,8 +259,6 @@
     <string name="anki_mode_prepend">앞에 추가</string>
     <string name="audio_volume">볼륨: %1$d%%</string>
     <string name="settings_title">설정</string>
-    <string name="settings_offline_mode">강제 오프라인 모드</string>
-    <string name="settings_offline_mode_hint">이 기기 외부의 네트워크 접속을 차단합니다. 로컬 오디오를 사용합니다.</string>
     <string name="settings_bubble_summary">조준점, 가장자리, 크기, 숨길 앱</string>
     <string name="lookup_title">검색</string>
     <string name="settings_lookup_summary">스캔 길이, 결과, 로마자, 단어의 한자</string>
@@ -909,8 +907,6 @@
     <string name="popup_font_script_only_gl">갈리시아어 글자에만 사용</string>
     <string name="popup_font_script_only_ur">우르두어 글자에만 사용</string>
     <string name="popup_font_script_only_sa">산스크리트어 글자에만 사용</string>
-    <string name="dictionaries_download_source_label">다운로드 출처</string>
-    <string name="dictionaries_download_source_hint_original">원본 서버에서 먼저 다운로드하며, 접속할 수 없으면 Screenlate 미러를 사용합니다(일부 출처에만 적용).</string>
     <string name="sentence_recording_card_title">문장 오디오 녹음</string>
     <string name="sentence_recording_unsupported_hint">문장 오디오 녹음은 Android 10 이상이 필요합니다.</string>
     <string name="sentence_recording_toggle">재생 오디오 녹음</string>

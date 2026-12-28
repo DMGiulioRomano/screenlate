@@ -253,8 +253,6 @@
     <string name="anki_mode_prepend">शुरू में जोड़ें</string>
     <string name="audio_volume">वॉल्यूम: %1$d%%</string>
     <string name="settings_title">सेटिंग्स</string>
-    <string name="settings_offline_mode">अनिवार्य ऑफ़लाइन मोड</string>
-    <string name="settings_offline_mode_hint">इस डिवाइस के बाहर नेटवर्क ऐक्सेस रोकता है। स्थानीय ऑडियो इस्तेमाल करता है।</string>
     <string name="settings_bubble_summary">लक्ष्य बिंदु, किनारा, आकार, बबल छिपाने वाले ऐप्स</string>
     <string name="lookup_title">शब्दकोश खोज</string>
     <string name="settings_lookup_summary">स्कैन लंबाई, परिणाम, रोमाजी, शब्द के अक्षर</string>
@@ -914,8 +912,6 @@
     <string name="popup_font_script_only_gl">केवल गैलिशियाई पाठ के लिए</string>
     <string name="popup_font_script_only_ur">केवल उर्दू पाठ के लिए</string>
     <string name="popup_font_script_only_sa">केवल संस्कृत पाठ के लिए</string>
-    <string name="dictionaries_download_source_label">डाउनलोड स्रोत</string>
-    <string name="dictionaries_download_source_hint_original">पहले मूल सर्वर से डाउनलोड; अनुपलब्ध होने पर Screenlate मिरर से (केवल कुछ स्रोतों के लिए लागू)।</string>
     <string name="sentence_recording_card_title">वाक्य रिकॉर्डिंग</string>
     <string name="sentence_recording_unsupported_hint">वाक्य ऑडियो रिकॉर्डिंग के लिए Android 10 या नया संस्करण आवश्यक है।</string>
     <string name="sentence_recording_toggle">प्लेबैक ऑडियो रिकॉर्ड करें</string>

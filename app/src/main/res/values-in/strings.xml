@@ -251,8 +251,6 @@
     <string name="anki_mode_prepend">Tambah awal</string>
     <string name="audio_volume">Volume: %1$d%%</string>
     <string name="settings_title">Pengaturan</string>
-    <string name="settings_offline_mode">Mode Luring Paksa</string>
-    <string name="settings_offline_mode_hint">Memblokir akses jaringan di luar perangkat ini. Menggunakan audio lokal.</string>
     <string name="settings_bubble_summary">Titik bidik, tepi, ukuran, pengecualian aplikasi</string>
     <string name="lookup_title">Pencarian kamus</string>
     <string name="settings_lookup_summary">Panjang pemindaian, hasil, romaji, karakter dari kata</string>
@@ -901,8 +899,6 @@
     <string name="popup_font_script_only_gl">Hanya untuk teks Galisia</string>
     <string name="popup_font_script_only_ur">Hanya untuk teks Urdu</string>
     <string name="popup_font_script_only_sa">Hanya untuk teks Sanskerta</string>
-    <string name="dictionaries_download_source_label">Sumber unduhan</string>
-    <string name="dictionaries_download_source_hint_original">Unduh dari server asli dulu; cermin Screenlate bila tidak dapat diakses (hanya berlaku untuk sebagian sumber).</string>
     <string name="sentence_recording_card_title">Perekaman kalimat</string>
     <string name="sentence_recording_unsupported_hint">Perekaman audio kalimat memerlukan Android 10 atau yang lebih baru.</string>
     <string name="sentence_recording_toggle">Rekam audio pemutaran</string>

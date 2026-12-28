@@ -270,8 +270,6 @@
     <string name="search_clear">Clear</string>
     <string name="search_back">Back</string>
     <string name="settings_title">Settings</string>
-    <string name="settings_offline_mode">Forced Offline Mode</string>
-    <string name="settings_offline_mode_hint">Blocks network access outside this device. Uses local audio.</string>
     <string name="settings_bubble_summary">Aim, dock, size, hidden apps</string>
     <string name="lookup_title">Lookup</string>
     <string name="settings_lookup_summary">Scan length, results, romaji, characters of the word</string>
@@ -926,8 +924,6 @@
     <string name="popup_font_script_only_gl">Only for Galician text</string>
     <string name="popup_font_script_only_ur">Only for Urdu text</string>
     <string name="popup_font_script_only_sa">Only for Sanskrit text</string>
-    <string name="dictionaries_download_source_label">Download source</string>
-    <string name="dictionaries_download_source_hint_original">Downloads from the original host first; Screenlate mirror if unreachable (applies to select sources only).</string>
     <string name="sentence_recording_card_title">Recording sentences</string>
     <string name="sentence_recording_unsupported_hint">Sentence audio recording requires Android 10 or newer.</string>
     <string name="sentence_recording_toggle">Record playback audio</string>

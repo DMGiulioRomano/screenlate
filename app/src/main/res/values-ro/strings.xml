@@ -255,8 +255,6 @@
     <string name="anki_mode_prepend">La început</string>
     <string name="audio_volume">Volum: %1$d%%</string>
     <string name="settings_title">Setări</string>
-    <string name="settings_offline_mode">Mod offline forțat</string>
-    <string name="settings_offline_mode_hint">Blochează accesul la rețea în afara acestui dispozitiv. Utilizează sunetul local.</string>
     <string name="settings_bubble_summary">Vizare, margine, dimensiune, aplicații ascunse</string>
     <string name="lookup_title">Consultare</string>
     <string name="settings_lookup_summary">Lungime scanare, rezultate, romaji, caracterele cuvântului</string>
@@ -927,8 +925,6 @@
     <string name="popup_font_script_only_gl">Numai pentru text galician</string>
     <string name="popup_font_script_only_ur">Numai pentru text urdu</string>
     <string name="popup_font_script_only_sa">Numai pentru text sanscrit</string>
-    <string name="dictionaries_download_source_label">Sursă descărcare</string>
-    <string name="dictionaries_download_source_hint_original">Descărcare mai întâi de pe serverul original; dacă nu răspunde, de pe oglinda Screenlate (valabil doar pentru unele surse).</string>
     <string name="sentence_recording_card_title">Înregistrarea propozițiilor</string>
     <string name="sentence_recording_unsupported_hint">Înregistrarea audio a propozițiilor necesită Android 10 sau o versiune ulterioară.</string>
     <string name="sentence_recording_toggle">Înregistrează redarea audio</string>

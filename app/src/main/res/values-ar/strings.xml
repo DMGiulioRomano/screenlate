@@ -269,8 +269,6 @@
     <string name="anki_mode_prepend">إضافة للبداية</string>
     <string name="audio_volume">مستوى الصوت: %1$d%%</string>
     <string name="settings_title">الإعدادات</string>
-    <string name="settings_offline_mode">وضع عدم الاتصال الإجباري</string>
-    <string name="settings_offline_mode_hint">يحظر الوصول إلى الشبكة خارج هذا الجهاز. يستخدم الصوت المحلي.</string>
     <string name="settings_bubble_summary">التصويب، والجانب، والحجم، والتطبيقات المخفية</string>
     <string name="lookup_title">البحث في القواميس</string>
     <string name="settings_lookup_summary">طول المسح، والنتائج، والروماجي، ورموز الكلمة</string>
@@ -974,8 +972,6 @@
     <string name="popup_font_script_only_gl">للنص الجاليكي فقط</string>
     <string name="popup_font_script_only_ur">للنص الأردي فقط</string>
     <string name="popup_font_script_only_sa">للنص السنسكريتي فقط</string>
-    <string name="dictionaries_download_source_label">مصدر التنزيل</string>
-    <string name="dictionaries_download_source_hint_original">التنزيل من المضيف الأصلي أولًا، ومن مرآة Screenlate عند تعذّره (ينطبق على بعض المصادر فقط).</string>
     <string name="sentence_recording_card_title">تسجيل الجمل</string>
     <string name="sentence_recording_unsupported_hint">يتطلب تسجيل صوت الجمل نظام Android 10 أو أحدث.</string>
     <string name="sentence_recording_toggle">تسجيل صوت التشغيل</string>

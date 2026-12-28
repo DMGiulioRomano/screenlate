@@ -11,7 +11,6 @@
     <string name="overlay_error_secure">Знімки екрана заблоковано цим застосунком.</string>
     <string name="overlay_error_capture">Не вдалося зробити знімок екрана.</string>
     <string name="overlay_error_ocr">Помилка розпізнавання тексту.</string>
-    <string name="overlay_error_no_device_ocr">Немає моделі на пристрої для цієї мови. Завантажте модель у налаштуваннях розпізнавання тексту.</string>
     <string name="overlay_open_ocr_models">Модель на пристрої</string>
     <string name="overlay_no_results">Словникових статей не знайдено.</string>
     <string name="overlay_no_dictionaries">Триває встановлення словників. Повторіть спробу за мить.</string>
@@ -93,7 +92,6 @@
     <string name="translation_no_sentence">Немає речення для перекладу.</string>
     <string name="crop_whole_photo">Усе фото</string>
     <string name="crop_remember_area">Запам’ятати ділянку</string>
-    <string name="overlay_error_no_device_ocr_offline">Для цієї мови немає моделі на пристрої. Вимкніть примусовий офлайн-режим, щоб завантажити модель.</string>
     <string name="overlay_freq_harmonic">Гарм.</string>
     <string name="overlay_freq_average">Сер.</string>
     <string name="diagnostics_hud_header">Діагностика</string>

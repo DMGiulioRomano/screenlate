@@ -11,7 +11,6 @@
     <string name="overlay_error_secure">এই অ্যাপে স্ক্রিনশট নেওয়া নিষিদ্ধ।</string>
     <string name="overlay_error_capture">স্ক্রিনশট নেওয়া যায়নি।</string>
     <string name="overlay_error_ocr">লেখা শনাক্তকরণ ব্যর্থ হয়েছে।</string>
-    <string name="overlay_error_no_device_ocr">এই ভাষার জন্য ডিভাইসে শনাক্তকরণ মডেল নেই। লেখা শনাক্তকরণ সেটিংসে একটি মডেল ডাউনলোড করুন।</string>
     <string name="overlay_open_ocr_models">ডিভাইসে মডেল</string>
     <string name="overlay_no_results">অভিধানে কোনো ভুক্তি পাওয়া যায়নি।</string>
     <string name="overlay_no_dictionaries">অভিধান ইনস্টল হচ্ছে। কিছুক্ষণ পর আবার চেষ্টা করুন।</string>
@@ -93,7 +92,6 @@
     <string name="translation_no_sentence">অনুবাদ করার মতো কোনো বাক্য নেই।</string>
     <string name="crop_whole_photo">সম্পূর্ণ ছবি</string>
     <string name="crop_remember_area">অংশটি মনে রাখুন</string>
-    <string name="overlay_error_no_device_ocr_offline">এই ভাষার জন্য কোনো অন-ডিভাইস মডেল নেই। মডেল ডাউনলোড করতে বাধ্যতামূলক অফলাইন মোড বন্ধ করুন।</string>
     <string name="overlay_freq_harmonic">হার্ম.</string>
     <string name="overlay_freq_average">গড়</string>
     <string name="diagnostics_hud_header">বিশ্লেষণ</string>

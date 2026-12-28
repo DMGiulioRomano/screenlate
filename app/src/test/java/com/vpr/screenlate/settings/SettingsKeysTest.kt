@@ -48,7 +48,7 @@ class SettingsKeysTest {
     )
     private val globalOnly = listOf(
         "e_ink_hint_seen", "background_tip_seen", "onboarding_sentence_audio_seen", "notification_permission_asked",
-        "accessibility_agreed", "download_source", "language_script_zh", "language_fixed_script_zh", "backup_sections_off", "backup_fonts_on",
+        "accessibility_agreed", "language_script_zh", "language_fixed_script_zh", "backup_sections_off", "backup_fonts_on",
         "backup_fonts_flipped", "backup_dictionaries_on", "backup_dictionaries_flipped", "backup_languages_on",
         "backup_languages_flipped",
     )

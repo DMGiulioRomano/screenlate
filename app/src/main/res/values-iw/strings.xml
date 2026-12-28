@@ -244,8 +244,6 @@
     <string name="anki_overwrite_prepend">הוספה בהתחלה</string>
     <string name="audio_volume">עוצמת קול: %1$d%%</string>
     <string name="settings_title">הגדרות</string>
-    <string name="settings_offline_mode">מצב לא מקוון מאולץ</string>
-    <string name="settings_offline_mode_hint">חוסם גישה לרשת מחוץ למכשיר הזה. משתמש בשמע מקומי.</string>
     <string name="settings_bubble_summary">נקודת כיוון, צד, גודל, אפליקציות מוסתרות</string>
     <string name="lookup_title">חיפוש במילון</string>
     <string name="settings_lookup_summary">אורך סריקה, תוצאות, רומאג׳י, התווים שבמילה</string>
@@ -936,8 +934,6 @@
     <string name="popup_font_script_only_gl">רק לטקסט גליסיאני</string>
     <string name="popup_font_script_only_ur">רק לטקסט אורדו</string>
     <string name="popup_font_script_only_sa">רק לטקסט סנסקריט</string>
-    <string name="dictionaries_download_source_label">מקור ההורדה</string>
-    <string name="dictionaries_download_source_hint_original">הורדה תחילה מהשרת המקורי; אם אינו זמין, ממראת Screenlate (תקף לחלק מהמקורות בלבד).</string>
     <string name="sentence_recording_card_title">הקלטת משפטים</string>
     <string name="sentence_recording_unsupported_hint">הקלטת שמע של משפטים דורשת Android 10 ומעלה.</string>
     <string name="sentence_recording_toggle">הקלטת שמע מושמע</string>

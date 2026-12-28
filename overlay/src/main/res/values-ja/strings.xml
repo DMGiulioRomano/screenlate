@@ -11,7 +11,6 @@
     <string name="overlay_error_secure">このアプリではスクリーンショットがブロックされています。</string>
     <string name="overlay_error_capture">スクリーンショットの取得に失敗しました。</string>
     <string name="overlay_error_ocr">文字認識に失敗しました。</string>
-    <string name="overlay_error_no_device_ocr">この言語の端末上のモデルがありません。「文字認識」設定でモデルをダウンロードしてください。</string>
     <string name="overlay_open_ocr_models">端末上のモデル</string>
     <string name="overlay_no_results">辞書に項目が見つかりません。</string>
     <string name="overlay_no_dictionaries">辞書をインストール中です。少し待ってからもう一度お試しください。</string>
@@ -93,7 +92,6 @@
     <string name="translation_no_sentence">翻訳対象の文がありません。</string>
     <string name="crop_whole_photo">写真全体</string>
     <string name="crop_remember_area">範囲を記憶</string>
-    <string name="overlay_error_no_device_ocr_offline">この言語には端末上のモデルがありません。モデルをダウンロードするには、強制オフラインモードをオフにしてください。</string>
     <string name="overlay_freq_harmonic">調和</string>
     <string name="overlay_freq_average">平均</string>
     <string name="diagnostics_hud_header">診断</string>

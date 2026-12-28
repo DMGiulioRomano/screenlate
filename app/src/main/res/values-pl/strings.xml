@@ -265,8 +265,6 @@
     <string name="anki_mode_prepend">Dopisz na początku</string>
     <string name="audio_volume">Głośność: %1$d%%</string>
     <string name="settings_title">Ustawienia</string>
-    <string name="settings_offline_mode">Wymuszony tryb offline</string>
-    <string name="settings_offline_mode_hint">Blokuje dostęp do sieci poza urządzeniem. Używa lokalnych źródeł dźwięku.</string>
     <string name="settings_bubble_summary">Celownik, strona, rozmiar, ukryte aplikacje</string>
     <string name="lookup_title">Wyszukiwanie</string>
     <string name="settings_lookup_summary">Zasięg skanowania, wyniki, romaji, znaki słowa</string>
@@ -948,8 +946,6 @@
     <string name="popup_font_script_only_gl">Tylko dla tekstu galicyjskiego</string>
     <string name="popup_font_script_only_ur">Tylko dla tekstu urdu</string>
     <string name="popup_font_script_only_sa">Tylko dla tekstu sanskryckiego</string>
-    <string name="dictionaries_download_source_label">Źródło pobierania</string>
-    <string name="dictionaries_download_source_hint_original">Pobieranie najpierw z serwera oryginalnego; w razie niedostępności z lustra Screenlate (dotyczy tylko części źródeł).</string>
     <string name="sentence_recording_card_title">Nagrywanie zdań</string>
     <string name="sentence_recording_unsupported_hint">Nagrywanie dźwięku zdań wymaga systemu Android 10 lub nowszego.</string>
     <string name="sentence_recording_toggle">Nagraj dźwięk odtwarzania</string>

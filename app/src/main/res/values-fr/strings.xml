@@ -263,8 +263,6 @@
     <string name="anki_mode_prepend">Ajouter au début</string>
     <string name="audio_volume">Volume : %1$d %%</string>
     <string name="settings_title">Paramètres</string>
-    <string name="settings_offline_mode">Mode hors ligne forcé</string>
-    <string name="settings_offline_mode_hint">Bloque les accès réseau hors de cet appareil. Utilise l’audio local.</string>
     <string name="settings_bubble_summary">Visée, côté, taille, applis masquées</string>
     <string name="lookup_title">Recherche</string>
     <string name="settings_lookup_summary">Longueur d’analyse, résultats, romaji, caractères du mot</string>
@@ -935,8 +933,6 @@
     <string name="popup_font_script_only_gl">Uniquement pour le texte galicien</string>
     <string name="popup_font_script_only_ur">Uniquement pour le texte ourdou</string>
     <string name="popup_font_script_only_sa">Uniquement pour le texte sanskrit</string>
-    <string name="dictionaries_download_source_label">Source de téléchargement</string>
-    <string name="dictionaries_download_source_hint_original">Téléchargement d’abord depuis l’hôte d’origine ; miroir Screenlate s’il est inaccessible (valable pour certaines sources uniquement).</string>
     <string name="sentence_recording_card_title">Enregistrement de phrases</string>
     <string name="sentence_recording_unsupported_hint">L’enregistrement audio de phrases nécessite Android 10 ou une version ultérieure.</string>
     <string name="sentence_recording_toggle">Enregistrer le son des médias</string>

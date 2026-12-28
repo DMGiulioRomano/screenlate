@@ -73,6 +73,8 @@ class RemovedSettingsTest {
                 longPreferencesKey("update_last_check") to 5L,
                 stringPreferencesKey("update_pending") to "{}",
                 booleanPreferencesKey("audio_sources_chosen") to true,
+                booleanPreferencesKey("offline_mode") to true,
+                stringPreferencesKey("download_source") to "SCREENLATE_FIRST",
             ),
         )
         clear(store)

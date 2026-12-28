@@ -253,8 +253,6 @@
     <string name="anki_mode_prepend">শুরুতে যোগ</string>
     <string name="audio_volume">ভলিউম: %1$d%%</string>
     <string name="settings_title">সেটিংস</string>
-    <string name="settings_offline_mode">বাধ্যতামূলক অফলাইন মোড</string>
-    <string name="settings_offline_mode_hint">এই ডিভাইসের বাইরে নেটওয়ার্ক অ্যাক্সেস বন্ধ করে। স্থানীয় অডিও ব্যবহার করে।</string>
     <string name="settings_bubble_summary">লক্ষ্যবিন্দু, প্রান্ত, আকার, লুকানো অ্যাপ</string>
     <string name="lookup_title">শব্দ অনুসন্ধান</string>
     <string name="settings_lookup_summary">স্ক্যান দৈর্ঘ্য, ফলাফল, রোমাজি, শব্দের অক্ষর</string>
@@ -914,8 +912,6 @@
     <string name="popup_font_script_only_gl">শুধু গ্যালিসীয় লেখার জন্য</string>
     <string name="popup_font_script_only_ur">শুধু উর্দু লেখার জন্য</string>
     <string name="popup_font_script_only_sa">শুধু সংস্কৃত লেখার জন্য</string>
-    <string name="dictionaries_download_source_label">ডাউনলোড উৎস</string>
-    <string name="dictionaries_download_source_hint_original">প্রথমে মূল সার্ভার থেকে ডাউনলোড; না পাওয়া গেলে Screenlate মিরর (শুধু কিছু উৎসের জন্য প্রযোজ্য)।</string>
     <string name="sentence_recording_card_title">বাক্য রেকর্ডিং</string>
     <string name="sentence_recording_unsupported_hint">বাক্য অডিও রেকর্ডিংয়ের জন্য Android 10 বা তার পরবর্তী সংস্করণ প্রয়োজন।</string>
     <string name="sentence_recording_toggle">প্লেব্যাক অডিও রেকর্ড করুন</string>

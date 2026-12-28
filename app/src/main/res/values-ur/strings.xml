@@ -253,8 +253,6 @@
     <string name="anki_mode_prepend">شروع میں</string>
     <string name="audio_volume">آواز کی سطح: %1$d%%</string>
     <string name="settings_title">ترتیبات</string>
-    <string name="settings_offline_mode">لازمی آف لائن موڈ</string>
-    <string name="settings_offline_mode_hint">اس ڈیوائس سے باہر نیٹ ورک تک رسائی روکتا ہے۔ مقامی آڈیو استعمال کرتا ہے۔</string>
     <string name="settings_bubble_summary">نشانہ، کنارہ، سائز، مخفی ایپس</string>
     <string name="lookup_title">لغت میں تلاش</string>
     <string name="settings_lookup_summary">اسکین کی لمبائی، نتائج، روماجی، لفظ کے حروف</string>
@@ -914,8 +912,6 @@
     <string name="popup_font_script_only_gl">صرف گالیشیائی متن کے لیے</string>
     <string name="popup_font_script_only_ur">صرف اردو متن کے لیے</string>
     <string name="popup_font_script_only_sa">صرف سنسکرت متن کے لیے</string>
-    <string name="dictionaries_download_source_label">ڈاؤن لوڈ ماخذ</string>
-    <string name="dictionaries_download_source_hint_original">پہلے اصل سرور سے ڈاؤن لوڈ؛ دستیاب نہ ہونے پر Screenlate مرر سے (صرف چند ماخذوں کے لیے لاگو)۔</string>
     <string name="sentence_recording_card_title">جملے کی ریکارڈنگ</string>
     <string name="sentence_recording_unsupported_hint">جملے کی آڈیو ریکارڈنگ کے لیے Android 10 یا اس سے جدید ورژن درکار ہے۔</string>
     <string name="sentence_recording_toggle">پلے بیک آڈیو ریکارڈ کریں</string>

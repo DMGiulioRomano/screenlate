@@ -251,8 +251,6 @@
     <string name="anki_mode_prepend">เติมหน้า</string>
     <string name="audio_volume">ระดับเสียง: %1$d%%</string>
     <string name="settings_title">การตั้งค่า</string>
-    <string name="settings_offline_mode">โหมดออฟไลน์บังคับ</string>
-    <string name="settings_offline_mode_hint">บล็อกการเข้าถึงเครือข่ายภายนอกอุปกรณ์นี้ ใช้เสียงในเครื่อง</string>
     <string name="settings_bubble_summary">จุดเล็ง ขอบที่ยึด ขนาด แอปที่ซ่อน</string>
     <string name="lookup_title">การค้นหาคำ</string>
     <string name="settings_lookup_summary">ความยาวการสแกน ผลลัพธ์ โรมาจิ ตัวอักษรของคำ</string>
@@ -901,8 +899,6 @@
     <string name="popup_font_script_only_gl">เฉพาะข้อความภาษากาลิเซีย</string>
     <string name="popup_font_script_only_ur">เฉพาะข้อความภาษาอูรดู</string>
     <string name="popup_font_script_only_sa">เฉพาะข้อความภาษาสันสกฤต</string>
-    <string name="dictionaries_download_source_label">แหล่งดาวน์โหลด</string>
-    <string name="dictionaries_download_source_hint_original">ดาวน์โหลดจากเซิร์ฟเวอร์ต้นฉบับก่อน หากเข้าถึงไม่ได้จึงใช้มิเรอร์ Screenlate (ใช้ได้กับบางแหล่งเท่านั้น)</string>
     <string name="sentence_recording_card_title">การบันทึกเสียงประโยค</string>
     <string name="sentence_recording_unsupported_hint">การบันทึกเสียงประโยคต้องใช้ Android 10 ขึ้นไป</string>
     <string name="sentence_recording_toggle">บันทึกเสียงที่เล่น</string>

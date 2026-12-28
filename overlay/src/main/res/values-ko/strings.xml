@@ -11,7 +11,6 @@
     <string name="overlay_error_secure">이 앱에서 스크린샷이 차단되어 있습니다.</string>
     <string name="overlay_error_capture">스크린샷 캡처 실패.</string>
     <string name="overlay_error_ocr">텍스트 인식에 실패했습니다.</string>
-    <string name="overlay_error_no_device_ocr">이 언어의 기기 내 모델이 없습니다. 텍스트 인식 설정에서 모델을 다운로드하세요.</string>
     <string name="overlay_open_ocr_models">기기 내 모델</string>
     <string name="overlay_no_results">사전 항목을 찾지 못했습니다.</string>
     <string name="overlay_no_dictionaries">사전을 아직 설치하는 중입니다. 잠시 후 다시 시도하세요.</string>
@@ -93,7 +92,6 @@
     <string name="translation_no_sentence">번역할 문장이 없습니다.</string>
     <string name="crop_whole_photo">사진 전체</string>
     <string name="crop_remember_area">영역 기억</string>
-    <string name="overlay_error_no_device_ocr_offline">이 언어에는 기기 내 모델이 없습니다. 모델을 다운로드하려면 강제 오프라인 모드를 끄세요.</string>
     <string name="overlay_freq_harmonic">조화</string>
     <string name="overlay_freq_average">평균</string>
     <string name="diagnostics_hud_header">진단</string>

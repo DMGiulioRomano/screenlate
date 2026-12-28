@@ -11,7 +11,6 @@
     <string name="overlay_error_secure">Ez az alkalmazás letiltotta a képernyőképeket.</string>
     <string name="overlay_error_capture">A képernyőkép rögzítése sikertelen.</string>
     <string name="overlay_error_ocr">A szövegfelismerés sikertelen.</string>
-    <string name="overlay_error_no_device_ocr">Nincs eszközön futó modell ehhez a nyelvhez. Modell a Szövegfelismerés beállításaiban tölthető le.</string>
     <string name="overlay_open_ocr_models">Eszközön futó modell</string>
     <string name="overlay_no_results">Nem található szótári szócikk.</string>
     <string name="overlay_no_dictionaries">A szótárak telepítése folyamatban van; rövid idő múlva megismételhető.</string>
@@ -93,7 +92,6 @@
     <string name="translation_no_sentence">Nincs fordítható mondat.</string>
     <string name="crop_whole_photo">Teljes fotó</string>
     <string name="crop_remember_area">Terület megjegyzése</string>
-    <string name="overlay_error_no_device_ocr_offline">Ehhez a nyelvhez nincs modell az eszközön. Modell letöltéséhez kapcsolja ki a kényszerített offline módot.</string>
     <string name="overlay_freq_harmonic">Harm.</string>
     <string name="overlay_freq_average">Átl.</string>
     <string name="diagnostics_hud_header">Diagnosztika</string>

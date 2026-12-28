@@ -259,8 +259,6 @@
     <string name="anki_mode_prepend">前置</string>
     <string name="audio_volume">音量：%1$d%%</string>
     <string name="settings_title">設定</string>
-    <string name="settings_offline_mode">強制離線模式</string>
-    <string name="settings_offline_mode_hint">封鎖對裝置外部的網路存取。使用本機音訊。</string>
     <string name="settings_bubble_summary">瞄準、停靠邊、大小、隱藏的應用程式</string>
     <string name="lookup_title">查詞</string>
     <string name="settings_lookup_summary">掃描長度、結果、羅馬字、詞中的漢字</string>
@@ -909,8 +907,6 @@
     <string name="popup_font_script_only_gl">僅用於加利西亞語文字</string>
     <string name="popup_font_script_only_ur">僅用於烏爾都語文字</string>
     <string name="popup_font_script_only_sa">僅用於梵語文字</string>
-    <string name="dictionaries_download_source_label">下載來源</string>
-    <string name="dictionaries_download_source_hint_original">先從原始伺服器下載，無法存取時改用 Screenlate 鏡像（僅適用於部分來源）。</string>
     <string name="sentence_recording_card_title">句子錄音</string>
     <string name="sentence_recording_unsupported_hint">句子音訊錄製需要 Android 10 或更新版本。</string>
     <string name="sentence_recording_toggle">錄製播放音訊</string>

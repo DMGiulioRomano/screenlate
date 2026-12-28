@@ -3,7 +3,6 @@ package com.vpr.screenlate.overlay.install
 import android.content.Context
 import com.vpr.screenlate.core.common.Language
 import com.vpr.screenlate.core.common.hasCode
-import com.vpr.screenlate.core.common.settings.AppSettingsRepository
 import com.vpr.screenlate.core.ocr.model.DeviceOcr
 import com.vpr.screenlate.core.ocr.model.InstalledOcrModel
 import com.vpr.screenlate.core.ocr.model.OcrModelStore
@@ -32,7 +31,7 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 
-/** Readiness and remaining installations for one language, including optional downloads and failed tasks. */
+/** Readiness and remaining installations for one language, including optional installs and failed tasks. */
 data class InstallationStatus(
     val language: Language,
     val missing: Set<CatalogCategory>,
@@ -40,12 +39,11 @@ data class InstallationStatus(
     val requiresDevice: Boolean,
     val tasks: List<ImportTask>,
     val failures: Int,
-    val offlineMode: Boolean = false,
 ) {
     val dictionaryReady: Boolean get() = missing.none { it != CatalogCategory.OCR_MODEL }
     val scanReady: Boolean get() = missing.isEmpty() && (!requiresDevice || deviceReady)
 
-    /** Only an on-device model keeps a scan from starting, with nothing downloading or failed. */
+    /** Only an on-device model keeps a scan from starting, with nothing installing or failed. */
     val needsDeviceModel: Boolean
         get() = missing.isEmpty() && requiresDevice && !deviceReady && failures == 0 && tasks.isEmpty()
 
@@ -53,17 +51,14 @@ data class InstallationStatus(
         (if (scanning) scanReady else dictionaryReady) -> R.string.installation_ready
         failures > 0 -> R.string.installation_failed
         tasks.isNotEmpty() -> R.string.installation_running
-        scanning && needsDeviceModel -> noDeviceOcrMessageRes(offlineMode)
+        scanning && needsDeviceModel -> R.string.overlay_no_model_import
         else -> R.string.installation_missing
     }
 
     fun message(context: Context, scanning: Boolean = false): String = context.getString(messageRes(scanning))
 }
 
-internal fun noDeviceOcrMessageRes(offlineMode: Boolean): Int =
-    if (offlineMode) R.string.overlay_error_no_device_ocr_offline else R.string.overlay_error_no_device_ocr
-
-/** Shared by Home, Search and the overlay; reading readiness never starts downloads or recognition. */
+/** Shared by Home, Search and the overlay; reading readiness never starts installs or recognition. */
 @Singleton
 class LanguageInstallation @Inject constructor(
     private val repository: DictionaryRepository,
@@ -73,7 +68,6 @@ class LanguageInstallation @Inject constructor(
     private val models: OcrModelStore,
     private val device: DeviceOcr,
     private val settings: OverlaySettingsRepository,
-    private val appSettings: AppSettingsRepository,
 ) {
     /**
      * What [language] still needs, updated as dictionaries, imports, models and settings change.
@@ -89,8 +83,8 @@ class LanguageInstallation @Inject constructor(
         imports.tasks,
         flow { emit(catalog.localCatalog()) }.flowOn(Dispatchers.IO),
         models.models,
-        combine(settings.settings, appSettings.offlineMode, ::Pair),
-    ) { dictionaries, tasks, catalog, models, (settings, offline) ->
+        settings.settings,
+    ) { dictionaries, tasks, catalog, models, settings ->
         installationStatus(
             language,
             dictionaries,
@@ -101,7 +95,6 @@ class LanguageInstallation @Inject constructor(
             device.reads(language),
             settings,
             imageSource,
-            offlineMode = offline,
         )
     }.distinctUntilChanged()
 
@@ -118,7 +111,6 @@ internal fun installationStatus(
     deviceReady: Boolean,
     settings: OverlaySettings,
     imageSource: Boolean = false,
-    offlineMode: Boolean = false,
 ): InstallationStatus {
     val requiresImage = imageSource || settings.textSource != TextSource.APP_TEXT_ONLY
     val own = dictionaries.filter { it.isFor(language) }
@@ -150,6 +142,5 @@ internal fun installationStatus(
         language, missing, deviceReady,
         requiresImage,
         relevant.filterNot { it.finished }, latest.count { it.state == ImportTask.State.FAILED },
-        offlineMode,
     )
 }

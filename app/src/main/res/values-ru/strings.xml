@@ -271,8 +271,6 @@
     <string name="search_clear">Очистить</string>
     <string name="search_back">Назад</string>
     <string name="settings_title">Настройки</string>
-    <string name="settings_offline_mode">Принудительный офлайн-режим</string>
-    <string name="settings_offline_mode_hint">Блокирует сетевые подключения за пределами устройства. Использует локальные аудиоисточники.</string>
     <string name="settings_bubble_summary">Прицел, сторона, размер, скрытие в приложениях</string>
     <string name="lookup_title">Поиск</string>
     <string name="settings_lookup_summary">Длина скана, число статей, ромадзи, иероглифы слова</string>
@@ -949,8 +947,6 @@
     <string name="popup_font_script_only_gl">Только для галисийского текста</string>
     <string name="popup_font_script_only_ur">Только для текста на урду</string>
     <string name="popup_font_script_only_sa">Только для санскритского текста</string>
-    <string name="dictionaries_download_source_label">Источник загрузки</string>
-    <string name="dictionaries_download_source_hint_original">Загрузка с исходного сервера; при недоступности — с зеркала Screenlate (применимо только к некоторым источникам).</string>
     <string name="sentence_recording_card_title">Запись предложений</string>
     <string name="sentence_recording_unsupported_hint">Запись предложений требует Android 10 или новее.</string>
     <string name="sentence_recording_toggle">Запись звука приложений</string>

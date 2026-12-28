@@ -11,7 +11,6 @@
     <string name="overlay_error_secure">Capturile de ecran sunt blocate de această aplicație.</string>
     <string name="overlay_error_capture">Capturarea ecranului a eșuat.</string>
     <string name="overlay_error_ocr">Recunoașterea textului a eșuat.</string>
-    <string name="overlay_error_no_device_ocr">Nu există model pe dispozitiv pentru această limbă. Descărcați unul în setările de Recunoaștere text.</string>
     <string name="overlay_open_ocr_models">Model pe dispozitiv</string>
     <string name="overlay_no_results">Nu s-au găsit intrări de dicționar.</string>
     <string name="overlay_no_dictionaries">Dicționarele sunt în curs de instalare. Încercați din nou în curând.</string>
@@ -93,7 +92,6 @@
     <string name="translation_no_sentence">Nu există propoziție de tradus.</string>
     <string name="crop_whole_photo">Toată fotografia</string>
     <string name="crop_remember_area">Reține zona</string>
-    <string name="overlay_error_no_device_ocr_offline">Această limbă nu are un model pe dispozitiv. Dezactivați modul offline forțat pentru a descărca unul.</string>
     <string name="overlay_freq_harmonic">Harm.</string>
     <string name="overlay_freq_average">Med.</string>
     <string name="diagnostics_hud_header">Diagnostic</string>

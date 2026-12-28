@@ -259,8 +259,6 @@
     <string name="anki_mode_prepend">Thêm vào đầu</string>
     <string name="audio_volume">Âm lượng: %1$d%%</string>
     <string name="settings_title">Cài đặt</string>
-    <string name="settings_offline_mode">Chế độ ngoại tuyến bắt buộc</string>
-    <string name="settings_offline_mode_hint">Chặn truy cập mạng bên ngoài thiết bị này. Dùng âm thanh cục bộ.</string>
     <string name="settings_bubble_summary">Điểm ngắm, cạnh màn hình, kích thước, ứng dụng ẩn bong bóng</string>
     <string name="lookup_title">Tra cứu</string>
     <string name="settings_lookup_summary">Độ dài quét, kết quả, romaji, chữ Hán của từ</string>
@@ -909,8 +907,6 @@
     <string name="popup_font_script_only_gl">Chỉ dành cho văn bản tiếng Galicia</string>
     <string name="popup_font_script_only_ur">Chỉ dành cho văn bản tiếng Urdu</string>
     <string name="popup_font_script_only_sa">Chỉ dành cho văn bản tiếng Phạn</string>
-    <string name="dictionaries_download_source_label">Nguồn tải xuống</string>
-    <string name="dictionaries_download_source_hint_original">Tải từ máy chủ gốc trước; dùng bản sao Screenlate nếu không truy cập được (chỉ áp dụng cho một số nguồn).</string>
     <string name="sentence_recording_card_title">Ghi âm câu</string>
     <string name="sentence_recording_unsupported_hint">Ghi âm câu yêu cầu Android 10 trở lên.</string>
     <string name="sentence_recording_toggle">Ghi âm phát lại</string>

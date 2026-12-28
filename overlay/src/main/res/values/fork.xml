@@ -16,4 +16,5 @@
     <string name="overlay_composition_meaning">Meaning</string>
     <string name="overlay_composition_sound">Sound</string>
     <string name="overlay_composition_explanation">Explanation</string>
+    <string name="overlay_no_model_import">No recognition model for this language is installed. Install or import one in Settings → Text recognition.</string>
 </resources>

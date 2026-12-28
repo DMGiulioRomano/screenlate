@@ -259,8 +259,6 @@
     <string name="anki_mode_prepend">先頭に追加</string>
     <string name="audio_volume">音量：%1$d%%</string>
     <string name="settings_title">設定</string>
-    <string name="settings_offline_mode">強制オフラインモード</string>
-    <string name="settings_offline_mode_hint">端末外へのネットワークアクセスを遮断します。ローカル音声を使用します。</string>
     <string name="settings_bubble_summary">照準、寄せる側、サイズ、非表示のアプリ</string>
     <string name="lookup_title">検索</string>
     <string name="settings_lookup_summary">スキャン長、結果、ローマ字、語の漢字</string>
@@ -909,8 +907,6 @@
     <string name="popup_font_script_only_gl">ガリシア語の文字だけに使う</string>
     <string name="popup_font_script_only_ur">ウルドゥー語の文字だけに使う</string>
     <string name="popup_font_script_only_sa">サンスクリット語の文字だけに使う</string>
-    <string name="dictionaries_download_source_label">ダウンロード元</string>
-    <string name="dictionaries_download_source_hint_original">元のサーバーから先にダウンロードし、利用できない場合は Screenlate ミラーを使います（一部の取得元のみ対象）。</string>
     <string name="sentence_recording_card_title">例文音声の録音</string>
     <string name="sentence_recording_unsupported_hint">例文音声の録音には Android 10 以降が必要です。</string>
     <string name="sentence_recording_toggle">再生音声を録音</string>

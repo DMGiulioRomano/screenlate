@@ -261,8 +261,6 @@
     <string name="anki_mode_prepend">Voranstellen</string>
     <string name="audio_volume">Lautstärke: %1$d %%</string>
     <string name="settings_title">Einstellungen</string>
-    <string name="settings_offline_mode">Erzwungener Offline-Modus</string>
-    <string name="settings_offline_mode_hint">Blockiert Netzwerkzugriffe außerhalb dieses Geräts. Nutzt lokale Audiodaten.</string>
     <string name="settings_bubble_summary">Zielpunkt, Seite, Größe, ausgeblendete Apps</string>
     <string name="lookup_title">Nachschlagen</string>
     <string name="settings_lookup_summary">Scanlänge, Ergebnisse, Romaji, Schriftzeichen des Wortes</string>
@@ -922,8 +920,6 @@
     <string name="popup_font_script_only_gl">Nur für galicischen Text</string>
     <string name="popup_font_script_only_ur">Nur für Urdu-Text</string>
     <string name="popup_font_script_only_sa">Nur für Sanskrit-Text</string>
-    <string name="dictionaries_download_source_label">Downloadquelle</string>
-    <string name="dictionaries_download_source_hint_original">Lädt zuerst vom ursprünglichen Server; bei Nichterreichbarkeit vom Screenlate-Mirror (gilt nur für ausgewählte Quellen).</string>
     <string name="sentence_recording_card_title">Satzaufnahme</string>
     <string name="sentence_recording_unsupported_hint">Die Satzaufnahme erfordert Android 10 oder neuer.</string>
     <string name="sentence_recording_toggle">Medien-Audio aufnehmen</string>

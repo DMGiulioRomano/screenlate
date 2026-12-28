@@ -35,8 +35,7 @@ class LanguageInstallationTest {
         dictionaries: List<DictionaryEntity> = emptyList(), tasks: List<ImportTask> = emptyList(),
         catalog: Catalog = Catalog(listOf(entry("English"))), models: List<InstalledOcrModel> = emptyList(),
         device: Boolean = true, settings: OverlaySettings = OverlaySettings(), imageSource: Boolean = false,
-        offlineMode: Boolean = false,
-    ) = installationStatus(Language.ENGLISH, dictionaries, tasks, catalog, models, Language.JAPANESE, device, settings, imageSource, offlineMode)
+    ) = installationStatus(Language.ENGLISH, dictionaries, tasks, catalog, models, Language.JAPANESE, device, settings, imageSource)
 
     @Test
     fun photoCannotUseAppTextOnlyToBypassItsRecognitionModelButCachedLookupStillWorks() {
@@ -133,35 +132,31 @@ class LanguageInstallationTest {
     }
 
     @Test
-    fun `the message about a missing model says when offline mode keeps it from being downloaded`() {
+    fun `the message about a missing model says to import one`() {
         val ready = listOf(dictionary())
-        val offline = status(ready, device = false, offlineMode = true)
-        assertThat(offline.scanReady).isFalse()
-        assertThat(offline.needsDeviceModel).isTrue()
-        assertThat(offline.requiresDevice).isTrue()
-        assertThat(offline.offlineMode).isTrue()
-        assertThat(offline.messageRes(scanning = true)).isEqualTo(R.string.overlay_error_no_device_ocr_offline)
+        val without = status(ready, device = false)
+        assertThat(without.scanReady).isFalse()
+        assertThat(without.needsDeviceModel).isTrue()
+        assertThat(without.requiresDevice).isTrue()
+        assertThat(without.messageRes(scanning = true)).isEqualTo(R.string.overlay_no_model_import)
 
-        assertThat(status(ready, device = false).messageRes(scanning = true)).isEqualTo(R.string.overlay_error_no_device_ocr)
-
-        val installed = status(ready, device = true, offlineMode = true)
+        val installed = status(ready, device = true)
         assertThat(installed.scanReady).isTrue()
         assertThat(installed.needsDeviceModel).isFalse()
         assertThat(installed.messageRes(scanning = true)).isEqualTo(R.string.installation_ready)
     }
 
     @Test
-    fun `forced offline mode allows app-text-only screen scanning without a model but still blocks images`() {
+    fun `app text alone is scanned without a model, images are not`() {
         val ready = listOf(dictionary())
         val settings = OverlaySettings(textSource = TextSource.APP_TEXT_ONLY)
-        val screen = status(ready, device = false, settings = settings, offlineMode = true)
+        val screen = status(ready, device = false, settings = settings)
         assertThat(screen.scanReady).isTrue()
         assertThat(screen.needsDeviceModel).isFalse()
 
-        val image = status(ready, device = false, settings = settings, imageSource = true, offlineMode = true)
+        val image = status(ready, device = false, settings = settings, imageSource = true)
         assertThat(image.scanReady).isFalse()
         assertThat(image.needsDeviceModel).isTrue()
-        assertThat(image.offlineMode).isTrue()
     }
 
     @Test

@@ -12,7 +12,6 @@
     <string name="overlay_error_secure">Скриншоты заблокированы этим приложением.</string>
     <string name="overlay_error_capture">Ошибка создания скриншота.</string>
     <string name="overlay_error_ocr">Не удалось распознать текст.</string>
-    <string name="overlay_error_no_device_ocr">Нет модели на устройстве для этого языка. Скачайте модель в настройках распознавания текста.</string>
     <string name="overlay_open_ocr_models">Модель на устройстве</string>
     <string name="overlay_no_results">В словарях ничего не найдено.</string>
     <string name="overlay_no_dictionaries">Словари устанавливаются. Повторите попытку позже.</string>
@@ -96,7 +95,6 @@
     <string name="translation_no_sentence">Нет предложения для перевода.</string>
     <string name="crop_whole_photo">Всё фото</string>
     <string name="crop_remember_area">Запоминать область</string>
-    <string name="overlay_error_no_device_ocr_offline">Для этого языка нет модели на устройстве. Отключите принудительный офлайн-режим, чтобы скачать модель.</string>
     <string name="overlay_freq_harmonic">Гарм.</string>
     <string name="overlay_freq_average">Сред.</string>
     <string name="diagnostics_hud_header">Диагностика</string>

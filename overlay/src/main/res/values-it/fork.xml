@@ -15,4 +15,5 @@
     <string name="overlay_composition_meaning">Significato</string>
     <string name="overlay_composition_sound">Suono</string>
     <string name="overlay_composition_explanation">Spiegazione</string>
+    <string name="overlay_no_model_import">Nessun modello di riconoscimento installato per questa lingua. Installane o importane uno in Impostazioni → Riconoscimento del testo.</string>
 </resources>

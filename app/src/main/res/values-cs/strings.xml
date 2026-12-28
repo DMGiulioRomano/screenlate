@@ -257,8 +257,6 @@
     <string name="anki_mode_prepend">Na začátek</string>
     <string name="audio_volume">Hlasitost: %1$d%%</string>
     <string name="settings_title">Nastavení</string>
-    <string name="settings_offline_mode">Vynucený režim offline</string>
-    <string name="settings_offline_mode_hint">Blokuje přístup k síti mimo toto zařízení. Používá místní zvuk.</string>
     <string name="settings_bubble_summary">Zaměření, okraj, velikost, skryté aplikace</string>
     <string name="lookup_title">Vyhledávání</string>
     <string name="settings_lookup_summary">Délka skenování, výsledky, rómadži, znaky ve slově</string>
@@ -940,8 +938,6 @@
     <string name="popup_font_script_only_gl">Pouze pro galicijský text</string>
     <string name="popup_font_script_only_ur">Pouze pro urdský text</string>
     <string name="popup_font_script_only_sa">Pouze pro sanskrtský text</string>
-    <string name="dictionaries_download_source_label">Zdroj stahování</string>
-    <string name="dictionaries_download_source_hint_original">Stahování nejprve z původního serveru; při nedostupnosti ze zrcadla Screenlate (platí jen pro vybrané zdroje).</string>
     <string name="sentence_recording_card_title">Nahrávání vět</string>
     <string name="sentence_recording_unsupported_hint">Nahrávání zvuku vět vyžaduje Android 10 nebo novější.</string>
     <string name="sentence_recording_toggle">Nahrávat zvuk přehrávání</string>

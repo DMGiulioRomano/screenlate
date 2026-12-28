@@ -263,8 +263,6 @@
     <string name="anki_mode_prepend">Añadir al inicio</string>
     <string name="audio_volume">Volumen: %1$d %%</string>
     <string name="settings_title">Ajustes</string>
-    <string name="settings_offline_mode">Modo sin conexión forzado</string>
-    <string name="settings_offline_mode_hint">Bloquea el acceso a la red fuera de este dispositivo. Usa el audio local.</string>
     <string name="settings_bubble_summary">Punto de mira, lado, tamaño, apps ocultas</string>
     <string name="lookup_title">Búsqueda</string>
     <string name="settings_lookup_summary">Longitud de análisis, resultados, romaji, caracteres de la palabra</string>
@@ -935,8 +933,6 @@
     <string name="popup_font_script_only_gl">Solo para texto en gallego</string>
     <string name="popup_font_script_only_ur">Solo para texto en urdu</string>
     <string name="popup_font_script_only_sa">Solo para texto en sánscrito</string>
-    <string name="dictionaries_download_source_label">Origen de descarga</string>
-    <string name="dictionaries_download_source_hint_original">Descarga primero del servidor original; si no está disponible, del espejo de Screenlate (solo para algunas fuentes).</string>
     <string name="sentence_recording_card_title">Grabación de frases</string>
     <string name="sentence_recording_unsupported_hint">La grabación de audio de frases requiere Android 10 o posterior.</string>
     <string name="sentence_recording_toggle">Grabar audio de reproducción</string>
