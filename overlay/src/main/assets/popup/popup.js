@@ -1385,6 +1385,10 @@ const Popup = (() => {
             view.append(buttons);
         }
         view.append(element('div', 'kanji-character', kanji.character));
+        const composition = CompositionCard.view(kanji, {
+            element, readings: kanjiReadings, labelOf: key => labels[key] || key, open: character => ScreenlateBridge.onKanji(character),
+        });
+        if (composition) view.append(composition);
         for (const entry of kanji.entries || []) {
             const section = element('section', 'dictionary');
             section.append(element('div', 'dictionary-name', entry.dictionary));

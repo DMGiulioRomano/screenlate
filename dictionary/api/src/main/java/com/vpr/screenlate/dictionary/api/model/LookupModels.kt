@@ -152,7 +152,10 @@ data class KanjiResult(
     val entries: List<KanjiEntry> = emptyList(),
     val lang: String? = null,
     val composition: CharacterComposition? = null,
-)
+) {
+    /** Whether there is anything to show about the character. */
+    val isKnown: Boolean get() = entries.isNotEmpty() || composition != null
+}
 
 @Serializable
 data class KanjiEntry(
