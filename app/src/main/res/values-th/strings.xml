@@ -1020,14 +1020,12 @@
     <string name="backup_cancel_imports_title">ยกเลิกการดาวน์โหลดที่กำลังทำงานอยู่หรือไม่</string>
     <string name="backup_cancel_imports_message">การดาวน์โหลดพจนานุกรมหรือโมเดลการรู้จำที่กำลังทำงานอยู่จะถูกยกเลิกก่อนกู้คืนข้อมูลสำรอง</string>
     <string name="backup_cancel_imports_confirm">ยกเลิกการดาวน์โหลดและกู้คืน</string>
-    <string name="audio_pack_other_busy">กำลังดาวน์โหลดหรือนำเข้าคอลเลกชันเสียงสำหรับภาษาอื่นอยู่</string>
     <string name="language_setup_offline_mode">เปิดโหมดออฟไลน์อยู่ ปิดโหมดนี้หรือยกเลิกการเลือกรายการดาวน์โหลดเพื่อดำเนินการต่อ</string>
     <string name="language_setup_no_network">ไม่มีการเชื่อมต่ออินเทอร์เน็ต เชื่อมต่อเครือข่ายหรือยกเลิกการเลือกรายการดาวน์โหลดเพื่อดำเนินการต่อ</string>
     <string name="sentence_recording_audio_permission_blocked">สิทธิ์การบันทึกเสียงถูกบล็อก โปรดเปิดในการตั้งค่าแอป</string>
     <string name="audio_pack_help_title">วิธีนำเข้าไฟล์เสียง</string>
     <string name="audio_pack_help_ja">ภาษาญี่ปุ่น (Local Audio): เลือกไฟล์บีบอัด local-yomichan-audio-collection (.tar.xz, .tar.gz, .tar.bz2, .tar หรือ .zip) ทั้งไฟล์โดยไม่ต้องแตกไฟล์ ประกอบด้วย Forvo, JapanesePod101, NHK 2016 และ Shinmeikai 8 ควรเหลือพื้นที่ว่างเพิ่มประมาณ 1/3 ของขนาดไฟล์ การแปลงทำงานในพื้นหลัง</string>
     <string name="audio_pack_help_ja_note">หมายเหตุ: ชุดเสียง Local Audio ภาษาญี่ปุ่นนำเข้าได้เฉพาะในแท็บภาษาญี่ปุ่นเท่านั้น ส่วนไฟล์ Forvo (.zip, .tar.xz, .tar.gz, .tar.bz2, .tar) และฐานข้อมูล SQLite สำเร็จรูปใช้ได้กับทุกภาษา</string>
-    <string name="audio_pack_help_general">รูปแบบอื่น: ในแท็บของภาษาที่ตรงกัน เลือกไฟล์บีบอัด Forvo (.zip, .tar.xz, .tar.gz, .tar.bz2 หรือ .tar เช่น จากทอร์เรนต์หลายภาษาในคำแนะนำ) หรือฐานข้อมูล SQLite สำเร็จรูป (android.db) โดยไม่ต้องแตกไฟล์ ปัจจุบันมีชุดเสียงให้ดาวน์โหลดในแอปสำหรับภาษารัสเซียและฝรั่งเศส ภาษาอื่นต้องนำเข้าด้วยตนเอง</string>
     <string name="dictionaries_catalog_third_party">พจนานุกรมในแคตตาล็อกเป็นผลงานของบุคคลที่สามที่ผู้เขียนแต่ละรายสร้างขึ้นภายใต้สัญญาอนุญาตของตนเอง ไม่ใช่ของ Screenlate</string>
     <string name="language_setup_third_party">พจนานุกรมและโมเดลการรู้จำทั้งหมดที่แสดงในที่นี้เป็นผลงานของบุคคลที่สามซึ่งเผยแพร่ภายใต้สัญญาอนุญาตของผู้เขียน</string>
     <string name="ocr_models_third_party">โมเดลการรู้จำบนอุปกรณ์เป็นผลงานของบุคคลที่สาม (เช่น PaddleOCR และ Tesseract) ภายใต้สัญญาอนุญาตของแต่ละโครงการ</string>

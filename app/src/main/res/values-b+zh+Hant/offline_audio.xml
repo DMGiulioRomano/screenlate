@@ -18,13 +18,7 @@
     <string name="audio_pack_formats">選擇此語言的 Forvo 壓縮檔（.zip、.tar.xz、.tar.gz、.tar.bz2、.tar）或 Android 音訊資料庫（android.db）。</string>
     <string name="audio_pack_instructions">壓縮檔下載說明</string>
     <string name="audio_pack_remove_title">移除錄音庫？</string>
-    <string name="audio_pack_downloading">正在下載離線音訊…</string>
     <string name="audio_pack_downloaded">已下載 · %1$s</string>
-    <string name="audio_pack_missing_download">錄音庫無法使用。請重新下載。</string>
-    <string name="audio_pack_credits">授權與致謝</string>
-    <string name="audio_pack_check_done">已完成更新檢查。</string>
-    <string name="audio_pack_check_error">無法檢查更新。請連線後再試。</string>
-    <string name="audio_pack_download_error">無法下載錄音庫。請再試一次。</string>
     <string name="audio_pack_remove_error">無法移除錄音庫。</string>
     <string name="audio_pack_duplicate">此音訊合集已匯入。</string>
     <string name="audio_pack_conflict_title">合集已安裝</string>

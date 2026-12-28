@@ -1033,14 +1033,12 @@
     <string name="backup_cancel_imports_title">جاری ڈاؤن لوڈز منسوخ کریں؟</string>
     <string name="backup_cancel_imports_message">بیک اپ بحال کرنے سے پہلے لغت یا شناختی ماڈل کے جاری ڈاؤن لوڈز منسوخ کر دیے جائیں گے۔</string>
     <string name="backup_cancel_imports_confirm">ڈاؤن لوڈز منسوخ کریں اور بحال کریں</string>
-    <string name="audio_pack_other_busy">کسی دوسری زبان کے لیے آڈیو کلیکشن اس وقت ڈاؤن لوڈ یا امپورٹ ہو رہا ہے۔</string>
     <string name="language_setup_offline_mode">آف لائن موڈ فعال ہے۔ جاری رکھنے کے لیے اسے بند کریں یا ڈاؤن لوڈز کو غیر منتخب کریں۔</string>
     <string name="language_setup_no_network">انٹرنیٹ کنکشن نہیں ہے۔ جاری رکھنے کے لیے نیٹ ورک سے جڑیں یا ڈاؤن لوڈز کو غیر منتخب کریں۔</string>
     <string name="sentence_recording_audio_permission_blocked">آڈیو ریکارڈنگ کی اجازت مسدود ہے۔ اسے ایپ کی ترتیبات میں فعال کریں۔</string>
     <string name="audio_pack_help_title">آڈیو کیسے درآمد کریں</string>
     <string name="audio_pack_help_ja">جاپانی (Local Audio): بغیر ان پیک کیے پورا local-yomichan-audio-collection آرکائیو (.tar.xz, .tar.gz, .tar.bz2, .tar یا .zip) منتخب کریں۔ اس میں Forvo، JapanesePod101، NHK 2016 اور Shinmeikai 8 شامل ہیں۔ آرکائیو کے سائز سے تقریباً 1/3 اضافی خالی جگہ رکھیں؛ تبدیلی پس منظر میں چلتی ہے۔</string>
     <string name="audio_pack_help_ja_note">نوٹ: جاپانی Local Audio مجموعے صرف جاپانی ٹیب میں درآمد کیے جا سکتے ہیں۔ Forvo آرکائیوز (.zip, .tar.xz, .tar.gz, .tar.bz2, .tar) اور تیار SQLite ڈیٹابیس کسی بھی زبان کے لیے کام کرتے ہیں۔</string>
-    <string name="audio_pack_help_general">دیگر فارمیٹس: متعلقہ زبان کے ٹیب پر بغیر ان پیک کیے Forvo آرکائیو (.zip, .tar.xz, .tar.gz, .tar.bz2 یا .tar — مثلاً ہدایات میں موجود کثیر لسانی ٹورنٹ سے) یا تیار SQLite ڈیٹابیس (android.db) منتخب کریں۔ ایپ کے اندر ڈاؤن لوڈ کے قابل پیک فی الحال روسی اور فرانسیسی کے لیے دستیاب ہیں؛ دیگر زبانوں کے لیے دستی درآمد درکار ہے۔</string>
     <string name="dictionaries_catalog_third_party">کیٹلاگ کی لغات تیسرے فریق کے کام ہیں جو ان کے متعلقہ مصنفین نے اپنے لائسنس کے تحت بنائے ہیں، Screenlate نے نہیں۔</string>
     <string name="language_setup_third_party">یہاں دکھائے گئے تمام لغات اور شناختی ماڈلز تیسرے فریق کے کام ہیں جو ان کے مصنفین کے لائسنس کے تحت تقسیم کیے جاتے ہیں۔</string>
     <string name="ocr_models_third_party">ڈیوائس پر شناختی ماڈلز تیسرے فریق کے کام ہیں (جیسے PaddleOCR اور Tesseract) جو اپنے متعلقہ لائسنس کے تحت تقسیم کیے جاتے ہیں۔</string>

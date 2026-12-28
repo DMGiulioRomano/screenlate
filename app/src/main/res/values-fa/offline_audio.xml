@@ -18,13 +18,7 @@
     <string name="audio_pack_formats">یک آرشیو Forvo (.zip, .tar.xz, .tar.gz, .tar.bz2, .tar) یا پایگاه‌داده صوتی Android (android.db) برای این زبان انتخاب کنید.</string>
     <string name="audio_pack_instructions">راهنمای بارگیری بایگانی‌ها</string>
     <string name="audio_pack_remove_title">مجموعهٔ صوتی حذف شود؟</string>
-    <string name="audio_pack_downloading">در حال بارگیری صدای آفلاین…</string>
     <string name="audio_pack_downloaded">بارگیری‌شده · %1$s</string>
-    <string name="audio_pack_missing_download">مجموعه در دسترس نیست. دوباره آن را بارگیری کنید.</string>
-    <string name="audio_pack_credits">مجوزها و پدیدآورندگان</string>
-    <string name="audio_pack_check_done">بررسی به‌روزرسانی‌ها پایان یافت.</string>
-    <string name="audio_pack_check_error">بررسی به‌روزرسانی‌ها انجام نشد. پس از اتصال به اینترنت دوباره تلاش کنید.</string>
-    <string name="audio_pack_download_error">مجموعه بارگیری نشد. دوباره تلاش کنید.</string>
     <string name="audio_pack_remove_error">مجموعهٔ صوتی حذف نشد.</string>
     <string name="audio_pack_duplicate">این مجموعه صوتی قبلاً وارد شده است.</string>
     <string name="audio_pack_conflict_title">مجموعه قبلاً نصب شده است</string>

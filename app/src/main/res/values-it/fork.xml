@@ -19,4 +19,6 @@
     <string name="audio_local_sources_hint">Provate dall’alto in basso: la prima registrazione trovata viene riprodotta e finisce nelle note. Se non ce n’è una, la parola è letta dalla voce del telefono.</string>
     <string name="audio_local_reset_text">Ripristinare l’ordine predefinito per questa lingua: prima le raccolte installate, poi la voce del telefono?</string>
     <string name="audio_local_regions_hint">L’ordine in cui il popup mostra le trascrizioni di ogni regione.</string>
+    <string name="audio_local_other_busy">È in corso l’importazione di una raccolta audio per un’altra lingua.</string>
+    <string name="audio_local_help_general">Altri formati: seleziona un archivio Forvo (.zip, .tar.xz, .tar.gz, .tar.bz2 o .tar) o un database SQLite pronto (android.db) come file unico, senza scompattarlo, nella scheda della lingua corrispondente. L’app non scarica nulla: procurati il file con il browser o copialo sul telefono.</string>
 </resources>

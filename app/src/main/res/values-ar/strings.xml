@@ -1093,14 +1093,12 @@
     <string name="backup_cancel_imports_title">إلغاء التنزيلات النشطة؟</string>
     <string name="backup_cancel_imports_message">سيتم إلغاء تنزيلات القواميس أو نماذج التعرف النشطة قبل استعادة النسخة الاحتياطية.</string>
     <string name="backup_cancel_imports_confirm">إلغاء التنزيلات والاستعادة</string>
-    <string name="audio_pack_other_busy">يجري حالياً تنزيل أو استيراد مجموعة صوتية للغة أخرى.</string>
     <string name="language_setup_offline_mode">وضع عدم الاتصال مفعّل. أوقفه أو ألغِ تحديد التنزيلات للمتابعة.</string>
     <string name="language_setup_no_network">لا يوجد اتصال بالإنترنت. اتصل بالشبكة أو ألغِ تحديد التنزيلات للمتابعة.</string>
     <string name="sentence_recording_audio_permission_blocked">إذن تسجيل الصوت محظور. فعّله من إعدادات التطبيق.</string>
     <string name="audio_pack_help_title">كيفية استيراد الصوت</string>
     <string name="audio_pack_help_ja">اليابانية (Local Audio): اختر أرشيف local-yomichan-audio-collection (.tar.xz, .tar.gz, .tar.bz2, .tar, .zip) كملف واحد دون فك الضغط. يشمل Forvo وJapanesePod101 وNHK 2016 وShinmeikai 8. وفّر مساحة حرة إضافية بنحو ثلث حجم الأرشيف؛ يعمل التحويل في الخلفية.</string>
     <string name="audio_pack_help_ja_note">ملاحظة: يمكن استيراد مجموعات Local Audio اليابانية في تبويب اليابانية فقط. تعمل أرشيفات Forvo (.zip, .tar.xz, .tar.gz, .tar.bz2, .tar) وقواعد SQLite الجاهزة لأي لغة.</string>
-    <string name="audio_pack_help_general">صيغ أخرى: اختر أرشيف Forvo للغة (.zip, .tar.xz, .tar.gz, .tar.bz2, .tar — مثل التورنت متعدد اللغات المذكور في التعليمات) أو قاعدة بيانات SQLite جاهزة (android.db) كملف واحد دون فك الضغط من تبويب اللغة المناسبة. تتوفر حزم قابلة للتنزيل داخل التطبيق حالياً للروسية والفرنسية؛ وتحتاج اللغات الأخرى إلى استيراد يدوي.</string>
     <string name="dictionaries_catalog_third_party">قواميس الدليل هي أعمال لجهات خارجية أنشأها مؤلفوها بموجب تراخيصهم الخاصة، وليست من تأليف Screenlate.</string>
     <string name="language_setup_third_party">جميع القواميس ونماذج التعرف المعروضة هنا هي أعمال لجهات خارجية موزعة بموجب تراخيص مؤلفيها.</string>
     <string name="ocr_models_third_party">نماذج التعرف داخل الجهاز هي أعمال لجهات خارجية (مثل PaddleOCR وTesseract) موزعة بموجب تراخيصها الخاصة.</string>

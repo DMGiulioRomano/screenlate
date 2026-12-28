@@ -1033,14 +1033,12 @@
     <string name="backup_cancel_imports_title">সক্রিয় ডাউনলোড বাতিল করবেন?</string>
     <string name="backup_cancel_imports_message">ব্যাকআপ পুনরুদ্ধার করার আগে সক্রিয় অভিধান বা রিকগনিশন মডেল ডাউনলোড বাতিল করা হবে।</string>
     <string name="backup_cancel_imports_confirm">ডাউনলোড বাতিল ও পুনরুদ্ধার</string>
-    <string name="audio_pack_other_busy">অন্য ভাষার জন্য একটি অডিও সংগ্রহ বর্তমানে ডাউনলোড বা আমদানি হচ্ছে।</string>
     <string name="language_setup_offline_mode">অফলাইন মোড চালু আছে। চালিয়ে যেতে এটি বন্ধ করুন বা ডাউনলোডগুলো আনচেক করুন।</string>
     <string name="language_setup_no_network">ইন্টারনেট সংযোগ নেই। চালিয়ে যেতে নেটওয়ার্কে যুক্ত হন বা ডাউনলোডগুলো আনচেক করুন।</string>
     <string name="sentence_recording_audio_permission_blocked">অডিও রেকর্ডিং অনুমতি ব্লক করা হয়েছে। অ্যাপ সেটিংস থেকে এটি চালু করুন।</string>
     <string name="audio_pack_help_title">অডিও আমদানি করার নিয়ম</string>
     <string name="audio_pack_help_ja">জাপানি (Local Audio): আনপ্যাক না করে পুরো local-yomichan-audio-collection আর্কাইভ (.tar.xz, .tar.gz, .tar.bz2, .tar, .zip) নির্বাচন করুন। এতে Forvo, JapanesePod101, NHK 2016 ও Shinmeikai 8 রয়েছে। আর্কাইভের আকারের প্রায় ১/৩ অংশ অতিরিক্ত ফাঁকা জায়গা রাখুন; রূপান্তর ব্যাকগ্রাউন্ডে চলে।</string>
     <string name="audio_pack_help_ja_note">দ্রষ্টব্য: জাপানি Local Audio সংগ্রহ কেবল জাপানি ট্যাবে আমদানি করা যাবে। Forvo আর্কাইভ (.zip, .tar.xz, .tar.gz, .tar.bz2, .tar) এবং তৈরি SQLite ডাটাবেস যেকোনো ভাষায় কাজ করে।</string>
-    <string name="audio_pack_help_general">অন্যান্য ফরম্যাট: সংশ্লিষ্ট ভাষার ট্যাবে আনপ্যাক না করে পুরো Forvo আর্কাইভ (.zip, .tar.xz, .tar.gz, .tar.bz2, .tar — যেমন নির্দেশনায় থাকা বহুভাষিক টরেন্ট) বা তৈরি SQLite ডাটাবেস (android.db) নির্বাচন করুন। অ্যাপের ভেতরে বর্তমানে রুশ ও ফরাসির জন্য ডাউনলোডযোগ্য প্যাক রয়েছে; অন্যান্য ভাষার জন্য ম্যানুয়াল আমদানি প্রয়োজন।</string>
     <string name="dictionaries_catalog_third_party">ক্যাটালগের অভিধানগুলো তৃতীয় পক্ষের কাজ, যেগুলো সংশ্লিষ্ট লেখকদের নিজস্ব লাইসেন্সে প্রকাশিত; এগুলো Screenlate-এর তৈরি নয়।</string>
     <string name="language_setup_third_party">এখানে দেখানো সব অভিধান ও শনাক্তকরণ মডেল তৃতীয় পক্ষের কাজ এবং নিজ নিজ লেখকের লাইসেন্সে বিতরণ করা হয়।</string>
     <string name="ocr_models_third_party">ডিভাইস-ভিত্তিক শনাক্তকরণ মডেলগুলো তৃতীয় পক্ষের কাজ (যেমন PaddleOCR ও Tesseract), যা নিজ নিজ লাইসেন্সে বিতরণ করা হয়।</string>

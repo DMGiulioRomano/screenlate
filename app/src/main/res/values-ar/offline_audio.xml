@@ -18,13 +18,7 @@
     <string name="audio_pack_formats">اختر أرشيف Forvo (.zip, .tar.xz, .tar.gz, .tar.bz2, .tar) أو قاعدة بيانات صوتية لنظام Android (android.db) لهذه اللغة.</string>
     <string name="audio_pack_instructions">طريقة تنزيل الأرشيفات</string>
     <string name="audio_pack_remove_title">إزالة مجموعة الصوت؟</string>
-    <string name="audio_pack_downloading">جارٍ تنزيل الصوت بلا اتصال…</string>
     <string name="audio_pack_downloaded">تم التنزيل · %1$s</string>
-    <string name="audio_pack_missing_download">المجموعة غير متاحة. نزّلها مجددًا.</string>
-    <string name="audio_pack_credits">التراخيص والمساهمون</string>
-    <string name="audio_pack_check_done">اكتمل البحث عن التحديثات.</string>
-    <string name="audio_pack_check_error">تعذّر البحث عن التحديثات. أعِد المحاولة عند الاتصال بالإنترنت.</string>
-    <string name="audio_pack_download_error">تعذّر تنزيل المجموعة. حاوِل مجددًا.</string>
     <string name="audio_pack_remove_error">تعذّرت إزالة مجموعة الصوت.</string>
     <string name="audio_pack_duplicate">تم استيراد مجموعة الصوت هذه بالفعل.</string>
     <string name="audio_pack_conflict_title">المجموعة مثبتة بالفعل</string>

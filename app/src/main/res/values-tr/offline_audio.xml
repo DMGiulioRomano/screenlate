@@ -18,13 +18,7 @@
     <string name="audio_pack_formats">Bu dil için bir Forvo arşivi (.zip, .tar.xz, .tar.gz, .tar.bz2, .tar) veya Android ses veritabanı (android.db) seçin.</string>
     <string name="audio_pack_instructions">Arşivleri indirme kılavuzu</string>
     <string name="audio_pack_remove_title">Ses koleksiyonu kaldırılsın mı?</string>
-    <string name="audio_pack_downloading">Çevrimdışı ses indiriliyor…</string>
     <string name="audio_pack_downloaded">İndirildi · %1$s</string>
-    <string name="audio_pack_missing_download">Koleksiyon kullanılamıyor. Yeniden indirin.</string>
-    <string name="audio_pack_credits">Lisanslar ve katkıda bulunanlar</string>
-    <string name="audio_pack_check_done">Güncelleme denetimi tamamlandı.</string>
-    <string name="audio_pack_check_error">Güncellemeler denetlenemedi. İnternete bağlanıp yeniden deneyin.</string>
-    <string name="audio_pack_download_error">Koleksiyon indirilemedi. Yeniden deneyin.</string>
     <string name="audio_pack_remove_error">Ses koleksiyonu kaldırılamadı.</string>
     <string name="audio_pack_duplicate">Bu ses koleksiyonu zaten içe aktarıldı.</string>
     <string name="audio_pack_conflict_title">Koleksiyon zaten yüklü</string>

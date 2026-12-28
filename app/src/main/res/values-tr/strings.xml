@@ -1041,14 +1041,12 @@
     <string name="backup_cancel_imports_title">Etkin indirmeler iptal edilsin mi?</string>
     <string name="backup_cancel_imports_message">Yedek geri yüklenmeden önce etkin sözlük veya tanıma modeli indirmeleri iptal edilecektir.</string>
     <string name="backup_cancel_imports_confirm">İndirmeleri iptal et ve geri yükle</string>
-    <string name="audio_pack_other_busy">Başka bir dil için bir ses koleksiyonu şu anda indiriliyor veya içe aktarılıyor.</string>
     <string name="language_setup_offline_mode">Çevrimdışı mod etkin. Devam etmek için devre dışı bırakın veya indirmelerin işaretini kaldırın.</string>
     <string name="language_setup_no_network">İnternet bağlantısı yok. Devam etmek için bir ağa bağlanın veya indirmelerin işaretini kaldırın.</string>
     <string name="sentence_recording_audio_permission_blocked">Ses kaydı izni engellendi. Uygulama ayarlarından etkinleştirin.</string>
     <string name="audio_pack_help_title">Ses nasıl içe aktarılır</string>
     <string name="audio_pack_help_ja">Japonca (Local Audio): local-yomichan-audio-collection arşivini (.tar.xz, .tar.gz, .tar.bz2, .tar veya .zip) açmadan tek dosya olarak seçin. Forvo, JapanesePod101, NHK 2016 ve Shinmeikai 8 içerir. Arşiv boyutunun yaklaşık 1/3’ü kadar ek boş alan bırakın; dönüştürme arka planda çalışır.</string>
     <string name="audio_pack_help_ja_note">Not: Japonca Local Audio koleksiyonları yalnızca Japonca sekmesinde içe aktarılabilir. Forvo arşivleri (.zip, .tar.xz, .tar.gz, .tar.bz2, .tar) ve hazır SQLite veritabanları tüm diller için çalışır.</string>
-    <string name="audio_pack_help_general">Diğer biçimler: ilgili dil sekmesinde bir Forvo arşivini (.zip, .tar.xz, .tar.gz, .tar.bz2 veya .tar — örneğin yönergelerdeki çok dilli torrentten) veya hazır SQLite veritabanını (android.db) açmadan seçin. Uygulama içinden indirilebilir paketler şu anda Rusça ve Fransızca için mevcuttur; diğer diller manuel içe aktarma gerektirir.</string>
     <string name="dictionaries_catalog_third_party">Katalogdaki sözlükler Screenlate tarafından değil, ilgili yazarları tarafından kendi lisanslarıyla oluşturulan üçüncü taraf çalışmalardır.</string>
     <string name="language_setup_third_party">Burada gösterilen tüm sözlükler ve tanıma modelleri, ilgili yazarlarının lisanslarıyla dağıtılan üçüncü taraf çalışmalardır.</string>
     <string name="ocr_models_third_party">Cihaz içi tanıma modelleri (PaddleOCR ve Tesseract gibi) kendi lisanslarıyla dağıtılan üçüncü taraf çalışmalardır.</string>

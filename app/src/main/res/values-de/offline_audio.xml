@@ -18,13 +18,7 @@
     <string name="audio_pack_formats">Wähle ein Forvo-Archiv (.zip, .tar.xz, .tar.gz, .tar.bz2, .tar) oder eine Android-Audiodatenbank (android.db) für diese Sprache.</string>
     <string name="audio_pack_instructions">Download-Anleitung für Archive</string>
     <string name="audio_pack_remove_title">Audiosammlung entfernen?</string>
-    <string name="audio_pack_downloading">Offline-Audio wird heruntergeladen…</string>
     <string name="audio_pack_downloaded">Heruntergeladen · %1$s</string>
-    <string name="audio_pack_missing_download">Sammlung nicht verfügbar. Lade sie erneut herunter.</string>
-    <string name="audio_pack_credits">Lizenzen und Mitwirkende</string>
-    <string name="audio_pack_check_done">Updateprüfung abgeschlossen.</string>
-    <string name="audio_pack_check_error">Updates konnten nicht geprüft werden. Versuche es mit Internetverbindung erneut.</string>
-    <string name="audio_pack_download_error">Download fehlgeschlagen. Versuche es erneut.</string>
     <string name="audio_pack_remove_error">Audiosammlung konnte nicht entfernt werden.</string>
     <string name="audio_pack_duplicate">Diese Audiosammlung wurde bereits importiert.</string>
     <string name="audio_pack_conflict_title">Sammlung bereits installiert</string>

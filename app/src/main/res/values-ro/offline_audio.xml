@@ -18,13 +18,7 @@
     <string name="audio_pack_formats">Alege o arhivă Forvo (.zip, .tar.xz, .tar.gz, .tar.bz2, .tar) sau o bază de date audio Android (android.db) pentru această limbă.</string>
     <string name="audio_pack_instructions">Unde găsești arhivele</string>
     <string name="audio_pack_remove_title">Ștergi colecția audio?</string>
-    <string name="audio_pack_downloading">Se descarcă audio offline…</string>
     <string name="audio_pack_downloaded">Descărcată · %1$s</string>
-    <string name="audio_pack_missing_download">Colecția nu este disponibilă. Descarc-o din nou.</string>
-    <string name="audio_pack_credits">Licențe și autori</string>
-    <string name="audio_pack_check_done">Verificarea actualizărilor s-a încheiat.</string>
-    <string name="audio_pack_check_error">Actualizările nu au putut fi verificate. Încearcă din nou când ai conexiune la internet.</string>
-    <string name="audio_pack_download_error">Colecția nu a putut fi descărcată. Încearcă din nou.</string>
     <string name="audio_pack_remove_error">Colecția audio nu a putut fi ștearsă.</string>
     <string name="audio_pack_duplicate">Această colecție audio este deja importată.</string>
     <string name="audio_pack_conflict_title">Colecția este deja instalată</string>

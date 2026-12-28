@@ -2,7 +2,6 @@ package com.vpr.screenlate.settings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.vpr.screenlate.audio.OfflineAudioWork
 import com.vpr.screenlate.core.common.settings.AppSettingsRepository
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImports
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -16,7 +15,6 @@ import javax.inject.Inject
 class SettingsViewModel @Inject constructor(
     private val appSettings: AppSettingsRepository,
     private val dictionaryImports: DictionaryImports,
-    private val offlineAudioWork: OfflineAudioWork,
 ) : ViewModel() {
     val offlineMode: StateFlow<Boolean> = appSettings.offlineMode
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
@@ -26,7 +24,6 @@ class SettingsViewModel @Inject constructor(
             appSettings.setOfflineMode(enabled)
             if (enabled) {
                 runCatching { dictionaryImports.cancelNetworkDownloads() }
-                runCatching { offlineAudioWork.cancelDownloads() }
             }
         }
     }

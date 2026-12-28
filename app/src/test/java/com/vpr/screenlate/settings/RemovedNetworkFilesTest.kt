@@ -25,11 +25,14 @@ class RemovedNetworkFilesTest {
             cache.with("updates/screenlate.apk"),
             cache.with("audio/4b1f_9c2e.mp3"),
             cache.with("audio/4b1f_9c2e.meta"),
+            noBackup.with("offline-audio-catalog.json"),
+            noBackup.with("audio-downloads/zh-pack.partial"),
         )
         val kept = listOf(
             files.with("dictionaries/1/index.json"),
             cache.with("staged/recording.m4a"),
             cache.with("audio/local/collection-1.opus"),
+            noBackup.with("offline-audio/collections.json"),
         )
 
         RemovedNetworkFiles.clear(files, noBackup, cache)

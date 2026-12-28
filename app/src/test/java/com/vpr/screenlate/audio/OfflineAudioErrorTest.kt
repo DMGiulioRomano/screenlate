@@ -15,7 +15,6 @@ class OfflineAudioErrorTest {
             OfflineAudioQueueError.Kind.INVALID to R.string.audio_pack_invalid,
             OfflineAudioQueueError.Kind.DUPLICATE to R.string.audio_pack_duplicate,
             OfflineAudioQueueError.Kind.FILE to R.string.audio_pack_file_error,
-            OfflineAudioQueueError.Kind.DOWNLOAD to R.string.audio_pack_download_error,
             OfflineAudioQueueError.Kind.REMOVE to R.string.audio_pack_remove_error,
         )
         for ((kind, expectedRes) in cases) {
@@ -29,17 +28,13 @@ class OfflineAudioErrorTest {
     }
 
     @Test
-    fun `worker failure codes map cleanly and fallback distinguishes download vs import`() {
-        fun failedWork(code: String?, download: Boolean = false): WorkInfo {
-            val tags = buildSet {
-                add(OfflineAudioWorker.languageTag(Language.JAPANESE))
-                if (download) add(OfflineAudioWorker.DOWNLOAD_TAG)
-            }
+    fun `worker failure codes map cleanly and a failure without one is an invalid file`() {
+        fun failedWork(code: String?): WorkInfo {
             val output = if (code != null) workDataOf(OfflineAudioWorker.ERROR to code) else androidx.work.Data.EMPTY
             return WorkInfo(
                 id = UUID.randomUUID(),
                 state = WorkInfo.State.FAILED,
-                tags = tags,
+                tags = setOf(OfflineAudioWorker.languageTag(Language.JAPANESE)),
                 outputData = output,
             )
         }
@@ -54,11 +49,7 @@ class OfflineAudioErrorTest {
             .isEqualTo(R.string.audio_pack_storage_error)
         assertThat(resolveOfflineAudioError(Language.JAPANESE, null, failedWork(OfflineAudioWorker.FILE_MISSING))?.messageRes)
             .isEqualTo(R.string.audio_pack_file_error)
-        assertThat(resolveOfflineAudioError(Language.JAPANESE, null, failedWork(OfflineAudioWorker.DOWNLOAD_ERROR))?.messageRes)
-            .isEqualTo(R.string.audio_pack_download_error)
-        assertThat(resolveOfflineAudioError(Language.JAPANESE, null, failedWork(null, download = true))?.messageRes)
-            .isEqualTo(R.string.audio_pack_download_error)
-        assertThat(resolveOfflineAudioError(Language.JAPANESE, null, failedWork(null, download = false))?.messageRes)
+        assertThat(resolveOfflineAudioError(Language.JAPANESE, null, failedWork(null))?.messageRes)
             .isEqualTo(R.string.audio_pack_invalid)
     }
 }

@@ -57,8 +57,6 @@ internal fun testWordAfter(word: String, previous: Language, language: Language)
     if (word.isBlank() || word == previous.support.audioTestWord) language.support.audioTestWord else word
 
 /** A played test clip: which candidate, and whether it turned out to have no audio. */
-enum class AudioCatalogCheck { IDLE, CHECKING, DONE, FAILED }
-
 data class PlayState(val candidateId: String? = null, val sourceIndex: Int = -1, val missing: Boolean = false)
 
 data class PendingImportConflict(
@@ -85,27 +83,6 @@ class AudioSettingsViewModel @Inject constructor(
     savedState: SavedStateHandle,
 ) : ViewModel() {
     val offlineAudioJob = offlineAudio.current.stateIn(viewModelScope, SharingStarted.Eagerly, null)
-
-    val audioCatalogCheck = MutableStateFlow(AudioCatalogCheck.IDLE)
-
-    fun checkAudioCatalog() {
-        if (audioCatalogCheck.value == AudioCatalogCheck.CHECKING) return
-        audioCatalogCheck.value = AudioCatalogCheck.CHECKING
-        viewModelScope.launch {
-            audioCatalogCheck.value = try {
-                offlineAudio.catalog.update()
-                AudioCatalogCheck.DONE
-            } catch (e: CancellationException) {
-                throw e
-            } catch (_: Exception) {
-                AudioCatalogCheck.FAILED
-            }
-        }
-    }
-
-    fun downloadOfflineAudio(pack: CatalogAudioPack, replaces: String?) {
-        viewModelScope.launch { offlineAudio.download(pack, replaces) }
-    }
 
     val pendingImportConflict = MutableStateFlow<PendingImportConflict?>(null)
     val checkingImport = MutableStateFlow(false)

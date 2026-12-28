@@ -23,6 +23,10 @@ object RemovedNetworkFiles {
         val leftovers = listOf(
             // Downloaded versions of the app.
             File(cache, "updates"),
+            // The list of audio collections to download, and unfinished downloads of them.
+            File(noBackup, "offline-audio-catalog.json"),
+            File(noBackup, "offline-audio-catalog.json.tmp"),
+            File(noBackup, "audio-downloads"),
         ) +
             // Downloaded pronunciations; the ones read from installed collections are in a directory of their own.
             File(cache, "audio").listFiles { file -> file.isFile }.orEmpty()

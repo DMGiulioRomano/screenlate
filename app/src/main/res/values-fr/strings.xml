@@ -1054,14 +1054,12 @@
     <string name="backup_cancel_imports_title">Annuler les téléchargements en cours ?</string>
     <string name="backup_cancel_imports_message">Les téléchargements actifs de dictionnaires ou de modèles de reconnaissance seront annulés avant la restauration de la sauvegarde.</string>
     <string name="backup_cancel_imports_confirm">Annuler et restaurer</string>
-    <string name="audio_pack_other_busy">Une collection audio est en cours de téléchargement ou d’importation pour une autre langue.</string>
     <string name="language_setup_offline_mode">Le mode hors ligne est activé. Désactivez-le ou décochez les téléchargements pour continuer.</string>
     <string name="language_setup_no_network">Aucune connexion Internet. Connectez-vous à un réseau ou décochez les téléchargements pour continuer.</string>
     <string name="sentence_recording_audio_permission_blocked">L’autorisation d’enregistrement audio est bloquée. Activez-la dans les paramètres de l’appli.</string>
     <string name="audio_pack_help_title">Comment importer l’audio</string>
     <string name="audio_pack_help_ja">Japonais (Local Audio) : choisissez l’archive local-yomichan-audio-collection (.tar.xz, .tar.gz, .tar.bz2, .tar ou .zip) en un seul fichier sans la décompresser. Elle inclut Forvo, JapanesePod101, NHK 2016 et Shinmeikai 8. Prévoyez environ 1/3 d’espace libre supplémentaire par rapport à la taille de l’archive ; la conversion s’effectue en arrière-plan.</string>
     <string name="audio_pack_help_ja_note">Remarque : les collections japonaises Local Audio ne peuvent être importées que depuis l’onglet japonais. Les archives Forvo (.zip, .tar.xz, .tar.gz, .tar.bz2, .tar) et les bases SQLite prêtes fonctionnent pour toutes les langues.</string>
-    <string name="audio_pack_help_general">Autres formats : dans l’onglet de la langue voulue, choisissez une archive Forvo (.zip, .tar.xz, .tar.gz, .tar.bz2 ou .tar — par exemple depuis le torrent multilingue indiqué dans les instructions) ou une base SQLite prête à l’emploi (android.db) sans décompresser. Des packs téléchargeables dans l’appli sont disponibles pour le russe et le français ; les autres langues nécessitent un import manuel.</string>
     <string name="dictionaries_catalog_third_party">Les dictionnaires du catalogue sont des œuvres tierces créées par leurs auteurs respectifs sous leurs propres licences, et non par Screenlate.</string>
     <string name="language_setup_third_party">Tous les dictionnaires et modèles de reconnaissance présentés ici sont des œuvres tierces distribuées sous les licences de leurs auteurs.</string>
     <string name="ocr_models_third_party">Les modèles de reconnaissance sur l’appareil sont des œuvres tierces (telles que PaddleOCR et Tesseract) distribuées sous leurs propres licences.</string>

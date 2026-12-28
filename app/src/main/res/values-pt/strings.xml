@@ -1054,14 +1054,12 @@
     <string name="backup_cancel_imports_title">Cancelar downloads ativos?</string>
     <string name="backup_cancel_imports_message">Os downloads ativos de dicionários ou modelos de reconhecimento serão cancelados antes de restaurar o backup.</string>
     <string name="backup_cancel_imports_confirm">Cancelar downloads e restaurar</string>
-    <string name="audio_pack_other_busy">Uma coleção de áudio está sendo baixada ou importada para outro idioma.</string>
     <string name="language_setup_offline_mode">O modo offline está ativado. Desative-o ou desmarque os downloads para continuar.</string>
     <string name="language_setup_no_network">Sem conexão com a internet. Conecte-se a uma rede ou desmarque os downloads para continuar.</string>
     <string name="sentence_recording_audio_permission_blocked">A permissão de gravação de áudio está bloqueada. Ative-a nas configurações do app.</string>
     <string name="audio_pack_help_title">Como importar áudio</string>
     <string name="audio_pack_help_ja">Japonês (Local Audio): escolha o arquivo local-yomichan-audio-collection (.tar.xz, .tar.gz, .tar.bz2, .tar ou .zip) inteiro, sem descompactar. Ele inclui Forvo, JapanesePod101, NHK 2016 e Shinmeikai 8. Deixe cerca de 1/3 de espaço livre extra além do tamanho do arquivo; a conversão ocorre em segundo plano.</string>
     <string name="audio_pack_help_ja_note">Observação: coleções japonesas do Local Audio só podem ser importadas na aba de japonês. Arquivos do Forvo (.zip, .tar.xz, .tar.gz, .tar.bz2, .tar) e bancos SQLite prontos funcionam para qualquer idioma.</string>
-    <string name="audio_pack_help_general">Outros formatos: na aba do idioma correspondente, escolha um arquivo Forvo (.zip, .tar.xz, .tar.gz, .tar.bz2 ou .tar — por exemplo, do torrent multilíngue nas instruções) ou um banco SQLite pronto (android.db) sem descompactar. Pacotes para baixar no app estão disponíveis para russo e francês; outros idiomas exigem importação manual.</string>
     <string name="dictionaries_catalog_third_party">Os dicionários do catálogo são obras de terceiros criadas por seus respectivos autores sob suas próprias licenças, não pelo Screenlate.</string>
     <string name="language_setup_third_party">Todos os dicionários e modelos de reconhecimento exibidos aqui são obras de terceiros distribuídas sob as licenças de seus autores.</string>
     <string name="ocr_models_third_party">Os modelos de reconhecimento no dispositivo são obras de terceiros (como PaddleOCR e Tesseract) distribuídas sob suas próprias licenças.</string>

@@ -1055,14 +1055,12 @@
     <string name="backup_cancel_imports_title">לבטל הורדות פעילות?</string>
     <string name="backup_cancel_imports_message">הורדות פעילות של מילונים או מודלי זיהוי יבוטלו לפני שחזור הגיבוי.</string>
     <string name="backup_cancel_imports_confirm">ביטול הורדות ושחזור</string>
-    <string name="audio_pack_other_busy">אוסף שמע עבור שפה אחרת נמצא כעת בהורדה או בייבוא.</string>
     <string name="language_setup_offline_mode">מצב לא מקוון מופעל. השבת אותו או בטל את סימון ההורדות כדי להמשיך.</string>
     <string name="language_setup_no_network">אין חיבור לאינטרנט. התחבר לרשת או בטל את סימון ההורדות כדי להמשיך.</string>
     <string name="sentence_recording_audio_permission_blocked">הרשאת הקלטת השמע חסומה. יש להפעיל אותה בהגדרות האפליקציה.</string>
     <string name="audio_pack_help_title">איך לייבא שמע</string>
     <string name="audio_pack_help_ja">יפנית (Local Audio): בחר את הארכיון local-yomichan-audio-collection (.tar.xz, .tar.gz, .tar.bz2, .tar או .zip) כקובץ יחיד ללא חילוץ. הוא כולל את Forvo, JapanesePod101, NHK 2016 ו-Shinmeikai 8. השאר כ-1/3 שטח פנוי נוסף מעבר לגודל הארכיון; ההמרה פועלת ברקע.</string>
     <string name="audio_pack_help_ja_note">הערה: ניתן לייבא אוספי Local Audio יפניים רק בלשונית יפנית. ארכיוני Forvo (.zip, .tar.xz, .tar.gz, .tar.bz2, .tar) ומסדי נתוני SQLite מוכנים עובדים עבור כל שפה.</string>
-    <string name="audio_pack_help_general">פורמטים אחרים: בלשונית השפה המתאימה בחר ארכיון Forvo (.zip, .tar.xz, .tar.gz, .tar.bz2 או .tar — למשל מהטורנט הרב-לשוני שבהוראות) או מסד נתונים SQLite מוכן (android.db) ללא חילוץ. חבילות להורדה מתוך האפליקציה זמינות כעת לרוסית ולצרפתית; שפות אחרות דורשות ייבוא ידני.</string>
     <string name="dictionaries_catalog_third_party">המילונים בקטלוג הם יצירות של צד שלישי שנוצרו על ידי מחבריהם תחת הרישיונות שלהם, ולא על ידי Screenlate.</string>
     <string name="language_setup_third_party">כל המילונים ומודלי הזיהוי המוצגים כאן הם יצירות של צד שלישי המופצות תחת רישיונות מחבריהם.</string>
     <string name="ocr_models_third_party">מודלי הזיהוי במכשיר הם יצירות של צד שלישי (כגון PaddleOCR ו-Tesseract) המופצות תחת הרישיונות שלהן.</string>

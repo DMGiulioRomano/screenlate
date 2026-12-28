@@ -18,13 +18,7 @@
     <string name="audio_pack_formats">اس زبان کے لیے Forvo آرکائیو (.zip, .tar.xz, .tar.gz, .tar.bz2, .tar) یا Android آڈیو ڈیٹابیس (android.db) منتخب کریں۔</string>
     <string name="audio_pack_instructions">آرکائیو ڈاؤن لوڈ کرنے کی ہدایات</string>
     <string name="audio_pack_remove_title">آڈیو مجموعہ ہٹا دیں؟</string>
-    <string name="audio_pack_downloading">آف لائن آڈیو ڈاؤن لوڈ ہو رہا ہے…</string>
     <string name="audio_pack_downloaded">ڈاؤن لوڈ کیا گیا · %1$s</string>
-    <string name="audio_pack_missing_download">مجموعہ دستیاب نہیں۔ دوبارہ ڈاؤن لوڈ کریں۔</string>
-    <string name="audio_pack_credits">لائسنس اور کریڈٹ</string>
-    <string name="audio_pack_check_done">اپ ڈیٹس کی جانچ مکمل ہو گئی۔</string>
-    <string name="audio_pack_check_error">اپ ڈیٹس کی جانچ نہیں ہو سکی۔ انٹرنیٹ سے جڑ کر دوبارہ کوشش کریں۔</string>
-    <string name="audio_pack_download_error">مجموعہ ڈاؤن لوڈ نہیں ہو سکا۔ دوبارہ کوشش کریں۔</string>
     <string name="audio_pack_remove_error">آڈیو مجموعہ نہیں ہٹایا جا سکا۔</string>
     <string name="audio_pack_duplicate">یہ آڈیو مجموعہ پہلے ہی درآمد کیا جا چکا ہے۔</string>
     <string name="audio_pack_conflict_title">مجموعہ پہلے سے انسٹال ہے</string>

@@ -18,13 +18,7 @@
     <string name="audio_pack_formats">Pilih arsip Forvo (.zip, .tar.xz, .tar.gz, .tar.bz2, .tar) atau basis data audio Android (android.db) untuk bahasa ini.</string>
     <string name="audio_pack_instructions">Petunjuk mengunduh arsip</string>
     <string name="audio_pack_remove_title">Hapus koleksi audio?</string>
-    <string name="audio_pack_downloading">Mengunduh audio luring…</string>
     <string name="audio_pack_downloaded">Diunduh · %1$s</string>
-    <string name="audio_pack_missing_download">Koleksi tidak tersedia. Unduh kembali.</string>
-    <string name="audio_pack_credits">Lisensi dan kontributor</string>
-    <string name="audio_pack_check_done">Pemeriksaan pembaruan selesai.</string>
-    <string name="audio_pack_check_error">Tidak dapat memeriksa pembaruan. Coba lagi saat terhubung ke internet.</string>
-    <string name="audio_pack_download_error">Koleksi tidak dapat diunduh. Coba lagi.</string>
     <string name="audio_pack_remove_error">Koleksi audio tidak dapat dihapus.</string>
     <string name="audio_pack_duplicate">Koleksi audio ini sudah diimpor.</string>
     <string name="audio_pack_conflict_title">Koleksi sudah terpasang</string>

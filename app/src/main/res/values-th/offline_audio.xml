@@ -18,13 +18,7 @@
     <string name="audio_pack_formats">เลือกไฟล์บีบอัด Forvo (.zip, .tar.xz, .tar.gz, .tar.bz2, .tar) หรือฐานข้อมูลเสียง Android (android.db) สำหรับภาษานี้</string>
     <string name="audio_pack_instructions">วิธีดาวน์โหลดไฟล์บีบอัด</string>
     <string name="audio_pack_remove_title">นำชุดเสียงออกไหม</string>
-    <string name="audio_pack_downloading">กำลังดาวน์โหลดเสียงออฟไลน์…</string>
     <string name="audio_pack_downloaded">ดาวน์โหลดแล้ว · %1$s</string>
-    <string name="audio_pack_missing_download">ไม่สามารถใช้ชุดเสียงนี้ได้ ให้ดาวน์โหลดอีกครั้ง</string>
-    <string name="audio_pack_credits">ใบอนุญาตและเครดิต</string>
-    <string name="audio_pack_check_done">ตรวจสอบการอัปเดตเสร็จแล้ว</string>
-    <string name="audio_pack_check_error">ตรวจสอบการอัปเดตไม่ได้ โปรดลองอีกครั้งเมื่อเชื่อมต่ออินเทอร์เน็ต</string>
-    <string name="audio_pack_download_error">ดาวน์โหลดชุดเสียงไม่ได้ โปรดลองอีกครั้ง</string>
     <string name="audio_pack_remove_error">นำชุดเสียงออกไม่ได้</string>
     <string name="audio_pack_duplicate">นำเข้าชุดเสียงนี้แล้ว</string>
     <string name="audio_pack_conflict_title">ติดตั้งชุดเสียงนี้แล้ว</string>

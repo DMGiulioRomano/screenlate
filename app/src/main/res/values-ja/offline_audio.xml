@@ -18,13 +18,7 @@
     <string name="audio_pack_formats">この言語の Forvo アーカイブ（.zip、.tar.xz、.tar.gz、.tar.bz2、.tar）または Android 音声データベース（android.db）を選択してください。</string>
     <string name="audio_pack_instructions">アーカイブのダウンロード手順</string>
     <string name="audio_pack_remove_title">音声コレクションを削除しますか？</string>
-    <string name="audio_pack_downloading">オフライン音声をダウンロード中…</string>
     <string name="audio_pack_downloaded">ダウンロード済み · %1$s</string>
-    <string name="audio_pack_missing_download">コレクションを利用できません。もう一度ダウンロードしてください。</string>
-    <string name="audio_pack_credits">ライセンスとクレジット</string>
-    <string name="audio_pack_check_done">更新の確認が完了しました。</string>
-    <string name="audio_pack_check_error">更新を確認できませんでした。インターネットに接続して再試行してください。</string>
-    <string name="audio_pack_download_error">コレクションをダウンロードできませんでした。再試行してください。</string>
     <string name="audio_pack_remove_error">音声コレクションを削除できませんでした。</string>
     <string name="audio_pack_duplicate">この音声コレクションはすでにインポートされています。</string>
     <string name="audio_pack_conflict_title">コレクションはすでにインストールされています</string>

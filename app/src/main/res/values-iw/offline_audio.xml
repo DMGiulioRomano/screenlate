@@ -18,13 +18,7 @@
     <string name="audio_pack_formats">בחר ארכיון Forvo (.zip, .tar.xz, .tar.gz, .tar.bz2, .tar) או מסד נתוני שמע ל-Android (android.db) עבור שפה זו.</string>
     <string name="audio_pack_instructions">הוראות להורדת ארכיונים</string>
     <string name="audio_pack_remove_title">להסיר את אוסף השמע?</string>
-    <string name="audio_pack_downloading">שמע לא מקוון יורד…</string>
     <string name="audio_pack_downloaded">הורד · %1$s</string>
-    <string name="audio_pack_missing_download">האוסף אינו זמין. יש להוריד אותו שוב.</string>
-    <string name="audio_pack_credits">רישיונות וקרדיטים</string>
-    <string name="audio_pack_check_done">בדיקת העדכונים הסתיימה.</string>
-    <string name="audio_pack_check_error">לא ניתן לבדוק עדכונים. יש לנסות שוב כשיש חיבור לאינטרנט.</string>
-    <string name="audio_pack_download_error">לא ניתן להוריד את האוסף. יש לנסות שוב.</string>
     <string name="audio_pack_remove_error">לא ניתן להסיר את אוסף השמע.</string>
     <string name="audio_pack_duplicate">אוסף השמע הזה כבר יובא.</string>
     <string name="audio_pack_conflict_title">האוסף כבר מותקן</string>

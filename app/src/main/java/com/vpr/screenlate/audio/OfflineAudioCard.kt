@@ -43,8 +43,6 @@ internal fun OfflineAudioCard(
     val context = LocalContext.current
     val current by viewModel.offlineAudioJob.collectAsStateWithLifecycle()
     val collections by viewModel.offlineAudio.installed.collectAsStateWithLifecycle()
-    val catalog by viewModel.offlineAudio.catalog.packs.collectAsStateWithLifecycle()
-    val check by viewModel.audioCatalogCheck.collectAsStateWithLifecycle()
     val queueError by viewModel.offlineAudio.queueError.collectAsStateWithLifecycle()
     val pendingConflict by viewModel.pendingImportConflict.collectAsStateWithLifecycle()
     val checkingImport by viewModel.checkingImport.collectAsStateWithLifecycle()
@@ -72,7 +70,6 @@ internal fun OfflineAudioCard(
 
     SectionCard(title = stringResource(R.string.audio_pack_title)) {
         val languagePacks = collections.filter { it.collection.language == language }
-        val catalogPacks = catalog.filter { it.language == language }
         languagePacks.forEach { installed ->
             val pack = installed.collection
             Text(pack.name, style = MaterialTheme.typography.bodyLarge)
@@ -85,63 +82,20 @@ internal fun OfflineAudioCard(
             )
             if (!installed.available) {
                 Text(
-                    stringResource(if (pack.catalogId == null) R.string.audio_pack_missing else R.string.audio_pack_missing_download),
+                    stringResource(R.string.audio_pack_missing),
                     color = MaterialTheme.colorScheme.error,
                 )
             }
             FlowRow {
-                val currentRelease = CatalogAudioPack.installed(pack)
-                val entry = catalogPacks.firstOrNull { it.id == pack.catalogId && it.revision > (pack.revision ?: 0L) }
-                    ?: currentRelease
-                if (pack.catalogId == null) {
-                    TextButton(enabled = !busy, onClick = {
-                        pickerLanguage = pack.language.code
-                        replaceId = pack.id
-                        picker.launch(arrayOf("*/*"))
-                    }) { Text(stringResource(R.string.audio_pack_replace)) }
-                } else if (entry != null) {
-                    val revision = pack.revision ?: 0L
-                    if (entry.revision > revision || (!installed.available && entry.revision == revision)) {
-                        TextButton(enabled = !busy, onClick = {
-                            viewModel.downloadOfflineAudio(entry, pack.id)
-                        }) {
-                            Text(stringResource(if (installed.available) R.string.dictionaries_update else R.string.problems_download_again))
-                        }
-                    }
-                    if (currentRelease != null) {
-                        TextButton(onClick = { openUrl(context, currentRelease.creditsUrl) }) {
-                            Text(stringResource(R.string.audio_pack_credits))
-                        }
-                    }
-                }
+                TextButton(enabled = !busy, onClick = {
+                    pickerLanguage = pack.language.code
+                    replaceId = pack.id
+                    picker.launch(arrayOf("*/*"))
+                }) { Text(stringResource(R.string.audio_pack_replace)) }
                 TextButton(enabled = !busy, onClick = { removing = pack }) {
                     Text(stringResource(R.string.action_delete))
                 }
             }
-        }
-        catalogPacks.filter { entry -> languagePacks.none { it.collection.catalogId == entry.id } }.forEach { entry ->
-            Text(entry.name, style = MaterialTheme.typography.bodyLarge)
-            Hint(Formatter.formatFileSize(context, entry.bytes))
-            FlowRow {
-                OutlinedButton(enabled = !busy, onClick = { viewModel.downloadOfflineAudio(entry, null) }) {
-                    Text(stringResource(R.string.dictionaries_download))
-                }
-                TextButton(onClick = { openUrl(context, entry.creditsUrl) }) {
-                    Text(stringResource(R.string.audio_pack_credits))
-                }
-            }
-        }
-        if (languagePacks.any { it.collection.catalogId != null }) {
-            TextButton(enabled = !busy && check != AudioCatalogCheck.CHECKING, onClick = viewModel::checkAudioCatalog) {
-                Text(stringResource(R.string.dictionaries_check_updates))
-            }
-            val status = when (check) {
-                AudioCatalogCheck.CHECKING -> R.string.dictionaries_checking_updates
-                AudioCatalogCheck.FAILED -> R.string.audio_pack_check_error
-                AudioCatalogCheck.DONE -> R.string.audio_pack_check_done
-                AudioCatalogCheck.IDLE -> null
-            }
-            status?.let { Hint(stringResource(it)) }
         }
         if (checkingImport && !jobRunning) {
             Text(stringResource(R.string.audio_pack_validating))
@@ -153,12 +107,7 @@ internal fun OfflineAudioCard(
                 val copied = job.progress.getLong(OfflineAudioWorker.COPIED, 0)
                 val total = job.progress.getLong(OfflineAudioWorker.TOTAL, 0)
                 val validating = job.progress.getBoolean(OfflineAudioWorker.VALIDATING, false)
-                val label = when {
-                    validating -> R.string.audio_pack_validating
-                    OfflineAudioWorker.DOWNLOAD_TAG in job.tags -> R.string.audio_pack_downloading
-                    else -> R.string.audio_pack_importing
-                }
-                Text(stringResource(label))
+                Text(stringResource(if (validating) R.string.audio_pack_validating else R.string.audio_pack_importing))
                 if (total > 0) {
                     Text(stringResource(R.string.audio_pack_progress,
                         Formatter.formatFileSize(context, copied), Formatter.formatFileSize(context, total)))
@@ -176,7 +125,7 @@ internal fun OfflineAudioCard(
                 }
             } else {
                 current?.let { activeJob ->
-                    Hint(stringResource(R.string.audio_pack_other_busy))
+                    Hint(stringResource(R.string.audio_local_other_busy))
                     TextButton(onClick = { viewModel.offlineAudio.cancel(activeJob.id) }) {
                         Text(stringResource(R.string.action_cancel))
                     }
@@ -277,7 +226,6 @@ internal fun resolveOfflineAudioError(
         val res = when (queueForLang.kind) {
             OfflineAudioQueueError.Kind.DUPLICATE -> R.string.audio_pack_duplicate
             OfflineAudioQueueError.Kind.FILE -> R.string.audio_pack_file_error
-            OfflineAudioQueueError.Kind.DOWNLOAD -> R.string.audio_pack_download_error
             OfflineAudioQueueError.Kind.INVALID -> R.string.audio_pack_invalid
             OfflineAudioQueueError.Kind.REMOVE -> R.string.audio_pack_remove_error
         }
@@ -287,14 +235,10 @@ internal fun resolveOfflineAudioError(
     val error = job.outputData.getString(OfflineAudioWorker.ERROR)
     val res = when {
         error == OfflineAudioWorker.FILE_MISSING -> R.string.audio_pack_file_error
-        error == OfflineAudioWorker.DOWNLOAD_ERROR -> R.string.audio_pack_download_error
         error == OfflineAudioWorker.WRONG_LANGUAGE -> R.string.audio_pack_wrong_language
         error == OfflineAudioWorker.DUPLICATE -> R.string.audio_pack_duplicate
         error == OfflineAudioWorker.NO_SPACE -> R.string.audio_pack_storage_error
-        error != null -> R.string.audio_pack_invalid
-        job.state == WorkInfo.State.FAILED ->
-            if (OfflineAudioWorker.DOWNLOAD_TAG in job.tags) R.string.audio_pack_download_error
-            else R.string.audio_pack_invalid
+        error != null || job.state == WorkInfo.State.FAILED -> R.string.audio_pack_invalid
         else -> null
     } ?: return null
     return ResolvedOfflineAudioError(id = "work:${job.id}", messageRes = res, workId = job.id)
@@ -314,9 +258,9 @@ private fun OfflineAudioHelpDialog(language: Language, onDismiss: () -> Unit) {
             ) {
                 if (isJapanese) {
                     Text(stringResource(R.string.audio_pack_help_ja))
-                    Text(stringResource(R.string.audio_pack_help_general))
+                    Text(stringResource(R.string.audio_local_help_general))
                 } else {
-                    Text(stringResource(R.string.audio_pack_help_general))
+                    Text(stringResource(R.string.audio_local_help_general))
                     Text(stringResource(R.string.audio_pack_help_ja_note))
                 }
             }

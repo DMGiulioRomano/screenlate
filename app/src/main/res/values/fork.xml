@@ -20,4 +20,6 @@
     <string name="audio_local_sources_hint">Tried from top to bottom: the first recording found plays and goes into notes. Without one, the phone’s voice reads the word.</string>
     <string name="audio_local_reset_text">Restore the default order for this language: the installed collections first, then the phone’s voice?</string>
     <string name="audio_local_regions_hint">The order in which the popup shows the transcriptions of each region.</string>
+    <string name="audio_local_other_busy">An audio collection is being imported for another language.</string>
+    <string name="audio_local_help_general">Other formats: select a Forvo archive (.zip, .tar.xz, .tar.gz, .tar.bz2 or .tar) or a ready-made SQLite database (android.db) as a single file, without unpacking it, on the tab of the matching language. The app does not download anything: get the file with the browser or copy it to the phone.</string>
 </resources>
