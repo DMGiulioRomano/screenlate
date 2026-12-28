@@ -24,6 +24,7 @@ simulate a manufacturer's cleanup policy or require the user's app, accessibilit
 - JDK 17 or newer for Gradle (the daemon JVM is provisioned automatically).
 - Android SDK with platform 37, NDK 29.0.14206865 and CMake 3.31.6 (the dictionary engine is native code).
 - Node 22 or newer for the page script tests.
+- Python 3 as `python3` on the path: the build extracts the table of Chinese character compositions with it.
 
 ```
 git submodule update --init --recursive
