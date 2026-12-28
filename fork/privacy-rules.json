@@ -61,8 +61,5 @@
     "android.webkit.WebView.EnableSafeBrowsing": false,
     "android.webkit.WebView.MetricsOptOut": true
   },
-  "known": {
-    "permission:android.permission.ACCESS_NETWORK_STATE": "step 2d: network access",
-    "permission:android.permission.INTERNET": "step 2d: network access"
-  }
+  "known": {}
 }

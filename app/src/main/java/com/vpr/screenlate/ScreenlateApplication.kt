@@ -22,6 +22,7 @@ import com.vpr.screenlate.dictionary.api.imports.DictionaryRepair
 import com.vpr.screenlate.dictionary.api.imports.DictionaryReset
 import com.vpr.screenlate.dictionary.api.registry.DictionaryRepository
 import com.vpr.screenlate.logs.AppLogs
+import com.vpr.screenlate.settings.NetworkWorks
 import com.vpr.screenlate.settings.RemovedNetworkFiles
 import com.vpr.screenlate.settings.RemovedSettings
 import dagger.hilt.android.HiltAndroidApp
@@ -72,7 +73,11 @@ class ScreenlateApplication : Application(), Configuration.Provider {
     }
 
     override val workManagerConfiguration: Configuration
-        get() = Configuration.Builder().setWorkerFactory(workerFactory).build()
+        get() {
+            // WorkManager asks for this once, right before it opens its database.
+            NetworkWorks.release(this)
+            return Configuration.Builder().setWorkerFactory(workerFactory).build()
+        }
 
     override fun onConfigurationChanged(newConfig: ResourcesConfiguration) {
         super.onConfigurationChanged(newConfig)
