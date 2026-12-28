@@ -1,4 +1,17 @@
 <resources>
     <string name="popup_sites">Pulsante “Siti” per il cinese</string>
     <string name="popup_sites_hint">Apre la parola su Dong Chinese, MDBG, Chinese Grammar Wiki o Tatoeba nel browser. Il sito riceve la parola solo quando tocchi il suo nome.</string>
+    <string name="bundled_install">Installa</string>
+    <string name="bundled_included">incluso nell’app</string>
+    <string name="ocr_import_button">Importa un modello da file</string>
+    <string name="ocr_import_hint">L’app accetta solo i modelli del proprio elenco e li riconosce dal codice di controllo SHA-256, comunque si chiami il file.</string>
+    <string name="ocr_import_running">Controllo del file…</string>
+    <string name="ocr_import_done">%1$s è installato.</string>
+    <string name="ocr_import_done_missing">%1$s è installato, ma non può ancora leggere: serve anche %2$s.</string>
+    <string name="ocr_import_done_unused">%1$s è installato, ma nessuna delle tue lingue lo usa. Serve per: %2$s.</string>
+    <string name="ocr_import_dictionary">Non installato: questo è un dizionario, non un modello di riconoscimento. Importalo dalla schermata Dizionari.</string>
+    <string name="ocr_import_altered">Non installato: il file somiglia a %1$s, ma il contenuto non è quello che l’app conosce. Può essere danneggiato, incompleto o di un’altra versione.</string>
+    <string name="ocr_import_unknown">Non installato: il file non è uno dei modelli dell’elenco dell’app.</string>
+    <string name="ocr_import_checksum">SHA-256 del file: %1$s</string>
+    <string name="ocr_import_failed">Non installato: non è stato possibile leggere o salvare il file. %1$s</string>
 </resources>

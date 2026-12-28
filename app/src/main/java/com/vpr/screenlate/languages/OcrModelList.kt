@@ -38,6 +38,9 @@ data class OcrModelOption(
     val deletion: ModelDeletion,
 ) {
     val downloading: Boolean get() = percent != null
+
+    /** Whether the app carries all of [downloads], which then need no network. */
+    val bundled: Boolean get() = downloads.isNotEmpty() && downloads.all { it.isBundled }
 }
 
 /** A turned-on language's models; [active] is the one it reads with, null when none can. */

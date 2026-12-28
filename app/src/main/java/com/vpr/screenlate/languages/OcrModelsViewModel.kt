@@ -1,5 +1,6 @@
 package com.vpr.screenlate.languages
 
+import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.vpr.screenlate.core.common.Language
@@ -14,6 +15,7 @@ import com.vpr.screenlate.dictionary.api.imports.DictionaryImports
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -23,7 +25,10 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** The on-device model of each turned-on language: chosen, downloaded and deleted in the recognition settings. */
+/** The import of a model file; [result] is null while it runs. */
+data class ModelImportState(val result: ModelImport?)
+
+/** The on-device model of each turned-on language: chosen, downloaded, imported and deleted in the recognition settings. */
 @HiltViewModel
 class OcrModelsViewModel @Inject constructor(
     languageProfiles: LanguageProfiles,
@@ -32,6 +37,7 @@ class OcrModelsViewModel @Inject constructor(
     private val choices: OcrModelChoices,
     private val imports: DictionaryImports,
     private val appSettings: AppSettingsRepository,
+    private val modelImport: OcrModelImport,
     engines: Set<@JvmSuppressWildcards ModelOcrEngine>,
 ) : ViewModel() {
     private val engineIds = engines.mapTo(hashSetOf()) { it.id }
@@ -54,16 +60,33 @@ class OcrModelsViewModel @Inject constructor(
     val offlineMode: StateFlow<Boolean> =
         appSettings.offlineMode.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), appSettings.cachedOfflineMode ?: false)
 
+    private val mutableImportState = MutableStateFlow<ModelImportState?>(null)
+
+    /** The last import of a model file; null before one and once the user has seen it. */
+    val importState: StateFlow<ModelImportState?> = mutableImportState
+
+    /** Installs the model in the file at [uri] when it is one of the catalog's; [importState] tells how it went. */
+    fun importFrom(uri: Uri) {
+        if (mutableImportState.value?.let { it.result == null } == true) return
+        mutableImportState.value = ModelImportState(null)
+        viewModelScope.launch { mutableImportState.value = ModelImportState(modelImport.import(uri)) }
+    }
+
+    /** Clears the message of a finished import. */
+    fun dismissImport() {
+        if (mutableImportState.value?.result != null) mutableImportState.value = null
+    }
+
     /** Makes [option] the model [language] reads with; only an installed one can be chosen. */
     fun choose(language: Language, option: OcrModelOption) {
         if (!option.installed) return
         viewModelScope.launch { choices.choose(language, option.id) }
     }
 
-    /** Queues the model's download with the models it requires; it reads once chosen. */
+    /** Queues the model's download, or its install from the app, with the models it requires; it reads once chosen. */
     fun download(option: OcrModelOption) {
         viewModelScope.launch {
-            if (appSettings.offlineMode.first()) return@launch
+            if (!option.bundled && appSettings.offlineMode.first()) return@launch
             option.downloads.forEach { imports.downloadModel(it) }
         }
     }

@@ -2,4 +2,17 @@
     <!-- Texts of this fork, in English and Italian only; the other languages show the English ones. -->
     <string name="popup_sites">“Sites” button for Chinese</string>
     <string name="popup_sites_hint">Opens the word on Dong Chinese, MDBG, Chinese Grammar Wiki or Tatoeba in the browser. The site receives the word only when you tap its name.</string>
+    <string name="bundled_install">Install</string>
+    <string name="bundled_included">included in the app</string>
+    <string name="ocr_import_button">Import a model from a file</string>
+    <string name="ocr_import_hint">The app accepts only the models of its own list and recognises them by their SHA-256 checksum, whatever the file is called.</string>
+    <string name="ocr_import_running">Checking the file…</string>
+    <string name="ocr_import_done">%1$s is installed.</string>
+    <string name="ocr_import_done_missing">%1$s is installed, but it cannot read yet: it also needs %2$s.</string>
+    <string name="ocr_import_done_unused">%1$s is installed, but none of your languages reads with it. It is for: %2$s.</string>
+    <string name="ocr_import_dictionary">Not installed: this is a dictionary, not a recognition model. Import it from the Dictionaries screen.</string>
+    <string name="ocr_import_altered">Not installed: the file looks like %1$s, but its content is not the one the app knows. It may be damaged, incomplete or another version.</string>
+    <string name="ocr_import_unknown">Not installed: the file is not one of the models on the app’s list.</string>
+    <string name="ocr_import_checksum">SHA-256 of the file: %1$s</string>
+    <string name="ocr_import_failed">Not installed: the file could not be read or saved. %1$s</string>
 </resources>
