@@ -114,8 +114,8 @@ class CharacterEntryTest {
         override suspend fun findByTitle(title: String): DictionaryEntity? = installed.find { it.title == title }
         override suspend fun maxPriority(): Int = installed.maxOfOrNull { it.priority } ?: -1
         override suspend fun insert(dictionary: DictionaryEntity): Long = error("unused")
-        override suspend fun update(dictionary: DictionaryEntity) = error("unused")
-        override suspend fun update(dictionaries: List<DictionaryEntity>) = error("unused")
-        override suspend fun delete(dictionary: DictionaryEntity) = error("unused")
+        override suspend fun update(dictionary: DictionaryEntity): Unit = error("unused")
+        override suspend fun update(dictionaries: List<DictionaryEntity>): Unit = error("unused")
+        override suspend fun delete(dictionary: DictionaryEntity): Unit = error("unused")
     }
 }
