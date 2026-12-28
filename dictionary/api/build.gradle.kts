@@ -1,4 +1,5 @@
 import com.vpr.screenlate.buildlogic.CharacterCompositionsTask
+import com.vpr.screenlate.buildlogic.DownloadAssetsTask
 import com.vpr.screenlate.buildlogic.enableNioDesugaring
 
 plugins {
@@ -24,9 +25,18 @@ val characterCompositions = tasks.register<CharacterCompositionsTask>("generateC
     cacheDir.set(rootProject.layout.projectDirectory.dir(".gradle/downloads"))
 }
 
+// The Chinese dictionaries and recognition models the app carries (BundledFiles.kt); see NOTICE. For another version
+// change the address and the checksum together in bundled.json.
+val bundledFiles = tasks.register<DownloadAssetsTask>("downloadBundledFiles") {
+    manifest.set(layout.projectDirectory.file("src/main/assets/catalog/bundled.json"))
+    assetPath.set("bundled")
+    cacheDir.set(rootProject.layout.projectDirectory.dir(".gradle/downloads"))
+}
+
 androidComponents {
     onVariants { variant ->
         variant.sources.assets?.addGeneratedSourceDirectory(characterCompositions, CharacterCompositionsTask::outputDir)
+        variant.sources.assets?.addGeneratedSourceDirectory(bundledFiles, DownloadAssetsTask::outputDir)
     }
 }
 
