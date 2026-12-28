@@ -332,7 +332,7 @@ class HomeViewModel @Inject constructor(
     fun downloadAgain(missing: MissingDictionary) {
         val entry = missing.catalogEntry ?: return
         viewModelScope.launch {
-            if (appSettings.offlineMode.first()) return@launch
+            if (!entry.isBundled && appSettings.offlineMode.first()) return@launch
             val taskId = imports.download(
                 entry.downloadUrl,
                 entry.title,
@@ -371,7 +371,7 @@ class HomeViewModel @Inject constructor(
     fun downloadAgain(model: DamagedModel) {
         val entry = model.catalogEntry ?: return
         viewModelScope.launch {
-            if (appSettings.offlineMode.first()) return@launch
+            if (!entry.isBundled && appSettings.offlineMode.first()) return@launch
             imports.downloadModel(entry)
         }
     }

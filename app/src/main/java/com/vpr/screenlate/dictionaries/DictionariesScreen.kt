@@ -882,11 +882,11 @@ private fun IntegrityCheckCard(
                                 TextButton(
                                     onClick = { onRepair(item.dictionary) },
                                     enabled = item.dictionary.id !in repairingIds &&
-                                        canRepairDictionary(item.bundledAvailable, item.catalogEntry != null, offlineMode),
+                                        canRepairDictionary(item.carried, item.catalogEntry != null, offlineMode),
                                 ) {
                                     Text(
                                         stringResource(
-                                            if (item.bundledAvailable) R.string.dictionaries_repair else R.string.problems_download_again,
+                                            if (item.carried) R.string.dictionaries_repair else R.string.problems_download_again,
                                         ),
                                     )
                                 }
@@ -895,7 +895,7 @@ private fun IntegrityCheckCard(
                     }
                     val repairable = state.damaged.filter {
                         it.dictionary.id !in repairingIds &&
-                            canRepairDictionary(it.bundledAvailable, it.catalogEntry != null, offlineMode)
+                            canRepairDictionary(it.carried, it.catalogEntry != null, offlineMode)
                     }
                     FlowRow(
                         modifier = Modifier.fillMaxWidth(),
@@ -1173,7 +1173,12 @@ private fun CatalogCard(
                 Text(entry.displayTitle(), style = MaterialTheme.typography.bodyLarge)
                 val languages = listOfNotNull(entry.sourceLanguage, entry.targetLanguage).joinToString(" → ")
                 Text(
-                    listOf(languages, Formatter.formatShortFileSize(LocalContext.current, entry.downloadBytes), entry.license)
+                    listOf(
+                        languages,
+                        Formatter.formatShortFileSize(LocalContext.current, entry.downloadBytes),
+                        entry.license,
+                        if (entry.isBundled) stringResource(R.string.bundled_included) else "",
+                    )
                         .filter { it.isNotEmpty() }
                         .joinToString(" · "),
                     style = MaterialTheme.typography.bodySmall,
@@ -1205,8 +1210,14 @@ private fun CatalogCard(
                 )
                 else -> TooltipIconButton(
                     if (item.outdated != null) R.drawable.ic_update else R.drawable.ic_download,
-                    stringResource(if (item.outdated != null) R.string.dictionaries_update else R.string.dictionaries_download),
-                    enabled = !offline,
+                    stringResource(
+                        when {
+                            item.outdated != null -> R.string.dictionaries_update
+                            entry.isBundled -> R.string.bundled_install
+                            else -> R.string.dictionaries_download
+                        },
+                    ),
+                    enabled = !offline || entry.isBundled,
                     onClick = {
                         cancelFrom = SystemClock.uptimeMillis() + CANCEL_GUARD_MS
                         requested = true

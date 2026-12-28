@@ -365,7 +365,7 @@ private fun ProblemsCard(
                                                 askNotifications()
                                                 viewModel.downloadAgain(missing)
                                             },
-                                            enabled = !offlineMode,
+                                            enabled = !offlineMode || missing.catalogEntry.isBundled,
                                         ) {
                                             Text(stringResource(R.string.problems_download_again))
                                         }
@@ -396,7 +396,7 @@ private fun ProblemsCard(
                                                 askNotifications()
                                                 viewModel.downloadAgain(model)
                                             },
-                                            enabled = !offlineMode,
+                                            enabled = !offlineMode || model.catalogEntry.isBundled,
                                         ) {
                                             Text(stringResource(R.string.problems_download_again))
                                         }

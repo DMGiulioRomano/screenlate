@@ -48,6 +48,14 @@ class CatalogSectionsTest {
     }
 
     @Test
+    fun `a section starts open while a dictionary the app carries is not installed`() {
+        val carried = item("A").let { it.copy(entry = it.entry.copy(downloadUrl = "asset:///bundled/a.zip")) }
+
+        assertTrue(CatalogSection(DictionaryKind.KANJI, null, listOf(carried)).openByDefault("ru"))
+        assertFalse(CatalogSection(DictionaryKind.KANJI, null, listOf(carried.copy(installed = true))).openByDefault("ru"))
+    }
+
+    @Test
     fun `English, the language itself and the interface language stay on top, the others go under one heading`() {
         val sections = listOf("ru", "en", "ja", "es", "de", null).map { CatalogSection(DictionaryKind.TERM, it, listOf(item("$it"))) } +
             listOf(DictionaryKind.FREQUENCY, DictionaryKind.KANJI).map { CatalogSection(it, null, listOf(item("$it"))) }

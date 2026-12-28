@@ -135,10 +135,12 @@ internal fun CatalogSection.key(sourceLanguage: String): String = "$sourceLangua
 
 /**
  * Whether a catalog section is open before the user opens or closes it: the translations into the interface language
- * ([interfaceLanguage], its code), and a section with a download under way or an update waiting.
+ * ([interfaceLanguage], its code), and a section with a download under way, an update waiting or a dictionary the app
+ * carries that is not installed, as one the user deleted comes back only from here.
  */
 internal fun CatalogSection.openByDefault(interfaceLanguage: String): Boolean =
-    (kind == DictionaryKind.TERM && targetLanguage == interfaceLanguage) || items.any { it.task != null || it.outdated != null }
+    (kind == DictionaryKind.TERM && targetLanguage == interfaceLanguage) ||
+        items.any { it.task != null || it.outdated != null || (it.entry.isBundled && !it.installed) }
 
 /**
  * A source language's catalog as the page shows it: [main] are the translations into English, into the language
@@ -335,7 +337,10 @@ class DictionariesViewModel @Inject constructor(
                 val dictionary = dictionaries.firstOrNull { it.id == id }
                 dictionary != null && (id in checks.bundledRepairable || entries.any { it.matches(dictionary) })
             },
-            bundledRepairableIds = checks.bundledRepairable,
+            bundledRepairableIds = checks.bundledRepairable + checks.withoutFiles.filter { id ->
+                // A copy downloaded before the app carried the dictionary is replaced from the app as well.
+                dictionaries.firstOrNull { it.id == id }?.let { copy -> entries.firstOrNull { it.matches(copy) } }?.isBundled == true
+            },
             repairingIds = repairingDictionaryIds(damagedDictionaries, checks.bundledRepairable, entries, env.tasks),
             sizes = checks.sizes,
             otherModels = checks.models,
@@ -554,7 +559,6 @@ class DictionariesViewModel @Inject constructor(
                 dictionaryRepair.repairBundled(listOf(dictionary))
                 removeFromIntegrityCard(setOf(dictionary.id))
             } else {
-                if (appSettings.offlineMode.first()) return@launch
                 val entries = try {
                     catalog.entries().first()
                 } catch (e: CancellationException) {
@@ -563,6 +567,7 @@ class DictionariesViewModel @Inject constructor(
                     catalog.local()
                 }
                 val entry = entries.firstOrNull { it.matches(dictionary) } ?: return@launch
+                if (!entry.isBundled && appSettings.offlineMode.first()) return@launch
                 imports.download(
                     url = entry.downloadUrl,
                     name = entry.title,
@@ -579,7 +584,7 @@ class DictionariesViewModel @Inject constructor(
     fun repairAll(items: List<DamagedDictionary>) {
         viewModelScope.launch {
             val offline = appSettings.offlineMode.first()
-            val autoRepairable = items.filter { canRepairDictionary(it.bundledAvailable, it.catalogEntry != null, offline) }
+            val autoRepairable = items.filter { canRepairDictionary(it.carried, it.catalogEntry != null, offline) }
             if (autoRepairable.isEmpty()) return@launch
             val bundledTargets = autoRepairable.filter { it.bundledAvailable }.map { it.dictionary }
             if (bundledTargets.isNotEmpty()) dictionaryRepair.repairBundled(bundledTargets)
@@ -686,7 +691,10 @@ data class DamagedDictionary(
     val dictionary: DictionaryEntity,
     val catalogEntry: CatalogEntry?,
     val bundledAvailable: Boolean,
-)
+) {
+    /** Whether the app carries the dictionary, so that repairing it needs no network. */
+    val carried: Boolean get() = bundledAvailable || catalogEntry?.isBundled == true
+}
 
 sealed interface IntegrityCheckState {
     data object Checking : IntegrityCheckState

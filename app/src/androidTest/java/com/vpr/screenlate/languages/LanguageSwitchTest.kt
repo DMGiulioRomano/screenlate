@@ -100,11 +100,18 @@ class LanguageSwitchTest {
             assertThat(tasks.map { it.id }).contains(bundledTask.id)
             assertThat(switch.filesSize(Language.ENGLISH)).isNull()
 
+            // The bundled install brings Chinese dictionaries.
+            profiles.turnOn(Language.CHINESE)
+            assertThat(switch.filesSize(Language.CHINESE)).isEqualTo(0L)
+            assertThat(switch.turnOff(Language.CHINESE, deleteFiles = true)).isTrue()
+            assertThat(imports.tasks.first().map { it.id }).doesNotContain(bundledTask.id)
+            assertThat(imports.tasks.first().map { it.id }).contains(japanese.id)
+
             profiles.turnOn(Language.ENGLISH)
             assertThat(switch.filesSize(Language.JAPANESE)).isEqualTo(0L)
             assertThat(switch.turnOff(Language.JAPANESE, deleteFiles = true)).isTrue()
             assertThat(profiles.current().turnedOn).containsExactly(Language.ENGLISH)
-            assertThat(imports.tasks.first().map { it.id }).containsNoneOf(japanese.id, bundledTask.id)
+            assertThat(imports.tasks.first().map { it.id }).doesNotContain(japanese.id)
             assertThat(switch.filesSize(Language.JAPANESE)).isNull()
         } finally {
             manager.cancelWorkById(english.id).await()
