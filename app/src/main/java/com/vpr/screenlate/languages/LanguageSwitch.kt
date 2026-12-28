@@ -50,10 +50,10 @@ class LanguageSwitch @Inject constructor(
     val bundledLanguage: Language get() = bundled.language
 
     /**
-     * Whether turning [language] on goes through its download screen: its own mandatory dictionaries are not installed.
+     * Whether turning [language] on goes through its setup screen: its own mandatory dictionaries are not installed.
      * The bundled dictionaries' language needs none while the app carries their archives.
      */
-    suspend fun needsDownloads(language: Language): Boolean {
+    suspend fun needsSetup(language: Language): Boolean {
         if (language == bundled.language && bundled.all().isNotEmpty()) return false
         val own = repository.getAll().filter { it.sourceLanguage == language.dictionaryCode }
         val catalog = withContext(Dispatchers.IO) { catalog.localCatalog() }
@@ -62,13 +62,13 @@ class LanguageSwitch @Inject constructor(
 
     /**
      * Turns [language] on and makes it active (the only language when it answers the [firstRun]) and queues
-     * [downloads]. [enableDictionaries] are selected installed copies, enabled without downloading again.
+     * [installs], entries the app carries. [enableDictionaries] are selected installed copies, only enabled.
      * The bundled dictionaries' language gets them installed, all of them again when none of its
      * dictionaries is left.
      */
     suspend fun turnOn(
         language: Language,
-        downloads: List<CatalogEntry> = emptyList(),
+        installs: List<CatalogEntry> = emptyList(),
         firstRun: Boolean = false,
         enableDictionaries: Set<Long> = emptySet(),
     ) {
@@ -80,26 +80,17 @@ class LanguageSwitch @Inject constructor(
                 if (files.dictionaries(language).isEmpty()) bundled.reinstallAll()
                 imports.installBundled()
             }
-            downloads.forEach { entry ->
-                if (entry.isModel) {
-                    imports.downloadModel(entry)
-                } else {
-                    imports.download(entry.downloadUrl, entry.title, indexUrl = entry.indexUrl.takeIf { entry.resolveLatest }, entry = entry)
-                }
-            }
-            val bytes = downloads.filterNot { it.isBundled }.sumOf { it.downloadBytes }
-            val models = downloads.count { it.isModel }
-            Log.i(TAG, "Turned on ${language.code}${if (firstRun) " (first run)" else ""}: ${downloads.size} downloads " +
-                "($models models, ${bytes shr 20} MB)")
+            installs.forEach { entry -> if (entry.isModel) imports.installModel(entry) else imports.install(entry) }
+            Log.i(TAG, "Turned on ${language.code}${if (firstRun) " (first run)" else ""}: ${installs.size} installs")
         }
     }
 
-    /** The bytes [language]'s files take; zero for downloads only, null when it has neither files nor downloads. */
+    /** The bytes [language]'s files take; zero for unfinished installs only, null when it has neither. */
     suspend fun filesSize(language: Language): Long? =
         if (files.isEmpty(language)) null else files.size(language)
 
     /**
-     * Turns [language] off; its settings stay. With [deleteFiles] its dictionaries, models and unfinished downloads go
+     * Turns [language] off; its settings stay. With [deleteFiles] its dictionaries, models and unfinished installs go
      * too, except the dictionaries another turned-on language reads. Returns false for the last language, which stays
      * on.
      */

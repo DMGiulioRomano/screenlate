@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="audio_pack_title">Çevrimdışı ses</string>
-    <string name="audio_pack_only">Yalnızca çevrimdışı koleksiyonlar</string>
-    <string name="audio_pack_only_hint">Yüklü kayıtları kullanır. Kayıt yoksa sistem sesi sözcüğü okur.</string>
     <string name="audio_pack_import">Koleksiyonu içe aktar</string>
     <string name="audio_pack_replace">Yerine yeni dosya aktar</string>
     <string name="audio_pack_imported">Dosyadan aktarıldı · %1$s</string>
@@ -18,13 +16,7 @@
     <string name="audio_pack_formats">Bu dil için bir Forvo arşivi (.zip, .tar.xz, .tar.gz, .tar.bz2, .tar) veya Android ses veritabanı (android.db) seçin.</string>
     <string name="audio_pack_instructions">Arşivleri indirme kılavuzu</string>
     <string name="audio_pack_remove_title">Ses koleksiyonu kaldırılsın mı?</string>
-    <string name="audio_pack_downloading">Çevrimdışı ses indiriliyor…</string>
     <string name="audio_pack_downloaded">İndirildi · %1$s</string>
-    <string name="audio_pack_missing_download">Koleksiyon kullanılamıyor. Yeniden indirin.</string>
-    <string name="audio_pack_credits">Lisanslar ve katkıda bulunanlar</string>
-    <string name="audio_pack_check_done">Güncelleme denetimi tamamlandı.</string>
-    <string name="audio_pack_check_error">Güncellemeler denetlenemedi. İnternete bağlanıp yeniden deneyin.</string>
-    <string name="audio_pack_download_error">Koleksiyon indirilemedi. Yeniden deneyin.</string>
     <string name="audio_pack_remove_error">Ses koleksiyonu kaldırılamadı.</string>
     <string name="audio_pack_duplicate">Bu ses koleksiyonu zaten içe aktarıldı.</string>
     <string name="audio_pack_conflict_title">Koleksiyon zaten yüklü</string>
@@ -35,7 +27,6 @@
     <string name="audio_source_disable">Kaynağı devre dışı bırak</string>
     <string name="audio_source_disabled">Devre dışı</string>
     <string name="audio_source_unavailable">Kullanılamıyor</string>
-    <string name="audio_source_skipped_offline_only">“Yalnızca çevrimdışı koleksiyonlar” açıkken atlanır</string>
     <string name="audio_pack_error_title">Çevrimdışı ses hatası</string>
     <string name="audio_pack_third_party">Çevrimdışı ses koleksiyonları, ilgili yazarları ve toplulukları tarafından kendi lisanslarıyla oluşturulan üçüncü taraf kayıtlardır.</string>
 </resources>

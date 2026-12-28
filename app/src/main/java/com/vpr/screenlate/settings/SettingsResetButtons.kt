@@ -63,7 +63,7 @@ fun SectionResetButton(
 private val SettingsSection.text: Int
     @StringRes get() = when (this) {
         SettingsSection.BUBBLE -> R.string.reset_bubble_text
-        SettingsSection.RECOGNITION -> R.string.reset_recognition_text
+        SettingsSection.RECOGNITION -> R.string.reset_recognition_models_kept
         SettingsSection.LOOKUP -> R.string.reset_lookup_text
         SettingsSection.ANKI -> R.string.reset_anki_text
         SettingsSection.AUDIO -> R.string.reset_audio_text

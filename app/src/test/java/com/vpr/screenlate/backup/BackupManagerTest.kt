@@ -48,7 +48,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.JsonPrimitive
-import okhttp3.OkHttpClient
 import org.junit.After
 import org.junit.Test
 
@@ -423,18 +422,17 @@ class BackupManagerTest {
         storage: DictionaryStorage,
     ): BackupManager {
         val appSettings = AppSettingsRepository(store)
-        val http = OkHttpClient()
         return BackupManager(
             context = ctx,
             preferences = store,
             dictionaries = repo,
             storage = storage,
-            fonts = PopupFonts(ctx, http),
+            fonts = PopupFonts(ctx),
             appSettings = appSettings,
             eInkSizes = EInkSizes(appSettings, OverlaySettingsRepository(store), PopupAppearanceRepository(store)),
             profiles = LanguageProfiles(store),
             models = OcrModelStore(ctx),
-            catalog = DictionaryCatalog(ctx, http),
+            catalog = DictionaryCatalog(ctx),
             cancelActiveImports = {},
         )
     }

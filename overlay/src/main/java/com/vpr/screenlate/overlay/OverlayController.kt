@@ -138,7 +138,6 @@ import com.vpr.screenlate.overlay.web.PageState
 import com.vpr.screenlate.overlay.web.PageTheme
 import com.vpr.screenlate.overlay.web.noResultsText
 import com.vpr.screenlate.overlay.install.LanguageInstallation
-import com.vpr.screenlate.overlay.install.noDeviceOcrMessageRes
 import java.io.IOException
 import java.util.Locale
 import kotlin.math.abs
@@ -258,7 +257,7 @@ class OverlayController(
     )
     private val layerView = LayerView(service)
     private val layerParams = OverlayWindows.layerParams()
-    private val popup = PopupController(service, windowManager, PopupCallbacks(), isOffline = appSettings::blocksRemoteAccess)
+    private val popup = PopupController(service, windowManager, PopupCallbacks())
     private val bubbleMenu = BubbleMenu(service, windowManager)
     private val textSelection = TextSelectionOverlay(service, windowManager)
     private val sentenceEditor = SentenceEditorOverlay(service)
@@ -486,8 +485,6 @@ class OverlayController(
     /** Counts scans; a note compares it to tell whether the scan it was started in is still open. */
     private var scanId = 0
 
-    private var offlineMode: Boolean = appSettings.cachedOfflineMode ?: false
-
     private var layout: TextLayout? = null
     private var layoutSequence = 0L
     private var currentLayoutId = 0L
@@ -619,9 +616,6 @@ class OverlayController(
                 layerView.eInk = it
                 refreshPopup()
             }
-        }
-        scope.launch {
-            appSettings.offlineMode.collect { offlineMode = it }
         }
     }
 
@@ -1825,7 +1819,7 @@ class OverlayController(
                             } else if (error is NoDeviceOcrException) {
                                 ocrFinal = true
                                 releaseCurrentScanAudioContext()
-                                showMessage(service.getString(noDeviceOcrMessageRes(offlineMode)), ocrModels = true)
+                                showMessage(service.getString(R.string.overlay_no_model_import), ocrModels = true)
                             } else {
                                 if (shownLookup == null) releaseCurrentScanAudioContext()
                                 showScanError(R.string.overlay_error_ocr)
@@ -2730,7 +2724,7 @@ class OverlayController(
                 }
                 pushedViewDepth++
                 popupNotes.onResultsHidden()
-                popup.push(PageState.kanji(service, pageTheme(), result, service.getString(R.string.overlay_no_kanji), language))
+                popup.push(PageState.kanji(service, pageTheme(), result, service.getString(R.string.overlay_no_character), language))
             }
         }
 

@@ -21,9 +21,9 @@ class PopupAudioMenuTest {
     private data class Display(val request: Int, val items: JsonArray, val loading: Boolean)
 
     private val empty = JsonArray(emptyList())
-    private val source = AudioSource(AudioSourceType.WIKTIONARY)
+    private val source = AudioSource(AudioSourceType.OFFLINE_COLLECTION)
     private fun clips(expression: String) = PopupAudioMenu.Clips(
-        listOf(AudioCandidate(expression, 0, source, "https://example.test/clip.ogg", "", Language.ENGLISH)),
+        listOf(AudioCandidate(expression, 0, source, "", Language.ENGLISH)),
         JsonArray(listOf(JsonPrimitive(expression))),
     )
 
@@ -126,23 +126,5 @@ class PopupAudioMenuTest {
 
         assertThat(finished).containsExactly(2)
         assertThat(menu.choose(2, "dog")?.candidate).isEqualTo(clips("dog").candidates.single())
-    }
-
-    @Test
-    fun `a failed empty list is not cached across holds`() = runTest {
-        var calls = 0
-        val failedItem = PopupAudioMenu.Clips(emptyList(), empty, cacheable = false)
-        val menu = PopupAudioMenu(this, { _, _, _ ->
-            calls += 1
-            if (calls == 1) failedItem else clips("cat")
-        }) { _, _, _ -> }
-
-        menu.open(1, 1, "cat", "", Language.ENGLISH)
-        advanceUntilIdle()
-        menu.open(1, 2, "cat", "", Language.ENGLISH)
-        advanceUntilIdle()
-
-        assertThat(calls).isEqualTo(2)
-        assertThat(menu.choose(2, "cat")).isNotNull()
     }
 }

@@ -66,11 +66,11 @@ class FirstRunViewModel @Inject constructor(private val switch: LanguageSwitch) 
 
     private var choosing: Job? = null
 
-    /** A language with its dictionaries installed is turned on at once; another opens its download screen. */
+    /** A language with its dictionaries installed is turned on at once; another opens its setup screen. */
     fun choose(language: Language) {
         if (choosing?.isActive == true) return
         choosing = viewModelScope.launch {
-            if (switch.needsDownloads(language)) {
+            if (switch.needsSetup(language)) {
                 steps.send(FirstRunStep.Setup(language))
             } else {
                 switch.turnOn(language, firstRun = true)

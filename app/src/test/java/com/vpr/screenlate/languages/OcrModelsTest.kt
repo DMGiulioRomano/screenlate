@@ -58,7 +58,7 @@ class OcrModelsTest {
         val categories = setupCategories(catalog, Language.RUSSIAN, glosses = listOf("en"), installed = emptyList())
         val required = setOf("det")
 
-        // The detector is ticked and downloaded but never main.
+        // The detector is ticked and installed but never main.
         val ticked = mainModelCandidates(categories, emptyMap(), required)
         assertThat(ticked.map { it.model }).containsExactly("eslav")
         assertThat(mainModel(ticked, pick = null)).isEqualTo("eslav")
@@ -80,19 +80,19 @@ class OcrModelsTest {
         val best = model("cy-best", "cy", "tesseract-best-cym").copy(engine = "tesseract")
         val v6 = model("cy-v6", "cy", "v6")
         val latin = model("cy-latin", "cy", "latin")
-        fun downloads(vararg models: CatalogEntry, ticks: Map<String, Boolean> = emptyMap()) =
-            setupDownloads(setupCategories(Catalog(models.toList()), Language.WELSH, listOf("en"), emptyList(), choices = ticks), ticks).map { it.id }
+        fun installs(vararg models: CatalogEntry, ticks: Map<String, Boolean> = emptyMap()) =
+            setupInstalls(setupCategories(Catalog(models.toList()), Language.WELSH, listOf("en"), emptyList(), choices = ticks), ticks).map { it.id }
         fun CatalogEntry.plain() = copy(recommended = false)
 
-        assertThat(downloads(fast, best, v6, latin)).containsExactly("cy-v6")
-        assertThat(downloads(fast, best.plain(), v6.plain(), latin.plain())).containsExactly("cy-fast")
-        assertThat(downloads(fast.plain(), best.plain(), v6.plain(), latin.plain())).containsExactly("cy-v6")
-        assertThat(downloads(fast.plain(), best.plain())).containsExactly("cy-fast")
-        assertThat(downloads(fast, v6, ticks = mapOf("cy-fast" to true, "cy-v6" to false))).containsExactly("cy-fast")
+        assertThat(installs(fast, best, v6, latin)).containsExactly("cy-v6")
+        assertThat(installs(fast, best.plain(), v6.plain(), latin.plain())).containsExactly("cy-fast")
+        assertThat(installs(fast.plain(), best.plain(), v6.plain(), latin.plain())).containsExactly("cy-v6")
+        assertThat(installs(fast.plain(), best.plain())).containsExactly("cy-fast")
+        assertThat(installs(fast, v6, ticks = mapOf("cy-fast" to true, "cy-v6" to false))).containsExactly("cy-fast")
     }
 
     @Test
-    fun `models are listed on the download screen and an installed one stays ticked`() {
+    fun `models are listed on the setup screen and an installed one stays ticked`() {
         val catalog = Catalog(entries.map { it.copy(recommended = it.model != "det") })
         val categories = setupCategories(catalog, Language.RUSSIAN, glosses = listOf("en"), installed = emptyList()) {
             it.model == "det"
@@ -100,7 +100,7 @@ class OcrModelsTest {
         val models = categories.single { it.category == CatalogCategory.OCR_MODEL }
         assertThat(models.mandatory).isFalse()
         assertThat(models.items.map { it.entry.id to it.installed }).containsExactly("ru-det" to true, "ru-rec" to false)
-        assertThat(setupDownloads(categories, emptyMap()).map { it.id }).containsExactly("ru-rec")
+        assertThat(setupInstalls(categories, emptyMap()).map { it.id }).containsExactly("ru-rec")
     }
 
     @Test

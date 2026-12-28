@@ -52,7 +52,7 @@ object FirstRunIntroCatalog {
         ),
         FirstRunIntroItem(
             titleRes = R.string.first_run_intro_dicts_title,
-            bodyRes = R.string.first_run_intro_dicts_body,
+            bodyRes = R.string.first_run_dictionaries,
             illustration = WelcomeIllustration.DICTIONARIES,
         ),
         FirstRunIntroItem(

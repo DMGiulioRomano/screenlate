@@ -2,15 +2,11 @@ package com.vpr.screenlate.overlay.anki
 
 import com.google.common.truth.Truth.assertThat
 import com.vpr.screenlate.core.anki.audio.AudioClip
-import com.vpr.screenlate.core.anki.audio.AudioError
-import com.vpr.screenlate.core.anki.audio.AudioLookupFailure
 import com.vpr.screenlate.core.anki.audio.Pronunciation
-import com.vpr.screenlate.core.anki.audio.PronunciationLookup
 import com.vpr.screenlate.core.common.Language
 import com.vpr.screenlate.core.ocr.TextPosition
 import com.vpr.screenlate.dictionary.api.model.LookupResult
 import com.vpr.screenlate.dictionary.api.model.TermEntry
-import com.vpr.screenlate.overlay.R
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -26,7 +22,7 @@ import java.io.File
 class PopupAudioPlaybackTest {
     private val cat = "cat" to ""
     private val dog = "dog" to ""
-    private val clip = Pronunciation.Clip(AudioClip(File("fixture.ogg"), "https://example.test/fixture.ogg", "ogg"))
+    private val clip = Pronunciation.Clip(AudioClip(File("fixture.ogg"), "ogg", "collection"))
     private val voice = Pronunciation.Speech("cat", Language.ENGLISH)
 
     private class View(scope: CoroutineScope) {
@@ -68,7 +64,7 @@ class PopupAudioPlaybackTest {
         view.show(cat)
         view.playback.request(cat, rememberClip = { view.remembered += it }) {
             withContext(NonCancellable) { reply.await() }
-            PronunciationLookup(clip)
+            clip
         }
         runCurrent()
         view.playback.onResultsHidden()
@@ -84,22 +80,12 @@ class PopupAudioPlaybackTest {
     fun `a current missing recording shows a failure that is dismissed on leaving the word`() = runTest {
         val view = View(this)
         view.show(cat)
-        view.playback.request(cat) { PronunciationLookup(null) }
+        view.playback.request(cat) { null }
         advanceUntilIdle()
-        assertThat(view.failure).isEqualTo(PopupAudioPlayback.Failure.NoAudio())
+        assertThat(view.failure).isEqualTo(PopupAudioPlayback.Failure.NoAudio)
 
         view.show(dog)
         assertThat(view.failure).isNull()
-    }
-
-    @Test
-    fun `missing recording preserves an attached lookup failure for brief popup feedback`() = runTest {
-        val view = View(this)
-        val reason = AudioLookupFailure(AudioError(AudioError.Kind.TIMEOUT, "SocketTimeoutException"))
-        view.show(cat)
-        view.playback.request(cat) { PronunciationLookup(null, reason) }
-        advanceUntilIdle()
-        assertThat(view.failure).isEqualTo(PopupAudioPlayback.Failure.NoAudio(reason))
     }
 
     @Test
@@ -109,7 +95,7 @@ class PopupAudioPlaybackTest {
         view.show(cat)
         view.playback.request(cat) {
             withContext(NonCancellable) { reply.await() }
-            PronunciationLookup(null)
+            null
         }
         runCurrent()
         view.show(dog)
@@ -128,7 +114,7 @@ class PopupAudioPlaybackTest {
         view.show(cat)
         view.playback.request(cat, rememberClip = { view.remembered += it }) {
             withContext(NonCancellable) { reply.await() }
-            PronunciationLookup(clip)
+            clip
         }
         runCurrent()
         view.hide()
@@ -139,7 +125,7 @@ class PopupAudioPlaybackTest {
         assertThat(view.remembered).isEmpty()
         assertThat(view.prepared).isEmpty()
 
-        view.playback.request(cat, rememberClip = { view.remembered += it }) { PronunciationLookup(clip) }
+        view.playback.request(cat, rememberClip = { view.remembered += it }) { clip }
         advanceUntilIdle()
         assertThat(view.remembered).containsExactly(clip.clip)
         assertThat(view.prepared.single()()).isTrue()
@@ -149,7 +135,7 @@ class PopupAudioPlaybackTest {
     fun `same word redraw keeps playback eligible until the selected entry disappears`() = runTest {
         val view = View(this)
         view.show(cat, dog)
-        view.playback.request(dog) { PronunciationLookup(clip) }
+        view.playback.request(dog) { clip }
         advanceUntilIdle()
         val canStart = view.prepared.single()
         assertThat(canStart()).isTrue()
@@ -164,7 +150,7 @@ class PopupAudioPlaybackTest {
     fun `preparation cannot start playback at another occurrence of the same word`() = runTest {
         val view = View(this)
         view.show(cat, at = TextPosition(0, 2))
-        view.playback.request(cat) { PronunciationLookup(clip) }
+        view.playback.request(cat) { clip }
         advanceUntilIdle()
         val canStart = view.prepared.single()
         assertThat(canStart()).isTrue()
@@ -177,13 +163,13 @@ class PopupAudioPlaybackTest {
     fun `navigation and closing invalidate the guard even after preparation was submitted`() = runTest {
         val view = View(this)
         view.show(cat)
-        view.playback.request(cat) { PronunciationLookup(clip) }
+        view.playback.request(cat) { clip }
         advanceUntilIdle()
         val root = view.prepared.single()
 
         view.show(cat, at = null)
         assertThat(root()).isFalse()
-        view.playback.request(cat) { PronunciationLookup(clip) }
+        view.playback.request(cat) { clip }
         advanceUntilIdle()
         val linked = view.prepared.last()
         assertThat(linked()).isTrue()
@@ -200,7 +186,7 @@ class PopupAudioPlaybackTest {
             false
         }
         view.show(cat)
-        view.playback.request(cat) { PronunciationLookup(voice) }
+        view.playback.request(cat) { voice }
         runCurrent()
         view.hide()
         initialized.complete(Unit)
@@ -209,7 +195,7 @@ class PopupAudioPlaybackTest {
 
         view.visible = true
         view.show(cat)
-        view.playback.request(cat) { PronunciationLookup(voice) }
+        view.playback.request(cat) { voice }
         advanceUntilIdle()
         assertThat(view.failures).containsExactly(PopupAudioPlayback.Failure.NoVoice)
     }
@@ -219,7 +205,7 @@ class PopupAudioPlaybackTest {
         val view = View(this)
         view.show(cat)
         view.rendered = listOf(dog)
-        view.playback.request(cat) { PronunciationLookup(clip) }
+        view.playback.request(cat) { clip }
         advanceUntilIdle()
 
         assertThat(view.prepared).isEmpty()
@@ -236,7 +222,7 @@ class PopupAudioPlaybackTest {
             withContext(NonCancellable) { reply.await() }
             snapshot
         }
-        view.playback.request(cat) { PronunciationLookup(clip) }
+        view.playback.request(cat) { clip }
         runCurrent()
         view.hide()
         reply.complete(Unit)
@@ -250,11 +236,11 @@ class PopupAudioPlaybackTest {
     fun `a new request on the same word supersedes the previous prepared start`() = runTest {
         val view = View(this)
         view.show(cat)
-        view.playback.request(cat) { PronunciationLookup(clip) }
+        view.playback.request(cat) { clip }
         advanceUntilIdle()
         val first = view.prepared.single()
 
-        view.playback.request(cat) { PronunciationLookup(voice) }
+        view.playback.request(cat) { voice }
         advanceUntilIdle()
 
         assertThat(first()).isFalse()
@@ -265,7 +251,7 @@ class PopupAudioPlaybackTest {
     fun `a hidden popup rejects both new requests and a previously submitted start`() = runTest {
         val view = View(this)
         view.show(cat)
-        view.playback.request(cat) { PronunciationLookup(clip) }
+        view.playback.request(cat) { clip }
         advanceUntilIdle()
 
         view.visible = false
@@ -273,31 +259,5 @@ class PopupAudioPlaybackTest {
         view.playback.request(cat) { error("Hidden requests must not resolve audio") }
         advanceUntilIdle()
         assertThat(view.prepared).hasSize(1)
-    }
-
-    @Test
-    fun `lookup failures map to concise localized reason resources or literal http codes`() {
-        assertThat(audioFailureReasonText(AudioLookupFailure(AudioError(AudioError.Kind.TIMEOUT, "SocketTimeoutException")), false))
-            .isEqualTo(AudioReasonText.Resource(R.string.audio_reason_timeout))
-        assertThat(audioFailureReasonText(AudioLookupFailure(AudioError(AudioError.Kind.NOT_FOUND, "UnknownHostException")), false))
-            .isEqualTo(AudioReasonText.Resource(R.string.audio_reason_not_found))
-        assertThat(audioFailureReasonText(AudioLookupFailure(AudioError(AudioError.Kind.OFFLINE_MODE, "")), false))
-            .isEqualTo(AudioReasonText.Resource(R.string.audio_reason_offline))
-        assertThat(audioFailureReasonText(AudioLookupFailure(AudioError(AudioError.Kind.REFUSED, "ConnectException")), false))
-            .isEqualTo(AudioReasonText.Resource(R.string.audio_reason_refused))
-        assertThat(audioFailureReasonText(AudioLookupFailure(AudioError(AudioError.Kind.SECURE_CONNECTION, "SSLException")), false))
-            .isEqualTo(AudioReasonText.Resource(R.string.audio_reason_ssl))
-        assertThat(audioFailureReasonText(AudioLookupFailure(AudioError(AudioError.Kind.NOT_A_LIST, "IllegalArgumentException")), false))
-            .isEqualTo(AudioReasonText.Resource(R.string.audio_reason_bad_format))
-        assertThat(audioFailureReasonText(AudioLookupFailure(AudioError(AudioError.Kind.SOURCE_LIST, "SourceListException")), false))
-            .isEqualTo(AudioReasonText.Resource(R.string.audio_reason_bad_format))
-        assertThat(audioFailureReasonText(AudioLookupFailure(AudioError(AudioError.Kind.HTTP_STATUS, "HTTP 503")), false))
-            .isEqualTo(AudioReasonText.Literal("HTTP 503"))
-        assertThat(audioFailureReasonText(AudioLookupFailure(AudioError(AudioError.Kind.HTTP_STATUS, "cirrussearch-regex-too-busy-error")), false))
-            .isEqualTo(AudioReasonText.Resource(R.string.audio_reason_server_error))
-        assertThat(audioFailureReasonText(AudioLookupFailure(AudioError(AudioError.Kind.OTHER, "IOException")), true))
-            .isEqualTo(AudioReasonText.Resource(R.string.audio_reason_local_network))
-        assertThat(audioFailureReasonText(AudioLookupFailure(AudioError(AudioError.Kind.OTHER, "IOException")), false))
-            .isEqualTo(AudioReasonText.Resource(R.string.audio_reason_error))
     }
 }

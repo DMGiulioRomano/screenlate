@@ -13,7 +13,6 @@
     <string name="overlay_error_secure">Screenshots blocked by this app.</string>
     <string name="overlay_error_capture">Screenshot capture failed.</string>
     <string name="overlay_error_ocr">Text recognition failed.</string>
-    <string name="overlay_error_no_device_ocr">No on-device model for this language. Download one in Text recognition settings.</string>
     <string name="overlay_open_ocr_models">On-device model</string>
     <string name="overlay_no_results">No dictionary entries found.</string>
     <string name="overlay_no_dictionaries">Dictionaries are being installed. Try again shortly.</string>
@@ -32,21 +31,10 @@
     <string name="anki_not_installed">AnkiDroid is not installed.</string>
     <string name="anki_no_permission">Grant AnkiDroid access in Screenlate Anki settings.</string>
     <string name="audio_not_found">No audio found.</string>
-    <string name="audio_not_found_reason">No audio found (%1$s).</string>
-    <string name="audio_reason_timeout">timeout</string>
-    <string name="audio_reason_not_found">no network</string>
-    <string name="audio_reason_offline">offline</string>
-    <string name="audio_reason_refused">refused</string>
-    <string name="audio_reason_ssl" translatable="false">SSL</string>
-    <string name="audio_reason_bad_format">bad format</string>
-    <string name="audio_reason_server_error">server error</string>
-    <string name="audio_reason_local_network">local network</string>
-    <string name="audio_reason_error">network error</string>
     <string name="crop_whole_screen">Whole screen</string>
     <string name="crop_frame">Frame</string>
     <string name="crop_cancel">Cancel</string>
     <string name="crop_add">Add</string>
-    <string name="overlay_no_kanji">Character not found in any kanji dictionary. Download kanji dictionaries in Dictionaries.</string>
     <string name="overlay_kanji_onyomi">On</string>
     <string name="overlay_kanji_kunyomi">Kun</string>
     <string name="overlay_character_pinyin">Pinyin</string>
@@ -110,7 +98,6 @@
     <string name="translation_no_sentence">No sentence to translate.</string>
     <string name="crop_whole_photo">Whole photo</string>
     <string name="crop_remember_area">Remember area</string>
-    <string name="overlay_error_no_device_ocr_offline">This language has no on-device model. Turn off Forced Offline Mode to download one.</string>
     <string name="overlay_freq_harmonic">Harm</string>
     <string name="overlay_freq_average">Avg</string>
     <string name="diagnostics_hud_header">Diagnostics</string>

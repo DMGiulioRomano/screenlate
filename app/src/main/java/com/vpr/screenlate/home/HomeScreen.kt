@@ -40,9 +40,6 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.vpr.screenlate.R
-import com.vpr.screenlate.audio.LocalNetworkAllowButton
-import com.vpr.screenlate.audio.audioErrorText
-import com.vpr.screenlate.audio.localNetworkMissing
 import com.vpr.screenlate.core.anki.label
 import com.vpr.screenlate.core.anki.message
 import com.vpr.screenlate.core.common.Language
@@ -65,8 +62,6 @@ import com.vpr.screenlate.ui.components.SectionCard
 import com.vpr.screenlate.ui.components.TooltipIconButton
 import com.vpr.screenlate.ui.components.listSeparator
 import com.vpr.screenlate.ui.theme.AccentDefaults
-import com.vpr.screenlate.update.UpdateAnnouncementCard
-import com.vpr.screenlate.update.UpdateViewModel
 
 /** The languages, the accessibility service, and whatever broke; search and settings have their own tabs. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -74,13 +69,11 @@ import com.vpr.screenlate.update.UpdateViewModel
 fun HomeScreen(
     onOpenDictionaries: () -> Unit,
     onOpenAnki: (Language?) -> Unit,
-    onOpenAudio: (Language?) -> Unit,
     onOpenAppText: () -> Unit,
     onOpenLanguages: () -> Unit,
     onOpenOcrModels: (Language) -> Unit = {},
     onOpenTips: () -> Unit = {},
     viewModel: HomeViewModel = hiltViewModel(),
-    updates: UpdateViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
     val dictionaries by viewModel.dictionaries.collectAsStateWithLifecycle()
@@ -91,13 +84,11 @@ fun HomeScreen(
     val videoAutoPauseEnabled by viewModel.videoAutoPauseEnabled.collectAsStateWithLifecycle()
     val keepAliveEnabled by viewModel.keepAliveEnabled.collectAsStateWithLifecycle()
     val resetGaveUpUntold by viewModel.resetGaveUpUntold.collectAsStateWithLifecycle()
-    val offlineMode by viewModel.offlineMode.collectAsStateWithLifecycle()
     var notificationAccessGranted by remember(context) { mutableStateOf(NotificationAccess.isGranted(context)) }
     val notificationsPermission = rememberNotificationsPermission(
         onGranted = { if (keepAliveEnabled) BubbleKeepAliveService.repost(context) },
     )
     val openAccessibilitySettings = rememberOpenAccessibilitySettings()
-    LaunchedEffect(Unit) { updates.checkIfDue() }
     LaunchedEffect(context) {
         NotificationAccess.changes.collect {
             notificationAccessGranted = NotificationAccess.isGranted(context)
@@ -137,7 +128,6 @@ fun HomeScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            UpdateAnnouncementCard(updates)
             EInkHint(onOpenAppText)
             if (resetGaveUpUntold) {
                 ResetGaveUpDialog(
@@ -152,10 +142,8 @@ fun HomeScreen(
                 ProblemsCard(
                     problems = displayedProblems,
                     viewModel = viewModel,
-                    offlineMode = offlineMode,
                     onOpenDictionaries = onOpenDictionaries,
                     onOpenAnki = onOpenAnki,
-                    onOpenAudio = onOpenAudio,
                     onRequestNotifications = notificationsPermission.request,
                 )
             }
@@ -328,10 +316,8 @@ private fun BubbleControls(
 private fun ProblemsCard(
     problems: List<HomeProblem>,
     viewModel: HomeViewModel,
-    offlineMode: Boolean,
     onOpenDictionaries: () -> Unit,
     onOpenAnki: (Language?) -> Unit,
-    onOpenAudio: (Language?) -> Unit,
     onRequestNotifications: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -359,15 +345,14 @@ private fun ProblemsCard(
                             problem.dictionaries.forEach { missing ->
                                 Text("• " + missing.dictionary.displayTitle(), style = MaterialTheme.typography.bodyMedium)
                                 Row {
-                                    if (missing.catalogEntry != null) {
+                                    if (missing.catalogEntry?.isBundled == true) {
                                         TextButton(
                                             onClick = {
                                                 askNotifications()
-                                                viewModel.downloadAgain(missing)
+                                                viewModel.installAgain(missing)
                                             },
-                                            enabled = !offlineMode || missing.catalogEntry.isBundled,
                                         ) {
-                                            Text(stringResource(R.string.problems_download_again))
+                                            Text(stringResource(R.string.dictionaries_repair))
                                         }
                                     } else {
                                         Hint(stringResource(R.string.problems_import_again), modifier = Modifier.weight(1f))
@@ -390,16 +375,17 @@ private fun ProblemsCard(
                             problem.models.forEach { model ->
                                 Text("• " + (model.catalogEntry?.displayTitle() ?: model.id), style = MaterialTheme.typography.bodyMedium)
                                 Row {
-                                    if (model.catalogEntry != null) {
+                                    if (model.catalogEntry?.isBundled == true) {
                                         TextButton(
                                             onClick = {
                                                 askNotifications()
-                                                viewModel.downloadAgain(model)
+                                                viewModel.installAgain(model)
                                             },
-                                            enabled = !offlineMode || model.catalogEntry.isBundled,
                                         ) {
-                                            Text(stringResource(R.string.problems_download_again))
+                                            Text(stringResource(R.string.dictionaries_repair))
                                         }
+                                    } else {
+                                        Hint(stringResource(R.string.problems_import_again), modifier = Modifier.weight(1f))
                                     }
                                     TextButton(onClick = { viewModel.remove(model) }) {
                                         Text(stringResource(R.string.problems_remove))
@@ -430,28 +416,6 @@ private fun ProblemsCard(
                                 }
                             }
                             TextButton(onClick = onOpenDictionaries) { Text(stringResource(R.string.home_dictionaries_open)) }
-                        }
-                        is HomeProblem.AudioSources -> {
-                            problem.language?.let { Text(it.displayName(), style = MaterialTheme.typography.titleSmall) }
-                            Text(stringResource(R.string.problems_audio_sources))
-                            problem.failures.forEach { failure ->
-                                val name = stringResource(failure.source.type.label)
-                                Text(
-                                    stringResource(
-                                        R.string.problems_audio_source_line,
-                                        failure.source.address?.let { "$name ($it)" } ?: name,
-                                        audioErrorText(failure.error, failure.source),
-                                    ),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                )
-                            }
-                            if (problem.failures.any { localNetworkMissing(LocalContext.current, it.source.url) }) LocalNetworkAllowButton()
-                            Row {
-                                TextButton(onClick = { onOpenAudio(problem.language) }) { Text(stringResource(R.string.problems_open_audio)) }
-                                TextButton(onClick = viewModel::dismissAudioFailures) {
-                                    Text(stringResource(R.string.problems_dismiss))
-                                }
-                            }
                         }
                         is HomeProblem.OutdatedWebView -> {
                             Text(

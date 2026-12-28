@@ -63,7 +63,7 @@ data class YomitanSettings(val profiles: List<Profile>, val currentProfile: Int)
         val duplicateBehavior: DuplicateBehavior?,
     )
 
-    /** @property unknown source types Screenlate does not have. */
+    /** @property unknown source types Screenlate does not have: all but text-to-speech ask a server. */
     data class Audio(
         val enabled: Boolean,
         val sources: List<AudioSource>,
@@ -184,13 +184,9 @@ data class YomitanSettings(val profiles: List<Profile>, val currentProfile: Int)
             val unknown = mutableListOf<String>()
             audio.array("sources").orEmpty().mapNotNull { it as? JsonObject }.forEach { source ->
                 val type = source.string("type").orEmpty()
-                val mapped = audioSourceType(type)
-                val url = if (mapped?.hasUrl == true) source.string("url").orEmpty().trim() else ""
-                when {
-                    mapped == null -> unknown += type
-                    // Yomitan keeps a custom source without a URL; here it would only fail on every lookup.
-                    mapped.hasUrl && url.isEmpty() -> Unit
-                    else -> sources += AudioSource(mapped, url)
+                when (type) {
+                    "text-to-speech", "text-to-speech-reading" -> sources += AudioSource(AudioSourceType.TEXT_TO_SPEECH)
+                    else -> unknown += type
                 }
             }
             return Audio(
@@ -200,19 +196,6 @@ data class YomitanSettings(val profiles: List<Profile>, val currentProfile: Int)
                 volume = audio.int("volume"),
                 autoPlay = audio.boolean("autoPlay"),
             )
-        }
-
-        private fun audioSourceType(type: String): AudioSourceType? = when (type) {
-            "jpod101" -> AudioSourceType.JAPANESE_POD_101
-            // Older Yomitan versions called the dictionary search source jpod101-alternate.
-            "language-pod-101", "jpod101-alternate" -> AudioSourceType.LANGUAGE_POD_101
-            "jisho" -> AudioSourceType.JISHO
-            "lingua-libre" -> AudioSourceType.LINGUA_LIBRE
-            "wiktionary" -> AudioSourceType.WIKTIONARY
-            "text-to-speech", "text-to-speech-reading" -> AudioSourceType.TEXT_TO_SPEECH
-            "custom" -> AudioSourceType.URL
-            "custom-json" -> AudioSourceType.CUSTOM_JSON
-            else -> null
         }
 
         private fun JsonObject.obj(key: String): JsonObject? = this[key] as? JsonObject

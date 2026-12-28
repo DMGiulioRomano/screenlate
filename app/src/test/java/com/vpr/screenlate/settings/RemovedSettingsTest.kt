@@ -4,6 +4,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.mutablePreferencesOf
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.google.common.truth.Truth.assertThat
@@ -59,6 +60,25 @@ class RemovedSettingsTest {
         )
         clear(store)
         assertThat(store.stored.value.asMap()).containsExactly(size, 18)
+        assertThat(keystoreCalls).isEqualTo(0)
+    }
+
+    @Test
+    fun `an upgrade loses the settings of what used the network without opening the Keystore`() = runTest {
+        val store = MemoryStore(
+            mutablePreferencesOf(
+                theme to "DARK",
+                booleanPreferencesKey("update_announce") to false,
+                stringPreferencesKey("update_announced_tag") to "v1.2.0",
+                longPreferencesKey("update_last_check") to 5L,
+                stringPreferencesKey("update_pending") to "{}",
+                booleanPreferencesKey("audio_sources_chosen") to true,
+                booleanPreferencesKey("offline_mode") to true,
+                stringPreferencesKey("download_source") to "SCREENLATE_FIRST",
+            ),
+        )
+        clear(store)
+        assertThat(store.stored.value.asMap()).containsExactly(theme, "DARK")
         assertThat(keystoreCalls).isEqualTo(0)
     }
 

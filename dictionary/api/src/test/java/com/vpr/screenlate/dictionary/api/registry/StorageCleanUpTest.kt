@@ -69,13 +69,11 @@ class StorageCleanUpTest {
     }
 
     @Test
-    fun `the state of a download goes and stays with its archive`() {
-        val kept = archive("kept.zip", modified = processStart - 1)
-        val keptState = archive("kept.zip$DOWNLOAD_STATE_SUFFIX", modified = processStart - 1)
-        val goneState = archive("gone.zip$DOWNLOAD_STATE_SUFFIX", modified = processStart - 1)
+    fun `what a download of an earlier version left goes with its state file`() {
+        val part = archive("part.zip", modified = processStart - 1)
+        val state = archive("part.zip.state", modified = processStart - 1)
 
-        assertThat(leftovers(archivesInUse = setOf("kept.zip"))).containsExactly(goneState)
-        assertThat(kept.exists() && keptState.exists()).isTrue()
+        assertThat(leftovers(archivesInUse = emptySet())).containsExactly(part, state)
     }
 
     @Test
@@ -92,7 +90,7 @@ class StorageCleanUpTest {
         // A file picked in an older version, queued behind a long download when the app was updated.
         val picked = archive("picked.zip", modified = now - 7 * HOUR, directory = cache)
         val partialDownload = archive("download.zip", modified = now - 7 * HOUR, directory = cache)
-        val partialState = archive("download.zip$DOWNLOAD_STATE_SUFFIX", modified = now - 7 * HOUR, directory = cache)
+        val partialState = archive("download.zip.state", modified = now - 7 * HOUR, directory = cache)
 
         assertThat(leftovers(archivesInUse = setOf("picked.zip"))).containsExactly(partialDownload, partialState)
         assertThat(picked.exists()).isTrue()

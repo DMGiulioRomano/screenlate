@@ -16,10 +16,9 @@ import com.vpr.screenlate.dictionary.api.imports.DownloadRouteKind
  *
  * @property priority lookup and display order; lower comes first.
  * @property frequencyMode Yomitan `frequencyMode`: `rank-based` or `occurrence-based`.
- * @property indexUrl Yomitan `indexUrl`, used to check for updates.
+ * @property indexUrl Yomitan `indexUrl`, which tells the copies of one dictionary.
  * @property bundled whether the dictionary was installed from the APK.
- * @property installRoute route ([DownloadRouteKind.ORIGINAL] or [DownloadRouteKind.MIRROR]) the archive was downloaded
- *   from so update checks keep following that source regardless of toggle changes; null for local or legacy installs.
+ * @property installRoute where an earlier version downloaded the archive from; null for a file or one from the APK.
  */
 @Entity(tableName = "dictionaries", indices = [Index(value = ["title"], unique = true)])
 data class DictionaryEntity(

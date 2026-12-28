@@ -1,7 +1,5 @@
 <resources>
     <string name="audio_source_tts">Синтез речи</string>
-    <string name="audio_source_url">Свой URL</string>
-    <string name="audio_source_json">Свой URL (JSON)</string>
 
     <string name="anki_problem_not_installed">AnkiDroid не установлен.</string>
     <string name="anki_problem_no_permission">Нет доступа к AnkiDroid.</string>

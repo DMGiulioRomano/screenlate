@@ -28,7 +28,7 @@ data class LanguageModel(
     val recommended: Boolean = false,
 )
 
-/** The models each language may read with, in the catalog's order; the app takes them from the download catalog. */
+/** The models each language may read with, in the catalog's order; the app takes them from the catalog. */
 fun interface LanguageModels {
     fun of(language: Language): List<LanguageModel>
 }
@@ -64,7 +64,7 @@ class OcrModelChoices @Inject constructor(private val dataStore: DataStore<Prefe
 /**
  * How early a model comes among those a language could read with while the user has chosen none; the lowest is the
  * default, the first listed of equal ones: a [recommended] PaddleOCR model, another recommended one, any PaddleOCR
- * model, the rest. The rule stands here because the catalog, which only recommends, may be downloaded anew.
+ * model, the rest. The rule stands here because the catalog, which only recommends, may change with the app.
  */
 fun defaultModelRank(recommended: Boolean, engine: String?): Int =
     (if (recommended) 0 else 2) + (if (engine == PaddleOcrEngine.ID) 0 else 1)

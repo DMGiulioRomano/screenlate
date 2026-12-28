@@ -25,19 +25,19 @@ class MissingDictionariesTest {
         ImportTask(UUID.randomUUID(), entry, state, null, emptyList(), null, language = "ja", catalogEntry = entry)
 
     @Test
-    fun `a dictionary whose download is queued or running leaves the card`() {
+    fun `a dictionary whose install is queued or running leaves the card`() {
         val jitendex = missing("Jitendex", entry("jitendex"))
         val jmdict = missing("JMdict", entry("jmdict"))
         val own = missing("Own file", null)
         val all = listOf(jitendex, jmdict, own)
-        assertThat(missingNotDownloading(all, listOf(task("jitendex", ImportTask.State.QUEUED)))).containsExactly(jmdict, own).inOrder()
-        assertThat(missingNotDownloading(all, listOf(task("jmdict", ImportTask.State.DOWNLOADING)))).containsExactly(jitendex, own).inOrder()
+        assertThat(missingNotReinstalling(all, listOf(task("jitendex", ImportTask.State.QUEUED)))).containsExactly(jmdict, own).inOrder()
+        assertThat(missingNotReinstalling(all, listOf(task("jmdict", ImportTask.State.IMPORTING)))).containsExactly(jitendex, own).inOrder()
     }
 
     @Test
-    fun `a finished or failed download brings the dictionary back to the card`() {
+    fun `a finished or failed install brings the dictionary back to the card`() {
         val jitendex = missing("Jitendex", entry("jitendex"))
-        assertThat(missingNotDownloading(listOf(jitendex), listOf(task("jitendex", ImportTask.State.FAILED)))).containsExactly(jitendex)
-        assertThat(missingNotDownloading(listOf(jitendex), listOf(task("jitendex", ImportTask.State.SUCCEEDED)))).containsExactly(jitendex)
+        assertThat(missingNotReinstalling(listOf(jitendex), listOf(task("jitendex", ImportTask.State.FAILED)))).containsExactly(jitendex)
+        assertThat(missingNotReinstalling(listOf(jitendex), listOf(task("jitendex", ImportTask.State.SUCCEEDED)))).containsExactly(jitendex)
     }
 }

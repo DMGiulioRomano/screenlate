@@ -36,10 +36,6 @@ android {
         applicationId = "io.github.dmgiulioromano.screenlate"
         versionCode = version.code
         versionName = version.name
-        // The latest stable release; -Pscreenlate.updateFeed points test builds at another server.
-        val updateFeed = providers.gradleProperty("screenlate.updateFeed")
-            .getOrElse("https://api.github.com/repos/DMGiulioRomano/screenlate/releases/latest")
-        buildConfigField("String", "UPDATE_FEED", "\"$updateFeed\"")
     }
 
     buildFeatures {

@@ -1,7 +1,5 @@
 <resources>
     <string name="audio_source_tts">텍스트 음성 변환</string>
-    <string name="audio_source_url">사용자 지정 URL</string>
-    <string name="audio_source_json">사용자 지정 URL(JSON)</string>
 
     <string name="anki_problem_not_installed">AnkiDroid가 설치되어 있지 않습니다.</string>
     <string name="anki_problem_no_permission">AnkiDroid 접근 권한이 없습니다.</string>

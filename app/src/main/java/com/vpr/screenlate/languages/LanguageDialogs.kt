@@ -31,7 +31,7 @@ import com.vpr.screenlate.core.common.displayName
 /** Turning [language] off asks about its files, [filesBytes] on disk; null when it has none. */
 data class TurnOffRequest(val language: Language, val filesBytes: Long?)
 
-/** Turning [language] off keeps its settings; [filesBytes] is zero for downloads only, null for no files or downloads. */
+/** Turning [language] off keeps its settings; [filesBytes] is zero for unfinished installs only, null for neither. */
 @Composable
 fun TurnOffLanguageDialog(
     language: Language,

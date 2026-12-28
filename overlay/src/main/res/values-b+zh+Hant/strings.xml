@@ -11,7 +11,6 @@
     <string name="overlay_error_secure">此應用程式已封鎖截圖。</string>
     <string name="overlay_error_capture">擷取截圖失敗。</string>
     <string name="overlay_error_ocr">文字辨識失敗。</string>
-    <string name="overlay_error_no_device_ocr">此語言缺少裝置端模型。請在「文字辨識」設定中下載模型。</string>
     <string name="overlay_open_ocr_models">裝置端模型</string>
     <string name="overlay_no_results">找不到詞條。</string>
     <string name="overlay_no_dictionaries">詞典仍在安裝中。稍後再試。</string>
@@ -29,20 +28,10 @@
     <string name="anki_not_installed">未安裝 AnkiDroid。</string>
     <string name="anki_no_permission">在 Screenlate 的 Anki 設定中授予 AnkiDroid 存取權限。</string>
     <string name="audio_not_found">找不到音訊。</string>
-    <string name="audio_not_found_reason">找不到音訊（%1$s）。</string>
-    <string name="audio_reason_timeout">逾時</string>
-    <string name="audio_reason_not_found">無網路</string>
-    <string name="audio_reason_offline">離線</string>
-    <string name="audio_reason_refused">連線被拒</string>
-    <string name="audio_reason_bad_format">格式錯誤</string>
-    <string name="audio_reason_server_error">伺服器錯誤</string>
-    <string name="audio_reason_local_network">區域網路</string>
-    <string name="audio_reason_error">網路錯誤</string>
     <string name="crop_whole_screen">整個螢幕</string>
     <string name="crop_frame">選框</string>
     <string name="crop_cancel">取消</string>
     <string name="crop_add">新增</string>
-    <string name="overlay_no_kanji">所有漢字詞典均未收錄此字。在「詞典」中下載漢字詞典。</string>
     <string name="overlay_kanji_onyomi">音讀</string>
     <string name="overlay_kanji_kunyomi">訓讀</string>
     <string name="overlay_character_pinyin">拼音</string>
@@ -102,7 +91,6 @@
     <string name="translation_no_sentence">沒有可翻譯的句子。</string>
     <string name="crop_whole_photo">整張照片</string>
     <string name="crop_remember_area">記住區域</string>
-    <string name="overlay_error_no_device_ocr_offline">此語言沒有裝置端模型。請關閉強制離線模式以下載模型。</string>
     <string name="overlay_freq_harmonic">調和</string>
     <string name="overlay_freq_average">平均</string>
     <string name="diagnostics_hud_header">診斷</string>

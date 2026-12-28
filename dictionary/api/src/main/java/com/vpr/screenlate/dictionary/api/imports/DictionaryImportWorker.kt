@@ -21,16 +21,12 @@ import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import com.vpr.screenlate.core.common.Language
 import com.vpr.screenlate.core.common.NotificationProgressThrottle
-import com.vpr.screenlate.core.common.network.OfflineModeException
-import com.vpr.screenlate.core.common.redactUrl
 import com.vpr.screenlate.core.common.redacted
-import com.vpr.screenlate.core.common.settings.DownloadSourcePreference
 import com.vpr.screenlate.core.common.settings.LanguageProfiles
 import com.vpr.screenlate.dictionary.api.DictionaryImportException
 import com.vpr.screenlate.dictionary.api.R
 import com.vpr.screenlate.dictionary.api.catalog.ASSET_URL_PREFIX
 import com.vpr.screenlate.dictionary.api.catalog.BUILD_CORPUS_COUNTS
-import com.vpr.screenlate.dictionary.api.catalog.BUILD_FORMS
 import com.vpr.screenlate.dictionary.api.catalog.CatalogEntry
 import com.vpr.screenlate.dictionary.api.catalog.DictionaryCatalog
 import com.vpr.screenlate.dictionary.api.registry.DictionaryEntity
@@ -47,21 +43,13 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.job
 import kotlinx.coroutines.withContext
-import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.contentOrNull
-import kotlinx.serialization.json.jsonObject
-import kotlinx.serialization.json.jsonPrimitive
-import okhttp3.OkHttpClient
-import okhttp3.Request
 import java.io.File
 import java.io.IOException
-import java.util.concurrent.TimeUnit
 
 /**
- * Imports dictionaries in the background: the archives bundled in the APK, a local archive file, or an
- * archive downloaded from a URL; builds the dictionaries the catalog has as source files ([CatalogEntry.build]); also
- * downloads on-device recognition models of the catalog. Runs as a foreground `dataSync` job so the system does not
- * stop a long import.
+ * Imports dictionaries in the background: the archives bundled in the APK or a local archive file; builds the
+ * dictionaries the catalog has as source files ([CatalogEntry.build]); also installs the on-device recognition models
+ * the app carries. Runs as a foreground `dataSync` job so the system does not stop a long import.
  */
 @HiltWorker
 class DictionaryImportWorker @AssistedInject constructor(
@@ -75,12 +63,8 @@ class DictionaryImportWorker @AssistedInject constructor(
     private val imports: DictionaryImports,
     private val profiles: LanguageProfiles,
     private val models: ModelInstaller,
-    httpClient: OkHttpClient,
+    private val titleSettings: DictionaryTitleSettings,
 ) : CoroutineWorker(context, params) {
-    // Some mobile networks freeze a connection to a foreign host; after 20 s without data the download counts as
-    // broken off and queues its next try behind the other tasks.
-    private val downloadClient = httpClient.newBuilder().readTimeout(20, TimeUnit.SECONDS).build()
-
     /** Languages for dictionaries whose index.json names none. */
     private val catalogEntries: List<CatalogEntry> by lazy { catalog.local() }
 
@@ -101,7 +85,7 @@ class DictionaryImportWorker @AssistedInject constructor(
 
     /**
      * Whether this run is counted as one the app did not die in ([DictionaryImports.markStopped]): set while it
-     * downloads or waits for another task's import, so that a death then does not count towards [MAX_RUN_ATTEMPTS].
+     * waits for another task's import, so that a death then does not count towards [MAX_RUN_ATTEMPTS].
      */
     private var uncounted = false
 
@@ -125,7 +109,6 @@ class DictionaryImportWorker @AssistedInject constructor(
                     interrupted >= MAX_RUN_ATTEMPTS -> {
                         Log.w(TAG, "Task $id interrupted $interrupted times; not started again")
                         removeLeftovers()
-                        // Likely the import's own doing: a resumed download starts over.
                         discardInput()
                         // App starts queue the bundled install again; the same archives would end the same way. A
                         // failed work would fail the imports queued after it, so a failed write is only logged.
@@ -150,8 +133,7 @@ class DictionaryImportWorker @AssistedInject constructor(
             }
         } catch (e: CancellationException) {
             if (!isStopped) throw e
-            // Cancelled by a dictionary reset, or stopped by the system, which runs it again later: once the network is
-            // back after a stop for its loss.
+            // Cancelled by a dictionary reset, or stopped by the system, which runs it again later.
             val reason = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) stopReason else WorkInfo.STOP_REASON_UNKNOWN
             Log.i(TAG, "Task $id stopped by WorkManager (reason $reason): ${afterStop(reason)}")
             withContext(NonCancellable) {
@@ -224,28 +206,17 @@ class DictionaryImportWorker @AssistedInject constructor(
                 SOURCE_FILE -> oneImportAtATime(name) { listOf(importFile(File(requireNotNull(inputData.getString(KEY_PATH))))) }
                 SOURCE_YOMITAN_BACKUP -> oneImportAtATime(name) { importCollection(name) }
                 SOURCE_URL -> {
-                    // Reading the index and connecting take a moment; the task says it is downloading meanwhile.
-                    setProgress(workDataOf(KEY_NAME to name, KEY_STAGE to STAGE_DOWNLOAD))
-                    val entry = inputData.getString(KEY_ENTRY_ID)?.let { id -> catalogEntries.firstOrNull { it.id == id } }
-                    val replaces = inputData.getLong(KEY_REPLACE_ID, -1L).takeIf { it >= 0 }
-                    val carried = bundled.dictionaryAt(inputData.getString(KEY_URL))
-                    if (carried != null) {
-                        oneImportAtATime(name) {
-                            setProgress(workDataOf(KEY_NAME to name, KEY_STAGE to STAGE_IMPORT))
-                            listOf(installCarried(carried, name))
-                        }
-                    } else {
-                        val existingRoute = replaces?.let { repository.get(it)?.installRoute }
-                        val routes = planRoutesForTask(inputData, entry, existingRoute, imports.downloadSource())
-                        runRoutedDownload(routes, entry, name)
+                    val carried = bundled.dictionaryAt(inputData.getString(KEY_URL)) ?: return oldDownload()
+                    oneImportAtATime(name) {
+                        setProgress(workDataOf(KEY_NAME to name, KEY_STAGE to STAGE_IMPORT))
+                        listOf(installCarried(carried, name))
                     }
                 }
                 SOURCE_MODEL -> {
-                    setProgress(workDataOf(KEY_NAME to name, KEY_STAGE to STAGE_DOWNLOAD))
                     val id = inputData.getString(KEY_ENTRY_ID)
-                    val entry = catalogEntries.firstOrNull { it.id == id && it.isModel } ?: error("The model is not in the catalog")
+                    val entry = catalogEntries.firstOrNull { it.id == id && it.isModel && it.isBundled } ?: return oldDownload()
                     listOf(
-                        download(entry.downloadUrl, name) { archive ->
+                        installAsset(entry.downloadUrl.removePrefix(ASSET_URL_PREFIX), name) { archive ->
                             models.install(entry, archive)
                             entry.title
                         },
@@ -257,21 +228,6 @@ class DictionaryImportWorker @AssistedInject constructor(
             workDataOf(KEY_TITLES to titles.toTypedArray())
         } catch (e: CancellationException) {
             throw e
-        } catch (e: DownloadBrokeOffException) {
-            val retries = inputData.getInt(KEY_RETRIES, 0)
-            if (retries < MAX_RETRIES) {
-                // Queued again at the end: the tasks behind it do not wait for a host that does not answer.
-                val next = imports.requeue(id, inputData, tags, retries + 1) { isStopped }
-                    // Stopped by WorkManager meanwhile, which runs this task again, or cancelled by the user.
-                    ?: throw CancellationException("Task $id ended while it was queued again")
-                Log.w(TAG, "Task $id: the download broke off (${e.cause?.javaClass?.simpleName}); retry ${retries + 1} of $MAX_RETRIES queued as $next")
-                return Result.success(workDataOf(KEY_REQUEUED to true))
-            }
-            Log.w(TAG, "Task $id: the download broke off $MAX_RETRIES times; stopped", e.cause?.redacted())
-            resumable(workDataOf(KEY_ERROR to e.reason().take(MAX_ERROR_LENGTH), KEY_DOWNLOAD_STOPPED to true, KEY_CONNECTION_LOST to true))
-        } catch (e: ResumableDownload.FinalStatusException) {
-            Log.w(TAG, "Task $id: the server answered HTTP ${e.code}")
-            resumable(workDataOf(KEY_ERROR to "HTTP ${e.code}", KEY_DOWNLOAD_STOPPED to true))
         } catch (e: NotEnoughSpaceException) {
             Log.w(TAG, "Task $id: not enough space: ${e.neededBytes shr 20} MB needed, ${e.freeBytes shr 20} MB free")
             workDataOf(KEY_ERROR to e.message, KEY_NEEDED_BYTES to e.neededBytes, KEY_FREE_BYTES to e.freeBytes)
@@ -283,7 +239,13 @@ class DictionaryImportWorker @AssistedInject constructor(
         return Result.success(output)
     }
 
-    /** [output] of a failed download with what [DictionaryImports.resume] needs; other imports' output as it is. */
+    /** Ends a download that an earlier version queued, as one the user cancelled: the app no longer downloads anything. */
+    private fun oldDownload(): Result {
+        Log.i(TAG, "Task $id is a download of an earlier version; dropped")
+        return Result.success(workDataOf(KEY_CANCELLED to true))
+    }
+
+    /** [output] of a failed install of a carried file with what [DictionaryImports.resume] needs; other imports' output as it is. */
     private fun resumable(output: Data): Data {
         val source = inputData.getString(KEY_SOURCE)
         if (source != SOURCE_URL && source != SOURCE_MODEL) return output
@@ -422,17 +384,11 @@ class DictionaryImportWorker @AssistedInject constructor(
     }
 
     /**
-     * Deletes the copy of the picked file this import reads and gives back the access to the file it kept; deletes
-     * what a download got so far.
+     * Deletes the copy of the picked file this import reads and gives back the access to the file it kept.
      */
     private fun discardInput() {
         val path = inputData.getString(KEY_PATH)
         when (inputData.getString(KEY_SOURCE)) {
-            SOURCE_URL, SOURCE_MODEL -> inputData.getString(KEY_ARCHIVE)?.let { name ->
-                val archive = storage.downloadFile(name)
-                archive.delete()
-                storage.downloadState(archive).delete()
-            }
             SOURCE_FILE -> if (inputData.getBoolean(KEY_DELETE_FILE, false)) path?.let { File(it).delete() }
             SOURCE_YOMITAN_BACKUP -> {
                 path?.let { File(it).delete() }
@@ -529,188 +485,6 @@ class DictionaryImportWorker @AssistedInject constructor(
         }
     }
 
-    /** Executes [routes] in order, falling back to the next route only on eligible source errors while online. */
-    private suspend fun runRoutedDownload(
-        routes: List<DownloadRoute>,
-        entry: CatalogEntry?,
-        name: String,
-    ): List<String> {
-        if (routes.isEmpty()) throw IOException("Mirror source is no longer available")
-        var lastError: Exception? = null
-        for ((index, route) in routes.withIndex()) {
-            val hasNext = index + 1 < routes.size
-            try {
-                return listOf(executeRoute(route, entry, name))
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: NotEnoughSpaceException) {
-                throw e
-            } catch (e: Exception) {
-                val fallbackEligible = e is IOException || e is IllegalStateException ||
-                    (e is DictionaryImportException && route.kind == DownloadRouteKind.ORIGINAL)
-                if (!hasNext || imports.isOfflineNow() || imports.networkLost(0L) || !fallbackEligible) {
-                    throw e
-                }
-                Log.w(TAG, "Task $id: route ${route.kind} failed (${e.javaClass.simpleName}); falling back to ${routes[index + 1].kind}")
-                lastError = e
-            }
-        }
-        throw checkNotNull(lastError)
-    }
-
-    private suspend fun executeRoute(route: DownloadRoute, entry: CatalogEntry?, name: String): String {
-        if (!route.url.startsWith(ASSET_URL_PREFIX) && imports.isOfflineNow()) {
-            throw OfflineModeException()
-        }
-        val indexUrl = route.indexUrl
-        val resolved = indexUrl?.let { resolveRemoteIndex(it, route.strictMirrorHost) }
-        if (indexUrl != null && resolved == null && route.kind == DownloadRouteKind.MIRROR && entry?.mirrorIndexUrl != null) {
-            throw IOException("Cannot read mirror index")
-        }
-        val targetRevision = route.expectedRevision
-        val resolvedRevision = resolved?.first
-        if (targetRevision != null && resolvedRevision != null && resolvedRevision != targetRevision) {
-            throw IOException("Index revision $resolvedRevision does not match requested $targetRevision")
-        }
-        val targetUrl = resolved?.second ?: route.url
-        if (route.strictMirrorHost && !ScreenlateRoutePolicy.isAllowedMirrorUrl(targetUrl, indexUrl ?: route.url)) {
-            throw RouteViolationException("Download URL leaves allowed mirror host")
-        }
-        val expectedSha256 = if (route.kind == DownloadRouteKind.MIRROR && entry?.mirrorIndexUrl != null &&
-            entry.mirrorRevision != null && resolvedRevision != entry.mirrorRevision
-        ) {
-            null
-        } else {
-            route.expectedSha256
-        }
-        val expectedSize = if (route.kind == DownloadRouteKind.MIRROR && entry?.mirrorIndexUrl != null &&
-            entry.mirrorRevision != null && resolvedRevision != entry.mirrorRevision
-        ) {
-            null
-        } else {
-            route.expectedSize
-        }
-        val client = if (route.strictMirrorHost) {
-            ScreenlateRoutePolicy.strictClient(downloadClient, indexUrl ?: route.url)
-        } else {
-            downloadClient
-        }
-        val built = entry?.takeIf { it.build != null && it.build != BUILD_FORMS }
-        return download(
-            url = targetUrl,
-            name = name,
-            sourceKey = "${route.kind.name}:$targetUrl",
-            expectedSha256 = expectedSha256,
-            expectedSize = expectedSize,
-            client = client,
-        ) { file ->
-            if (built != null) {
-                buildAndImport(
-                    entry = built,
-                    source = file,
-                    name = name,
-                    expectedSha256 = expectedSha256 ?: built.sha256,
-                    expectedSize = expectedSize ?: built.downloadSize.takeIf { it > 0 },
-                    installRoute = route.kind,
-                ).title
-            } else {
-                importDownloaded(
-                    archive = file,
-                    formsOnly = entry?.build == BUILD_FORMS,
-                    expectedSha256 = expectedSha256,
-                    expectedSize = expectedSize,
-                    installRoute = route.kind,
-                )
-            }
-        }
-    }
-
-    /** `(revision, downloadUrl)` from a Yomitan index file, following moves under [strictMirrorHost] policy, or null. */
-    private fun resolveRemoteIndex(indexUrl: String, strictMirrorHost: Boolean): Pair<String?, String?>? =
-        fetchRemoteIndex(downloadClient, indexUrl, strictMirrorHost)
-
-    /**
-     * Downloads [url] into the task's archive, which [install] gets; returns what [install] returns. The archive stays
-     * when the download breaks off ([DownloadBrokeOffException]), so the next run continues it; it is deleted once
-     * installed or when the install fails.
-     */
-    private suspend fun download(
-        url: String,
-        name: String,
-        sourceKey: String = url,
-        expectedSha256: String? = null,
-        expectedSize: Long? = null,
-        client: OkHttpClient = downloadClient,
-        install: suspend (File) -> String,
-    ): String {
-        if (url.startsWith(ASSET_URL_PREFIX)) return installAsset(url.removePrefix(ASSET_URL_PREFIX), name, install)
-        // Queued by an older version: no archive of its own to continue.
-        val archive = inputData.getString(KEY_ARCHIVE)?.let(storage::downloadFile) ?: storage.newArchiveFile()
-        val state = storage.downloadState(archive)
-        countRunAsStopped()
-        val started = System.currentTimeMillis()
-        val before = if (archive.exists()) archive.length() else 0L
-        Log.i(TAG, "Downloading ${redactUrl(url)}" + if (before > 0) ", ${before shr 10} KB already there" else "")
-        val throttle = ProgressThrottle()
-        while (true) {
-            try {
-                ResumableDownload(client).fetch(
-                    url = url,
-                    file = archive,
-                    sidecar = state,
-                    sourceKey = sourceKey,
-                    expectedSha256 = expectedSha256,
-                    expectedSize = expectedSize,
-                    isOffline = { imports.isOfflineNow() },
-                ) { copied, total ->
-                    val percent = if (total > 0) (copied * 100 / total).toInt() else -1
-                    if (throttle.pass(percent)) {
-                        updateNotificationProgress(NOTIFY_STAGE_DOWNLOAD, percent)
-                        setProgress(workDataOf(KEY_NAME to name, KEY_STAGE to STAGE_DOWNLOAD, KEY_PERCENT to percent))
-                    }
-                }
-                break
-            } catch (e: IOException) {
-                if (ResumableDownload.isNoSpaceError(e)) {
-                    archive.delete()
-                    state.delete()
-                    throw NotEnoughSpaceException(0L, storage.root.usableSpace)
-                }
-                if (isFatalDownloadError(e)) throw e
-                val failure = failedRead(
-                    // Stopped by WorkManager meanwhile, e.g. for the lost network: it runs the task again.
-                    ensureActive = { currentCoroutineContext().ensureActive() },
-                    networkLost = { imports.networkLost(NETWORK_SETTLE_MS) },
-                    awaitNetwork = { imports.awaitNetwork(NETWORK_WAIT_MS) },
-                )
-                // A lost network is not a break-off of the host: no retry is counted. WorkManager stops the task as the
-                // network went; a network back before that continues here, and so does one it does not stop for, as a
-                // retry result would wait WorkManager's backoff, which grows with every run.
-                val reason = e.javaClass.simpleName
-                when (failure) {
-                    FailedRead.NETWORK_BACK -> Log.i(TAG, "Task $id: the network went away during the download ($reason) and is back; continues")
-                    FailedRead.NO_NETWORK -> Log.i(TAG, "Task $id: the network went away during the download ($reason), none for ${NETWORK_WAIT_MS / 1000} s; tries again")
-                    FailedRead.BROKE_OFF -> throw DownloadBrokeOffException(e)
-                }
-            }
-        }
-        Log.i(TAG, "Downloaded ${(archive.length() - before) shr 10} KB of ${archive.length() shr 10} KB in ${System.currentTimeMillis() - started} ms")
-        try {
-            return oneImportAtATime(name) {
-                setProgress(workDataOf(KEY_NAME to name, KEY_STAGE to STAGE_IMPORT))
-                updateNotificationProgress(NOTIFY_STAGE_INDETERMINATE, -1)
-                install(archive)
-            }
-        } finally {
-            // WorkManager runs a task it stopped again (the network constraint stops the import too); that run imports
-            // the finished download instead of downloading it again.
-            if (!isStopped) {
-                archive.delete()
-                state.delete()
-            }
-        }
-    }
-
     /** Copies the archive the app carries at [path] in its assets into a new archive file, which [install] gets. */
     private suspend fun installAsset(path: String, name: String, install: suspend (File) -> String): String {
         val archive = storage.newArchiveFile()
@@ -729,23 +503,6 @@ class DictionaryImportWorker @AssistedInject constructor(
         }
     }
 
-    /** A download that broke off while the network stayed up: a timeout, a server error. The next run continues it. */
-    private class DownloadBrokeOffException(cause: IOException) : IOException(cause) {
-        fun reason(): String = cause?.message ?: cause?.javaClass?.simpleName.orEmpty()
-    }
-
-    private suspend fun importDownloaded(
-        archive: File,
-        formsOnly: Boolean,
-        expectedSha256: String?,
-        expectedSize: Long? = null,
-        installRoute: DownloadRouteKind? = null,
-    ): String {
-        requireDownloadLengthAndChecksum(archive, expectedSize, expectedSha256)
-        val replaces = inputData.getLong(KEY_REPLACE_ID, -1).takeIf { it >= 0 }
-        return importArchive(archive, replaces = replaces, formsOnly = formsOnly, installRoute = installRoute).title
-    }
-
     /**
      * Builds the dictionary of [entry] from its checked [source] file and imports it. A frequency dictionary built
      * for a language sorts its results, unless the user chose another one.
@@ -754,13 +511,10 @@ class DictionaryImportWorker @AssistedInject constructor(
         entry: CatalogEntry,
         source: File,
         name: String,
-        expectedSha256: String? = entry.sha256,
-        expectedSize: Long? = null,
-        installRoute: DownloadRouteKind? = null,
         isBundled: Boolean = false,
         percent: Int = -1,
     ): DictionaryEntity {
-        requireDownloadLengthAndChecksum(source, expectedSize, requireNotNull(expectedSha256))
+        requireChecksum(source, requireNotNull(entry.sha256))
         setProgress(workDataOf(KEY_NAME to name, KEY_STAGE to STAGE_CONVERT, KEY_PERCENT to percent))
         val archive = storage.newArchiveFile()
         try {
@@ -774,7 +528,7 @@ class DictionaryImportWorker @AssistedInject constructor(
             currentCoroutineContext().ensureActive()
             setProgress(workDataOf(KEY_NAME to name, KEY_STAGE to STAGE_IMPORT, KEY_PERCENT to percent))
             val replaces = inputData.getLong(KEY_REPLACE_ID, -1).takeIf { it >= 0 }
-            val dictionary = importArchive(archive, isBundled, replaces, installRoute = installRoute)
+            val dictionary = importArchive(archive, isBundled, replaces)
             if (dictionary.kind == DictionaryKind.FREQUENCY) {
                 Language.withDictionaries(entry.sourceLanguage).forEach { repository.preferSortDictionary(it, dictionary.id) }
             }
@@ -786,17 +540,22 @@ class DictionaryImportWorker @AssistedInject constructor(
 
     /**
      * [DictionaryRepository.import] whose notification has no Cancel while the dictionary is registered: a cancel then
-     * comes too late, and the dictionary would be installed anyway. The task's next import shows Cancel again.
+     * comes too late, and the dictionary would be installed anyway. The task's next import shows Cancel again. A dictionary
+     * that got another title takes its settings along ([DictionaryTitleSettings]).
      */
     private suspend fun importArchive(
         archive: File,
         isBundled: Boolean = false,
         replaces: Long? = null,
-        formsOnly: Boolean = false,
-        installRoute: DownloadRouteKind? = null,
     ): DictionaryEntity {
         if (cancelHidden) updateNotification(cancellable = true)
-        return repository.import(archive, isBundled, replaces, catalogEntries, formsOnly, installRoute, onRegister = { updateNotification(cancellable = false) })
+        val titles = repository.getAll().associate { it.id to it.title }
+        val dictionary = repository.import(archive, isBundled, replaces, catalogEntries, onRegister = { updateNotification(cancellable = false) })
+        // The dictionary is in place: its settings follow it, also when the task is cancelled now.
+        titles[dictionary.id]?.takeIf { it != dictionary.title }?.let { old ->
+            withContext(NonCancellable) { titleSettings.renamed(old, dictionary.title) }
+        }
+        return dictionary
     }
 
     private suspend fun updateNotification(cancellable: Boolean) {
@@ -825,7 +584,6 @@ class DictionaryImportWorker @AssistedInject constructor(
     }
 
     private fun stageNotificationId(stage: String): Int = when (stage) {
-        STAGE_DOWNLOAD -> NOTIFY_STAGE_DOWNLOAD
         STAGE_CHECK -> NOTIFY_STAGE_CHECK
         STAGE_CONVERT -> NOTIFY_STAGE_CONVERT
         STAGE_IMPORT -> NOTIFY_STAGE_IMPORT_COLLECTION
@@ -883,20 +641,11 @@ class DictionaryImportWorker @AssistedInject constructor(
         const val KEY_NAME = "name"
         const val KEY_PATH = "path"
         const val KEY_URL = "url"
-        const val KEY_INDEX_URL = "index_url"
         const val KEY_REPLACE_ID = "replace_id"
-        const val KEY_ALLOW_ROUTE_FALLBACK = "allow_route_fallback"
-        const val KEY_ROUTE = "route"
-        const val KEY_EXPECTED_SHA256 = "expected_sha256"
-        const val KEY_EXPECTED_SIZE = "expected_size"
-        const val KEY_EXPECTED_REVISION = "expected_revision"
-
-        /** The file name of a download's archive in the downloads directory, kept across the task's runs. */
-        const val KEY_ARCHIVE = "archive"
         const val KEY_DELETE_FILE = "delete_file"
         const val KEY_TITLES = "titles"
 
-        /** The catalog entry of a model download. */
+        /** The catalog entry a task installs. */
         const val KEY_ENTRY_ID = "entry_id"
         const val KEY_ERROR = "error"
 
@@ -909,19 +658,10 @@ class DictionaryImportWorker @AssistedInject constructor(
         /** Output of an import the user cancelled. */
         const val KEY_CANCELLED = "cancelled"
 
-        /** Output of a download that stopped: it holds the input [DictionaryImports.resume] queues again. */
+        /** Output of a failed install of a carried file: it holds the input [DictionaryImports.resume] queues again. */
         const val KEY_RESUMABLE = "resumable"
 
-        /** Output of a download that broke off, as opposed to one whose import failed. */
-        const val KEY_DOWNLOAD_STOPPED = "download_stopped"
-
-        /** Output of a download stopped because the connection broke off ([MAX_RETRIES] times), not by the server. */
-        const val KEY_CONNECTION_LOST = "connection_lost"
-
-        /** Input of a download queued again after it broke off: its retry number; see [DictionaryImports.requeue]. */
-        const val KEY_RETRIES = "retries"
-
-        /** Output of a download that broke off and was queued again as a new task. */
+        /** Output of a download of an earlier version that was queued again as another task. */
         const val KEY_REQUEUED = "requeued"
         const val KEY_STAGE = "stage"
         const val KEY_PERCENT = "percent"
@@ -937,7 +677,6 @@ class DictionaryImportWorker @AssistedInject constructor(
         const val SOURCE_YOMITAN_BACKUP = "yomitan_backup"
         const val SOURCE_MODEL = "model"
 
-        const val STAGE_DOWNLOAD = "download"
         const val STAGE_IMPORT = "import"
         const val STAGE_CONVERT = "convert"
         const val STAGE_CHECK = "check"
@@ -949,7 +688,6 @@ class DictionaryImportWorker @AssistedInject constructor(
         private const val CHANNEL_ID = "dictionary_imports"
         private const val NOTIFICATION_ID = 1001
         private const val NOTIFY_STAGE_INDETERMINATE = 0
-        private const val NOTIFY_STAGE_DOWNLOAD = 1
         private const val NOTIFY_STAGE_CHECK = 2
         private const val NOTIFY_STAGE_CONVERT = 3
         private const val NOTIFY_STAGE_IMPORT_COLLECTION = 4
@@ -958,25 +696,9 @@ class DictionaryImportWorker @AssistedInject constructor(
         /** Runs of one import: the first, and one more after the app died during it (owner). */
         private const val MAX_RUN_ATTEMPTS = 2
 
-        /**
-         * Automatic retries of a download that broke off, each queued at the end ([DictionaryImports.requeue]), after
-         * which it waits for the user (owner).
-         */
-        const val MAX_RETRIES = 3
-
-        /** How long after a download broke off the network may still go, which makes it a wait for the network. */
-        private const val NETWORK_SETTLE_MS = 3_000L
-
-        /**
-         * How long a download whose network went waits for it before it tries again, in its run; WorkManager normally
-         * stops the task first and runs it again once a network is up.
-         */
-        private const val NETWORK_WAIT_MS = 15_000L
-
         /** What follows a stop by WorkManager for [reason] (`WorkInfo.STOP_REASON_*`), for the log. */
         fun afterStop(reason: Int): String = when (reason) {
             WorkInfo.STOP_REASON_CANCELLED_BY_APP -> "cancelled"
-            WorkInfo.STOP_REASON_CONSTRAINT_CONNECTIVITY -> "waits for a network, then runs again"
             else -> "runs again later"
         }
 
@@ -985,36 +707,6 @@ class DictionaryImportWorker @AssistedInject constructor(
          * ([DictionaryImports.markStopped]), which WorkManager counts as well.
          */
         fun interruptions(runAttemptCount: Int, stops: Int): Int = (runAttemptCount - stops).coerceAtLeast(0)
-    }
-}
-
-/** What a failed read of a download was; see [failedRead]. */
-internal enum class FailedRead {
-    /** The network went and came back: the download continues at once. */
-    NETWORK_BACK,
-
-    /** The network went and did not come back within the wait: the download tries again. */
-    NO_NETWORK,
-
-    /** The network stayed up: a timeout, a server error. The download is queued again or stops. */
-    BROKE_OFF,
-}
-
-/**
- * Tells a lost network from a download that broke off, after a failed read. [ensureActive] throws when WorkManager
- * stopped the task meanwhile; [networkLost] says whether the network is gone now or a moment later (a read may fail
- * just before the system notices); [awaitNetwork] waits a while for the network and says whether it came back.
- */
-internal suspend fun failedRead(
-    ensureActive: suspend () -> Unit,
-    networkLost: suspend () -> Boolean,
-    awaitNetwork: suspend () -> Boolean,
-): FailedRead {
-    ensureActive()
-    return when {
-        !networkLost() -> FailedRead.BROKE_OFF
-        awaitNetwork() -> FailedRead.NETWORK_BACK
-        else -> FailedRead.NO_NETWORK
     }
 }
 
@@ -1076,98 +768,7 @@ internal suspend fun installEach(
     return titles
 }
 
-/** Reads `(revision, downloadUrl)` from [indexUrl], following one `indexUrl` move while enforcing [strictMirrorHost]. */
-internal fun fetchRemoteIndex(
-    baseClient: OkHttpClient,
-    indexUrl: String,
-    strictMirrorHost: Boolean,
-): Pair<String?, String?>? {
-    val client = if (strictMirrorHost) ScreenlateRoutePolicy.strictClient(baseClient, indexUrl) else baseClient
-    fun fetchOne(url: String): Pair<String?, Pair<String?, String?>?>? {
-        if (strictMirrorHost && !ScreenlateRoutePolicy.isAllowedMirrorUrl(url, indexUrl)) {
-            throw RouteViolationException("Blocked index move off mirror route")
-        }
-        return client.newCall(Request.Builder().url(url).build()).execute().use { response ->
-            if (!response.isSuccessful) {
-                Log.w("DictionaryImport", "Cannot read ${redactUrl(url)}: HTTP ${response.code}")
-                return null
-            }
-            if (ResumableDownload.isHtmlContentType(response.header("Content-Type"))) {
-                Log.w("DictionaryImport", "HTML response reading index ${redactUrl(url)}")
-                return null
-            }
-            val obj = Json.parseToJsonElement(response.body.string()).jsonObject
-            val rev = obj["revision"]?.jsonPrimitive?.contentOrNull
-            val dl = obj["downloadUrl"]?.jsonPrimitive?.contentOrNull
-            val moved = obj["indexUrl"]?.jsonPrimitive?.contentOrNull?.takeIf { it.isNotBlank() && it != url }
-            moved to (rev to dl)
-        }
-    }
-    return try {
-        val first = fetchOne(indexUrl) ?: return null
-        val moved = first.first ?: return first.second
-        try {
-            fetchOne(moved)?.second ?: first.second
-        } catch (e: RouteViolationException) {
-            throw e
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            Log.w("DictionaryImport", "Cannot read moved index ${redactUrl(moved)}", e.redacted())
-            first.second
-        }
-    } catch (e: RouteViolationException) {
-        throw e
-    } catch (e: CancellationException) {
-        throw e
-    } catch (e: Exception) {
-        Log.w("DictionaryImport", "Cannot read ${redactUrl(indexUrl)}", e.redacted())
-        null
-    }
-}
-
-/** Throws [IOException] when [expectedSha256] is given and [file] does not match it. */
-internal fun requireDownloadChecksum(file: File, expectedSha256: String?) {
-    if (expectedSha256 != null && !WordfreqDictionary.hasChecksum(file, expectedSha256)) {
-        throw IOException("The downloaded file does not match its checksum")
-    }
-}
-
-/** Whether [error] must abort a resumable download rather than waiting/retrying as a transient loss. */
-internal fun isFatalDownloadError(error: IOException): Boolean =
-    error is ResumableDownload.FinalStatusException ||
-        error is RouteViolationException ||
-        error is OfflineModeException
-
-/** Verifies optional expected byte [expectedSize] and SHA-256 [expectedSha256] before import or activation. */
-internal fun requireDownloadLengthAndChecksum(file: File, expectedSize: Long?, expectedSha256: String?) {
-    if (expectedSize != null && expectedSize > 0 && file.length() != expectedSize) {
-        throw IOException("The downloaded file size (${file.length()}) does not match expected $expectedSize bytes")
-    }
-    requireDownloadChecksum(file, expectedSha256)
-}
-
-/** Plans download routes from worker [inputData], locking replacement tasks to their recorded [existingRoute]. */
-internal fun planRoutesForTask(
-    inputData: Data,
-    entry: CatalogEntry?,
-    existingRoute: DownloadRouteKind?,
-    preference: DownloadSourcePreference,
-): List<DownloadRoute> {
-    val replaces = inputData.getLong(DictionaryImportWorker.KEY_REPLACE_ID, -1L).takeIf { it >= 0 }
-    val allowRouteFallback = inputData.getBoolean(DictionaryImportWorker.KEY_ALLOW_ROUTE_FALLBACK, false)
-    val explicitRoute = inputData.getString(DictionaryImportWorker.KEY_ROUTE)?.let { raw ->
-        DownloadRouteKind.entries.firstOrNull { it.name == raw }
-    }
-    return planDownloadRoutes(
-        entry = entry,
-        fallbackUrl = requireNotNull(inputData.getString(DictionaryImportWorker.KEY_URL)),
-        fallbackIndexUrl = inputData.getString(DictionaryImportWorker.KEY_INDEX_URL),
-        preference = preference,
-        pinnedSha256 = inputData.getString(DictionaryImportWorker.KEY_EXPECTED_SHA256),
-        pinnedSize = inputData.getLong(DictionaryImportWorker.KEY_EXPECTED_SIZE, -1L).takeIf { it > 0 },
-        preferredRoute = existingRoute ?: explicitRoute,
-        requiredRevision = inputData.getString(DictionaryImportWorker.KEY_EXPECTED_REVISION),
-        lockRoute = !allowRouteFallback && (existingRoute != null || (replaces != null && explicitRoute != null)),
-    )
+/** Throws [IOException] when [file] does not match [sha256]. */
+internal fun requireChecksum(file: File, sha256: String) {
+    if (!WordfreqDictionary.hasChecksum(file, sha256)) throw IOException("The file does not match its checksum")
 }

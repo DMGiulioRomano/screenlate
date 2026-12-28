@@ -7,7 +7,6 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.Configuration
-import com.vpr.screenlate.audio.OfflineAudioWork
 import com.vpr.screenlate.backup.BackupManager
 import com.vpr.screenlate.core.anki.audio.SentenceAudioStaging
 import com.vpr.screenlate.core.anki.audio.TtsWorkspace
@@ -23,6 +22,8 @@ import com.vpr.screenlate.dictionary.api.imports.DictionaryRepair
 import com.vpr.screenlate.dictionary.api.imports.DictionaryReset
 import com.vpr.screenlate.dictionary.api.registry.DictionaryRepository
 import com.vpr.screenlate.logs.AppLogs
+import com.vpr.screenlate.settings.NetworkWorks
+import com.vpr.screenlate.settings.RemovedNetworkFiles
 import com.vpr.screenlate.settings.RemovedSettings
 import dagger.hilt.android.HiltAndroidApp
 import javax.inject.Inject
@@ -59,9 +60,6 @@ class ScreenlateApplication : Application(), Configuration.Provider {
     lateinit var sentenceRecorder: Provider<SentenceRecorder>
 
     @Inject
-    lateinit var offlineAudioWork: Provider<OfflineAudioWork>
-
-    @Inject
     lateinit var backupManager: Provider<BackupManager>
 
     private val applicationScope = MainScope()
@@ -75,7 +73,11 @@ class ScreenlateApplication : Application(), Configuration.Provider {
     }
 
     override val workManagerConfiguration: Configuration
-        get() = Configuration.Builder().setWorkerFactory(workerFactory).build()
+        get() {
+            // WorkManager asks for this once, right before it opens its database.
+            NetworkWorks.release(this)
+            return Configuration.Builder().setWorkerFactory(workerFactory).build()
+        }
 
     override fun onConfigurationChanged(newConfig: ResourcesConfiguration) {
         super.onConfigurationChanged(newConfig)
@@ -106,6 +108,8 @@ class ScreenlateApplication : Application(), Configuration.Provider {
             launch {
                 runCatching { RemovedSettings.clear(preferences, noBackupFilesDir) }
                     .onFailure { Log.w(TAG, "Deleting removed settings failed: ${it.javaClass.simpleName}") }
+                runCatching { RemovedNetworkFiles.clear(this@ScreenlateApplication) }
+                    .onFailure { Log.w(TAG, "Deleting network files failed: ${it.javaClass.simpleName}") }
             }
             launch {
                 // The user confirmed it; a reset the process died in is run once more, and reported when that dies too.
@@ -121,9 +125,6 @@ class ScreenlateApplication : Application(), Configuration.Provider {
                 runCatching { SentenceAudioStaging.cleanupOrphansOnStartup(this@ScreenlateApplication) }
                 runCatching { TtsWorkspace.cleanupOrphansOnStartup(this@ScreenlateApplication) }
                 runCatching { backupManager.get().cleanupStagedFonts() }
-                runCatching {
-                    offlineAudioWork.get().cleanupOrphans()
-                }
             }
         }
     }

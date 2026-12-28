@@ -7,7 +7,6 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.os.Build
 import android.os.Handler
-import android.os.Looper
 import android.os.SystemClock
 import android.view.MotionEvent
 import android.view.View
@@ -31,12 +30,10 @@ import com.vpr.screenlate.core.anki.audio.AudioSettingsRepository
 import com.vpr.screenlate.core.anki.audio.OfflineAudioCollections
 import com.vpr.screenlate.core.anki.settings.AnkiSettings
 import com.vpr.screenlate.core.anki.settings.AnkiSettingsRepository
-import com.vpr.screenlate.core.anki.settings.DuplicateBehavior
 import com.vpr.screenlate.core.anki.settings.DuplicateScope
 import com.vpr.screenlate.core.common.Language
 import com.vpr.screenlate.core.common.audio.PlaybackCoordinator
 import com.vpr.screenlate.core.common.geometry.Box
-import com.vpr.screenlate.core.common.settings.AppSettingsRepository
 import com.vpr.screenlate.core.media.AudioSource
 import com.vpr.screenlate.core.media.RecordingSettingsRepository
 import com.vpr.screenlate.core.media.SentenceRecorder
@@ -46,7 +43,6 @@ import com.vpr.screenlate.dictionary.api.DictionarySet
 import com.vpr.screenlate.dictionary.api.ImportedDictionary
 import com.vpr.screenlate.dictionary.api.LookupOptions
 import com.vpr.screenlate.dictionary.api.characters.CharacterCompositions
-import com.vpr.screenlate.dictionary.api.imports.DictionaryImports
 import com.vpr.screenlate.dictionary.api.languages.DictionaryLanguageDetector
 import com.vpr.screenlate.dictionary.api.model.DictionaryStyle
 import com.vpr.screenlate.dictionary.api.model.KanjiResult
@@ -70,7 +66,6 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.async
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -79,7 +74,6 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
-import okhttp3.OkHttpClient
 import org.json.JSONObject
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -454,8 +448,6 @@ class OverlayAudioLifecycleDeviceTest {
         val ankiNotes = AnkiNotes(ankiBackend, ankiSettingsRepo)
         val collections = OfflineAudioCollections(context)
         val audioSettings = AudioSettingsRepository(Store(), collections)
-        val appSettings = AppSettingsRepository(Store())
-        val http = OkHttpClient()
         val sentenceTranslation = object : SentenceTranslation {
             override val available = flowOf(true)
             override suspend fun translate(sentence: String, language: Language): TranslationResult {
@@ -480,9 +472,9 @@ class OverlayAudioLifecycleDeviceTest {
             page = page,
             anki = AnkiDroid(context),
             notes = ankiNotes,
-            audio = AudioFinder(context, http, audioSettings, appSettings, collections),
+            audio = AudioFinder(audioSettings, collections),
             audioSettings = audioSettings,
-            player = AudioPlayer(context, audioSettings, PlaybackCoordinator(), appSettings),
+            player = AudioPlayer(context, audioSettings, PlaybackCoordinator()),
             lookup = lookup,
             language = { Language.JAPANESE },
             isShowing = { true },

@@ -11,7 +11,6 @@
     <string name="overlay_error_secure">इस ऐप ने स्क्रीनशॉट अवरुद्ध किए हैं।</string>
     <string name="overlay_error_capture">स्क्रीनशॉट लेना विफल रहा।</string>
     <string name="overlay_error_ocr">टेक्स्ट पहचान विफल रही।</string>
-    <string name="overlay_error_no_device_ocr">इस भाषा के लिए कोई डिवाइस पर मॉडल नहीं है। टेक्स्ट पहचान सेटिंग्स में मॉडल डाउनलोड करें।</string>
     <string name="overlay_open_ocr_models">डिवाइस पर मॉडल</string>
     <string name="overlay_no_results">कोई शब्दकोश प्रविष्टि नहीं मिली।</string>
     <string name="overlay_no_dictionaries">शब्दकोश इंस्टॉल हो रहे हैं। थोड़ी देर बाद पुनः प्रयास करें।</string>
@@ -29,20 +28,10 @@
     <string name="anki_not_installed">AnkiDroid इंस्टॉल नहीं है।</string>
     <string name="anki_no_permission">Screenlate की Anki सेटिंग्स में AnkiDroid पहुँच की अनुमति दें।</string>
     <string name="audio_not_found">कोई ऑडियो नहीं मिला।</string>
-    <string name="audio_not_found_reason">कोई ऑडियो नहीं मिला (%1$s)।</string>
-    <string name="audio_reason_timeout">समय समाप्त</string>
-    <string name="audio_reason_not_found">नेटवर्क नहीं</string>
-    <string name="audio_reason_offline">ऑफ़लाइन</string>
-    <string name="audio_reason_refused">अस्वीकृत</string>
-    <string name="audio_reason_bad_format">गलत फ़ॉर्मैट</string>
-    <string name="audio_reason_server_error">सर्वर त्रुटि</string>
-    <string name="audio_reason_local_network">लोकल नेटवर्क</string>
-    <string name="audio_reason_error">नेटवर्क त्रुटि</string>
     <string name="crop_whole_screen">पूरी स्क्रीन</string>
     <string name="crop_frame">फ़्रेम</string>
     <string name="crop_cancel">रद्द करें</string>
     <string name="crop_add">जोड़ें</string>
-    <string name="overlay_no_kanji">यह अक्षर किसी भी कांजी शब्दकोश में नहीं मिला। “शब्दकोश” में जाकर कांजी शब्दकोश डाउनलोड करें।</string>
     <string name="overlay_kanji_onyomi">ओन</string>
     <string name="overlay_kanji_kunyomi">कुन</string>
     <string name="overlay_character_pinyin">पिनयिन</string>
@@ -102,7 +91,6 @@
     <string name="translation_no_sentence">अनुवाद के लिए कोई वाक्य नहीं है।</string>
     <string name="crop_whole_photo">पूरा फ़ोटो</string>
     <string name="crop_remember_area">क्षेत्र याद रखें</string>
-    <string name="overlay_error_no_device_ocr_offline">इस भाषा के लिए डिवाइस पर कोई मॉडल नहीं है। मॉडल डाउनलोड करने के लिए बाध्यकारी ऑफ़लाइन मोड बंद करें।</string>
     <string name="overlay_freq_harmonic">हरा.</string>
     <string name="overlay_freq_average">औसत</string>
     <string name="diagnostics_hud_header">निदान</string>

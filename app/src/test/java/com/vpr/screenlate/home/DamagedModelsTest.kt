@@ -22,7 +22,7 @@ class DamagedModelsTest {
         ImportTask(UUID.randomUUID(), entry, state, null, emptyList(), null, language = "ru", catalogEntry = entry)
 
     @Test
-    fun `a damaged model is offered for download with an entry of its model`() {
+    fun `a damaged model is listed with an entry of its model`() {
         val entries = listOf(entry("paddle-detector-ru", "paddle-detector"), entry("paddle-cyrillic-ru", "paddle-cyrillic"))
         val damaged = damagedModels(listOf(model("paddle-cyrillic"), model("gone")), entries, emptyList())
         assertThat(damaged).containsExactly(
@@ -32,10 +32,10 @@ class DamagedModelsTest {
     }
 
     @Test
-    fun `a model downloading again leaves the card until its download ends`() {
+    fun `a model being installed again leaves the card until that ends`() {
         val entries = listOf(entry("paddle-cyrillic-ru", "paddle-cyrillic"))
         val damaged = listOf(model("paddle-cyrillic"))
-        assertThat(damagedModels(damaged, entries, listOf(task("paddle-cyrillic-ru", ImportTask.State.DOWNLOADING)))).isEmpty()
+        assertThat(damagedModels(damaged, entries, listOf(task("paddle-cyrillic-ru", ImportTask.State.IMPORTING)))).isEmpty()
         assertThat(damagedModels(damaged, entries, listOf(task("paddle-cyrillic-ru", ImportTask.State.FAILED)))).hasSize(1)
     }
 }

@@ -13,7 +13,8 @@ import kotlinx.coroutines.flow.first
 
 /**
  * Deletes what the online translators and AI services stored before the app dropped them, their settings and the API
- * keys (a file encrypted with an Android Keystore key), and the switches of the popup's dropped links.
+ * keys (a file encrypted with an Android Keystore key), the switches of the popup's dropped links, and the settings of
+ * what used the network.
  */
 object RemovedSettings {
     private const val TAG = "RemovedSettings"
@@ -47,8 +48,18 @@ object RemovedSettings {
         "popup_external_immersion_kit",
     )
 
+    private val network = setOf(
+        "audio_sources_chosen",
+        "download_source",
+        "offline_mode",
+        "update_announce",
+        "update_announced_tag",
+        "update_last_check",
+        "update_pending",
+    )
+
     /** Whether a preference is one of the dropped ones, which older backups still hold. */
-    fun contains(name: String): Boolean = name in services || name in links
+    fun contains(name: String): Boolean = name in services || name in links || name in network
 
     /**
      * [directory] is the app's no-backup directory. The settings go last: while they are there, an interrupted run

@@ -11,7 +11,6 @@
     <string name="overlay_error_secure">Ez az alkalmazás letiltotta a képernyőképeket.</string>
     <string name="overlay_error_capture">A képernyőkép rögzítése sikertelen.</string>
     <string name="overlay_error_ocr">A szövegfelismerés sikertelen.</string>
-    <string name="overlay_error_no_device_ocr">Nincs eszközön futó modell ehhez a nyelvhez. Modell a Szövegfelismerés beállításaiban tölthető le.</string>
     <string name="overlay_open_ocr_models">Eszközön futó modell</string>
     <string name="overlay_no_results">Nem található szótári szócikk.</string>
     <string name="overlay_no_dictionaries">A szótárak telepítése folyamatban van; rövid idő múlva megismételhető.</string>
@@ -29,20 +28,10 @@
     <string name="anki_not_installed">Az AnkiDroid nincs telepítve.</string>
     <string name="anki_no_permission">AnkiDroid-hozzáférés engedélyezése szükséges a Screenlate Anki-beállításaiban.</string>
     <string name="audio_not_found">Nem található hang.</string>
-    <string name="audio_not_found_reason">Nem található hang (%1$s).</string>
-    <string name="audio_reason_timeout">időtúllépés</string>
-    <string name="audio_reason_not_found">nincs hálózat</string>
-    <string name="audio_reason_offline">offline</string>
-    <string name="audio_reason_refused">elutasítva</string>
-    <string name="audio_reason_bad_format">hibás formátum</string>
-    <string name="audio_reason_server_error">szerverhiba</string>
-    <string name="audio_reason_local_network">helyi hálózat</string>
-    <string name="audio_reason_error">hálózati hiba</string>
     <string name="crop_whole_screen">Teljes képernyő</string>
     <string name="crop_frame">Keret</string>
     <string name="crop_cancel">Mégse</string>
     <string name="crop_add">Hozzáadás</string>
-    <string name="overlay_no_kanji">Az írásjegy nem található egyik kandzsiszótárban sem. Kandzsiszótárak a Szótárak menüben tölthetők le.</string>
     <string name="overlay_kanji_onyomi">On</string>
     <string name="overlay_kanji_kunyomi">Kun</string>
     <string name="overlay_character_pinyin">Pinjin</string>
@@ -102,7 +91,6 @@
     <string name="translation_no_sentence">Nincs fordítható mondat.</string>
     <string name="crop_whole_photo">Teljes fotó</string>
     <string name="crop_remember_area">Terület megjegyzése</string>
-    <string name="overlay_error_no_device_ocr_offline">Ehhez a nyelvhez nincs modell az eszközön. Modell letöltéséhez kapcsolja ki a kényszerített offline módot.</string>
     <string name="overlay_freq_harmonic">Harm.</string>
     <string name="overlay_freq_average">Átl.</string>
     <string name="diagnostics_hud_header">Diagnosztika</string>

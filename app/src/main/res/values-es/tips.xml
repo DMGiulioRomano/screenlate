@@ -48,7 +48,6 @@
     <string name="first_run_intro_bubble_title">Tira para analizar, apunta a la palabra</string>
     <string name="first_run_intro_bubble_body">Separa la burbuja flotante del borde para analizar una vez y muévela sobre las palabras. Tócala para volver a analizar si cambia el texto.</string>
     <string name="first_run_intro_dicts_title">Idiomas y diccionarios</string>
-    <string name="first_run_intro_dicts_body">A continuación, elige un idioma de estudio y descarga diccionarios del catálogo o importa los tuyos en formato Yomitan.</string>
     <string name="first_run_intro_anki_title">Exportación a Anki</string>
     <string name="first_run_intro_anki_body">Opcionalmente guarda palabras con definiciones, frases, audio y capturas directamente en AnkiDroid.</string>
     <string name="tips_more_yomitan_title">Importar desde Yomitan</string>

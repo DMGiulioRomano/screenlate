@@ -1,7 +1,5 @@
 <resources>
     <string name="audio_source_tts">Synteza mowy</string>
-    <string name="audio_source_url">Własny URL</string>
-    <string name="audio_source_json">Własny URL (JSON)</string>
 
     <string name="anki_problem_not_installed">AnkiDroid nie jest zainstalowany.</string>
     <string name="anki_problem_no_permission">Brak dostępu do AnkiDroid.</string>

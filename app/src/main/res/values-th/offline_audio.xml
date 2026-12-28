@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="audio_pack_title">เสียงออฟไลน์</string>
-    <string name="audio_pack_only">ใช้เฉพาะชุดเสียงออฟไลน์</string>
-    <string name="audio_pack_only_hint">ใช้เสียงที่ติดตั้งไว้ หากไม่มีเสียงบันทึก ระบบจะอ่านคำให้ฟัง</string>
     <string name="audio_pack_import">นำเข้าชุดเสียง</string>
     <string name="audio_pack_replace">นำเข้าไฟล์ทดแทน</string>
     <string name="audio_pack_imported">นำเข้าจากไฟล์ · %1$s</string>
@@ -18,13 +16,7 @@
     <string name="audio_pack_formats">เลือกไฟล์บีบอัด Forvo (.zip, .tar.xz, .tar.gz, .tar.bz2, .tar) หรือฐานข้อมูลเสียง Android (android.db) สำหรับภาษานี้</string>
     <string name="audio_pack_instructions">วิธีดาวน์โหลดไฟล์บีบอัด</string>
     <string name="audio_pack_remove_title">นำชุดเสียงออกไหม</string>
-    <string name="audio_pack_downloading">กำลังดาวน์โหลดเสียงออฟไลน์…</string>
     <string name="audio_pack_downloaded">ดาวน์โหลดแล้ว · %1$s</string>
-    <string name="audio_pack_missing_download">ไม่สามารถใช้ชุดเสียงนี้ได้ ให้ดาวน์โหลดอีกครั้ง</string>
-    <string name="audio_pack_credits">ใบอนุญาตและเครดิต</string>
-    <string name="audio_pack_check_done">ตรวจสอบการอัปเดตเสร็จแล้ว</string>
-    <string name="audio_pack_check_error">ตรวจสอบการอัปเดตไม่ได้ โปรดลองอีกครั้งเมื่อเชื่อมต่ออินเทอร์เน็ต</string>
-    <string name="audio_pack_download_error">ดาวน์โหลดชุดเสียงไม่ได้ โปรดลองอีกครั้ง</string>
     <string name="audio_pack_remove_error">นำชุดเสียงออกไม่ได้</string>
     <string name="audio_pack_duplicate">นำเข้าชุดเสียงนี้แล้ว</string>
     <string name="audio_pack_conflict_title">ติดตั้งชุดเสียงนี้แล้ว</string>
@@ -35,7 +27,6 @@
     <string name="audio_source_disable">ปิดใช้แหล่งเสียง</string>
     <string name="audio_source_disabled">ปิดอยู่</string>
     <string name="audio_source_unavailable">ไม่พร้อมใช้งาน</string>
-    <string name="audio_source_skipped_offline_only">ข้ามเมื่อเปิด “ใช้เฉพาะชุดเสียงออฟไลน์”</string>
     <string name="audio_pack_error_title">ข้อผิดพลาดเสียงออฟไลน์</string>
     <string name="audio_pack_third_party">ชุดเสียงออฟไลน์เป็นไฟล์เสียงของบุคคลที่สามที่ผู้เขียนและชุมชนแต่ละแห่งสร้างขึ้นภายใต้สัญญาอนุญาตของตนเอง</string>
 </resources>

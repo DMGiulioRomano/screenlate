@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="audio_pack_title">Offline hang</string>
-    <string name="audio_pack_only">Csak offline gyűjtemények</string>
-    <string name="audio_pack_only_hint">A telepített felvételeket használja. Ha nincs felvétel, a rendszerhang mondja ki a szót.</string>
     <string name="audio_pack_import">Gyűjtemény importálása</string>
     <string name="audio_pack_replace">Cserefájl importálása</string>
     <string name="audio_pack_imported">Fájlból importálva · %1$s</string>
@@ -18,13 +16,7 @@
     <string name="audio_pack_formats">Válasszon Forvo archívumot (.zip, .tar.xz, .tar.gz, .tar.bz2, .tar) vagy Android-hangadatbázist (android.db) ehhez a nyelvhez.</string>
     <string name="audio_pack_instructions">Az archívumok letöltése</string>
     <string name="audio_pack_remove_title">Eltávolítod a hanggyűjteményt?</string>
-    <string name="audio_pack_downloading">Offline hang letöltése…</string>
     <string name="audio_pack_downloaded">Letöltve · %1$s</string>
-    <string name="audio_pack_missing_download">A gyűjtemény nem érhető el. Töltsd le újra.</string>
-    <string name="audio_pack_credits">Licencek és közreműködők</string>
-    <string name="audio_pack_check_done">A frissítések ellenőrzése befejeződött.</string>
-    <string name="audio_pack_check_error">A frissítések nem ellenőrizhetők. Próbáld újra internetkapcsolattal.</string>
-    <string name="audio_pack_download_error">A gyűjtemény nem tölthető le. Próbáld újra.</string>
     <string name="audio_pack_remove_error">A hanggyűjtemény nem távolítható el.</string>
     <string name="audio_pack_duplicate">Ez a hanggyűjtemény már importálva van.</string>
     <string name="audio_pack_conflict_title">A gyűjtemény már telepítve van</string>
@@ -35,7 +27,6 @@
     <string name="audio_source_disable">Forrás kikapcsolása</string>
     <string name="audio_source_disabled">Kikapcsolva</string>
     <string name="audio_source_unavailable">Nem elérhető</string>
-    <string name="audio_source_skipped_offline_only">Kihagyva, amíg a „Csak offline gyűjtemények” be van kapcsolva</string>
     <string name="audio_pack_error_title">Offline hang hiba</string>
     <string name="audio_pack_third_party">Az offline hanggyűjtemények harmadik féltől származó felvételek, amelyeket saját szerzőik és közösségeik készítettek saját licenceik alatt.</string>
 </resources>

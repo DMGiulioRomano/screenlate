@@ -11,7 +11,6 @@
     <string name="overlay_error_secure">Capturas de pantalla bloqueadas por esta app.</string>
     <string name="overlay_error_capture">Error al capturar la pantalla.</string>
     <string name="overlay_error_ocr">Falló el reconocimiento de texto.</string>
-    <string name="overlay_error_no_device_ocr">No hay modelo en el dispositivo para este idioma. Descarga uno en los ajustes de reconocimiento de texto.</string>
     <string name="overlay_open_ocr_models">Modelo en el dispositivo</string>
     <string name="overlay_no_results">No se encontraron entradas en los diccionarios.</string>
     <string name="overlay_no_dictionaries">Los diccionarios se están instalando. Volver a intentarlo en un momento.</string>
@@ -29,20 +28,10 @@
     <string name="anki_not_installed">AnkiDroid no está instalado.</string>
     <string name="anki_no_permission">Conceder acceso a AnkiDroid en los ajustes de Anki de Screenlate.</string>
     <string name="audio_not_found">No se encontró audio.</string>
-    <string name="audio_not_found_reason">No se encontró audio (%1$s).</string>
-    <string name="audio_reason_timeout">tiempo agotado</string>
-    <string name="audio_reason_not_found">sin red</string>
-    <string name="audio_reason_offline">sin conexión</string>
-    <string name="audio_reason_refused">rechazado</string>
-    <string name="audio_reason_bad_format">formato inválido</string>
-    <string name="audio_reason_server_error">error del servidor</string>
-    <string name="audio_reason_local_network">red local</string>
-    <string name="audio_reason_error">error de red</string>
     <string name="crop_whole_screen">Toda la pantalla</string>
     <string name="crop_frame">Marco</string>
     <string name="crop_cancel">Cancelar</string>
     <string name="crop_add">Añadir</string>
-    <string name="overlay_no_kanji">Carácter no encontrado en ningún diccionario de kanji. Descargar diccionarios de kanji en «Diccionarios».</string>
     <string name="overlay_kanji_onyomi">On</string>
     <string name="overlay_kanji_kunyomi">Kun</string>
     <string name="overlay_character_pinyin">Pinyin</string>
@@ -102,7 +91,6 @@
     <string name="translation_no_sentence">No hay ninguna frase que traducir.</string>
     <string name="crop_whole_photo">Foto completa</string>
     <string name="crop_remember_area">Recordar área</string>
-    <string name="overlay_error_no_device_ocr_offline">Este idioma no tiene modelo en el dispositivo. Desactiva el modo sin conexión forzado para descargar uno.</string>
     <string name="overlay_freq_harmonic">Arm.</string>
     <string name="overlay_freq_average">Prom.</string>
     <string name="diagnostics_hud_header">Diagnóstico</string>

@@ -5,29 +5,20 @@ import com.vpr.screenlate.core.common.Language
 import com.vpr.screenlate.core.common.language.support
 import com.vpr.screenlate.core.common.languageName
 import com.vpr.screenlate.core.common.log.Log
-import com.vpr.screenlate.core.common.settings.AppSettingsRepository
-import com.vpr.screenlate.dictionary.api.imports.RevisionOrder
 import com.vpr.screenlate.dictionary.api.registry.DictionaryEntity
 import com.vpr.screenlate.dictionary.api.registry.DictionaryKind
 import com.vpr.screenlate.dictionary.api.registry.isFormsOnly
-import com.vpr.screenlate.dictionary.api.registry.updatesItself
 import dagger.hilt.android.qualifiers.ApplicationContext
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.decodeFromJsonElement
-import okhttp3.OkHttpClient
-import okhttp3.Request
-import java.io.File
 import java.util.Locale
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -65,10 +56,10 @@ enum class CatalogCategory {
 }
 
 /**
- * A dictionary the app can download. Adding a dictionary is one entry in `catalog/dictionaries-v2.json`; the
+ * A dictionary or recognition model the app knows. Adding one is an entry in `catalog/dictionaries-v2.json`; the
  * Wiktionary entries there are written by `scripts/catalog/generate.mjs`.
  *
- * @property title the entry's own name, also the name of its download task; [displayTitle] is what the user sees.
+ * @property title the entry's own name, also the name of its install task; [displayTitle] is what the user sees.
  * @property sourceLanguage a dictionary's [Language.dictionaryCode], which languages reading the same dictionaries
  *   share (Croatian and Serbian); a model's [Language.code], as each language reads with its own models ([isFor]).
  * @property installedTitle title prefix of the installed dictionary, used when it has no [indexUrl].
@@ -174,8 +165,11 @@ data class CatalogEntry(
 
     val downloadBytes: Long get() = if (downloadSize > 0) downloadSize else sizeMb * MIB
 
-    /** The archive comes with the app ([ASSET_URL_PREFIX]): installing it downloads nothing. */
+    /** The archive comes with the app ([ASSET_URL_PREFIX]): the only entries it can install without a file of the user's. */
     val isBundled: Boolean get() = downloadUrl.startsWith(ASSET_URL_PREFIX)
+
+    /** The name of the archive or model file, as its authors publish it. */
+    val fileName: String get() = downloadUrl.substringBefore('?').substringAfterLast('/')
 
     /**
      * The space the dictionary takes once imported, as the download screen shows it: measured, or the typical share
@@ -254,24 +248,6 @@ data class CatalogEntry(
     fun isCutFrom(entry: CatalogEntry): Boolean =
         build == BUILD_FORMS && entry.build != BUILD_FORMS && entry.kind == kind && indexUrl != null &&
             entry.indexUrl == indexUrl
-
-    /** Whether this entry points to a checksum-verified unique archive without an upstream `indexUrl` or mirror. */
-    val isPinnedBuild: Boolean
-        get() = !isModel && build == null && indexUrl == null && !hasMirror && !sha256.isNullOrBlank() && !revision.isNullOrBlank()
-
-    /**
-     * The copy among [copies] (copies of this entry) to replace with this entry's current build: an old one that cannot
-     * update itself, as long as no copy can and either this entry has an update address to take the current build from
-     * or every copy is older than this entry's pinned [revision].
-     */
-    fun outdatedCopy(copies: List<DictionaryEntity>): DictionaryEntity? {
-        if (copies.isEmpty() || copies.any(DictionaryEntity::updatesItself)) return null
-        if (indexUrl != null) return copies.first()
-        val targetRevision = revision?.takeIf { isPinnedBuild } ?: return null
-        return copies.takeIf { list ->
-            list.all { RevisionOrder.isNewer(it.revision, targetRevision, opaqueAssumedNewer = true) }
-        }?.first()
-    }
 }
 
 private const val MIB = 1024L * 1024L
@@ -329,13 +305,7 @@ fun localeKey(locale: Locale): String = when {
 
 private val TRADITIONAL_CHINESE_REGIONS = setOf("TW", "HK", "MO")
 
-/** Installed copies to replace with the current build of a catalog entry, see [CatalogEntry.outdatedCopy]. */
-fun outdatedCopies(entries: List<CatalogEntry>, dictionaries: List<DictionaryEntity>): Map<DictionaryEntity, CatalogEntry> =
-    entries.mapNotNull { entry ->
-        entry.outdatedCopy(dictionaries.filter(entry::matches))?.let { it to entry }
-    }.toMap()
-
-/** The download catalog: its entries and the categories a language cannot work without. */
+/** The catalog: its entries and the categories a language cannot work without. */
 data class Catalog(
     val entries: List<CatalogEntry>,
     private val mandatory: Map<String, Set<CatalogCategory>> = emptyMap(),
@@ -373,35 +343,14 @@ private data class CatalogDocument(
 )
 
 /**
- * The download catalog. The canonical file is this module's `assets/catalog/dictionaries-v2.json`; the app fetches
- * its current version from the repository so new dictionaries appear without an app update, and falls back to
- * the last fetched copy, then to the bundled one. `dictionaries.json` next to it is the format 1 copy that older
- * versions fetch.
+ * The list of the dictionaries and recognition models the app knows (`assets/catalog/dictionaries-v2.json`): their
+ * names, languages and checksums, for the ones it carries ([CatalogEntry.isBundled]) and for those the user imports
+ * from files. The app asks no server for any of them.
  */
 @Singleton
-class DictionaryCatalog internal constructor(
+class DictionaryCatalog @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val httpClient: OkHttpClient,
-    private val isOffline: () -> Boolean = { false },
-    private val remoteUrl: String = REMOTE_URL,
 ) {
-    constructor(
-        @ApplicationContext context: Context,
-        httpClient: OkHttpClient,
-        isOffline: () -> Boolean = { false },
-    ) : this(context, httpClient, isOffline, REMOTE_URL)
-
-    @Inject
-    constructor(
-        @ApplicationContext context: Context,
-        httpClient: OkHttpClient,
-        appSettings: AppSettingsRepository,
-    ) : this(context, httpClient, isOffline = { appSettings.cachedOfflineMode == true }, REMOTE_URL)
-
-    private val cacheFile = File(context.filesDir, "catalog-v2.json")
-    private val fetchMutex = Mutex()
-    private val cacheLock = Any()
-
     private val measuredSizes: Map<String, MeasuredSize> by lazy {
         runCatching { context.assets.open(SIZES_ASSET).use { parseSizes(it.readBytes().decodeToString()) } }
             .onFailure { Log.w(TAG, "Measured sizes unreadable: ${it.javaClass.simpleName}") }
@@ -413,85 +362,24 @@ class DictionaryCatalog internal constructor(
 
     private fun read(text: String): Catalog? = parse(text, measuredSizes)?.let(carried::applyTo)
 
-    /**
-     * The entries of the files the app carries, as this version ships them: they fit the files whatever catalog was
-     * fetched since.
-     */
+    /** The entries of the files the app carries. */
     val shipped: Map<String, CatalogEntry> by lazy {
         val ids = (carried.dictionaries + carried.models).mapTo(hashSetOf()) { it.entry }
-        bundled().entries.filter { it.id in ids }.associateBy { it.id }
+        local().filter { it.id in ids }.associateBy { it.id }
     }
 
-    /** Emits the cached or bundled catalog at once, then the fetched one if it differs. */
-    fun catalog(): Flow<Catalog> = flow {
-        val local = withContext(Dispatchers.IO) { localCatalog() }
-        emit(local)
-        val remote = fetch()
-        if (remote != null && remote != local) emit(remote)
+    private val parsed: Catalog by lazy {
+        context.assets.open(ASSET).use { read(it.readBytes().decodeToString()) } ?: Catalog(emptyList())
     }
+
+    fun catalog(): Flow<Catalog> = flow { emit(withContext(Dispatchers.IO) { localCatalog() }) }
 
     fun entries(): Flow<List<CatalogEntry>> = catalog().map { it.entries }
 
-    /** The last fetched or the bundled catalog, without network access; parsed again only when a fetch changed it. */
-    fun localCatalog(): Catalog = synchronized(cacheLock) {
-        val stamp = cacheFile.lastModified()
-        parsed?.takeIf { it.first == stamp }?.let { return it.second }
-        return (cached() ?: bundled()).also { parsed = stamp to it }
-    }
-
-    @Volatile
-    private var parsed: Pair<Long, Catalog>? = null
+    /** Reads the file the first time. */
+    fun localCatalog(): Catalog = parsed
 
     fun local(): List<CatalogEntry> = localCatalog().entries
-
-    private fun bundled(): Catalog =
-        context.assets.open(ASSET).use { read(it.readBytes().decodeToString()) } ?: Catalog(emptyList())
-
-    private fun cached(): Catalog? =
-        runCatching { if (cacheFile.exists()) read(cacheFile.readText()) else null }.getOrNull()
-
-    private suspend fun fetch(): Catalog? {
-        if (isOffline()) return null
-        return fetchMutex.withLock {
-            withContext(Dispatchers.IO) {
-                try {
-                    httpClient.newCall(Request.Builder().url(remoteUrl).build()).execute().use { response ->
-                        if (!response.isSuccessful) return@withContext null
-                        val text = response.body.string()
-                        val catalog = read(text) ?: return@withContext null
-                        synchronized(cacheLock) {
-                            writeCacheFile(text)
-                            parsed = cacheFile.lastModified() to catalog
-                            File(context.filesDir, FORMAT_1_CACHE).delete()
-                        }
-                        catalog
-                    }
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (e: Exception) {
-                    Log.i(TAG, "Catalog fetch failed: ${e.message}")
-                    null
-                }
-            }
-        }
-    }
-
-    private fun writeCacheFile(text: String) {
-        val parent = cacheFile.parentFile ?: context.filesDir
-        parent.mkdirs()
-        val temp = File(parent, "${cacheFile.name}.tmp")
-        try {
-            temp.writeText(text)
-            if (!temp.renameTo(cacheFile)) {
-                cacheFile.delete()
-                if (!temp.renameTo(cacheFile)) {
-                    cacheFile.writeText(text)
-                }
-            }
-        } finally {
-            temp.delete()
-        }
-    }
 
     internal companion object {
         private val json = Json { ignoreUnknownKeys = true }
@@ -535,10 +423,5 @@ class DictionaryCatalog internal constructor(
         private const val ASSET = "catalog/dictionaries-v2.json"
         private const val SIZES_ASSET = "catalog/installed-sizes.json"
         private val FORMATS = 1..2
-
-        /** Where versions before format 2 kept their copy of the catalog. */
-        private const val FORMAT_1_CACHE = "catalog.json"
-        private const val REMOTE_URL =
-            "https://raw.githubusercontent.com/v1p3rrr/screenlate/main/dictionary/api/src/main/assets/$ASSET"
     }
 }

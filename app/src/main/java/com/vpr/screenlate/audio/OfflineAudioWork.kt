@@ -4,11 +4,8 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.provider.OpenableColumns
-import androidx.work.BackoffPolicy
-import androidx.work.Constraints
 import androidx.work.ExistingWorkPolicy
 import androidx.work.ListenableWorker
-import androidx.work.NetworkType
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
@@ -21,7 +18,6 @@ import com.vpr.screenlate.core.common.settings.LanguageProfiles
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
-import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.CancellationException
@@ -36,14 +32,13 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import kotlinx.serialization.json.Json
 
 data class OfflineAudioQueueError(
     val kind: Kind,
     val language: Language,
     val id: String = UUID.randomUUID().toString(),
 ) {
-    enum class Kind { FILE, DOWNLOAD, DUPLICATE, INVALID, REMOVE }
+    enum class Kind { FILE, DUPLICATE, INVALID, REMOVE }
 }
 
 enum class OfflineAudioHeaderCheck { SUPPORTED, UNSUPPORTED, UNREADABLE }
@@ -54,7 +49,6 @@ data class PickedFileMeta(val displayName: String?, val size: Long?)
 class OfflineAudioWork @Inject constructor(
     @ApplicationContext private val context: Context,
     private val collections: OfflineAudioCollections,
-    val catalog: OfflineAudioCatalog,
     private val profiles: LanguageProfiles,
 ) {
     private val manager = WorkManager.getInstance(context)
@@ -72,7 +66,6 @@ class OfflineAudioWork @Inject constructor(
         jobs.firstOrNull { !it.state.isFinished } ?: jobs.firstOrNull()?.takeUnless { it.id.toString() == dismissed }
     }
 
-
     private val grantObserver by lazy {
         scope.launch {
             work.collect {
@@ -84,14 +77,8 @@ class OfflineAudioWork @Inject constructor(
                     } catch (_: Exception) {
                         return@withLock
                     }
-                    val activePacks = currentJobs.filterNot { it.state.isFinished }
-                        .mapNotNullTo(mutableSetOf()) { OfflineAudioWorker.packIdFromTags(it.tags) }
                     currentJobs.filter { it.state == WorkInfo.State.CANCELLED || it.state == WorkInfo.State.FAILED }
-                        .forEach { job ->
-                            running[job.id]?.await()
-                            val pack = OfflineAudioWorker.packIdFromTags(job.tags)
-                            if (pack != null && pack !in activePacks) OfflineAudioWorker.deleteDownloadPartial(context, pack)
-                        }
+                        .forEach { job -> running[job.id]?.await() }
                     val recorded = grants.all.filterKeys { it != DISMISSED_FAILURE }
                         .mapNotNull { (id, value) -> (value as? String)?.let { id to it } }.toMap()
                     if (recorded.isEmpty()) return@withLock
@@ -112,7 +99,6 @@ class OfflineAudioWork @Inject constructor(
     init {
         observeGrants()
         scope.launch { runCatching { collections.refresh() } }
-        scope.launch { runCatching { catalog.loadBundled() } }
     }
 
     fun observeGrants() { grantObserver }
@@ -160,42 +146,12 @@ class OfflineAudioWork @Inject constructor(
         }
     }
 
-    suspend fun download(pack: CatalogAudioPack, replaces: String?) = withContext(Dispatchers.IO) {
-        observeGrants()
-        lock.withLock {
-            try {
-                if (pack.language !in profiles.current().turnedOn) {
-                    _queueError.value = OfflineAudioQueueError(OfflineAudioQueueError.Kind.DOWNLOAD, pack.language)
-                    return@withLock
-                }
-                if (!readyToQueue()) return@withLock
-                _queueError.value = null
-                val request = OneTimeWorkRequestBuilder<OfflineAudioWorker>()
-                    .addTag(OfflineAudioWorker.DOWNLOAD_TAG)
-                    .addTag(OfflineAudioWorker.languageTag(pack.language))
-                    .addTag(OfflineAudioWorker.packTag(pack.id))
-                    .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
-                    .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 15, TimeUnit.SECONDS)
-                    .setInputData(workDataOf(
-                        OfflineAudioWorker.PACK to Json.encodeToString(pack),
-                        OfflineAudioWorker.LANGUAGE to pack.language.code,
-                        OfflineAudioWorker.REPLACES to replaces,
-                    )).build()
-                manager.enqueueUniqueWork(OfflineAudioWorker.WORK, ExistingWorkPolicy.REPLACE, request).result.get()
-            } catch (e: CancellationException) {
-                throw e
-            } catch (_: Exception) {
-                _queueError.value = OfflineAudioQueueError(OfflineAudioQueueError.Kind.DOWNLOAD, pack.language)
-            }
-        }
-    }
-
     fun cancel(id: UUID) {
         scope.launch {
             try {
                 lock.withLock {
                     val job = manager.getWorkInfoById(id).get() ?: return@withLock
-                    if (!job.state.isFinished) cancelAndClean(job)
+                    if (!job.state.isFinished) cancelAndWait(job)
                 }
             } catch (e: CancellationException) {
                 throw e
@@ -214,18 +170,6 @@ class OfflineAudioWork @Inject constructor(
         dismissedFailure.value = value
     }
 
-    suspend fun cleanupOrphans() = withContext(Dispatchers.IO) {
-        lock.withLock {
-            val jobs = manager.getWorkInfosForUniqueWork(OfflineAudioWorker.WORK).get()
-            val downloads = jobs.filter { !it.state.isFinished && it.constraints.requiredNetworkType != NetworkType.NOT_REQUIRED }
-            val packIds = downloads.mapNotNull { OfflineAudioWorker.packIdFromTags(it.tags) }
-            // Older queued downloads lack a pack tag. Their resumable files cannot be identified safely.
-            if (downloads.size != packIds.size) return@withLock
-            jobs.filter { it.state.isFinished }.forEach { running[it.id]?.await() }
-            OfflineAudioWorker.cleanupOrphanedDownloads(context, packIds.toSet())
-        }
-    }
-
     internal suspend fun runWorker(id: UUID, block: suspend () -> ListenableWorker.Result): ListenableWorker.Result {
         val finished = CompletableDeferred<Unit>()
         running[id] = finished
@@ -241,7 +185,7 @@ class OfflineAudioWork @Inject constructor(
         }
     }
 
-    /** Whether an unfinished offline-audio download or import job is active for [language]. */
+    /** Whether an unfinished offline-audio import job is active for [language]. */
     suspend fun hasActiveForLanguage(language: Language): Boolean = withContext(Dispatchers.IO) {
         val tag = OfflineAudioWorker.languageTag(language)
         runCatching { manager.getWorkInfosForUniqueWork(OfflineAudioWorker.WORK).get() }.getOrNull().orEmpty()
@@ -253,30 +197,20 @@ class OfflineAudioWork @Inject constructor(
         val tag = OfflineAudioWorker.languageTag(language)
         lock.withLock {
             val jobs = runCatching { manager.getWorkInfosForUniqueWork(OfflineAudioWorker.WORK).get() }.getOrNull().orEmpty()
-            jobs.filter { tag in it.tags }.forEach { cancelAndClean(it) }
+            jobs.filter { tag in it.tags }.forEach { cancelAndWait(it) }
         }
     }
 
-    /** Cancels any active network download job (used when Forced Offline Mode turns on). */
-    suspend fun cancelDownloads() = withContext(Dispatchers.IO) {
-        lock.withLock {
-            val jobs = runCatching { manager.getWorkInfosForUniqueWork(OfflineAudioWorker.WORK).get() }.getOrNull().orEmpty()
-            jobs.filter { !it.state.isFinished && it.constraints.requiredNetworkType != NetworkType.NOT_REQUIRED }
-                .forEach { cancelAndClean(it) }
-        }
-    }
-
-    private suspend fun cancelAndClean(job: WorkInfo) {
+    private suspend fun cancelAndWait(job: WorkInfo) {
         if (!job.state.isFinished) manager.cancelWorkById(job.id).result.get()
         running[job.id]?.await()
-        OfflineAudioWorker.packIdFromTags(job.tags)?.let { OfflineAudioWorker.deleteDownloadPartial(context, it) }
     }
 
     private suspend fun readyToQueue(): Boolean {
         val jobs = manager.getWorkInfosForUniqueWork(OfflineAudioWorker.WORK).get()
         if (jobs.any { !it.state.isFinished }) return false
         jobs.filter { it.state == WorkInfo.State.CANCELLED || it.state == WorkInfo.State.FAILED }
-            .forEach { cancelAndClean(it) }
+            .forEach { cancelAndWait(it) }
         return true
     }
 

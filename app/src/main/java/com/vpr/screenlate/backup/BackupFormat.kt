@@ -41,7 +41,7 @@ import kotlinx.serialization.json.long
 
 /** Parts of a backup that are restored separately; each replaces what the app has. */
 enum class BackupSection {
-    /** Theme, e-ink mode, update announcements. */
+    /** Theme, e-ink mode. */
     GENERAL,
     BUBBLE,
     LOOKUP,
@@ -146,8 +146,6 @@ object BackupPreferences {
         "theme_color_preset",
         "theme_color_custom",
         E_INK,
-        "download_source",
-        "update_announce",
         LanguageProfiles.TURNED_ON.name,
         LanguageProfiles.ACTIVE.name,
         LanguageProfiles.STARRED.name,
@@ -166,10 +164,10 @@ object BackupPreferences {
     )
 
     /**
-     * The section of a preference key; null for state the app keeps for itself (one-time hints, update checks,
-     * migrations) and for settings it no longer has, which a backup leaves out. The sort dictionaries are kept by title
-     * with the dictionary list. Each language's settings go with their page's section, those of the Languages screen
-     * with the turned-on languages.
+     * The section of a preference key; null for state the app keeps for itself (one-time hints, migrations) and for
+     * settings it no longer has, which a backup leaves out. The sort dictionaries are kept by title with the dictionary
+     * list. Each language's settings go with their page's section, those of the Languages screen with the turned-on
+     * languages.
      */
     fun sectionOf(key: String): BackupSection? = when {
         RemovedSettings.contains(key) -> null

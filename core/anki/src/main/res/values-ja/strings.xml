@@ -1,7 +1,5 @@
 <resources>
     <string name="audio_source_tts">読み上げ</string>
-    <string name="audio_source_url">カスタム URL</string>
-    <string name="audio_source_json">カスタム URL（JSON）</string>
 
     <string name="anki_problem_not_installed">AnkiDroid がインストールされていません。</string>
     <string name="anki_problem_no_permission">AnkiDroid へのアクセス権がありません。</string>

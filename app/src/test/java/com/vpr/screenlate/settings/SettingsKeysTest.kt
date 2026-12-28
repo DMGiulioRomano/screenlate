@@ -28,7 +28,7 @@ class SettingsKeysTest {
             "anki_settings", "anki_settings_en", "anki_remember_crop_area", "anki_crop_portrait", "anki_crop_landscape",
         ),
         SettingsSection.AUDIO to listOf(
-            "audio_settings", "audio_sources_chosen", "audio_settings_en",
+            "audio_settings", "audio_settings_en",
             "sentence_recording_enabled", "sentence_audio_default_editor", "sentence_audio_normalize",
             "sentence_audio_history_millis", "sentence_audio_waiting_millis", "sentence_audio_editor_millis",
             "sentence_audio_min_silence_millis", "sentence_audio_silence_margin_millis",
@@ -47,8 +47,8 @@ class SettingsKeysTest {
         ),
     )
     private val globalOnly = listOf(
-        "update_announce", "update_announced_tag", "e_ink_hint_seen", "background_tip_seen", "onboarding_sentence_audio_seen", "notification_permission_asked",
-        "accessibility_agreed", "download_source", "language_script_zh", "language_fixed_script_zh", "backup_sections_off", "backup_fonts_on",
+        "e_ink_hint_seen", "background_tip_seen", "onboarding_sentence_audio_seen", "notification_permission_asked",
+        "accessibility_agreed", "language_script_zh", "language_fixed_script_zh", "backup_sections_off", "backup_fonts_on",
         "backup_fonts_flipped", "backup_dictionaries_on", "backup_dictionaries_flipped", "backup_languages_on",
         "backup_languages_flipped",
     )
@@ -58,7 +58,7 @@ class SettingsKeysTest {
         "sort_dictionary_id", "sort_dictionary_id_en", "anki_settings_xx", "bundled_dictionaries_installed", "bundled_dictionaries_declined",
         "bundled_dictionaries_declined_checked", "bundled_dictionaries_records", "bundled_dictionaries_repair",
         "bundled_dictionaries_paused_for", "bundled_models_settled",
-        "index_texts_decoded", "installed_languages_filled", "update_last_check", "dictionary_reset_attempts",
+        "index_texts_decoded", "installed_languages_filled", "dictionary_reset_attempts",
         "dictionary_reset_gave_up", "dictionary_reset_gave_up_told", "dictionary_imports_cancelled",
         "dictionary_imports_stopped", "languages_first_run", "some_future_key",
     )

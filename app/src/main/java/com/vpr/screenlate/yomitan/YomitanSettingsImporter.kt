@@ -1,7 +1,6 @@
 package com.vpr.screenlate.yomitan
 
 import com.vpr.screenlate.core.common.log.Log
-import com.vpr.screenlate.dictionary.api.registry.dictionaryKey
 import com.vpr.screenlate.core.anki.AnkiAvailability
 import com.vpr.screenlate.core.anki.AnkiDroid
 import com.vpr.screenlate.core.anki.AnkiNotes
@@ -211,7 +210,8 @@ class YomitanSettingsImporter @Inject constructor(
     private suspend fun applyAudio(audio: YomitanSettings.Audio, language: Language): AudioOutcome {
         audioSettings.update(language) { settings ->
             settings.copy(
-                sources = if (audio.enabled) audio.sources else emptyList(),
+                // With only online sources in Yomitan, those set here stay.
+                sources = if (audio.enabled) audio.sources.ifEmpty { settings.sources } else emptyList(),
                 volume = audio.volume?.coerceIn(0, 100) ?: settings.volume,
                 autoPlay = audio.autoPlay ?: settings.autoPlay,
             )

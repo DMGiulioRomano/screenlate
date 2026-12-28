@@ -2,12 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <uses-permission android:name="android.permission.INTERNET" />
-    <!-- Whether a waiting download has a network to start with. -->
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
-    <!-- Android 13+: shows the progress notification of imports and downloads. -->
+    <!-- Android 13+: shows the progress notification of installs and imports. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application>

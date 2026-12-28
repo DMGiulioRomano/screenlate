@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="audio_pack_title">Audio hors ligne</string>
-    <string name="audio_pack_only">Collections hors ligne uniquement</string>
-    <string name="audio_pack_only_hint">Utilise les enregistrements installés. Si un enregistrement manque, la voix du système prend le relais.</string>
     <string name="audio_pack_import">Importer une collection</string>
     <string name="audio_pack_replace">Importer un remplacement</string>
     <string name="audio_pack_imported">Importée depuis un fichier · %1$s</string>
@@ -18,13 +16,7 @@
     <string name="audio_pack_formats">Choisissez une archive Forvo (.zip, .tar.xz, .tar.gz, .tar.bz2, .tar) ou une base audio Android (android.db) pour cette langue.</string>
     <string name="audio_pack_instructions">Où télécharger les archives</string>
     <string name="audio_pack_remove_title">Supprimer la collection audio ?</string>
-    <string name="audio_pack_downloading">Téléchargement de l’audio hors ligne…</string>
     <string name="audio_pack_downloaded">Téléchargée · %1$s</string>
-    <string name="audio_pack_missing_download">Collection indisponible. Téléchargez-la de nouveau.</string>
-    <string name="audio_pack_credits">Licences et crédits</string>
-    <string name="audio_pack_check_done">Vérification des mises à jour terminée.</string>
-    <string name="audio_pack_check_error">Impossible de vérifier les mises à jour. Réessayez avec une connexion Internet.</string>
-    <string name="audio_pack_download_error">Impossible de télécharger la collection. Réessayez.</string>
     <string name="audio_pack_remove_error">Impossible de supprimer la collection audio.</string>
     <string name="audio_pack_duplicate">Cette collection audio est déjà importée.</string>
     <string name="audio_pack_conflict_title">Collection déjà installée</string>
@@ -35,7 +27,6 @@
     <string name="audio_source_disable">Désactiver la source</string>
     <string name="audio_source_disabled">Désactivé</string>
     <string name="audio_source_unavailable">Indisponible</string>
-    <string name="audio_source_skipped_offline_only">Ignoré lorsque « Collections hors ligne uniquement » est activé</string>
     <string name="audio_pack_error_title">Erreur audio hors ligne</string>
     <string name="audio_pack_third_party">Les collections audio hors ligne sont des enregistrements tiers créés par leurs auteurs et communautés respectifs sous leurs propres licences.</string>
 </resources>

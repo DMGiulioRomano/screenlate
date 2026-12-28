@@ -12,7 +12,6 @@
     <string name="overlay_error_secure">Скриншоты заблокированы этим приложением.</string>
     <string name="overlay_error_capture">Ошибка создания скриншота.</string>
     <string name="overlay_error_ocr">Не удалось распознать текст.</string>
-    <string name="overlay_error_no_device_ocr">Нет модели на устройстве для этого языка. Скачайте модель в настройках распознавания текста.</string>
     <string name="overlay_open_ocr_models">Модель на устройстве</string>
     <string name="overlay_no_results">В словарях ничего не найдено.</string>
     <string name="overlay_no_dictionaries">Словари устанавливаются. Повторите попытку позже.</string>
@@ -30,20 +29,10 @@
     <string name="anki_not_installed">AnkiDroid не установлен.</string>
     <string name="anki_no_permission">Предоставьте доступ к AnkiDroid в настройках Anki приложения Screenlate.</string>
     <string name="audio_not_found">Аудио не найдено.</string>
-    <string name="audio_not_found_reason">Аудио не найдено (%1$s).</string>
-    <string name="audio_reason_timeout">таймаут</string>
-    <string name="audio_reason_not_found">нет сети</string>
-    <string name="audio_reason_offline">офлайн</string>
-    <string name="audio_reason_refused">отказ</string>
-    <string name="audio_reason_bad_format">неверный формат</string>
-    <string name="audio_reason_server_error">ошибка сервера</string>
-    <string name="audio_reason_local_network">локальная сеть</string>
-    <string name="audio_reason_error">ошибка сети</string>
     <string name="crop_whole_screen">Весь экран</string>
     <string name="crop_frame">Рамка</string>
     <string name="crop_cancel">Отмена</string>
     <string name="crop_add">Добавить</string>
-    <string name="overlay_no_kanji">Иероглиф не найден ни в одном кандзи-словаре. Скачайте кандзи-словари в разделе «Словари».</string>
     <string name="overlay_kanji_onyomi">Он</string>
     <string name="overlay_kanji_kunyomi">Кун</string>
     <string name="overlay_character_pinyin">Пиньинь</string>
@@ -105,7 +94,6 @@
     <string name="translation_no_sentence">Нет предложения для перевода.</string>
     <string name="crop_whole_photo">Всё фото</string>
     <string name="crop_remember_area">Запоминать область</string>
-    <string name="overlay_error_no_device_ocr_offline">Для этого языка нет модели на устройстве. Отключите принудительный офлайн-режим, чтобы скачать модель.</string>
     <string name="overlay_freq_harmonic">Гарм.</string>
     <string name="overlay_freq_average">Сред.</string>
     <string name="diagnostics_hud_header">Диагностика</string>

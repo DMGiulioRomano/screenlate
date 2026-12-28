@@ -8,8 +8,6 @@ import com.vpr.screenlate.core.common.Language
 import com.vpr.screenlate.core.common.languageName
 import com.vpr.screenlate.core.common.log.Log
 import com.vpr.screenlate.core.common.redacted
-import com.vpr.screenlate.core.common.settings.AppSettingsRepository
-import com.vpr.screenlate.core.common.settings.DownloadSourcePreference
 import com.vpr.screenlate.core.common.settings.LanguageProfiles
 import com.vpr.screenlate.core.common.settings.LanguageProfilesState
 import com.vpr.screenlate.core.ocr.model.InstalledOcrModel
@@ -24,11 +22,10 @@ import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker
 import com.vpr.screenlate.dictionary.api.imports.DictionaryRepair
 import com.vpr.screenlate.dictionary.api.imports.DictionaryReset
 import com.vpr.screenlate.dictionary.api.imports.ImportTask
+import com.vpr.screenlate.dictionary.api.imports.olderThanShipped
 import com.vpr.screenlate.dictionary.api.registry.DictionaryEntity
 import com.vpr.screenlate.dictionary.api.registry.DictionaryKind
 import com.vpr.screenlate.dictionary.api.registry.DictionaryRepository
-import com.vpr.screenlate.dictionary.api.registry.DictionaryUpdate
-import com.vpr.screenlate.dictionary.api.registry.DictionaryUpdates
 import com.vpr.screenlate.dictionary.api.registry.isFor
 import com.vpr.screenlate.dictionary.api.registry.isReadBy
 import com.vpr.screenlate.languages.LeftoverModel
@@ -42,16 +39,14 @@ import java.util.UUID
 import javax.inject.Inject
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.async
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
-import kotlinx.coroutines.flow.last
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
@@ -62,29 +57,35 @@ import kotlinx.coroutines.withContext
 
 /**
  * A catalog entry with its state relative to the installed dictionaries and running imports; [task] is its queued or
- * running import, e.g. a download from the catalog or an update. [outdated] is an old copy to replace with the current
- * build ([CatalogEntry.outdatedCopy]); the entry does not count as installed then.
+ * running install. [outdated] is an installed copy older than the one the app carries, of the version [shipped]
+ * ([olderThanShipped]); the entry does not count as installed then.
  */
 data class CatalogItem(
     val entry: CatalogEntry,
     val installed: Boolean,
     val task: ImportTask? = null,
     val outdated: DictionaryEntity? = null,
+    val shipped: BundledDictionaries.Copy? = null,
 )
 
-/** Catalog entries with their installed state and the unfinished import named after each, if any. */
+/**
+ * The entries the app carries ([CatalogEntry.isBundled]) with their installed state and the unfinished import named after
+ * each, if any; [shipped] is what the app carries for each, by entry id ([BundledDictionaries.shippedCopies]). The
+ * catalog's other dictionaries come from files of the user's and are not listed.
+ */
 internal fun catalogItems(
     entries: List<CatalogEntry>,
     dictionaries: List<DictionaryEntity>,
     tasks: List<ImportTask>,
+    shipped: Map<String, BundledDictionaries.Copy> = emptyMap(),
 ): List<CatalogItem> {
     val running = tasks.filter { !it.finished }.associateBy { it.name }
-    return entries.map { entry ->
+    return entries.filter { it.isBundled }.map { entry ->
         val copies = dictionaries.filter(entry::matches)
-        // A download is named after the entry, an update after the installed dictionary it replaces.
+        // An install is named after the entry, one of an earlier version after the installed dictionary it replaces.
         val task = running[entry.title] ?: copies.firstNotNullOfOrNull { running[it.title] }
-        val outdated = entry.outdatedCopy(copies)
-        CatalogItem(entry, installed = copies.isNotEmpty() && outdated == null, task = task, outdated = outdated)
+        val outdated = olderThanShipped(copies, shipped[entry.id])
+        CatalogItem(entry, copies.isNotEmpty() && outdated == null, task, outdated, shipped[entry.id])
     }
 }
 
@@ -101,16 +102,9 @@ internal sealed interface TaskItem {
     }
 }
 
-/**
- * The cards of [tasks], in their order: two or more that wait for their turn share one card in the place of the
- * first. A download waiting for its retry keeps its own card, which tells so.
- */
-/** The queued downloads of [tasks] that wait for a network, as none is up ([online]). */
-internal fun waitingForNetwork(tasks: List<ImportTask>, online: Boolean): Set<UUID> =
-    if (online) emptySet() else tasks.filter { it.state == ImportTask.State.QUEUED && it.needsNetwork }.mapTo(hashSetOf()) { it.id }
-
+/** The cards of [tasks], in their order: two or more that wait for their turn share one card in the place of the first. */
 internal fun taskItems(tasks: List<ImportTask>): List<TaskItem> {
-    val waiting = tasks.filter { it.state == ImportTask.State.QUEUED && it.retries == 0 }
+    val waiting = tasks.filter { it.state == ImportTask.State.QUEUED }
     if (waiting.size < 2) return tasks.map(TaskItem::One)
     val ids = waiting.mapTo(hashSetOf()) { it.id }
     return tasks.mapNotNull { task ->
@@ -135,12 +129,12 @@ internal fun CatalogSection.key(sourceLanguage: String): String = "$sourceLangua
 
 /**
  * Whether a catalog section is open before the user opens or closes it: the translations into the interface language
- * ([interfaceLanguage], its code), and a section with a download under way, an update waiting or a dictionary the app
- * carries that is not installed, as one the user deleted comes back only from here.
+ * ([interfaceLanguage], its code), and a section with an install under way, an old copy to replace or a dictionary that
+ * is not installed, as one the user deleted comes back only from here.
  */
 internal fun CatalogSection.openByDefault(interfaceLanguage: String): Boolean =
     (kind == DictionaryKind.TERM && targetLanguage == interfaceLanguage) ||
-        items.any { it.task != null || it.outdated != null || (it.entry.isBundled && !it.installed) }
+        items.any { it.task != null || it.outdated != null || !it.installed }
 
 /**
  * A source language's catalog as the page shows it: [main] are the translations into English, into the language
@@ -190,8 +184,6 @@ data class DictionariesState(
     val tasks: List<ImportTask> = emptyList(),
     /** What the [tasks] are called on their cards, by task id ([ImportTask.shownName]). */
     val taskNames: Map<UUID, String> = emptyMap(),
-    /** The [tasks] that wait for a network ([waitingForNetwork]). */
-    val waitingForNetwork: Set<UUID> = emptySet(),
     val catalog: List<CatalogGroup> = emptyList(),
     /** The frequency dictionary that sorts the [shown] language's results. */
     val sortDictionaryId: Long? = null,
@@ -201,57 +193,25 @@ data class DictionariesState(
     val remoteCss: Map<String, List<String>> = emptyMap(),
     /** Ids of the dictionaries whose files are gone. */
     val withoutFiles: Set<Long> = emptySet(),
-    /** Subset of [withoutFiles] that can be reinstalled from the app bundle or downloaded again from the catalog. */
-    val repairableIds: Set<Long> = emptySet(),
-    /** Subset of [withoutFiles] whose repair archive lives inside the app bundle (works offline). */
+    /** Subset of [withoutFiles] whose archive the app carries; the others need the user's file again. */
     val bundledRepairableIds: Set<Long> = emptySet(),
-    /** Subset of [withoutFiles] that already have an active bundled or catalog repair import queued/running. */
+    /** Subset of [withoutFiles] that already have a repair import queued/running. */
     val repairingIds: Set<Long> = emptySet(),
     /** Bytes on disk by dictionary id, for the dictionaries in [others]; empty until measured. */
     val sizes: Map<Long, Long> = emptyMap(),
     /** The recognition models in [others], by language code. */
     val otherModels: Map<String, List<LeftoverModel>> = emptyMap(),
     val profiles: LanguageProfilesState = LanguageProfilesState.DEFAULT,
-    val offlineMode: Boolean = false,
-    val downloadSource: DownloadSourcePreference = DownloadSourcePreference.ORIGINAL_FIRST,
     val loaded: Boolean = false,
 ) {
     /** The turned-on languages, for which the last dictionary with definitions stays on. */
     val languages: List<Language> get() = profiles.turnedOn
 }
 
-/**
- * A newer version of an installed recognition model; [entry] downloads it, the installed one works until then.
- * [languages] are the codes of the languages that read with it, as several titles ("Tesseract, fast") name no language.
- */
-data class ModelUpdate(val entry: CatalogEntry, val installedVersion: String, val languages: List<String> = listOf(entry.sourceLanguage))
-
-/** Result of the last update check; [updates] is null while checking, [models] are the recognition models'. */
-data class UpdateCheck(val updates: List<DictionaryUpdate>?, val models: List<ModelUpdate> = emptyList())
-
-/**
- * The check after [started] updates were queued. Null once every update has started: the task cards show them, and an
- * empty list would read as "all up to date" while they download.
- */
-internal fun UpdateCheck?.without(started: List<DictionaryUpdate>, startedModels: List<ModelUpdate> = emptyList()): UpdateCheck? {
-    val updates = this?.updates.orEmpty() - started.toSet()
-    val models = this?.models.orEmpty() - startedModels.toSet()
-    return if (updates.isEmpty() && models.isEmpty()) null else UpdateCheck(updates, models)
-}
-
-/** Installed models whose catalog entry names another version; a model of several entries takes the first one. */
-internal fun modelUpdates(entries: List<CatalogEntry>, installed: List<InstalledOcrModel>): List<ModelUpdate> =
-    installed.mapNotNull { model ->
-        val its = entries.filter { it.isModel && it.model == model.id }
-        val entry = its.firstOrNull() ?: return@mapNotNull null
-        ModelUpdate(entry, model.version, its.map { it.sourceLanguage }.distinct()).takeIf { entry.version != model.version }
-    }
-
 @HiltViewModel
 class DictionariesViewModel @Inject constructor(
     private val repository: DictionaryRepository,
     private val imports: DictionaryImports,
-    private val dictionaryUpdates: DictionaryUpdates,
     private val bundled: BundledDictionaries,
     private val lookup: DictionaryLookup,
     private val dictionaryRepair: DictionaryRepair,
@@ -260,26 +220,22 @@ class DictionariesViewModel @Inject constructor(
     private val catalog: DictionaryCatalog,
     private val profiles: LanguageProfiles,
     private val store: OcrModelStore,
-    private val appSettings: AppSettingsRepository,
     savedState: SavedStateHandle,
 ) : ViewModel() {
     private val shownLanguage = ShownLanguage(profiles, viewModelScope)
         .apply { Language.of(savedState.get<String>(ARG_LANGUAGE))?.let(::show) }
     private val copyError = MutableStateFlow<String?>(null)
     private val mutableDeleteError = MutableStateFlow<String?>(null)
-    private val updateCheck = MutableStateFlow<UpdateCheck?>(null)
     private val integrityCheck = MutableStateFlow<IntegrityCheckState?>(null)
-
-    /** Null until the user checks for updates. */
-    val updateState: StateFlow<UpdateCheck?> = updateCheck
 
     /** Null until the user checks dictionary integrity. */
     val integrityState: StateFlow<IntegrityCheckState?> = integrityCheck
 
     val state: StateFlow<DictionariesState> = combine(
         repository.dictionaries,
-        combine(imports.tasks, imports.online, appSettings.offlineMode, appSettings.downloadSource, ::ImportEnvironment),
-        catalog.entries(),
+        imports.tasks,
+        // Reading the versions the app carries opens its archives; the list does not wait for them.
+        catalog.entries().combine(flow { emit(bundled.shippedCopies()) }.onStart { emit(emptyMap()) }, ::Pair),
         combine(repository.sortDictionaryIds(), profiles.state, shownLanguage.language, ::Triple),
         // Reading the styles loads the engine and checking files takes a moment; the list does not wait for them.
         combine(
@@ -310,8 +266,8 @@ class DictionariesViewModel @Inject constructor(
                     } ?: FileChecks(),
                 )
             },
-    ) { dictionaries, env, entries, (sortIds, profileState, shown), checks ->
-        val items = catalogItems(entries, dictionaries, env.tasks)
+    ) { dictionaries, tasks, (entries, shipped), (sortIds, profileState, shown), checks ->
+        val items = catalogItems(entries, dictionaries, tasks, shipped)
         val shownDictionaries = dictionaries.filter { it.isReadBy(shown) }
         val damagedDictionaries = checks.withoutFiles.mapNotNull { id -> dictionaries.firstOrNull { it.id == id } }
         DictionariesState(
@@ -321,11 +277,8 @@ class DictionariesViewModel @Inject constructor(
             },
             others = otherLanguages(dictionaries, profileState.turnedOn, checks.sizes, checks.models),
             shown = shown,
-            tasks = env.tasks.filter { !it.finished || it.state == ImportTask.State.FAILED },
-            taskNames = env.tasks.associate { it.id to it.shownName(entries) },
-            waitingForNetwork = waitingForNetwork(env.tasks, env.online),
-            offlineMode = env.offlineMode,
-            downloadSource = env.downloadSource,
+            tasks = tasks.filter { !it.finished || it.state == ImportTask.State.FAILED },
+            taskNames = tasks.associate { it.id to it.shownName(entries) },
             catalog = groupCatalog(items.filter { !it.entry.isModel && it.entry.isReadBy(shown) }, shown),
             sortDictionaryId = sortDictionaryId(shownDictionaries.filter { it.id !in checks.withoutFiles }, sortIds[shown]),
             links = dictionaries.associate { dictionary ->
@@ -333,15 +286,11 @@ class DictionariesViewModel @Inject constructor(
             },
             remoteCss = checks.remoteCss,
             withoutFiles = checks.withoutFiles,
-            repairableIds = checks.withoutFiles.filterTo(hashSetOf()) { id ->
-                val dictionary = dictionaries.firstOrNull { it.id == id }
-                dictionary != null && (id in checks.bundledRepairable || entries.any { it.matches(dictionary) })
-            },
             bundledRepairableIds = checks.bundledRepairable + checks.withoutFiles.filter { id ->
-                // A copy downloaded before the app carried the dictionary is replaced from the app as well.
-                dictionaries.firstOrNull { it.id == id }?.let { copy -> entries.firstOrNull { it.matches(copy) } }?.isBundled == true
+                // A copy installed before the app carried the dictionary is replaced from the app as well.
+                dictionaries.firstOrNull { it.id == id }?.let { copy -> entries.any { it.isBundled && it.matches(copy) } } == true
             },
-            repairingIds = repairingDictionaryIds(damagedDictionaries, checks.bundledRepairable, entries, env.tasks),
+            repairingIds = repairingDictionaryIds(damagedDictionaries, checks.bundledRepairable, entries, tasks),
             sizes = checks.sizes,
             otherModels = checks.models,
             profiles = profileState,
@@ -421,28 +370,14 @@ class DictionariesViewModel @Inject constructor(
         copyError.value = null
     }
 
-    fun download(entry: CatalogEntry) {
-        viewModelScope.launch {
-            imports.download(entry.downloadUrl, entry.title, indexUrl = entry.indexUrl.takeIf { entry.resolveLatest }, entry = entry)
-        }
+    /** Installs a dictionary the app carries. */
+    fun install(entry: CatalogEntry) {
+        viewModelScope.launch { imports.install(entry) }
     }
 
-    /** Replaces [copy], an old build of [entry], with the current build in its place. */
+    /** Replaces [copy], an old build of [entry], with the one the app carries, in its place. */
     fun replace(entry: CatalogEntry, copy: DictionaryEntity) {
-        viewModelScope.launch {
-            val pinnedOrigin = entry.indexUrl == null && !entry.hasMirror
-            imports.download(
-                entry.downloadUrl,
-                copy.title,
-                indexUrl = entry.indexUrl.takeIf { entry.resolveLatest },
-                replaces = copy.id,
-                entry = entry,
-                route = copy.installRoute,
-                expectedSha256 = entry.sha256.takeIf { pinnedOrigin },
-                expectedSize = entry.downloadSize.takeIf { pinnedOrigin && it > 0 && entry.sha256 != null },
-                expectedRevision = entry.revision.takeIf { entry.isPinnedBuild },
-            )
-        }
+        viewModelScope.launch { imports.install(entry, replaces = copy.id) }
     }
 
     fun setEnabled(dictionary: DictionaryEntity, enabled: Boolean) {
@@ -477,62 +412,16 @@ class DictionariesViewModel @Inject constructor(
         }
     }
 
-    fun setDownloadSource(source: DownloadSourcePreference) {
-        if (state.value.downloadSource != source) updateCheck.value = null
-        viewModelScope.launch { appSettings.setDownloadSource(source) }
-    }
-
-
-    fun checkUpdates() {
-        updateCheck.value = UpdateCheck(null)
-        viewModelScope.launch {
-            updateCheck.value = coroutineScope {
-                // Fetch once so dictionary and model checks evaluate the same catalog revision.
-                val entries = catalog.entries().last()
-                val dictionaries = async { dictionaryUpdates.check(entries) }
-                val models = async { modelUpdates(entries, store.models.value) }
-                UpdateCheck(dictionaries.await(), models.await())
-            }
-        }
-    }
-
-    fun update(items: List<DictionaryUpdate>, models: List<ModelUpdate> = emptyList()) {
-        viewModelScope.launch {
-            items.forEach { update ->
-                imports.download(
-                    url = update.downloadUrl,
-                    name = update.dictionary.title,
-                    indexUrl = update.indexUrl,
-                    replaces = update.dictionary.id,
-                    entry = update.entry,
-                    route = update.route,
-                    expectedSha256 = update.expectedSha256,
-                    expectedSize = update.expectedSize,
-                    expectedRevision = update.revision,
-                )
-            }
-            models.forEach { imports.downloadModel(it.entry) }
-        }
-        updateCheck.value = updateCheck.value.without(items, models)
-    }
-
     fun checkIntegrity() {
         integrityCheck.value = IntegrityCheckState.Checking
         viewModelScope.launch {
             try {
                 val summary = dictionaryRepair.verifyIntegrity()
-                val entries = try {
-                    catalog.entries().first()
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (_: Exception) {
-                    catalog.local()
-                }
+                val entries = catalog.entries().first()
                 val damaged = summary.damaged.map { dictionary ->
                     DamagedDictionary(
                         dictionary = dictionary,
-                        catalogEntry = entries.firstOrNull { it.matches(dictionary) },
-                        bundledAvailable = dictionaryRepair.isRepairableFromBundle(dictionary),
+                        repairable = dictionaryRepair.isRepairableFromBundle(dictionary) || entries.any { it.isBundled && it.matches(dictionary) },
                     )
                 }
                 integrityCheck.value = IntegrityCheckState.Done(
@@ -553,53 +442,20 @@ class DictionariesViewModel @Inject constructor(
         integrityCheck.value = null
     }
 
-    fun repairDictionary(dictionary: DictionaryEntity) {
-        viewModelScope.launch {
-            if (dictionaryRepair.isRepairableFromBundle(dictionary)) {
-                dictionaryRepair.repairBundled(listOf(dictionary))
-                removeFromIntegrityCard(setOf(dictionary.id))
-            } else {
-                val entries = try {
-                    catalog.entries().first()
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (_: Exception) {
-                    catalog.local()
-                }
-                val entry = entries.firstOrNull { it.matches(dictionary) } ?: return@launch
-                if (!entry.isBundled && appSettings.offlineMode.first()) return@launch
-                imports.download(
-                    url = entry.downloadUrl,
-                    name = entry.title,
-                    indexUrl = entry.indexUrl.takeIf { entry.resolveLatest },
-                    replaces = dictionary.id,
-                    entry = entry,
-                    allowRouteFallback = true,
-                )
-                removeFromIntegrityCard(setOf(dictionary.id))
-            }
-        }
-    }
+    /** Installs [dictionary] again from the app, when the app carries it. */
+    fun repairDictionary(dictionary: DictionaryEntity) = repairAll(listOf(dictionary))
 
-    fun repairAll(items: List<DamagedDictionary>) {
+    fun repairAll(damaged: List<DictionaryEntity>) {
         viewModelScope.launch {
-            val offline = appSettings.offlineMode.first()
-            val autoRepairable = items.filter { canRepairDictionary(it.carried, it.catalogEntry != null, offline) }
-            if (autoRepairable.isEmpty()) return@launch
-            val bundledTargets = autoRepairable.filter { it.bundledAvailable }.map { it.dictionary }
-            if (bundledTargets.isNotEmpty()) dictionaryRepair.repairBundled(bundledTargets)
-            autoRepairable.filterNot { it.bundledAvailable }.forEach { item ->
-                val entry = item.catalogEntry ?: return@forEach
-                imports.download(
-                    url = entry.downloadUrl,
-                    name = entry.title,
-                    indexUrl = entry.indexUrl.takeIf { entry.resolveLatest },
-                    replaces = item.dictionary.id,
-                    entry = entry,
-                    allowRouteFallback = true,
-                )
+            val (ownInstalls, others) = damaged.partition { dictionaryRepair.isRepairableFromBundle(it) }
+            if (ownInstalls.isNotEmpty()) dictionaryRepair.repairBundled(ownInstalls)
+            val entries = catalog.entries().first()
+            val reinstalled = others.filter { dictionary ->
+                val entry = entries.firstOrNull { it.isBundled && it.matches(dictionary) }
+                if (entry != null) imports.install(entry, replaces = dictionary.id)
+                entry != null
             }
-            removeFromIntegrityCard(autoRepairable.mapTo(hashSetOf()) { it.dictionary.id })
+            removeFromIntegrityCard((ownInstalls + reinstalled).mapTo(hashSetOf()) { it.id })
         }
     }
 
@@ -627,12 +483,12 @@ class DictionariesViewModel @Inject constructor(
         }
     }
 
-    /** Removes a finished [task] from the list; a stopped download's file is deleted. */
+    /** Removes a finished [task] from the list. */
     fun dismiss(task: ImportTask) {
         viewModelScope.launch { imports.dismiss(task.id) }
     }
 
-    /** Queues a stopped download again; see [ImportTask.resumable]. */
+    /** Queues a failed install again; see [ImportTask.resumable]. */
     fun resume(task: ImportTask) {
         viewModelScope.launch { imports.resume(task.id) }
     }
@@ -663,18 +519,11 @@ class DictionariesViewModel @Inject constructor(
 
 private const val TAG = "Dictionaries"
 
-private data class ImportEnvironment(
-    val tasks: List<ImportTask>,
-    val online: Boolean,
-    val offlineMode: Boolean,
-    val downloadSource: DownloadSourcePreference,
-)
-
 /** Inputs that trigger [FileChecks] recalculation. */
 private data class FileCheckInputs(
     val dictionaries: List<DictionaryEntity>,
     val turnedOn: List<Language>,
-    val models: List<com.vpr.screenlate.core.ocr.model.InstalledOcrModel>,
+    val models: List<InstalledOcrModel>,
     val shown: Language,
 )
 
@@ -687,14 +536,8 @@ private data class FileChecks(
     val models: Map<String, List<LeftoverModel>> = emptyMap(),
 )
 
-data class DamagedDictionary(
-    val dictionary: DictionaryEntity,
-    val catalogEntry: CatalogEntry?,
-    val bundledAvailable: Boolean,
-) {
-    /** Whether the app carries the dictionary, so that repairing it needs no network. */
-    val carried: Boolean get() = bundledAvailable || catalogEntry?.isBundled == true
-}
+/** A dictionary with damaged files; a [repairable] one is installed again from the app, any other needs its file. */
+data class DamagedDictionary(val dictionary: DictionaryEntity, val repairable: Boolean)
 
 sealed interface IntegrityCheckState {
     data object Checking : IntegrityCheckState
@@ -781,11 +624,7 @@ private fun groupCatalog(items: List<CatalogItem>, active: Language): List<Catal
         }
 }
 
-/** Whether repairing a damaged dictionary can run under the active [offlineMode] setting. */
-internal fun canRepairDictionary(bundledAvailable: Boolean, hasCatalogEntry: Boolean, offlineMode: Boolean): Boolean =
-    bundledAvailable || (!offlineMode && hasCatalogEntry)
-
-/** Damaged dictionaries whose repair (bundled install or catalog download) already has an active import task. */
+/** Damaged dictionaries whose repair (the bundled install or one of its own) already has an active import task. */
 internal fun repairingDictionaryIds(
     damaged: List<DictionaryEntity>,
     bundledRepairableIds: Set<Long>,

@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="audio_pack_title">Áudio offline</string>
-    <string name="audio_pack_only">Apenas coleções offline</string>
-    <string name="audio_pack_only_hint">Usa as gravações instaladas. Quando não há gravação, usa a voz do sistema.</string>
     <string name="audio_pack_import">Importar coleção</string>
     <string name="audio_pack_replace">Importar substituição</string>
     <string name="audio_pack_imported">Importada de arquivo · %1$s</string>
@@ -18,13 +16,7 @@
     <string name="audio_pack_formats">Escolha um arquivo do Forvo (.zip, .tar.xz, .tar.gz, .tar.bz2, .tar) ou um banco de áudio Android (android.db) para este idioma.</string>
     <string name="audio_pack_instructions">Onde baixar os arquivos</string>
     <string name="audio_pack_remove_title">Excluir coleção de áudio?</string>
-    <string name="audio_pack_downloading">Baixando áudio offline…</string>
     <string name="audio_pack_downloaded">Baixada · %1$s</string>
-    <string name="audio_pack_missing_download">Coleção indisponível. Baixe-a novamente.</string>
-    <string name="audio_pack_credits">Licenças e créditos</string>
-    <string name="audio_pack_check_done">Verificação de atualizações concluída.</string>
-    <string name="audio_pack_check_error">Não foi possível verificar as atualizações. Tente novamente com conexão à internet.</string>
-    <string name="audio_pack_download_error">Não foi possível baixar a coleção. Tente novamente.</string>
     <string name="audio_pack_remove_error">Não foi possível excluir a coleção de áudio.</string>
     <string name="audio_pack_duplicate">Esta coleção de áudio já foi importada.</string>
     <string name="audio_pack_conflict_title">Coleção já instalada</string>
@@ -35,7 +27,6 @@
     <string name="audio_source_disable">Desativar fonte</string>
     <string name="audio_source_disabled">Desativado</string>
     <string name="audio_source_unavailable">Indisponível</string>
-    <string name="audio_source_skipped_offline_only">Ignorado enquanto “Somente coleções off-line” estiver ativado</string>
     <string name="audio_pack_error_title">Erro de áudio off-line</string>
     <string name="audio_pack_third_party">As coleções de áudio off-line são gravações de terceiros criadas por seus respectivos autores e comunidades sob suas próprias licenças.</string>
 </resources>

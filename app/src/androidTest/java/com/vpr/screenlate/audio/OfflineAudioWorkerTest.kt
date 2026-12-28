@@ -19,7 +19,7 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class OfflineAudioWorkerTest {
     @Test
-    fun workManagerRunsTheAudioWorkerAndReturnsItsDownloadError() = runBlocking {
+    fun aDownloadQueuedByAnEarlierVersionEndsWithoutAnError() = runBlocking {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val manager = WorkManager.getInstance(context)
         val request = OneTimeWorkRequestBuilder<OfflineAudioWorker>()
@@ -28,13 +28,10 @@ class OfflineAudioWorkerTest {
 
         manager.enqueue(request).await()
         try {
-            // A request without a pack fails before making a network request.
             val result = withTimeout(15_000) {
                 manager.getWorkInfoByIdFlow(request.id).filterNotNull().first { it.state.isFinished }
             }
-            assertThat(result.state).isEqualTo(WorkInfo.State.FAILED)
-            assertThat(result.outputData.getString(OfflineAudioWorker.ERROR))
-                .isEqualTo(OfflineAudioWorker.DOWNLOAD_ERROR)
+            assertThat(result.state).isEqualTo(WorkInfo.State.SUCCEEDED)
         } finally {
             manager.cancelWorkById(request.id).await()
         }

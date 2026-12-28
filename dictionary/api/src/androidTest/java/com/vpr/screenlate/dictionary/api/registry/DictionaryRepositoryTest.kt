@@ -16,7 +16,6 @@ import com.vpr.screenlate.dictionary.api.imports.DictionaryImports
 import com.vpr.screenlate.dictionary.api.DictionaryMetadata
 import com.vpr.screenlate.dictionary.api.DictionarySet
 import com.vpr.screenlate.dictionary.api.FrequencyOrder
-import com.vpr.screenlate.dictionary.api.imports.DownloadRouteKind
 import com.vpr.screenlate.dictionary.api.ImportedDictionary
 import com.vpr.screenlate.dictionary.api.LookupOptions
 import com.vpr.screenlate.dictionary.api.catalog.CatalogEntry
@@ -396,8 +395,8 @@ class DictionaryRepositoryTest {
                     PreferenceDataStoreFactory.create { File(root, "migrated-prefs.preferences_pb") },
                     DictionaryLanguageDetector(context),
                 )
-                val imported = migratedRepo.import(archive("MirrorDict", terms = 5), installRoute = DownloadRouteKind.MIRROR)
-                assertThat(migratedRepo.get(imported.id)?.installRoute).isEqualTo(DownloadRouteKind.MIRROR)
+                val imported = migratedRepo.import(archive("FileDict", terms = 5))
+                assertThat(migratedRepo.get(imported.id)?.installRoute).isNull()
             } finally {
                 migratedDb.close()
             }

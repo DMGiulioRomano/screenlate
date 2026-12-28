@@ -27,7 +27,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 
 internal interface TtsEngine {
     fun setOnUtteranceProgressListener(listener: UtteranceProgressListener)
-    fun setLanguage(locale: Locale): Int
+    /** Whether an installed voice that needs no network reads [locale]'s language, and is now chosen. */
     fun setOfflineLanguage(locale: Locale): Boolean
     fun hasOfflineVoice(): Boolean
 
@@ -50,7 +50,6 @@ private class PlatformTtsEngine(context: Context, onInit: (Int) -> Unit) : TtsEn
     override fun setOnUtteranceProgressListener(listener: UtteranceProgressListener) {
         tts.setOnUtteranceProgressListener(listener)
     }
-    override fun setLanguage(locale: Locale): Int = tts.setLanguage(locale)
     override fun setOfflineLanguage(locale: Locale): Boolean = tts.voices.orEmpty()
         .filter { it.isInstalledOffline() && it.locale.language == locale.language }
         .sortedWith(compareByDescending<Voice> { it.locale == locale }
@@ -80,16 +79,16 @@ private class PlatformTtsEngine(context: Context, onInit: (Int) -> Unit) : TtsEn
     override fun shutdown() = tts.shutdown()
 }
 
-/** A bounded native lane keeps engine IPC off Main and prevents a late queued Speak from passing Stop. */
+/**
+ * A bounded native lane keeps engine IPC off Main and prevents a late queued Speak from passing Stop. Only installed
+ * voices are used: the engine would send the text of the others to its servers.
+ */
 internal class AndroidSpeechOutput internal constructor(
     private val createEngine: (onInit: (Int) -> Unit) -> TtsEngine,
     private val maxInputLength: () -> Int = { TextToSpeech.getMaxSpeechInputLength() },
     private val audioAttributes: () -> AudioAttributes? = ::speechAudioAttributes,
-    private val isOffline: () -> Boolean = { false },
 ) : SpeechOutput {
-    constructor(context: Context, isOffline: () -> Boolean) : this(
-        createEngine = { onInit -> PlatformTtsEngine(context, onInit) }, isOffline = isOffline,
-    )
+    constructor(context: Context) : this(createEngine = { onInit -> PlatformTtsEngine(context, onInit) })
 
     private val lane = ThreadPoolExecutor(1, 1, 0, TimeUnit.MILLISECONDS, ArrayBlockingQueue(2),
         { task -> Thread(task, "pronunciation-tts").apply { isDaemon = true } })
@@ -146,8 +145,7 @@ internal class AndroidSpeechOutput internal constructor(
                 return@native false
             }
             val locales = (listOf(language.support.speechTag) + language.support.otherSpeechTags).map(Locale::forLanguageTag)
-            val available = if (isOffline()) locales.any(tts::setOfflineLanguage)
-            else locales.any { tts.setLanguage(it) >= TextToSpeech.LANG_AVAILABLE }
+            val available = locales.any(tts::setOfflineLanguage)
             if (available) tts.setAudioAttributes(audioAttributes()) else outdated = !tts.isConnected()
             available
         }
@@ -223,7 +221,7 @@ internal class AndroidSpeechOutput internal constructor(
         utterance.set(request)
         val accepted = native {
             if (text.length > maxInputLength()) return@native false
-            val tts = engine?.takeIf { !isOffline() || it.hasOfflineVoice() } ?: return@native false
+            val tts = engine?.takeIf { it.hasOfflineVoice() } ?: return@native false
             if (!canStart()) return@native false
             (tts.synthesizeToFile(text, Bundle(), file, request.id) == TextToSpeech.SUCCESS)
                 .also { request.submitted.set(it) }
@@ -237,7 +235,7 @@ internal class AndroidSpeechOutput internal constructor(
         utterance.set(request)
         val accepted = native {
             if (text.length > maxInputLength()) return@native false
-            val tts = engine?.takeIf { !isOffline() || it.hasOfflineVoice() } ?: return@native false
+            val tts = engine?.takeIf { it.hasOfflineVoice() } ?: return@native false
             val params = Bundle().apply { putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, volume) }
             if (!canStart()) return@native false
             (tts.speak(text, TextToSpeech.QUEUE_FLUSH, params, request.id) == TextToSpeech.SUCCESS)

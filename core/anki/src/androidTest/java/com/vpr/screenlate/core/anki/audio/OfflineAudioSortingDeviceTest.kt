@@ -2,7 +2,6 @@ package com.vpr.screenlate.core.anki.audio
 
 import android.database.sqlite.SQLiteDatabase
 import androidx.datastore.core.DataStore
-import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -20,7 +19,6 @@ import java.util.zip.ZipOutputStream
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
-import okhttp3.OkHttpClient
 import org.apache.commons.compress.archivers.tar.TarArchiveEntry
 import org.apache.commons.compress.archivers.tar.TarArchiveOutputStream
 import org.apache.commons.compress.compressors.bzip2.BZip2CompressorOutputStream
@@ -249,7 +247,7 @@ class OfflineAudioSortingDeviceTest {
     }
 
     @Test
-    fun audioFinderInvalidatesClipCacheWhenSubSourceOrderOrPackOrderChanges() = runBlocking {
+    fun audioFinderFollowsSubSourceOrderAndPackOrderChanges() = runBlocking {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val root = File(context.cacheDir, "offline-audio-finder-${UUID.randomUUID()}")
         try {
@@ -278,12 +276,7 @@ class OfflineAudioSortingDeviceTest {
 
             val store = InMemoryPrefsStore()
             val repo = AudioSettingsRepository(store, collections)
-            val finder = AudioFinder(
-                directory = File(root, "audio-cache"),
-                client = OkHttpClient(),
-                settings = repo,
-                offlineCollections = collections,
-            )
+            val finder = AudioFinder(repo, collections)
 
             // Default: Pack 1 nhk16 (row 1).
             val clip1 = requireNotNull(finder.find("猫", "ねこ", Language.JAPANESE))
@@ -315,7 +308,7 @@ class OfflineAudioSortingDeviceTest {
             val clip3 = requireNotNull(finder.find("猫", "ねこ", Language.JAPANESE))
             assertThat(clip3.offlineGeneration).isEqualTo(id2.toString())
 
-            // Disabled Pack 1 forvo is omitted from findCandidates as well.
+            // Disabled Pack 1 forvo is omitted from the candidates as well.
             val offlineCandidates = finder.candidates("猫", "ねこ", Language.JAPANESE).filter { it.offline != null }
             assertThat(offlineCandidates.map { it.source.subSource to it.source.collectionId })
                 .containsExactly("nhk16" to id2.toString(), "nhk16" to id1.toString())

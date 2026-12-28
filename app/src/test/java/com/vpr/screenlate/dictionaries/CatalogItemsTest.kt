@@ -1,6 +1,7 @@
 package com.vpr.screenlate.dictionaries
 
 import com.vpr.screenlate.dictionary.api.catalog.CatalogEntry
+import com.vpr.screenlate.dictionary.api.imports.BundledDictionaries
 import com.vpr.screenlate.dictionary.api.imports.ImportTask
 import com.vpr.screenlate.dictionary.api.registry.DictionaryEntity
 import com.vpr.screenlate.dictionary.api.registry.DictionaryKind
@@ -14,7 +15,7 @@ import org.junit.Test
 class CatalogItemsTest {
     private fun entry(title: String) = CatalogEntry(
         id = title, title = title, installedTitle = title, kind = DictionaryKind.TERM, sourceLanguage = "ja",
-        downloadUrl = "https://example.org/$title.zip",
+        downloadUrl = "asset:///bundled/$title.zip",
     )
 
     private fun dictionary(title: String) = DictionaryEntity(
@@ -29,14 +30,14 @@ class CatalogItemsTest {
 
     @Test
     fun `an entry gets its unfinished import, finished ones are left out`() {
-        val downloading = task("A", ImportTask.State.DOWNLOADING, 40)
+        val installing = task("A", ImportTask.State.IMPORTING, 40)
         val items = catalogItems(
             entries = listOf(entry("A"), entry("B"), entry("C")),
             dictionaries = listOf(dictionary("B")),
-            tasks = listOf(downloading, task("B", ImportTask.State.SUCCEEDED), task("C", ImportTask.State.FAILED)),
+            tasks = listOf(installing, task("B", ImportTask.State.SUCCEEDED), task("C", ImportTask.State.FAILED)),
         )
 
-        assertEquals(downloading, items[0].task)
+        assertEquals(installing, items[0].task)
         assertFalse(items[0].installed)
         assertNull(items[1].task)
         assertTrue(items[1].installed)
@@ -44,8 +45,16 @@ class CatalogItemsTest {
     }
 
     @Test
-    fun `an update of an installed dictionary shows on its entry too`() {
-        // Updates are named after the installed dictionary, whose title differs from the entry's.
+    fun `a dictionary the app does not carry is not listed`() {
+        val other = entry("Own").copy(downloadUrl = "https://example.org/own.zip")
+        val items = catalogItems(listOf(other, entry("A")), listOf(dictionary("Own")), listOf(task("Own", ImportTask.State.QUEUED)))
+
+        assertEquals(listOf("A"), items.map { it.entry.title })
+    }
+
+    @Test
+    fun `a replacement queued by an earlier version shows on its entry too`() {
+        // Those are named after the installed dictionary, whose title differs from the entry's.
         val entry = entry("Wiktionary (ja–en)").copy(installedTitle = "wty-ja-en")
         val update = task("wty-ja-en", ImportTask.State.QUEUED)
         val item = catalogItems(listOf(entry), listOf(dictionary("wty-ja-en")), listOf(update)).single()
@@ -55,53 +64,32 @@ class CatalogItemsTest {
     }
 
     @Test
-    fun `an old copy that cannot update itself is offered the current build, the replacement shows on its entry`() {
-        val entry = entry("JMdict").copy(installedTitle = "JMdict [", oldTitles = listOf("JMdict"), indexUrl = "https://example.org/i.json")
-        val old = dictionary("JMdict")
-        val item = catalogItems(listOf(entry), listOf(old), emptyList()).single()
+    fun `a copy older than the carried one is offered that version, the replacement shows on its entry`() {
+        val cedict = entry("CC-CEDICT").copy(installedTitle = "CC-CEDICT [", sourceLanguage = "zh")
+        val shipped = mapOf("CC-CEDICT" to BundledDictionaries.Copy("CC-CEDICT [2026-12-27]", "2026-12-27"))
+        val old = dictionary("CC-CEDICT [2026-12-26]").copy(revision = "2026-12-26", isUpdatable = true, indexUrl = "https://example.org/i.json")
+        val item = catalogItems(listOf(cedict), listOf(old), emptyList(), shipped).single()
 
         assertFalse(item.installed)
         assertEquals(old, item.outdated)
+        assertEquals("2026-12-27", item.shipped?.revision)
 
-        val replacing = task("JMdict", ImportTask.State.DOWNLOADING)
-        assertEquals(replacing, catalogItems(listOf(entry), listOf(old), listOf(replacing)).single().task)
+        val replacing = task("CC-CEDICT", ImportTask.State.IMPORTING)
+        assertEquals(replacing, catalogItems(listOf(cedict), listOf(old), listOf(replacing), shipped).single().task)
 
-        // Next to a current copy the old one is left alone.
-        val current = dictionary("JMdict [2026-10-01]").copy(isUpdatable = true, indexUrl = "https://example.org/i.json")
-        val both = catalogItems(listOf(entry), listOf(old, current), emptyList()).single()
-        assertTrue(both.installed)
-        assertNull(both.outdated)
+        // The same or a newer version stays as it is, and so does any copy while the carried version is not read yet.
+        val current = old.copy(title = "CC-CEDICT [2026-12-27]", revision = "2026-12-27")
+        assertNull(catalogItems(listOf(cedict), listOf(current), emptyList(), shipped).single().outdated)
+        val unread = catalogItems(listOf(cedict), listOf(old), emptyList()).single()
+        assertTrue(unread.installed)
+        assertNull(unread.outdated)
     }
 
     @Test
     fun `the ring is empty while queued, fills with a known percent and spins otherwise`() {
         assertEquals(0f, ringProgress(task("A", ImportTask.State.QUEUED, 30)))
-        assertEquals(0.45f, ringProgress(task("A", ImportTask.State.DOWNLOADING, 45))!!, 0.0001f)
+        assertEquals(0.45f, ringProgress(task("A", ImportTask.State.IMPORTING, 45))!!, 0.0001f)
         assertEquals(1f, ringProgress(task("A", ImportTask.State.CONVERTING, 130))!!, 0.0001f)
-        assertNull(ringProgress(task("A", ImportTask.State.DOWNLOADING)))
         assertNull(ringProgress(task("A", ImportTask.State.IMPORTING)))
-    }
-
-    @Test
-    fun `a pinned catalog entry with a newer revision marks the installed copy outdated`() {
-        val bkrs = entry("BKRS (zh–ru)").copy(
-            installedTitle = "BKRS",
-            sourceLanguage = "zh",
-            sha256 = "a".repeat(64),
-            revision = "2026-12-07",
-        )
-        val old = dictionary("BKRS").copy(sourceLanguage = "zh", revision = "2026-05-01")
-        val outdatedItem = catalogItems(listOf(bkrs), listOf(old), emptyList()).single()
-
-        assertFalse(outdatedItem.installed)
-        assertEquals(old, outdatedItem.outdated)
-
-        val replacing = task("BKRS", ImportTask.State.DOWNLOADING)
-        assertEquals(replacing, catalogItems(listOf(bkrs), listOf(old), listOf(replacing)).single().task)
-
-        val current = dictionary("BKRS").copy(sourceLanguage = "zh", revision = "2026-12-07")
-        val currentItem = catalogItems(listOf(bkrs), listOf(current), emptyList()).single()
-        assertTrue(currentItem.installed)
-        assertNull(currentItem.outdated)
     }
 }

@@ -1,7 +1,5 @@
 <resources>
     <string name="audio_source_tts">تحويل النص إلى كلام</string>
-    <string name="audio_source_url">عنوان URL مخصّص</string>
-    <string name="audio_source_json">عنوان URL مخصّص (JSON)</string>
 
     <string name="anki_problem_not_installed">AnkiDroid غير مثبّت.</string>
     <string name="anki_problem_no_permission">لا يوجد وصول إلى AnkiDroid.</string>

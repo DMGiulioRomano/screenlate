@@ -4,7 +4,6 @@ import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.vpr.screenlate.core.common.Language
-import com.vpr.screenlate.core.common.settings.AppSettingsRepository
 import com.vpr.screenlate.core.common.settings.LanguageProfiles
 import com.vpr.screenlate.core.common.settings.LanguageProfilesState
 import com.vpr.screenlate.core.ocr.model.ModelOcrEngine
@@ -28,7 +27,7 @@ import kotlinx.coroutines.withContext
 /** The import of a model file; [result] is null while it runs. */
 data class ModelImportState(val result: ModelImport?)
 
-/** The on-device model of each turned-on language: chosen, downloaded, imported and deleted in the recognition settings. */
+/** The on-device model of each turned-on language: chosen, installed, imported and deleted in the recognition settings. */
 @HiltViewModel
 class OcrModelsViewModel @Inject constructor(
     languageProfiles: LanguageProfiles,
@@ -36,7 +35,6 @@ class OcrModelsViewModel @Inject constructor(
     private val store: OcrModelStore,
     private val choices: OcrModelChoices,
     private val imports: DictionaryImports,
-    private val appSettings: AppSettingsRepository,
     private val modelImport: OcrModelImport,
     engines: Set<@JvmSuppressWildcards ModelOcrEngine>,
 ) : ViewModel() {
@@ -56,9 +54,6 @@ class OcrModelsViewModel @Inject constructor(
     /** The languages' flags ([LanguageProfilesState.flagCountry]); null until the first read. */
     val profiles: StateFlow<LanguageProfilesState?> =
         languageProfiles.state.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
-
-    val offlineMode: StateFlow<Boolean> =
-        appSettings.offlineMode.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), appSettings.cachedOfflineMode ?: false)
 
     private val mutableImportState = MutableStateFlow<ModelImportState?>(null)
 
@@ -83,12 +78,10 @@ class OcrModelsViewModel @Inject constructor(
         viewModelScope.launch { choices.choose(language, option.id) }
     }
 
-    /** Queues the model's download, or its install from the app, with the models it requires; it reads once chosen. */
-    fun download(option: OcrModelOption) {
-        viewModelScope.launch {
-            if (!option.bundled && appSettings.offlineMode.first()) return@launch
-            option.downloads.forEach { imports.downloadModel(it) }
-        }
+    /** Queues the install of the model from the app, with the models it requires; it reads once chosen. */
+    fun install(option: OcrModelOption) {
+        if (!option.bundled) return
+        viewModelScope.launch { option.missing.forEach { imports.installModel(it) } }
     }
 
     /** Deletes the model, and the models it requires that no other installed model does; an active one stays. */

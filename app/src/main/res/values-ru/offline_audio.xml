@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="audio_pack_title">Офлайн-аудио</string>
-    <string name="audio_pack_only">Только офлайн-коллекции</string>
-    <string name="audio_pack_only_hint">Использовать установленные записи; при их отсутствии — системный синтез речи.</string>
     <string name="audio_pack_import">Импортировать коллекцию</string>
     <string name="audio_pack_replace">Импортировать замену</string>
     <string name="audio_pack_imported">Из файла · %1$s</string>
@@ -18,13 +16,7 @@
     <string name="audio_pack_formats">Выберите архив Forvo (.zip, .tar.xz, .tar.gz, .tar.bz2, .tar) для этого языка или аудиобазу Android (android.db).</string>
     <string name="audio_pack_instructions">Инструкция по загрузке архивов</string>
     <string name="audio_pack_remove_title">Удалить аудиоколлекцию?</string>
-    <string name="audio_pack_downloading">Загрузка офлайн-аудио…</string>
     <string name="audio_pack_downloaded">Скачано · %1$s</string>
-    <string name="audio_pack_missing_download">Коллекция недоступна. Скачайте её заново.</string>
-    <string name="audio_pack_credits">Лицензии и авторы</string>
-    <string name="audio_pack_check_done">Проверка обновлений завершена.</string>
-    <string name="audio_pack_check_error">Не удалось проверить обновления. Повторите попытку, когда появится интернет.</string>
-    <string name="audio_pack_download_error">Не удалось скачать коллекцию. Повторите попытку.</string>
     <string name="audio_pack_remove_error">Не удалось удалить аудиоколлекцию.</string>
     <string name="audio_pack_duplicate">Эта аудиоколлекция уже импортирована.</string>
     <string name="audio_pack_conflict_title">Коллекция уже установлена</string>
@@ -35,7 +27,6 @@
     <string name="audio_source_disable">Выключить источник</string>
     <string name="audio_source_disabled">Выключено</string>
     <string name="audio_source_unavailable">Недоступно</string>
-    <string name="audio_source_skipped_offline_only">Пропускается в режиме «Только офлайн-коллекции»</string>
     <string name="audio_pack_error_title">Ошибка офлайн-аудио</string>
     <string name="audio_pack_third_party">Офлайн-аудиоколлекции — сторонние записи, созданные их авторами и сообществами под собственными лицензиями.</string>
 </resources>

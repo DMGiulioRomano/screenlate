@@ -11,7 +11,6 @@
     <string name="overlay_error_secure">Capturile de ecran sunt blocate de această aplicație.</string>
     <string name="overlay_error_capture">Capturarea ecranului a eșuat.</string>
     <string name="overlay_error_ocr">Recunoașterea textului a eșuat.</string>
-    <string name="overlay_error_no_device_ocr">Nu există model pe dispozitiv pentru această limbă. Descărcați unul în setările de Recunoaștere text.</string>
     <string name="overlay_open_ocr_models">Model pe dispozitiv</string>
     <string name="overlay_no_results">Nu s-au găsit intrări de dicționar.</string>
     <string name="overlay_no_dictionaries">Dicționarele sunt în curs de instalare. Încercați din nou în curând.</string>
@@ -29,20 +28,10 @@
     <string name="anki_not_installed">AnkiDroid nu este instalat.</string>
     <string name="anki_no_permission">Acordați acces la AnkiDroid în setările Anki din Screenlate.</string>
     <string name="audio_not_found">Nu s-a găsit audio.</string>
-    <string name="audio_not_found_reason">Nu s-a găsit audio (%1$s).</string>
-    <string name="audio_reason_timeout">timp expirat</string>
-    <string name="audio_reason_not_found">fără rețea</string>
-    <string name="audio_reason_offline">offline</string>
-    <string name="audio_reason_refused">refuzat</string>
-    <string name="audio_reason_bad_format">format greșit</string>
-    <string name="audio_reason_server_error">eroare server</string>
-    <string name="audio_reason_local_network">rețea locală</string>
-    <string name="audio_reason_error">eroare de rețea</string>
     <string name="crop_whole_screen">Tot ecranul</string>
     <string name="crop_frame">Cadru</string>
     <string name="crop_cancel">Anulează</string>
     <string name="crop_add">Adaugă</string>
-    <string name="overlay_no_kanji">Caracterul nu a fost găsit în niciun dicționar de kanji. Descărcați dicționare de kanji din Dicționare.</string>
     <string name="overlay_kanji_onyomi">On</string>
     <string name="overlay_kanji_kunyomi">Kun</string>
     <string name="overlay_character_pinyin">Pinyin</string>
@@ -102,7 +91,6 @@
     <string name="translation_no_sentence">Nu există propoziție de tradus.</string>
     <string name="crop_whole_photo">Toată fotografia</string>
     <string name="crop_remember_area">Reține zona</string>
-    <string name="overlay_error_no_device_ocr_offline">Această limbă nu are un model pe dispozitiv. Dezactivați modul offline forțat pentru a descărca unul.</string>
     <string name="overlay_freq_harmonic">Harm.</string>
     <string name="overlay_freq_average">Med.</string>
     <string name="diagnostics_hud_header">Diagnostic</string>

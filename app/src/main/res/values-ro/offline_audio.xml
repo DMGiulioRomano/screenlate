@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="audio_pack_title">Audio offline</string>
-    <string name="audio_pack_only">Doar colecțiile offline</string>
-    <string name="audio_pack_only_hint">Folosește înregistrările instalate. Când nu există o înregistrare, folosește vocea sistemului.</string>
     <string name="audio_pack_import">Importă o colecție</string>
     <string name="audio_pack_replace">Importă un înlocuitor</string>
     <string name="audio_pack_imported">Importată din fișier · %1$s</string>
@@ -18,13 +16,7 @@
     <string name="audio_pack_formats">Alege o arhivă Forvo (.zip, .tar.xz, .tar.gz, .tar.bz2, .tar) sau o bază de date audio Android (android.db) pentru această limbă.</string>
     <string name="audio_pack_instructions">Unde găsești arhivele</string>
     <string name="audio_pack_remove_title">Ștergi colecția audio?</string>
-    <string name="audio_pack_downloading">Se descarcă audio offline…</string>
     <string name="audio_pack_downloaded">Descărcată · %1$s</string>
-    <string name="audio_pack_missing_download">Colecția nu este disponibilă. Descarc-o din nou.</string>
-    <string name="audio_pack_credits">Licențe și autori</string>
-    <string name="audio_pack_check_done">Verificarea actualizărilor s-a încheiat.</string>
-    <string name="audio_pack_check_error">Actualizările nu au putut fi verificate. Încearcă din nou când ai conexiune la internet.</string>
-    <string name="audio_pack_download_error">Colecția nu a putut fi descărcată. Încearcă din nou.</string>
     <string name="audio_pack_remove_error">Colecția audio nu a putut fi ștearsă.</string>
     <string name="audio_pack_duplicate">Această colecție audio este deja importată.</string>
     <string name="audio_pack_conflict_title">Colecția este deja instalată</string>
@@ -35,7 +27,6 @@
     <string name="audio_source_disable">Dezactivează sursa</string>
     <string name="audio_source_disabled">Dezactivat</string>
     <string name="audio_source_unavailable">Indisponibil</string>
-    <string name="audio_source_skipped_offline_only">Omis cât timp „Doar colecții offline” este activat</string>
     <string name="audio_pack_error_title">Eroare audio offline</string>
     <string name="audio_pack_third_party">Colecțiile audio offline sunt înregistrări ale unor terți create de autorii și comunitățile lor sub propriile licențe.</string>
 </resources>

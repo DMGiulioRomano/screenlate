@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="audio_pack_title">آف لائن آڈیو</string>
-    <string name="audio_pack_only">صرف آف لائن مجموعے</string>
-    <string name="audio_pack_only_hint">انسٹال شدہ ریکارڈنگ استعمال ہوتی ہیں۔ ریکارڈنگ نہ ہو تو سسٹم لفظ پڑھتا ہے۔</string>
     <string name="audio_pack_import">مجموعہ درآمد کریں</string>
     <string name="audio_pack_replace">متبادل فائل درآمد کریں</string>
     <string name="audio_pack_imported">فائل سے درآمد کیا گیا · %1$s</string>
@@ -18,13 +16,7 @@
     <string name="audio_pack_formats">اس زبان کے لیے Forvo آرکائیو (.zip, .tar.xz, .tar.gz, .tar.bz2, .tar) یا Android آڈیو ڈیٹابیس (android.db) منتخب کریں۔</string>
     <string name="audio_pack_instructions">آرکائیو ڈاؤن لوڈ کرنے کی ہدایات</string>
     <string name="audio_pack_remove_title">آڈیو مجموعہ ہٹا دیں؟</string>
-    <string name="audio_pack_downloading">آف لائن آڈیو ڈاؤن لوڈ ہو رہا ہے…</string>
     <string name="audio_pack_downloaded">ڈاؤن لوڈ کیا گیا · %1$s</string>
-    <string name="audio_pack_missing_download">مجموعہ دستیاب نہیں۔ دوبارہ ڈاؤن لوڈ کریں۔</string>
-    <string name="audio_pack_credits">لائسنس اور کریڈٹ</string>
-    <string name="audio_pack_check_done">اپ ڈیٹس کی جانچ مکمل ہو گئی۔</string>
-    <string name="audio_pack_check_error">اپ ڈیٹس کی جانچ نہیں ہو سکی۔ انٹرنیٹ سے جڑ کر دوبارہ کوشش کریں۔</string>
-    <string name="audio_pack_download_error">مجموعہ ڈاؤن لوڈ نہیں ہو سکا۔ دوبارہ کوشش کریں۔</string>
     <string name="audio_pack_remove_error">آڈیو مجموعہ نہیں ہٹایا جا سکا۔</string>
     <string name="audio_pack_duplicate">یہ آڈیو مجموعہ پہلے ہی درآمد کیا جا چکا ہے۔</string>
     <string name="audio_pack_conflict_title">مجموعہ پہلے سے انسٹال ہے</string>
@@ -35,7 +27,6 @@
     <string name="audio_source_disable">ماخذ غیر فعال کریں</string>
     <string name="audio_source_disabled">غیر فعال</string>
     <string name="audio_source_unavailable">دستیاب نہیں</string>
-    <string name="audio_source_skipped_offline_only">“صرف آف لائن مجموعے” فعال ہونے پر چھوڑ دیا جاتا ہے</string>
     <string name="audio_pack_error_title">آف لائن آڈیو خرابی</string>
     <string name="audio_pack_third_party">آف لائن آڈیو مجموعے تیسرے فریق کی ریکارڈنگز ہیں جو ان کے متعلقہ مصنفین اور کمیونٹیز نے اپنے لائسنس کے تحت بنائی ہیں۔</string>
 </resources>

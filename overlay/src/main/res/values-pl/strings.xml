@@ -11,7 +11,6 @@
     <string name="overlay_error_secure">Ta aplikacja blokuje zrzuty ekranu.</string>
     <string name="overlay_error_capture">Nie udało się wykonać zrzutu ekranu.</string>
     <string name="overlay_error_ocr">Rozpoznawanie tekstu nie powiodło się.</string>
-    <string name="overlay_error_no_device_ocr">Brak modelu na urządzeniu dla tego języka. Pobierz model w ustawieniach rozpoznawania tekstu.</string>
     <string name="overlay_open_ocr_models">Model na urządzeniu</string>
     <string name="overlay_no_results">Nie znaleziono haseł w słownikach.</string>
     <string name="overlay_no_dictionaries">Słowniki wciąż się instalują. Spróbuj ponownie za chwilę.</string>
@@ -29,20 +28,10 @@
     <string name="anki_not_installed">AnkiDroid nie jest zainstalowany.</string>
     <string name="anki_no_permission">Przyznaj dostęp do AnkiDroid w ustawieniach Anki w Screenlate.</string>
     <string name="audio_not_found">Nie znaleziono dźwięku.</string>
-    <string name="audio_not_found_reason">Nie znaleziono dźwięku (%1$s).</string>
-    <string name="audio_reason_timeout">limit czasu</string>
-    <string name="audio_reason_not_found">brak sieci</string>
-    <string name="audio_reason_offline">offline</string>
-    <string name="audio_reason_refused">odmowa</string>
-    <string name="audio_reason_bad_format">zły format</string>
-    <string name="audio_reason_server_error">błąd serwera</string>
-    <string name="audio_reason_local_network">sieć lokalna</string>
-    <string name="audio_reason_error">błąd sieci</string>
     <string name="crop_whole_screen">Cały ekran</string>
     <string name="crop_frame">Ramka</string>
     <string name="crop_cancel">Anuluj</string>
     <string name="crop_add">Dodaj</string>
-    <string name="overlay_no_kanji">Nie znaleziono znaku w żadnym słowniku kanji. Pobierz słowniki kanji w sekcji „Słowniki”.</string>
     <string name="overlay_kanji_onyomi">On</string>
     <string name="overlay_kanji_kunyomi">Kun</string>
     <string name="overlay_character_pinyin">Pinyin</string>
@@ -102,7 +91,6 @@
     <string name="translation_no_sentence">Brak zdania do przetłumaczenia.</string>
     <string name="crop_whole_photo">Całe zdjęcie</string>
     <string name="crop_remember_area">Zapamiętaj obszar</string>
-    <string name="overlay_error_no_device_ocr_offline">Ten język nie ma modelu na urządzeniu. Wyłącz wymuszony tryb offline, aby pobrać model.</string>
     <string name="overlay_freq_harmonic">Harm.</string>
     <string name="overlay_freq_average">Śr.</string>
     <string name="diagnostics_hud_header">Diagnostyka</string>

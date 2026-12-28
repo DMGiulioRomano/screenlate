@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="audio_pack_title">Офлайн-аудіо</string>
-    <string name="audio_pack_only">Лише офлайн-колекції</string>
-    <string name="audio_pack_only_hint">Відтворює встановлені записи. Якщо запису немає, слово озвучує система.</string>
     <string name="audio_pack_import">Імпортувати колекцію</string>
     <string name="audio_pack_replace">Імпортувати заміну</string>
     <string name="audio_pack_imported">Імпортовано з файлу · %1$s</string>
@@ -18,13 +16,7 @@
     <string name="audio_pack_formats">Виберіть архів Forvo (.zip, .tar.xz, .tar.gz, .tar.bz2, .tar) для цієї мови або аудіобазу Android (android.db).</string>
     <string name="audio_pack_instructions">Де завантажити архіви</string>
     <string name="audio_pack_remove_title">Видалити аудіоколекцію?</string>
-    <string name="audio_pack_downloading">Завантаження офлайн-аудіо…</string>
     <string name="audio_pack_downloaded">Завантажено · %1$s</string>
-    <string name="audio_pack_missing_download">Колекція недоступна. Завантажте її знову.</string>
-    <string name="audio_pack_credits">Ліцензії та автори</string>
-    <string name="audio_pack_check_done">Перевірку оновлень завершено.</string>
-    <string name="audio_pack_check_error">Не вдалося перевірити оновлення. Повторіть спробу з підключенням до інтернету.</string>
-    <string name="audio_pack_download_error">Не вдалося завантажити колекцію. Повторіть спробу.</string>
     <string name="audio_pack_remove_error">Не вдалося видалити аудіоколекцію.</string>
     <string name="audio_pack_duplicate">Цю аудіоколекцію вже імпортовано.</string>
     <string name="audio_pack_conflict_title">Колекцію вже встановлено</string>
@@ -35,7 +27,6 @@
     <string name="audio_source_disable">Вимкнути джерело</string>
     <string name="audio_source_disabled">Вимкнено</string>
     <string name="audio_source_unavailable">Недоступно</string>
-    <string name="audio_source_skipped_offline_only">Пропускається в режимі «Лише офлайн-колекції»</string>
     <string name="audio_pack_error_title">Помилка офлайн-аудіо</string>
     <string name="audio_pack_third_party">Офлайн-аудіоколекції — сторонні записи, створені їхніми авторами та спільнотами за власними ліцензіями.</string>
 </resources>

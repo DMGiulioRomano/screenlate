@@ -19,7 +19,6 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.vpr.screenlate.audio.LocalNetworkAskEffect
 import com.vpr.screenlate.camera.ShareImageActivity
 import com.vpr.screenlate.camera.SharedImages
 import com.vpr.screenlate.camera.isAnotherAppsContent
@@ -98,7 +97,6 @@ class MainActivity : ComponentActivity() {
                 paletteConfig = theme.paletteConfig,
             ) {
                 CompositionLocalProvider(LocalFlagCodes provides flagCodes) {
-                    LocalNetworkAskEffect()
                     ScreenlateNavHost(
                         themeMode = theme.mode,
                         onThemeModeChange = viewModel::setThemeMode,

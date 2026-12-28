@@ -2,7 +2,6 @@ package com.vpr.screenlate.languages
 
 import com.google.common.truth.Truth.assertThat
 import com.vpr.screenlate.core.common.Language
-import com.vpr.screenlate.dictionaries.catalogTargetOrder
 import com.vpr.screenlate.dictionary.api.catalog.BUILD_FORMS
 import com.vpr.screenlate.dictionary.api.catalog.Catalog
 import com.vpr.screenlate.dictionary.api.catalog.CatalogCategory
@@ -12,7 +11,6 @@ import com.vpr.screenlate.dictionary.api.registry.DictionaryEntity
 import com.vpr.screenlate.dictionary.api.registry.DictionaryKind
 import com.vpr.screenlate.home.InstallProgress
 import com.vpr.screenlate.home.installProgress
-import java.util.Locale
 import java.util.UUID
 import org.junit.Test
 
@@ -52,21 +50,6 @@ class LanguageSetupTest {
     )
 
     @Test
-    fun `the interface language and English are offered, the user fills a slot that would repeat or be missing`() {
-        val available = listOf("ru", "en", "de")
-        assertThat(glossSlots("en", "ru", available)).containsExactly("ru", "en").inOrder()
-        assertThat(glossSlots("en", "en", available)).containsExactly(null, "en").inOrder()
-        assertThat(glossSlots("ja", "ja", available)).containsExactly(null, "en").inOrder()
-        assertThat(glossSlots("en", "vi", available)).containsExactly(null, "en").inOrder()
-    }
-
-    @Test
-    fun `the slot the user fills offers the other gloss languages of the language`() {
-        val order = catalogTargetOrder("en", Locale.ENGLISH)
-        assertThat(glossChoices(catalog.entries, "en", taken = listOf("en"), order)).containsExactly("ru", "de").inOrder()
-    }
-
-    @Test
     fun `categories hold the dictionaries into the gloss languages and those without one`() {
         val categories = setupCategories(catalog, Language.ENGLISH, listOf("ru", "en"), installed = emptyList())
         assertThat(categories.map { it.category })
@@ -98,8 +81,8 @@ class LanguageSetupTest {
         // The only Slovak dictionary stays the fixed choice; the Czech ones are ticked only by the user.
         assertThat(main.fixed).isTrue()
         assertThat(main.items.filter { main.ticked(it, emptyMap()) }.map { it.entry.id }).containsExactly("sk-en")
-        assertThat(setupDownloads(categories, emptyMap()).map { it.id }).containsExactly("sk-en")
-        assertThat(setupDownloads(categories, mapOf("cs-en" to true)).map { it.id }).containsExactly("sk-en", "cs-en")
+        assertThat(setupInstalls(categories, emptyMap()).map { it.id }).containsExactly("sk-en")
+        assertThat(setupInstalls(categories, mapOf("cs-en" to true)).map { it.id }).containsExactly("sk-en", "cs-en")
     }
 
     @Test
@@ -123,11 +106,11 @@ class LanguageSetupTest {
     @Test
     fun `recommended dictionaries are ticked, the user's ticks win, an empty mandatory category is missing`() {
         val categories = setupCategories(catalog, Language.ENGLISH, listOf("ru", "en"), installed = emptyList())
-        assertThat(setupDownloads(categories, emptyMap()).map { it.id }).containsExactly("en-ru", "en-en", "en-ipa").inOrder()
+        assertThat(setupInstalls(categories, emptyMap()).map { it.id }).containsExactly("en-ru", "en-en", "en-ipa").inOrder()
 
         val choices = mapOf("en-ru" to false, "en-en" to false, "en-ru-glossary" to true)
         assertThat(missingChoices(categories, choices)).containsExactly(CatalogCategory.MAIN)
-        assertThat(setupDownloads(categories, choices).map { it.id }).containsExactly("en-ipa", "en-ru-glossary").inOrder()
+        assertThat(setupInstalls(categories, choices).map { it.id }).containsExactly("en-ipa", "en-ru-glossary").inOrder()
     }
 
     @Test
@@ -143,15 +126,15 @@ class LanguageSetupTest {
         val listed = setupCategories(dutch, Language.DUTCH, listOf("en"), installed = emptyList())
         assertThat(listed.single().items.map { it.entry.id }).containsExactly("nl-en", "nl-nl").inOrder()
         assertThat(listed.single().fixed).isFalse()
-        assertThat(setupDownloads(listed, emptyMap()).map { it.id }).containsExactly("nl-en")
-        assertThat(setupDownloads(listed, mapOf("nl-nl" to true)).map { it.id }).containsExactly("nl-en", "nl-nl").inOrder()
+        assertThat(setupInstalls(listed, emptyMap()).map { it.id }).containsExactly("nl-en")
+        assertThat(setupInstalls(listed, mapOf("nl-nl" to true)).map { it.id }).containsExactly("nl-en", "nl-nl").inOrder()
 
         val chosen = setupCategories(dutch, Language.DUTCH, listOf("nl", "en"), installed = emptyList())
-        assertThat(setupDownloads(chosen, emptyMap()).map { it.id }).containsExactly("nl-nl", "nl-en").inOrder()
+        assertThat(setupInstalls(chosen, emptyMap()).map { it.id }).containsExactly("nl-nl", "nl-en").inOrder()
     }
 
     @Test
-    fun `a required model is not listed and is downloaded once with the ticked models that need it`() {
+    fun `a required model is not listed and is installed once with the ticked models that need it`() {
         fun model(id: String, model: String, size: Long, recommended: Boolean = false, requires: List<String> = emptyList()) =
             CatalogEntry(
                 id = id, title = id, declaredCategory = CatalogCategory.OCR_MODEL, sourceLanguage = "en",
@@ -168,25 +151,25 @@ class LanguageSetupTest {
         val categories = setupCategories(models, Language.ENGLISH, listOf("en"), installed = emptyList())
         val items = categories.single { it.category == CatalogCategory.OCR_MODEL }.items
         assertThat(items.map { it.entry.id }).containsExactly("latin-en", "v6-en").inOrder()
-        assertThat(setupDownloads(categories, emptyMap()).map { it.id }).containsExactly("detector-en", "latin-en").inOrder()
-        assertThat(setupDownloads(categories, mapOf("v6-en" to true)).map { it.id })
+        assertThat(setupInstalls(categories, emptyMap()).map { it.id }).containsExactly("detector-en", "latin-en").inOrder()
+        assertThat(setupInstalls(categories, mapOf("v6-en" to true)).map { it.id })
             .containsExactly("detector-en", "latin-en", "v6-en").inOrder()
         val withDetector = setupCategories(models, Language.ENGLISH, listOf("en"), installed = emptyList()) { it.model == "detector" }
-        assertThat(setupDownloads(withDetector, emptyMap()).map { it.id }).containsExactly("latin-en")
+        assertThat(setupInstalls(withDetector, emptyMap()).map { it.id }).containsExactly("latin-en")
     }
 
     @Test
-    fun `a single mandatory item is fixed and installed items are not downloaded again`() {
+    fun `a single mandatory item is fixed and installed items are not installed again`() {
         val withoutOwnEdition = Catalog(catalog.entries.filterNot { it.id == "en-en" })
         val categories = setupCategories(withoutOwnEdition, Language.ENGLISH, listOf("de"), installed = listOf(installed("en-ipa", kind = DictionaryKind.PITCH)))
         val main = categories.first { it.category == CatalogCategory.MAIN }
         assertThat(main.fixed).isTrue()
         assertThat(main.ticked(main.items.single(), mapOf("en-de" to false))).isTrue()
-        assertThat(setupDownloads(categories, mapOf("en-de" to false)).map { it.id }).containsExactly("en-de")
+        assertThat(setupInstalls(categories, mapOf("en-de" to false)).map { it.id }).containsExactly("en-de")
     }
 
     @Test
-    fun `selected installed dictionaries are enabled without downloads including disabled copies`() {
+    fun `selected installed dictionaries are enabled without installs including disabled copies`() {
         val main = installed("en-ru").copy(enabled = false)
         val pronunciation = installed("en-ipa", kind = DictionaryKind.PITCH).copy(enabled = false)
         val unrelated = installed("Own English Dictionary").copy(enabled = false)
@@ -194,7 +177,7 @@ class LanguageSetupTest {
         val categories = setupCategories(catalog, Language.ENGLISH, listOf("ru"), installed)
 
         assertThat(missingChoices(categories, emptyMap())).isEmpty()
-        assertThat(setupDownloads(categories, emptyMap())).isEmpty()
+        assertThat(setupInstalls(categories, emptyMap())).isEmpty()
         assertThat(setupInstalled(categories, emptyMap(), installed)).containsExactly(main.id, pronunciation.id)
     }
 
@@ -215,17 +198,55 @@ class LanguageSetupTest {
     @Test
     fun `totals add the archives, the typical space after import, and the most space with the largest archive`() {
         val totals = setupTotals(listOf(entry("a", "ru", size = 10), entry("b", "ru", size = 30)))
-        assertThat(totals.downloadBytes).isEqualTo(40)
         assertThat(totals.installedBytes).isEqualTo(88)
         assertThat(totals.neededBytes).isEqualTo(230)
     }
 
+    private fun model(id: String, model: String, source: String, engine: String = "paddle", url: String = "https://example.org/$model.zip", requires: List<String> = emptyList()) =
+        CatalogEntry(
+            id = id, title = id, declaredCategory = CatalogCategory.OCR_MODEL, sourceLanguage = source, downloadUrl = url,
+            sha256 = "0".repeat(64), model = model, engine = engine, requires = requires, version = "1",
+        )
+
     @Test
-    fun `an archive the app carries takes space but is not downloaded`() {
-        val bundled = entry("hanja", "en", size = 20, url = "asset:///catalog/hanja.zip")
-        val totals = setupTotals(listOf(entry("a", "ru", size = 10), bundled))
-        assertThat(totals.downloadBytes).isEqualTo(10)
-        assertThat(totals.installedBytes).isEqualTo(66)
+    fun `only the files the app carries and the installed ones are offered, a model with all it requires`() {
+        val carried = model("en-v6", "v6", "en", url = "asset:///bundled/v6.zip", requires = listOf("v6-detector"))
+        val carriedDetector = model("en-v6-detector", "v6-detector", "en", url = "asset:///bundled/v6-detector.zip")
+        val latin = model("en-latin", "latin", "en", requires = listOf("detector"))
+        val detector = model("en-detector", "detector", "en")
+        val all = Catalog(catalog.entries + listOf(carried, carriedDetector, latin, detector))
+        val installed = listOf(installed("en-ru").copy(enabled = false), installed("Own English Dictionary"))
+
+        val available = availableCatalog(all, installed) { it.model == "latin" }
+        assertThat(available.entries.map { it.id }).containsExactly("en-ru", "en-v6", "en-v6-detector").inOrder()
+        assertThat(availableCatalog(all, emptyList()) { it.model in setOf("latin", "detector") }.entries.map { it.id })
+            .containsExactly("en-v6", "en-v6-detector", "en-latin", "en-detector").inOrder()
+
+        val categories = setupCategories(available, Language.ENGLISH, listOf("ru"), installed) { it.model == "latin" }
+        assertThat(setupInstalls(categories, emptyMap()).map { it.id }).containsExactly("en-v6", "en-v6-detector")
+        // Without a dictionary the language can be turned on all the same, and says that one is to import.
+        val none = setupCategories(availableCatalog(all, emptyList()) { false }, Language.ENGLISH, emptyList(), emptyList())
+        assertThat(missingChoices(none, emptyMap())).containsExactly(CatalogCategory.MAIN)
+        assertThat(LanguageSetupState(Language.ENGLISH, missing = listOf(CatalogCategory.MAIN), loaded = true).canConfirm).isTrue()
+    }
+
+    @Test
+    fun `the models to import are named only while the app has none for the language`() {
+        val hindi = listOf(
+            model("hi-devanagari", "devanagari", "hi", requires = listOf("detector")),
+            model("hi-detector", "detector", "hi"),
+            model("hi-fast", "tesseract-fast-hin", "hi", engine = "tesseract"),
+            model("hi-other", "other", "hi", engine = "onnx"),
+        )
+        val all = Catalog(hindi + model("en-latin", "latin", "en"))
+        val engines = setOf("paddle", "tesseract")
+        fun toImport(isInstalled: (CatalogEntry) -> Boolean) =
+            modelsToImport(all, availableCatalog(all, emptyList(), isInstalled), Language.HINDI, engines).map { it.id }
+
+        assertThat(toImport { false }).containsExactly("hi-devanagari", "hi-detector", "hi-fast").inOrder()
+        // The detector reads nothing alone.
+        assertThat(toImport { it.model == "detector" }).containsExactly("hi-devanagari", "hi-fast").inOrder()
+        assertThat(toImport { it.model == "tesseract-fast-hin" }).isEmpty()
     }
 
     private val index = "https://example.org/fi-en-index.json"
@@ -245,7 +266,7 @@ class LanguageSetupTest {
         val withEnglish = setupCategories(finnish, Language.FINNISH, glosses, installed = emptyList())
         assertThat(withEnglish.map { it.category }).doesNotContain(CatalogCategory.FORMS)
         assertThat(missingChoices(withEnglish, emptyMap())).isEmpty()
-        assertThat(setupDownloads(withEnglish, emptyMap()).map { it.id }).containsExactly("fi-ru", "fi-en").inOrder()
+        assertThat(setupInstalls(withEnglish, emptyMap()).map { it.id }).containsExactly("fi-ru", "fi-en").inOrder()
 
         val unticked = mapOf("fi-en" to false)
         val withoutEnglish = setupCategories(finnish, Language.FINNISH, glosses, installed = emptyList(), choices = unticked)
@@ -253,13 +274,13 @@ class LanguageSetupTest {
         assertThat(forms.mandatory).isTrue()
         assertThat(forms.fixed).isTrue()
         assertThat(missingChoices(withoutEnglish, unticked)).isEmpty()
-        assertThat(setupDownloads(withoutEnglish, unticked).map { it.id }).containsExactly("fi-ru", "fi-forms").inOrder()
+        assertThat(setupInstalls(withoutEnglish, unticked).map { it.id }).containsExactly("fi-ru", "fi-forms").inOrder()
 
         // The only dictionary of the main category is always taken, and with it the forms.
         val englishOnly = setupCategories(finnish, Language.FINNISH, listOf("en"), installed = emptyList(), choices = unticked)
         assertThat(englishOnly.map { it.category }).doesNotContain(CatalogCategory.FORMS)
         val russianOnly = setupCategories(finnish, Language.FINNISH, listOf("ru"), installed = emptyList())
-        assertThat(setupDownloads(russianOnly, emptyMap()).map { it.id }).containsExactly("fi-ru", "fi-forms").inOrder()
+        assertThat(setupInstalls(russianOnly, emptyMap()).map { it.id }).containsExactly("fi-ru", "fi-forms").inOrder()
     }
 
     @Test
@@ -309,14 +330,14 @@ class LanguageSetupTest {
             ImportTask(UUID.randomUUID(), name, state, percent, emptyList(), null)
         assertThat(installProgress(listOf(task("done", ImportTask.State.SUCCEEDED)))).isNull()
         val progress = installProgress(
-            listOf(task("done", ImportTask.State.SUCCEEDED), task("en-ru", ImportTask.State.DOWNLOADING, 45), task("en-en", ImportTask.State.QUEUED)),
+            listOf(task("done", ImportTask.State.SUCCEEDED), task("en-ru", ImportTask.State.IMPORTING, 45), task("en-en", ImportTask.State.QUEUED)),
         )
         assertThat(progress).isEqualTo(InstallProgress(2, "en-ru", 45))
     }
 
     @Test
-    fun `deleting a language's files cancels downloads of its catalog entries and updates of its dictionaries`() {
-        fun task(name: String, state: ImportTask.State = ImportTask.State.DOWNLOADING) =
+    fun `deleting a language's files cancels the installs of its catalog entries and of its dictionaries`() {
+        fun task(name: String, state: ImportTask.State = ImportTask.State.IMPORTING) =
             ImportTask(UUID.randomUUID(), name, state, null, emptyList(), null)
         val tasks = listOf(
             task("en-ru"),
@@ -369,37 +390,5 @@ class LanguageSetupTest {
         )
         val forms = categories.single { it.category == CatalogCategory.FORMS }
         assertThat(forms.items.single { it.entry.id == "bin-is-forms" }.ownEdition).isFalse()
-    }
-
-    @Test
-    fun `confirm is blocked offline when network downloads are selected but allowed without network downloads`() {
-        val networkEntry = entry("en-ru", "ru", size = 100)
-        val bundledEntry = entry("hanja", "en", size = 20, url = "asset:///catalog/hanja.zip")
-
-        val offlineWithNetwork = LanguageSetupState(
-            language = Language.ENGLISH,
-            downloads = listOf(networkEntry),
-            offlineMode = true,
-            online = false,
-            loaded = true,
-        )
-        assertThat(offlineWithNetwork.blockedByOffline).isTrue()
-        assertThat(offlineWithNetwork.canConfirm).isFalse()
-
-        val noNetWithNetwork = offlineWithNetwork.copy(offlineMode = false, online = false)
-        assertThat(noNetWithNetwork.blockedByOffline).isTrue()
-        assertThat(noNetWithNetwork.canConfirm).isFalse()
-
-        val offlineEmptyDownloads = offlineWithNetwork.copy(downloads = emptyList())
-        assertThat(offlineEmptyDownloads.blockedByOffline).isFalse()
-        assertThat(offlineEmptyDownloads.canConfirm).isTrue()
-
-        val offlineBundledOnly = offlineWithNetwork.copy(downloads = listOf(bundledEntry))
-        assertThat(offlineBundledOnly.blockedByOffline).isFalse()
-        assertThat(offlineBundledOnly.canConfirm).isTrue()
-
-        val onlineWithNetwork = offlineWithNetwork.copy(offlineMode = false, online = true)
-        assertThat(onlineWithNetwork.blockedByOffline).isFalse()
-        assertThat(onlineWithNetwork.canConfirm).isTrue()
     }
 }

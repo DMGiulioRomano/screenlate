@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="audio_pack_title">Zvuk offline</string>
-    <string name="audio_pack_only">Pouze offline sbírky</string>
-    <string name="audio_pack_only_hint">Použije nainstalované nahrávky. Pokud nahrávka chybí, použije systémový hlas.</string>
     <string name="audio_pack_import">Importovat sbírku</string>
     <string name="audio_pack_replace">Importovat náhradu</string>
     <string name="audio_pack_imported">Importováno ze souboru · %1$s</string>
@@ -18,13 +16,7 @@
     <string name="audio_pack_formats">Vyberte archiv Forvo (.zip, .tar.xz, .tar.gz, .tar.bz2, .tar) nebo zvukovou databázi Android (android.db) pro tento jazyk.</string>
     <string name="audio_pack_instructions">Kde stáhnout archivy</string>
     <string name="audio_pack_remove_title">Odstranit sbírku nahrávek?</string>
-    <string name="audio_pack_downloading">Stahuje se zvuk pro použití offline…</string>
     <string name="audio_pack_downloaded">Staženo · %1$s</string>
-    <string name="audio_pack_missing_download">Sbírka není dostupná. Stáhněte ji znovu.</string>
-    <string name="audio_pack_credits">Licence a autoři</string>
-    <string name="audio_pack_check_done">Kontrola aktualizací dokončena.</string>
-    <string name="audio_pack_check_error">Aktualizace se nepodařilo zkontrolovat. Zkuste to znovu s připojením k internetu.</string>
-    <string name="audio_pack_download_error">Sbírku se nepodařilo stáhnout. Zkuste to znovu.</string>
     <string name="audio_pack_remove_error">Sbírku nahrávek se nepodařilo odstranit.</string>
     <string name="audio_pack_duplicate">Tato zvuková sbírka je již importována.</string>
     <string name="audio_pack_conflict_title">Sbírka je již nainstalována</string>
@@ -35,7 +27,6 @@
     <string name="audio_source_disable">Vypnout zdroj</string>
     <string name="audio_source_disabled">Vypnuto</string>
     <string name="audio_source_unavailable">Nedostupné</string>
-    <string name="audio_source_skipped_offline_only">Přeskočeno při zapnutém režimu „Pouze offline kolekce“</string>
     <string name="audio_pack_error_title">Chyba offline audia</string>
     <string name="audio_pack_third_party">Offline zvukové kolekce jsou nahrávky třetích stran vytvořené jejich autory a komunitami pod vlastními licencemi.</string>
 </resources>

@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="audio_pack_title">Audio sin conexión</string>
-    <string name="audio_pack_only">Solo colecciones sin conexión</string>
-    <string name="audio_pack_only_hint">Usa las grabaciones instaladas. Si falta una, recurre a la voz del sistema.</string>
     <string name="audio_pack_import">Importar colección</string>
     <string name="audio_pack_replace">Importar reemplazo</string>
     <string name="audio_pack_imported">Importada desde un archivo · %1$s</string>
@@ -18,13 +16,7 @@
     <string name="audio_pack_formats">Elige un archivo de Forvo (.zip, .tar.xz, .tar.gz, .tar.bz2, .tar) o una base de datos de audio de Android (android.db) para este idioma.</string>
     <string name="audio_pack_instructions">Cómo descargar los archivos</string>
     <string name="audio_pack_remove_title">¿Eliminar la colección de audio?</string>
-    <string name="audio_pack_downloading">Descargando audio sin conexión…</string>
     <string name="audio_pack_downloaded">Descargada · %1$s</string>
-    <string name="audio_pack_missing_download">Colección no disponible. Descárgala de nuevo.</string>
-    <string name="audio_pack_credits">Licencias y créditos</string>
-    <string name="audio_pack_check_done">Comprobación de actualizaciones completada.</string>
-    <string name="audio_pack_check_error">No se pudieron comprobar las actualizaciones. Inténtalo de nuevo con conexión.</string>
-    <string name="audio_pack_download_error">No se pudo descargar la colección. Inténtalo de nuevo.</string>
     <string name="audio_pack_remove_error">No se pudo eliminar la colección de audio.</string>
     <string name="audio_pack_duplicate">Esta colección de audio ya está importada.</string>
     <string name="audio_pack_conflict_title">Colección ya instalada</string>
@@ -35,7 +27,6 @@
     <string name="audio_source_disable">Desactivar fuente</string>
     <string name="audio_source_disabled">Desactivado</string>
     <string name="audio_source_unavailable">No disponible</string>
-    <string name="audio_source_skipped_offline_only">Se omite con «Solo colecciones sin conexión» activado</string>
     <string name="audio_pack_error_title">Error de audio sin conexión</string>
     <string name="audio_pack_third_party">Las colecciones de audio sin conexión son grabaciones de terceros creadas por sus respectivos autores y comunidades bajo sus propias licencias.</string>
 </resources>

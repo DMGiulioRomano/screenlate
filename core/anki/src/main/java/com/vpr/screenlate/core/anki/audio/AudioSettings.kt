@@ -2,19 +2,15 @@ package com.vpr.screenlate.core.anki.audio
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.vpr.screenlate.core.common.Language
-import com.vpr.screenlate.core.common.language.support
-import com.vpr.screenlate.core.common.network.LocalNetwork
 import com.vpr.screenlate.core.common.settings.cached
 import com.vpr.screenlate.core.common.settings.preferenceKey
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
@@ -26,102 +22,51 @@ import kotlinx.serialization.json.decodeFromJsonElement
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 
-/**
- * Yomitan's audio sources.
- *
- * @property languages the languages the source has recordings of; null for any language.
- */
-enum class AudioSourceType(val hasUrl: Boolean = false, val languages: Set<Language>? = null) {
-    /** JapanesePod101 word audio by kana and kanji. */
-    JAPANESE_POD_101(languages = setOf(Language.JAPANESE)),
-
-    /** The JapanesePod101 dictionary search, which has recordings JapanesePod101's word audio lacks. */
-    LANGUAGE_POD_101(languages = setOf(Language.JAPANESE)),
-
-    /** Recordings shown on jisho.org. */
-    JISHO(languages = setOf(Language.JAPANESE)),
-
-    /** Lingua Libre recordings on Wikimedia Commons, by speaker. */
-    LINGUA_LIBRE,
-
-    /** Wiktionary pronunciation files on Wikimedia Commons. */
-    WIKTIONARY,
-
+/** Where word audio comes from; nothing is asked over a network. */
+enum class AudioSourceType {
     /** The system's text-to-speech; played only, never put into notes. */
     TEXT_TO_SPEECH,
 
-    /** A URL template with `{term}` and `{reading}` that returns an audio file. */
-    URL(hasUrl = true),
-
-    /** A URL template that returns Yomitan's `audioSourceList` JSON. */
-    CUSTOM_JSON(hasUrl = true),
-
     /** Recordings from language-matched collections installed on this device. */
     OFFLINE_COLLECTION,
-    ;
-
-    fun covers(language: Language): Boolean = languages == null || language in languages
 }
 
 @Serializable
 data class AudioSource(
     val type: AudioSourceType,
-    val url: String = "",
     val collectionId: String = "",
     val subSource: String = "",
     val enabled: Boolean = true,
 ) {
-    /** Host and port of a URL source, to tell several of them apart; null for the built-in sources. */
-    val address: String?
-        get() = if (!type.hasUrl) null else ADDRESS.find(url.trim())?.groupValues?.get(1)?.substringAfterLast('@')
-
     /** Whether this source targets a specific installed offline collection (and optionally a sub-source). */
     val isSpecificOffline: Boolean
         get() = type == AudioSourceType.OFFLINE_COLLECTION && collectionId.isNotEmpty()
 
-    // Not private: the serialization plugin puts the serializer here, which the settings decoding looks up.
-    companion object {
-        private val ADDRESS = Regex("^[A-Za-z][A-Za-z0-9+.-]*://([^/?#]+)")
-    }
+    // Named here: the serialization plugin puts the serializer in it, which the settings decoding looks up.
+    companion object
 }
 
 /**
- * Audio sources in priority order, as in Yomitan. Each language has its own sources and regions; [autoPlay] and
+ * Audio sources in priority order. Each language has its own sources and regions; [autoPlay] and
  * [volume] are shared by every language.
  *
  * @property volume playback volume in percent.
- * @property regions ids of the language's regions (`AudioRegion`) in the order Wiktionary recordings are tried; empty
+ * @property regions ids of the language's regions (`AudioRegion`) in the order the popup shows transcriptions; empty
  *   for the default order.
  */
 @Serializable
 data class AudioSettings(
-    val sources: List<AudioSource> = defaultSources(Language.JAPANESE),
+    val sources: List<AudioSource> = defaultSources(),
     val autoPlay: Boolean = false,
     val volume: Int = 100,
     val regions: List<String> = emptyList(),
-    val offlineCollectionsOnly: Boolean = false,
     val offlineSubSources: List<String> = emptyList(),
 ) {
-    fun wordSources(): List<AudioSource> = if (offlineCollectionsOnly) {
-        val hasOfflineEntries = sources.any { it.type == AudioSourceType.OFFLINE_COLLECTION }
-        if (!hasOfflineEntries) {
-            listOf(AudioSource(AudioSourceType.OFFLINE_COLLECTION), AudioSource(AudioSourceType.TEXT_TO_SPEECH))
-        } else {
-            val active = sources.filter {
-                (it.type == AudioSourceType.OFFLINE_COLLECTION && it.enabled) ||
-                    it.type == AudioSourceType.TEXT_TO_SPEECH
-            }
-            if (active.any { it.type == AudioSourceType.TEXT_TO_SPEECH }) active
-            else active + AudioSource(AudioSourceType.TEXT_TO_SPEECH)
-        }
-    } else {
-        sources.filter { it.type != AudioSourceType.OFFLINE_COLLECTION || it.enabled }
-    }
+    fun wordSources(): List<AudioSource> = sources.filter { it.type != AudioSourceType.OFFLINE_COLLECTION || it.enabled }
 
     companion object {
-        fun defaultSources(language: Language): List<AudioSource> = language.support.defaultAudioSources
-            .mapNotNull { name -> AudioSourceType.entries.firstOrNull { it.name == name } }
-            .map { AudioSource(it) }
+        /** The system's voice; the installed collections come before it ([reconcileOfflineSources]). */
+        fun defaultSources(): List<AudioSource> = listOf(AudioSource(AudioSourceType.TEXT_TO_SPEECH))
 
         /**
          * Reconciles [sources] with the currently installed offline collections for [language]:
@@ -246,19 +191,6 @@ class AudioSettingsRepository private constructor(
         combine(dataStore.data, installed) { prefs, packs -> read(prefs, language).withCollections(language, packs) }
             .onStart { loadCollections() }
 
-    /** Configured URL templates that can require local network permission, in language and source order. */
-    fun localAudioUrls(): Flow<List<String>> = dataStore.data
-        .map { prefs -> SOURCE_KEYS.mapNotNull { prefs[it] } }
-        .distinctUntilChanged()
-        .map { stored ->
-            stored.flatMap { raw ->
-                decode(raw)?.sources.orEmpty().mapNotNull { source ->
-                    source.url.takeIf { source.type.hasUrl && LocalNetwork.isLocalUrl(it) }
-                }
-            }
-        }
-        .distinctUntilChanged()
-
     /** The settings as last read, for a screen's first frame; null before the first read. */
     fun cachedSettings(language: Language): AudioSettings? = dataStore.cached { read(it, language).withCollections(language, installedNow()) }
 
@@ -274,7 +206,6 @@ class AudioSettingsRepository private constructor(
             val updated = transform(read(prefs, language).withCollections(language, installedNow()))
             if (language == Language.JAPANESE) {
                 prefs[KEY] = json.encodeToString(updated)
-                prefs[CHOSEN] = true
             } else {
                 val shared = readOwn(prefs, Language.JAPANESE)
                 if (updated.autoPlay != shared.autoPlay || updated.volume != shared.volume) {
@@ -310,18 +241,24 @@ class AudioSettingsRepository private constructor(
     private fun readOwn(prefs: Preferences, language: Language): AudioSettings {
         if (language != Language.JAPANESE) {
             return prefs[stringPreferencesKey(language.preferenceKey(KEY.name))]?.let(::decode)
-                ?: AudioSettings(sources = AudioSettings.defaultSources(language))
+                ?: AudioSettings()
         }
-        val stored = prefs[KEY]?.let(::decode) ?: return AudioSettings()
-        // Versions before the full source set stored their only default; that was never the user's choice.
-        return if (prefs[CHOSEN] != true && stored.sources == LEGACY_DEFAULT) stored.copy(sources = AudioSettings().sources) else stored
+        return prefs[KEY]?.let(::decode) ?: AudioSettings()
     }
 
-    /** Sources of a type this version does not know (settings of a newer version) are left out, not the whole list. */
+    /**
+     * Sources of a type this version does not know are left out, not the whole list: those of a newer version, and the
+     * online ones that settings and backups from before the app stopped using the network still hold. With none left
+     * the list is as if it was never set.
+     */
     private fun decode(raw: String): AudioSettings? = runCatching {
         val stored = json.parseToJsonElement(raw).jsonObject
-        val sources = stored["sources"]?.jsonArray?.filter { source ->
+        val listed = stored["sources"]?.jsonArray
+        val sources = listed?.filter { source ->
             runCatching { json.decodeFromJsonElement<AudioSource>(source) }.isSuccess
+        }
+        if (!listed.isNullOrEmpty() && sources.isNullOrEmpty()) {
+            return@runCatching json.decodeFromJsonElement<AudioSettings>(JsonObject(stored - "sources"))
         }
         json.decodeFromJsonElement<AudioSettings>(
             if (sources == null) stored else JsonObject(stored + ("sources" to JsonArray(sources))),
@@ -330,9 +267,6 @@ class AudioSettingsRepository private constructor(
 
     private companion object {
         val KEY = stringPreferencesKey("audio_settings")
-        val SOURCE_KEYS = Language.entries.map { stringPreferencesKey(it.preferenceKey(KEY.name)) }
-        val CHOSEN = booleanPreferencesKey("audio_sources_chosen")
-        val LEGACY_DEFAULT = listOf(AudioSource(AudioSourceType.JAPANESE_POD_101))
     }
 }
 

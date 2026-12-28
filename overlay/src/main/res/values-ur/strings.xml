@@ -11,7 +11,6 @@
     <string name="overlay_error_secure">اس ایپ نے اسکرین شاٹ مسدود کر رکھے ہیں۔</string>
     <string name="overlay_error_capture">اسکرین شاٹ لینے میں ناکامی۔</string>
     <string name="overlay_error_ocr">متن کی شناخت ناکام۔</string>
-    <string name="overlay_error_no_device_ocr">اس زبان کے لیے کوئی ڈیوائس ماڈل نہیں۔ “متن کی شناخت” ترتیبات میں ماڈل ڈاؤن لوڈ کریں۔</string>
     <string name="overlay_open_ocr_models">ڈیوائس پر ماڈل</string>
     <string name="overlay_no_results">لغت میں کوئی اندراج نہیں ملا۔</string>
     <string name="overlay_no_dictionaries">لغات انسٹال ہو رہی ہیں۔ تھوڑی دیر بعد کوشش کریں۔</string>
@@ -29,20 +28,10 @@
     <string name="anki_not_installed">AnkiDroid انسٹال نہیں ہے۔</string>
     <string name="anki_no_permission">Screenlate میں Anki کی ترتیبات سے AnkiDroid تک رسائی کی اجازت دیں۔</string>
     <string name="audio_not_found">کوئی آڈیو نہیں ملا۔</string>
-    <string name="audio_not_found_reason">کوئی آڈیو نہیں ملا (%1$s)۔</string>
-    <string name="audio_reason_timeout">وقت ختم</string>
-    <string name="audio_reason_not_found">نیٹ ورک نہیں</string>
-    <string name="audio_reason_offline">آف لائن</string>
-    <string name="audio_reason_refused">انکار</string>
-    <string name="audio_reason_bad_format">غلط فارمیٹ</string>
-    <string name="audio_reason_server_error">سرور خرابی</string>
-    <string name="audio_reason_local_network">مقامی نیٹ ورک</string>
-    <string name="audio_reason_error">نیٹ ورک خرابی</string>
     <string name="crop_whole_screen">پوری اسکرین</string>
     <string name="crop_frame">فریم</string>
     <string name="crop_cancel">منسوخ</string>
     <string name="crop_add">شامل کریں</string>
-    <string name="overlay_no_kanji">یہ حرف کسی کانجی لغت میں نہیں ملا۔ “لغات” میں کانجی لغات ڈاؤن لوڈ کریں۔</string>
     <string name="overlay_kanji_onyomi">اون</string>
     <string name="overlay_kanji_kunyomi">کُن</string>
     <string name="overlay_character_pinyin">پِن یِن</string>
@@ -102,7 +91,6 @@
     <string name="translation_no_sentence">ترجمے کے لیے کوئی جملہ نہیں۔</string>
     <string name="crop_whole_photo">پوری تصویر</string>
     <string name="crop_remember_area">حصہ یاد رکھیں</string>
-    <string name="overlay_error_no_device_ocr_offline">اس زبان کے لیے ڈیوائس پر کوئی ماڈل موجود نہیں ہے۔ ماڈل ڈاؤن لوڈ کرنے کے لیے لازمی آف لائن موڈ بند کریں۔</string>
     <string name="overlay_freq_harmonic">ہارمونک</string>
     <string name="overlay_freq_average">اوسط</string>
     <string name="diagnostics_hud_header">تشخیص</string>

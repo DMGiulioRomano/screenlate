@@ -30,7 +30,6 @@ class BackupFormatTest {
     fun `keys belong to their sections and app state is left out`() {
         assertThat(BackupPreferences.sectionOf("theme_mode")).isEqualTo(BackupSection.GENERAL)
         assertThat(BackupPreferences.sectionOf("e_ink")).isEqualTo(BackupSection.GENERAL)
-        assertThat(BackupPreferences.sectionOf("download_source")).isEqualTo(BackupSection.GENERAL)
         assertThat(BackupPreferences.sectionOf("overlay_hidden_packages")).isEqualTo(BackupSection.BUBBLE)
         assertThat(BackupPreferences.sectionOf("overlay_aim_cycle")).isEqualTo(BackupSection.BUBBLE)
         assertThat(BackupPreferences.sectionOf("lookup_scan_length")).isEqualTo(BackupSection.LOOKUP)
@@ -41,7 +40,7 @@ class BackupFormatTest {
         assertThat(BackupPreferences.sectionOf("sentence_audio_default_editor")).isEqualTo(BackupSection.AUDIO)
         assertThat(BackupPreferences.sectionOf("sentence_audio_normalize")).isEqualTo(BackupSection.AUDIO)
         listOf(
-            "e_ink_hint_seen", "update_last_check", "update_announced_tag", "sort_dictionary_id", "index_texts_decoded",
+            "e_ink_hint_seen", "sort_dictionary_id", "index_texts_decoded",
             "bundled_dictionaries_installed", "background_tip_seen", "notification_permission_asked",
             "installed_languages_filled", "e_ink_bubble_before", "e_ink_font_after", "accessibility_agreed",
             "backup_sections_off", "backup_fonts_flipped", "sentence_recording_enabled",
@@ -50,6 +49,8 @@ class BackupFormatTest {
             "ai_profiles", "ai_scenarios", "ai_anki_auto_translate",
             // Likewise the switches of the popup's removed links.
             "popup_external_google_images", "popup_external_jpdb", "popup_external_nadeshiko", "popup_external_immersion_kit",
+            // Likewise the settings of what used the network.
+            "update_announce", "update_announced_tag", "update_last_check", "update_pending", "download_source", "offline_mode",
         ).forEach { assertThat(BackupPreferences.sectionOf(it)).isNull() }
     }
 
@@ -152,7 +153,6 @@ class BackupFormatTest {
         val prefs = mutablePreferencesOf(
             stringPreferencesKey("audio_settings") to """{"sources":[{"type":"FORVO"}],"autoPlay":true,"volume":70}""",
             stringPreferencesKey("audio_settings_en") to """{"sources":[]}""",
-            booleanPreferencesKey("audio_sources_chosen") to true,
         )
         val encoded = BackupPreferences.decode(BackupPreferences.encode(prefs, setOf(BackupSection.AUDIO), setOf(Language.ENGLISH)))
         assertThat(encoded).containsExactly(
@@ -238,7 +238,7 @@ class BackupFormatTest {
             floatPreferencesKey("overlay_dock_y") to 0.3f,
             stringPreferencesKey("theme_mode") to "DARK",
             stringSetPreferencesKey("overlay_hidden_packages") to setOf("a.b", "c.d"),
-            longPreferencesKey("update_last_check") to 5L,
+            longPreferencesKey("some_app_state") to 5L,
         )
         val decoded = BackupPreferences.decode(BackupPreferences.encode(prefs))
         assertThat(decoded).containsExactly(
@@ -256,7 +256,7 @@ class BackupFormatTest {
             booleanPreferencesKey("overlay_haptics") to true,
             intPreferencesKey("overlay_bubble_size_dp") to 40,
             stringPreferencesKey("theme_mode") to "LIGHT",
-            longPreferencesKey("update_last_check") to 5L,
+            longPreferencesKey("some_app_state") to 5L,
         )
         val backup = BackupPreferences.decode(
             BackupPreferences.encode(
@@ -271,7 +271,7 @@ class BackupFormatTest {
         assertThat(current[booleanPreferencesKey("overlay_haptics")]).isNull()
         assertThat(current[intPreferencesKey("overlay_bubble_size_dp")]).isEqualTo(56)
         assertThat(current[stringPreferencesKey("theme_mode")]).isEqualTo("LIGHT")
-        assertThat(current[longPreferencesKey("update_last_check")]).isEqualTo(5L)
+        assertThat(current[longPreferencesKey("some_app_state")]).isEqualTo(5L)
     }
 
     /** "Both" and "cloud" were recognition choices until the app stopped using the cloud. */

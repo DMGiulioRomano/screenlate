@@ -40,7 +40,8 @@ import com.vpr.screenlate.core.common.redacted
  * on [prepare]. An embedded page is on screen whenever its app screen is, so its renderer keeps the default priority.
  *
  * Pages and dictionary media are served from `https://appassets.androidplatform.net/`: assets under `/assets/`,
- * media from `/media?d=<dictionary>&p=<path>` through [Callbacks.media], installed fonts from `/fonts/<file>`.
+ * media from `/media?d=<dictionary>&p=<path>` through [Callbacks.media], installed fonts from `/fonts/<file>`. Any
+ * other address is refused: the page never uses the network.
  *
  * @param embedded the page is part of an app screen: no card frame and no close button.
  */
@@ -48,15 +49,14 @@ class LookupPage internal constructor(
     context: Context,
     private val callbacks: Callbacks,
     embedded: Boolean = false,
-    private val isOffline: () -> Boolean = { false },
     private val webViewFactory: (Context) -> WebView = ::WebView,
 ) {
     constructor(
         context: Context,
         callbacks: Callbacks,
         embedded: Boolean = false,
-        isOffline: () -> Boolean = { false },
-    ) : this(context, callbacks, embedded, isOffline, ::WebView)
+    ) : this(context, callbacks, embedded, ::WebView)
+
     interface Callbacks {
         /** The close button, or the renderer died and the page was reset. */
         fun onClose()
@@ -116,7 +116,6 @@ class LookupPage internal constructor(
 
         /** Saves default attachment toggles from the ➕ menu (-1 = unchanged, 0 = off, 1 = on). */
         fun onSaveNoteDefaults(screenshot: Int, audio: Int) {}
-
 
         /** ➕ was tapped while it waits for the scan's final text. */
         fun onNoteWaiting()
@@ -207,6 +206,7 @@ class LookupPage internal constructor(
             view.settings.javaScriptEnabled = true
             view.settings.allowFileAccess = false
             view.settings.allowContentAccess = false
+            view.settings.blockNetworkLoads = true
             view.webViewClient = PageClient()
             if (reclaimable && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 view.setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, true)
@@ -437,7 +437,7 @@ class LookupPage internal constructor(
             val path = url.path.orEmpty()
             if (url.host == HOST && path.startsWith(FONTS_PATH)) return fontResponse(path.removePrefix(FONTS_PATH))
             assetLoader.shouldInterceptRequest(url)?.let { return it }
-            if (shouldBlockOfflineRequest(url.scheme, isOffline())) {
+            if (isNetworkRequest(url.scheme)) {
                 return WebResourceResponse("text/plain", null, 403, "Forbidden", emptyMap(), null)
             }
             return null
@@ -585,7 +585,7 @@ class LookupPage internal constructor(
         const val FONTS_PATH = "/${PageFonts.DIRECTORY}/"
         const val DRAW_TIMEOUT_MS = 600L
 
-        internal fun shouldBlockOfflineRequest(scheme: String?, offline: Boolean): Boolean =
-            offline && (scheme.equals("https", ignoreCase = true) || scheme.equals("http", ignoreCase = true))
+        internal fun isNetworkRequest(scheme: String?): Boolean =
+            scheme.equals("https", ignoreCase = true) || scheme.equals("http", ignoreCase = true)
     }
 }

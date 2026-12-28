@@ -2,45 +2,28 @@ package com.vpr.screenlate.dictionary.api.imports
 
 import android.content.Context
 import android.content.Intent
-import android.net.ConnectivityManager
-import android.net.Network
-import android.net.NetworkCapabilities
 import android.net.Uri
 import android.provider.OpenableColumns
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringSetPreferencesKey
-import androidx.work.BackoffPolicy
-import androidx.work.Constraints
 import androidx.work.Data
 import androidx.work.ExistingWorkPolicy
-import androidx.work.NetworkType
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.OutOfQuotaPolicy
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
-import androidx.work.WorkRequest
 import androidx.work.await
 import androidx.work.workDataOf
 import com.vpr.screenlate.core.common.log.Log
-import com.vpr.screenlate.core.common.settings.AppSettingsRepository
-import com.vpr.screenlate.core.common.settings.DownloadSourcePreference
 import com.vpr.screenlate.dictionary.api.catalog.ASSET_URL_PREFIX
 import com.vpr.screenlate.dictionary.api.catalog.CatalogEntry
-import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.KEY_ALLOW_ROUTE_FALLBACK
-import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.KEY_ARCHIVE
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.KEY_CANCELLED
-import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.KEY_CONNECTION_LOST
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.KEY_DELETE_FILE
-import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.KEY_DOWNLOAD_STOPPED
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.KEY_ENTRY_ID
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.KEY_ERROR
-import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.KEY_EXPECTED_REVISION
-import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.KEY_EXPECTED_SHA256
-import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.KEY_EXPECTED_SIZE
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.KEY_FREE_BYTES
-import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.KEY_INDEX_URL
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.KEY_INTERRUPTED
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.KEY_NAME
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.KEY_NEEDED_BYTES
@@ -50,8 +33,6 @@ import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companio
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.KEY_REPLACE_ID
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.KEY_REQUEUED
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.KEY_RESUMABLE
-import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.KEY_RETRIES
-import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.KEY_ROUTE
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.KEY_SELECTED
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.KEY_SIZE
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.KEY_SOURCE
@@ -66,32 +47,26 @@ import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companio
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.SOURCE_YOMITAN_BACKUP
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.STAGE_CHECK
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.STAGE_CONVERT
-import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.STAGE_DOWNLOAD
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImportWorker.Companion.STAGE_WAIT
 import com.vpr.screenlate.dictionary.api.registry.DictionaryStorage
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
-import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.withTimeoutOrNull
 import java.io.File
 import java.io.IOException
 import com.vpr.screenlate.core.common.Base64Compat
 import java.util.Locale
 import java.util.UUID
-import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicLong
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -119,21 +94,10 @@ data class ImportTask(
     /** Catalog language and entry, kept independently of changing progress names. */
     val language: String? = null,
     val catalogEntry: String? = null,
-    /** Set on a download that stopped for any reason; [DictionaryImports.resume] starts it again where it broke off. */
+    /** Set on a failed install of a file the app carries; [DictionaryImports.resume] starts it again. */
     val resumable: Boolean = false,
-    /** Set when the download itself broke off, not the import after it. */
-    val downloadStopped: Boolean = false,
-    /** Set when the download stopped because the connection broke off; [error] then holds the technical reason. */
-    val connectionLost: Boolean = false,
-    /**
-     * The automatic retries of a download that broke off, set while the retry waits ([DictionaryImports.requeue]) for
-     * its delay, the network or the tasks before it.
-     */
-    val retries: Int = 0,
-    /** Set on a download that has not started yet: it starts only with a network ([DictionaryImports.online]). */
-    val needsNetwork: Boolean = false,
 ) {
-    enum class State { QUEUED, DOWNLOADING, CHECKING_SPACE, CONVERTING, IMPORTING, SUCCEEDED, FAILED }
+    enum class State { QUEUED, CHECKING_SPACE, CONVERTING, IMPORTING, SUCCEEDED, FAILED }
 
     val finished: Boolean get() = state == State.SUCCEEDED || state == State.FAILED
 
@@ -145,43 +109,22 @@ data class ImportTask(
 }
 
 /**
- * A catalog download is named after its entry's own title, which other code matches; the user sees the entry's
- * display title, as the download screens list it. Updates and files keep their [name].
+ * The install of a catalog entry is named after the entry's own title, which other code matches; the user sees the
+ * entry's display title, as the screens list it. Files keep their [name].
  */
 fun shownImportName(name: String, entryId: String?, entries: List<CatalogEntry>, locale: Locale = Locale.getDefault()): String =
     entryId?.let { id -> entries.firstOrNull { it.id == id && it.title == name } }?.displayTitle(locale) ?: name
 
 /**
- * Queues dictionary imports on WorkManager and reports their progress. Two tasks run at a time, on two chains, so a
- * download that stalls does not hold up all the others; their import steps run one at a time ([importing]).
+ * Queues dictionary imports on WorkManager and reports their progress. The tasks are on two chains; their import steps
+ * run one at a time ([importing]).
  */
 @Singleton
-class DictionaryImports constructor(
+class DictionaryImports @Inject constructor(
     @ApplicationContext private val context: Context,
     private val storage: DictionaryStorage,
     private val preferences: DataStore<Preferences>,
-    private val offlineModeFlow: Flow<Boolean> = flowOf(false),
-    private val isOffline: () -> Boolean = { false },
-    private val downloadSourceFlow: Flow<DownloadSourcePreference> = flowOf(DownloadSourcePreference.ORIGINAL_FIRST),
 ) {
-    @Inject
-    constructor(
-        @ApplicationContext context: Context,
-        storage: DictionaryStorage,
-        preferences: DataStore<Preferences>,
-        appSettings: AppSettingsRepository,
-    ) : this(
-        context,
-        storage,
-        preferences,
-        offlineModeFlow = appSettings.offlineMode,
-        isOffline = { appSettings.cachedOfflineMode == true },
-        downloadSourceFlow = appSettings.downloadSource,
-    )
-
-    internal suspend fun downloadSource(): DownloadSourcePreference = downloadSourceFlow.first()
-
-    internal fun isOfflineNow(): Boolean = isOffline()
     private val workManager get() = WorkManager.getInstance(context)
 
     /** The queue position of the last enqueued import; see [ORDER_TAG_PREFIX]. */
@@ -211,46 +154,6 @@ class DictionaryImports constructor(
     ) { infos, marks -> importTasks(infos, marks.cancelled, marks.dismissed) }
 
     private data class TaskMarks(val cancelled: Set<String>, val dismissed: Set<String>)
-
-    /**
-     * Whether a network that downloads wait for is up: the default network has internet access the system validated,
-     * as the downloads' network constraint asks.
-     */
-    val online: Flow<Boolean> = callbackFlow {
-        val manager = context.getSystemService(ConnectivityManager::class.java)
-        if (manager == null) {
-            send(true)
-            awaitClose()
-            return@callbackFlow
-        }
-        val callback = object : ConnectivityManager.NetworkCallback() {
-            override fun onCapabilitiesChanged(network: Network, capabilities: NetworkCapabilities) {
-                trySend(capabilities.downloadsCanRun())
-            }
-
-            override fun onLost(network: Network) {
-                trySend(false)
-            }
-        }
-        trySend(manager.activeNetwork?.let(manager::getNetworkCapabilities)?.downloadsCanRun() == true)
-        manager.registerDefaultNetworkCallback(callback)
-        awaitClose { manager.unregisterNetworkCallback(callback) }
-    }.distinctUntilChanged().let { baseOnline ->
-        combine(baseOnline, offlineModeFlow) { net, offline -> net && !offline }
-    }
-
-    private fun NetworkCapabilities.downloadsCanRun(): Boolean =
-        hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) && hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
-
-    /**
-     * Whether the network is gone ([online]) now or within [settleMs]: a download that breaks off as the network goes
-     * may fail a moment before the system notices.
-     */
-    internal suspend fun networkLost(settleMs: Long): Boolean = isNetworkLost(isOffline(), online, settleMs)
-
-    /** Waits up to [timeoutMs] for a network ([online]); returns whether one came. */
-    internal suspend fun awaitNetwork(timeoutMs: Long): Boolean =
-        !isOffline() && withTimeoutOrNull(timeoutMs) { online.first { it } } != null
 
     /**
      * Installs bundled dictionaries that are not installed yet; returns the task's id (or an already-queued bundled
@@ -344,66 +247,23 @@ class DictionaryImports constructor(
     )
 
     /**
-     * Downloads and imports an archive; with [indexUrl], the index's current `downloadUrl` is preferred.
-     * [replaces] is the id of the installed dictionary this download updates. A download of the same entry or URL is
-     * queued once; see [enqueueDownload].
+     * Installs the dictionary of [entry], which the app carries ([CatalogEntry.isBundled]). It takes the place of the
+     * installed dictionary with the id [replaces], with its position and switch, or else of one with its title. An
+     * install of the same entry is queued once; see [enqueueInstall].
      */
-    suspend fun download(
-        url: String,
-        name: String,
-        indexUrl: String? = null,
-        replaces: Long? = null,
-        entry: CatalogEntry? = null,
-        route: DownloadRouteKind? = null,
-        expectedSha256: String? = null,
-        expectedSize: Long? = null,
-        expectedRevision: String? = null,
-        allowRouteFallback: Boolean = false,
-    ) = enqueueDownload(
-        workDataOf(
-            KEY_SOURCE to SOURCE_URL,
-            KEY_URL to url,
-            KEY_INDEX_URL to indexUrl,
-            KEY_NAME to name,
-            KEY_REPLACE_ID to (replaces ?: -1L),
-            KEY_ALLOW_ROUTE_FALLBACK to allowRouteFallback,
-            // A dictionary the worker builds from the download looks its entry up.
-            KEY_ENTRY_ID to entry?.id,
-            KEY_ROUTE to route?.name,
-            KEY_EXPECTED_SHA256 to expectedSha256,
-            KEY_EXPECTED_SIZE to (expectedSize ?: -1L),
-            KEY_EXPECTED_REVISION to expectedRevision,
-        ),
-        name = name,
-        language = entry?.sourceLanguage,
-        entryId = entry?.id,
-    )
+    suspend fun install(entry: CatalogEntry, replaces: Long? = null) = enqueueInstall(SOURCE_URL, entry, replaces)
 
-    /** Downloads and installs an on-device recognition model of the catalog ([CatalogEntry.isModel]), once; see [enqueueDownload]. */
-    suspend fun downloadModel(entry: CatalogEntry) = enqueueDownload(
-        workDataOf(
-            KEY_SOURCE to SOURCE_MODEL,
-            // Tells a model the app carries, which needs no network.
-            KEY_URL to entry.downloadUrl,
-            KEY_ENTRY_ID to entry.id,
-            KEY_NAME to entry.title,
-        ),
-        name = entry.title,
-        language = entry.sourceLanguage,
-        entryId = entry.id,
-    )
+    /** Installs an on-device recognition model the app carries ([CatalogEntry.isModel]), once; see [enqueueInstall]. */
+    suspend fun installModel(entry: CatalogEntry) = enqueueInstall(SOURCE_MODEL, entry, replaces = null)
 
-    /** Removes the finished task [id] from [tasks] and deletes what its download left. */
+    /** Removes the finished task [id] from [tasks]. */
     suspend fun dismiss(id: UUID) {
         Log.i(LOG_TAG, "Task $id dismissed")
         preferences.edit { it[DISMISSED] = it[DISMISSED].orEmpty() + id.toString() }
-        val info = workManager.getWorkInfoByIdFlow(id).first() ?: return
-        if (info.tagValue(SOURCE_TAG_PREFIX) in DOWNLOAD_SOURCES) archiveOf(info)?.takeIf { it.isNotEmpty() }?.let(::deleteDownload)
     }
 
     /**
-     * Queues the stopped download [id] ([ImportTask.resumable]) again; it continues the file it left when the server
-     * allows that. The stopped task leaves [tasks].
+     * Queues the failed install [id] ([ImportTask.resumable]) again. The failed task leaves [tasks].
      */
     suspend fun resume(id: UUID) {
         queue {
@@ -414,7 +274,7 @@ class DictionaryImports constructor(
         }
     }
 
-    /** Queues the stopped download [info] again and dismisses it; see [resume]. Needs [queueing] held. */
+    /** Queues the failed install [info] again and dismisses it; see [resume]. Needs [queueing] held. */
     private suspend fun resumeQueued(info: WorkInfo): UUID {
         val data = Data.Builder().putAll(info.outputData.keyValueMap.filterKeys { it in RESUME_KEYS }).build()
         preferences.edit { it[DISMISSED] = it[DISMISSED].orEmpty() + info.id.toString() }
@@ -428,36 +288,6 @@ class DictionaryImports constructor(
     }
 
     /**
-     * Queues the download of the task [id], which broke off, again at the end of the queue, as its retry number
-     * [retries]: it waits [RETRY_DELAY_SECONDS], doubled with each retry, and continues the archive [data] names. The
-     * task [id] then ends and leaves [tasks]; [tags] are its tags. Returns the new task's id; null when the task
-     * [id] was cancelled or [stopped] by WorkManager meanwhile, which runs it again itself or cancelled all.
-     */
-    internal suspend fun requeue(id: UUID, data: Data, tags: Set<String>, retries: Int, stopped: () -> Boolean): UUID? = queue {
-        val next = add(
-            Data.Builder().putAll(data).putInt(KEY_RETRIES, retries).build(),
-            name = data.getString(KEY_NAME).orEmpty(),
-            language = tags.tagValue(LANGUAGE_TAG_PREFIX),
-            entryId = tags.tagValue(ENTRY_TAG_PREFIX),
-            exclude = id,
-        )
-        // Still the last task of its chain: nothing queued after it is cancelled with it.
-        if (stopped() || isCancelled(id)) {
-            Log.i(LOG_TAG, "Task $id ended while it was queued again; task $next cancelled")
-            workManager.cancelWorkById(next).await()
-            null
-        } else {
-            next
-        }
-    }
-
-    private fun deleteDownload(name: String) {
-        val archive = storage.downloadFile(name)
-        archive.delete()
-        storage.downloadState(archive).delete()
-    }
-
-    /**
      * Cancels the task [id] only; the imports queued after it go on. A queued task ends without running when its turn
      * comes, a running one stops at its next step (the engine's import of an archive runs to its end, and its result
      * is dropped). The task leaves [tasks] at once. Kept in the settings file, as the process may die before the task
@@ -467,16 +297,6 @@ class DictionaryImports constructor(
         Log.i(LOG_TAG, "Task $id cancelled by the user")
         preferences.edit { it[CANCELLED] = it[CANCELLED].orEmpty() + id.toString() }
         runs.cancel(id)
-    }
-
-    /** Cancels active non-bundled network downloads (e.g. when Forced Offline Mode is enabled). */
-    suspend fun cancelNetworkDownloads() {
-        val works = workManager.getWorkInfosByTagFlow(TAG).first()
-        works.filter { work ->
-            !work.state.isFinished &&
-                work.tagValue(SOURCE_TAG_PREFIX) in DOWNLOAD_SOURCES &&
-                work.constraints.requiredNetworkType != NetworkType.NOT_REQUIRED
-        }.forEach { cancel(it.id) }
     }
 
     /** Cancels [id] and waits for its running step before its language's files are deleted. */
@@ -532,7 +352,7 @@ class DictionaryImports constructor(
         }
     }
 
-    /** Takes back one [markStopped] of the task [id]: a download counted as stopped while it ran has finished. */
+    /** Takes back one [markStopped] of the task [id], which waited for another import meanwhile. */
     internal suspend fun unmarkStopped(id: UUID) {
         preferences.edit { prefs ->
             val stops = readStops(prefs[STOPPED].orEmpty())
@@ -615,7 +435,7 @@ class DictionaryImports constructor(
 
     /**
      * Runs the import step [block] of a task once no other task imports; [onWait] runs first when it has to wait.
-     * Downloads go on two at a time, but the native importer needs a lot of memory and imports one archive at a time.
+     * The native importer needs a lot of memory and imports one archive at a time.
      */
     internal suspend fun <T> importing(onWait: suspend () -> Unit, block: suspend () -> T): T {
         if (!importLock.tryLock()) {
@@ -635,43 +455,45 @@ class DictionaryImports constructor(
     private suspend fun enqueue(data: Data, name: String): UUID = queue { add(data, name) }
 
     /**
-     * Queues the download [data] unless a task of the same catalog entry or URL ([downloadKey]) has not finished: its
-     * id is returned then. One that stopped and is still listed is resumed ([resume]) instead.
+     * Queues the install of [entry] unless a task of the same entry ([downloadKey]) has not finished: its id is
+     * returned then. One that failed and is still listed leaves [tasks].
      */
-    private suspend fun enqueueDownload(data: Data, name: String, language: String?, entryId: String?): UUID = queue {
-        val marks = preferences.data.first()
-        val works = workManager.getWorkInfosByTagFlow(TAG).first()
-        val same = sameDownload(works, downloadKey(data), marks[CANCELLED].orEmpty(), marks[DISMISSED].orEmpty())
-        when {
-            same == null -> add(data, name, language, entryId)
-            same.state.isFinished -> resumeQueued(same)
-            else -> same.id.also { Log.i(LOG_TAG, "Task $it is queued already") }
+    private suspend fun enqueueInstall(source: String, entry: CatalogEntry, replaces: Long?): UUID {
+        require(entry.isBundled) { "${entry.id} is not in the app" }
+        val data = workDataOf(
+            KEY_SOURCE to source,
+            KEY_URL to entry.downloadUrl,
+            KEY_NAME to entry.title,
+            KEY_REPLACE_ID to (replaces ?: -1L),
+            KEY_ENTRY_ID to entry.id,
+        )
+        return queue {
+            val marks = preferences.data.first()
+            val works = workManager.getWorkInfosByTagFlow(TAG).first()
+            val same = sameDownload(works, downloadKey(data), marks[CANCELLED].orEmpty(), marks[DISMISSED].orEmpty())
+            if (same != null && !same.state.isFinished) {
+                same.id.also { Log.i(LOG_TAG, "Task $it is queued already") }
+            } else {
+                same?.let { failed -> preferences.edit { it[DISMISSED] = it[DISMISSED].orEmpty() + failed.id.toString() } }
+                add(data, name = entry.title, language = entry.sourceLanguage, entryId = entry.id)
+            }
         }
     }
 
     /**
-     * Queues an import at the end of the chain with fewer unfinished tasks ([leastLoadedChain]), the task [exclude]
-     * left out. Needs [queueing] held.
+     * Queues an import at the end of the chain with fewer unfinished tasks ([leastLoadedChain]). Needs [queueing] held.
      */
     private suspend fun add(
         data: Data,
         name: String,
         language: String? = null,
         entryId: String? = null,
-        exclude: UUID? = null,
     ): UUID {
         val source = data.getString(KEY_SOURCE).orEmpty()
-        val download = source in DOWNLOAD_SOURCES
-        // A download keeps its archive across runs, so that a run after a break continues it.
-        val input = if (download && data.getString(KEY_ARCHIVE) == null) {
-            Data.Builder().putAll(data).putString(KEY_ARCHIVE, storage.newArchiveName()).build()
-        } else {
-            data
-        }
-        val retries = input.getInt(KEY_RETRIES, 0)
-        val chain = leastLoadedChain(workManager.getWorkInfosByTagFlow(TAG).first(), preferences.data.first()[CANCELLED].orEmpty(), exclude)
+        val chain = leastLoadedChain(workManager.getWorkInfosByTagFlow(TAG).first(), preferences.data.first()[CANCELLED].orEmpty())
         val request = OneTimeWorkRequestBuilder<DictionaryImportWorker>()
-            .setInputData(input)
+            .setInputData(data)
+            .setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
             .setInputMerger(OwnInputMerger::class.java)
             .addTag(TAG)
             .addTag(NAME_TAG_PREFIX + name)
@@ -682,30 +504,15 @@ class DictionaryImports constructor(
                     addTag(LANGUAGE_TAG_PREFIX + language)
                     addTag(ENTRY_TAG_PREFIX + entryId)
                 }
-                downloadKey(input)?.let { addTag(DOWNLOAD_TAG_PREFIX + it) }
-                if (download && input.getString(KEY_URL)?.startsWith(ASSET_URL_PREFIX) != true) {
-                    setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
-                    // WorkManager counts every run, also one it stopped for a lost network, and starts the next no
-                    // sooner than the backoff after the enqueue: the least linear one (10 s a run) stays behind the
-                    // time the runs took, where the default exponential one holds the task back longer after each stop.
-                    setBackoffCriteria(BackoffPolicy.LINEAR, WorkRequest.MIN_BACKOFF_MILLIS, TimeUnit.MILLISECONDS)
-                }
-                if (retries > 0) {
-                    // A download that broke off tries again after a wait (DictionaryImportWorker.MAX_RETRIES); an
-                    // expedited task cannot wait.
-                    addTag(RETRY_TAG_PREFIX + retries)
-                    setInitialDelay(RETRY_DELAY_SECONDS shl (retries - 1), TimeUnit.SECONDS)
-                } else {
-                    setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
-                }
+                downloadKey(data)?.let { addTag(DOWNLOAD_TAG_PREFIX + it) }
             }
             .addTag(ORDER_TAG_PREFIX + lastOrder.updateAndGet { maxOf(it + 1, System.currentTimeMillis()) })
             // Empty for imports that make their own temporary archive; see archivesInUse.
-            .addTag(ARCHIVE_TAG_PREFIX + (input.getString(KEY_PATH)?.let { File(it).name } ?: input.getString(KEY_ARCHIVE)).orEmpty())
+            .addTag(ARCHIVE_TAG_PREFIX + data.getString(KEY_PATH)?.let { File(it).name }.orEmpty())
             .build()
         // Awaited, so that the next task queued sees this one.
         workManager.enqueueUniqueWork(QUEUES[chain], ExistingWorkPolicy.APPEND_OR_REPLACE, request).await()
-        Log.i(LOG_TAG, "Task ${request.id} ($source) queued on chain $chain" + if (retries > 0) ", retry $retries" else "")
+        Log.i(LOG_TAG, "Task ${request.id} ($source) queued on chain $chain")
         return request.id
     }
 
@@ -729,14 +536,11 @@ class DictionaryImports constructor(
         /** Followed by the file name of the archive the import reads, or nothing. */
         const val ARCHIVE_TAG_PREFIX = "dictionary-import-archive:"
 
-        /** Followed by what the download gets ([downloadKey]); on download tasks only. */
+        /** Followed by what the task installs ([downloadKey]); on the installs of catalog entries only. */
         const val DOWNLOAD_TAG_PREFIX = "dictionary-import-download:"
 
         /** Followed by the index of the task's chain in [QUEUES]; tasks queued without one are on the first. */
         const val CHAIN_TAG_PREFIX = "dictionary-import-chain:"
-
-        /** Followed by the retry number of a download that broke off; see [requeue]. */
-        const val RETRY_TAG_PREFIX = "dictionary-import-retry:"
 
         /** The chains of tasks, each run one task after another; see [add]. */
         val QUEUES = listOf("dictionary-imports", "dictionary-imports-2")
@@ -746,7 +550,7 @@ class DictionaryImports constructor(
 
         /**
          * Runs of each unfinished task that do not count as runs the app died in, as `id=count`: WorkManager stopped
-         * them, they were downloading, or they ended for a retry; see [markStopped].
+         * them, or they were waiting for another import; see [markStopped].
          */
         val STOPPED = stringSetPreferencesKey("dictionary_imports_stopped")
 
@@ -762,27 +566,11 @@ class DictionaryImports constructor(
         /** Ids of finished tasks the user dismissed or resumed, kept out of [tasks]. */
         val DISMISSED = stringSetPreferencesKey("dictionary_imports_dismissed")
 
-        /** Sources whose tasks download their archive and may continue it; see [ImportTask.resumable]. */
+        /** Sources whose tasks install a catalog entry; see [ImportTask.resumable]. */
         val DOWNLOAD_SOURCES = setOf(SOURCE_URL, SOURCE_MODEL)
 
-        /** The first wait before a download that broke off tries again; it doubles with each retry. */
-        private const val RETRY_DELAY_SECONDS = 30L
-
-        /** What a stopped download keeps in its output to be queued again; see [resume]. */
-        val RESUME_KEYS = listOf(
-            KEY_SOURCE,
-            KEY_URL,
-            KEY_INDEX_URL,
-            KEY_NAME,
-            KEY_REPLACE_ID,
-            KEY_ALLOW_ROUTE_FALLBACK,
-            KEY_ROUTE,
-            KEY_EXPECTED_SHA256,
-            KEY_EXPECTED_SIZE,
-            KEY_EXPECTED_REVISION,
-            KEY_ENTRY_ID,
-            KEY_ARCHIVE,
-        )
+        /** What a failed install keeps in its output to be queued again; see [resume]. */
+        val RESUME_KEYS = listOf(KEY_SOURCE, KEY_URL, KEY_NAME, KEY_REPLACE_ID, KEY_ENTRY_ID)
 
         /** Reads [STOPPED]; entries that do not parse are dropped. */
         fun readStops(entries: Set<String>): Map<String, Int> = entries.mapNotNull { entry ->
@@ -812,18 +600,11 @@ class DictionaryImports constructor(
     }
 }
 
-internal suspend fun isNetworkLost(offline: Boolean, online: Flow<Boolean>, settleMs: Long): Boolean {
-    if (offline) return true
-    if (settleMs <= 0L) return !online.first()
-    return withTimeoutOrNull(settleMs) { online.first { !it } } != null
-}
-
 /**
- * Archives the unfinished [works] read and those stopped downloads may continue; null when an unfinished one does not
- * say (queued by an older version).
+ * Archives the unfinished [works] read; null when one does not say (queued by an older version).
  */
 internal fun archivesInUse(works: List<WorkInfo>): Set<String>? =
-    works.filter { !it.state.isFinished || it.outputData.getBoolean(KEY_RESUMABLE, false) }.mapTo(mutableSetOf()) { work ->
+    works.filterNot { it.state.isFinished }.mapTo(mutableSetOf()) { work ->
         archiveOf(work) ?: return null
     }.apply { remove("") }
 
@@ -835,17 +616,15 @@ internal fun Set<String>.tagValue(prefix: String): String? = firstOrNull { it.st
 private fun WorkInfo.tagValue(prefix: String): String? = tags.tagValue(prefix)
 
 /**
- * What the download [data] gets, the same for two downloads of one thing: its catalog entry, else its URL and the
- * dictionary it replaces, as one file may update two (a dictionary and its forms only).
+ * What the task [data] installs, the same for two installs of one catalog entry; null for any other import.
  */
 internal fun downloadKey(data: Data): String? {
     if (data.getString(KEY_SOURCE) !in DictionaryImports.DOWNLOAD_SOURCES) return null
-    val replaces = data.getLong(KEY_REPLACE_ID, -1).takeIf { it >= 0 }?.let { " replacing $it" }.orEmpty()
-    return data.getString(KEY_ENTRY_ID)?.let { "entry:$it" } ?: data.getString(KEY_URL)?.let { "url:$it$replaces" }
+    return data.getString(KEY_ENTRY_ID)?.let { "entry:$it" }
 }
 
 /**
- * The unfinished task of the download [key], or else its last stopped one, which may be resumed; tasks the user
+ * The unfinished task of the install [key], or else its last failed one, which may be resumed; tasks the user
  * [cancelled] or [dismissed] are left out.
  */
 internal fun sameDownload(works: List<WorkInfo>, key: String?, cancelled: Set<String>, dismissed: Set<String>): WorkInfo? {
@@ -868,10 +647,10 @@ internal fun queuedBundledWork(works: List<WorkInfo>, cancelled: Set<String>): W
             work.id.toString() !in cancelled
     }
 
-/** The chain with the fewest unfinished tasks, those the user [cancelled] and [exclude] left out; the first on a tie. */
-internal fun leastLoadedChain(works: List<WorkInfo>, cancelled: Set<String>, exclude: UUID? = null): Int {
+/** The chain with the fewest unfinished tasks, those the user [cancelled] left out; the first on a tie. */
+internal fun leastLoadedChain(works: List<WorkInfo>, cancelled: Set<String>): Int {
     val loads = IntArray(DictionaryImports.QUEUES.size)
-    works.filter { !it.state.isFinished && it.id != exclude && it.id.toString() !in cancelled }.forEach { loads[it.chain()]++ }
+    works.filter { !it.state.isFinished && it.id.toString() !in cancelled }.forEach { loads[it.chain()]++ }
     return loads.indices.minBy { loads[it] }
 }
 
@@ -880,7 +659,7 @@ private fun WorkInfo.chain(): Int =
 
 /**
  * The import works as tasks, in queue order; those the user cancelled ([cancelled] ids), those a dictionary reset
- * cancelled and downloads queued again for a retry are left out.
+ * cancelled and the stopped downloads of earlier versions ([isOldDownload]) are left out.
  */
 internal fun importTasks(
     infos: List<WorkInfo>,
@@ -892,10 +671,17 @@ internal fun importTasks(
             it.id.toString() in cancelled ||
             it.id.toString() in dismissed ||
             it.outputData.getBoolean(KEY_CANCELLED, false) ||
-            it.outputData.getBoolean(KEY_REQUEUED, false)
+            it.isOldDownload()
     }
         .sortedWith(compareBy<WorkInfo> { it.order() }.thenBy { it.id })
         .map { it.toTask() }
+
+/** Whether the finished work is a download of an earlier version that stopped or was queued again: nothing resumes it. */
+private fun WorkInfo.isOldDownload(): Boolean {
+    if (outputData.getBoolean(KEY_REQUEUED, false)) return true
+    val url = outputData.getString(KEY_URL)
+    return outputData.getBoolean(KEY_RESUMABLE, false) && url != null && !url.startsWith(ASSET_URL_PREFIX)
+}
 
 private fun WorkInfo.order(): Long =
     tags.firstOrNull { it.startsWith(DictionaryImports.ORDER_TAG_PREFIX) }
@@ -913,10 +699,9 @@ private fun WorkInfo.toTask(): ImportTask {
         WorkInfo.State.SUCCEEDED -> if (error != null || interrupted) ImportTask.State.FAILED else ImportTask.State.SUCCEEDED
         WorkInfo.State.FAILED -> ImportTask.State.FAILED
         WorkInfo.State.RUNNING -> when (progress.getString(KEY_STAGE)) {
-            STAGE_DOWNLOAD -> ImportTask.State.DOWNLOADING
             STAGE_CHECK -> ImportTask.State.CHECKING_SPACE
             STAGE_CONVERT -> ImportTask.State.CONVERTING
-            // Its download is done; another task imports.
+            // Another task imports.
             STAGE_WAIT -> ImportTask.State.QUEUED
             else -> ImportTask.State.IMPORTING
         }
@@ -940,14 +725,5 @@ private fun WorkInfo.toTask(): ImportTask {
         language = tags.firstOrNull { it.startsWith(DictionaryImports.LANGUAGE_TAG_PREFIX) }?.removePrefix(DictionaryImports.LANGUAGE_TAG_PREFIX),
         catalogEntry = tags.firstOrNull { it.startsWith(DictionaryImports.ENTRY_TAG_PREFIX) }?.removePrefix(DictionaryImports.ENTRY_TAG_PREFIX),
         resumable = taskState == ImportTask.State.FAILED && outputData.getBoolean(KEY_RESUMABLE, false),
-        downloadStopped = outputData.getBoolean(KEY_DOWNLOAD_STOPPED, false),
-        connectionLost = outputData.getBoolean(KEY_CONNECTION_LOST, false),
-        retries = if (state == WorkInfo.State.ENQUEUED || state == WorkInfo.State.BLOCKED) {
-            tagValue(DictionaryImports.RETRY_TAG_PREFIX)?.toIntOrNull() ?: 0
-        } else {
-            0
-        },
-        needsNetwork = (state == WorkInfo.State.ENQUEUED || state == WorkInfo.State.BLOCKED) &&
-            constraints.requiredNetworkType != NetworkType.NOT_REQUIRED,
     )
 }

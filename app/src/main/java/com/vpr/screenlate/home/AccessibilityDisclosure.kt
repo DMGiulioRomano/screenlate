@@ -95,7 +95,7 @@ fun AccessibilityDisclosureDialog(onDismiss: () -> Unit, onAgree: (() -> Unit)? 
                 Text(stringResource(R.string.accessibility_disclosure_reads_title), style = MaterialTheme.typography.titleSmall)
                 Bullets(stringResource(R.string.accessibility_disclosure_reads))
                 Text(stringResource(R.string.accessibility_disclosure_sends_title), style = MaterialTheme.typography.titleSmall)
-                Bullets(stringResource(R.string.accessibility_disclosure_sends))
+                Bullets(stringResource(R.string.accessibility_local_data))
                 Text(stringResource(R.string.accessibility_disclosure_outro))
             }
         },

@@ -95,7 +95,7 @@ object SettingsIndex {
         SettingsIndexItem(
             page = SettingsPage.RECOGNITION,
             titleRes = R.string.ocr_models_heading,
-            summaryRes = R.string.ocr_models_info,
+            summaryRes = R.string.ocr_models_local_info,
             sectionRes = R.string.recognition_title,
             iconRes = R.drawable.ic_document_scanner,
             keywords = listOf("paddleocr", "tesseract", "ocr", "engines", "models"),
@@ -168,18 +168,10 @@ object SettingsIndex {
         ),
         SettingsIndexItem(
             page = SettingsPage.DICTIONARIES,
-            titleRes = R.string.dictionaries_catalog,
+            titleRes = R.string.dictionaries_included,
             sectionRes = R.string.home_dictionaries_title,
             iconRes = R.drawable.ic_library_books,
-            keywords = listOf("jmdict", "wiktionary"),
-        ),
-        SettingsIndexItem(
-            page = SettingsPage.DICTIONARIES,
-            titleRes = R.string.dictionaries_download_source_label,
-            summaryRes = R.string.dictionaries_download_source_hint_original,
-            sectionRes = R.string.home_dictionaries_title,
-            iconRes = R.drawable.ic_library_books,
-            keywords = listOf("download source", "mirror", "screenlate", "original"),
+            keywords = listOf("cedict", "wiktionary"),
         ),
         SettingsIndexItem(
             page = SettingsPage.DICTIONARIES,
@@ -269,10 +261,10 @@ object SettingsIndex {
         SettingsIndexItem(
             page = SettingsPage.AUDIO,
             titleRes = R.string.audio_sources,
-            summaryRes = R.string.audio_sources_hint,
+            summaryRes = R.string.audio_local_sources_hint,
             sectionRes = R.string.audio_title,
             iconRes = R.drawable.ic_volume_up,
-            keywords = listOf("jpod", "forvo", "server", "tts"),
+            keywords = listOf("forvo", "tts"),
         ),
         SettingsIndexItem(
             page = SettingsPage.AUDIO,
@@ -284,16 +276,8 @@ object SettingsIndex {
         ),
         SettingsIndexItem(
             page = SettingsPage.AUDIO,
-            titleRes = R.string.audio_pack_only,
-            summaryRes = R.string.audio_pack_only_hint,
-            sectionRes = R.string.audio_title,
-            iconRes = R.drawable.ic_volume_up,
-            keywords = listOf("offline", "only", "local", "collections"),
-        ),
-        SettingsIndexItem(
-            page = SettingsPage.AUDIO,
             titleRes = R.string.audio_regions,
-            summaryRes = R.string.audio_regions_hint,
+            summaryRes = R.string.audio_local_regions_hint,
             sectionRes = R.string.audio_title,
             iconRes = R.drawable.ic_volume_up,
             keywords = listOf("regions", "accents"),

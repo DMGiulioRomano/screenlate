@@ -11,7 +11,6 @@
     <string name="overlay_error_secure">التطبيق يمنع لقطات الشاشة.</string>
     <string name="overlay_error_capture">تعذّر التقاط لقطة شاشة.</string>
     <string name="overlay_error_ocr">تعذّر التعرّف على النص.</string>
-    <string name="overlay_error_no_device_ocr">لا يوجد نموذج داخل الجهاز لهذه اللغة. نزّل نموذجًا من إعدادات «التعرّف على النص».</string>
     <string name="overlay_open_ocr_models">النموذج داخل الجهاز</string>
     <string name="overlay_no_results">لم يُعثر على مداخل في القواميس.</string>
     <string name="overlay_no_dictionaries">جارٍ تثبيت القواميس. أعد المحاولة بعد قليل.</string>
@@ -29,20 +28,10 @@
     <string name="anki_not_installed">AnkiDroid غير مثبّت.</string>
     <string name="anki_no_permission">امنح إذن الوصول إلى AnkiDroid من إعدادات Anki في Screenlate.</string>
     <string name="audio_not_found">لم يُعثر على صوت.</string>
-    <string name="audio_not_found_reason">لم يُعثر على صوت (%1$s).</string>
-    <string name="audio_reason_timeout">انتهت المهلة</string>
-    <string name="audio_reason_not_found">لا توجد شبكة</string>
-    <string name="audio_reason_offline">وضع عدم الاتصال</string>
-    <string name="audio_reason_refused">رُفض الاتصال</string>
-    <string name="audio_reason_bad_format">تنسيق خاطئ</string>
-    <string name="audio_reason_server_error">خطأ في الخادم</string>
-    <string name="audio_reason_local_network">شبكة محلية</string>
-    <string name="audio_reason_error">خطأ في الشبكة</string>
     <string name="crop_whole_screen">الشاشة كاملة</string>
     <string name="crop_frame">إطار</string>
     <string name="crop_cancel">إلغاء</string>
     <string name="crop_add">إضافة</string>
-    <string name="overlay_no_kanji">الرمز غير موجود في أي قاموس كانجي. نزّل قواميس الكانجي من «القواميس».</string>
     <string name="overlay_kanji_onyomi">أون</string>
     <string name="overlay_kanji_kunyomi">كون</string>
     <string name="overlay_character_pinyin">البينيين</string>
@@ -102,7 +91,6 @@
     <string name="translation_no_sentence">لا توجد جملة للترجمة.</string>
     <string name="crop_whole_photo">الصورة كاملة</string>
     <string name="crop_remember_area">تذكّر المنطقة</string>
-    <string name="overlay_error_no_device_ocr_offline">لا يوجد نموذج داخل الجهاز لهذه اللغة. أوقف وضع عدم الاتصال الإجباري لتنزيل نموذج.</string>
     <string name="overlay_freq_harmonic">توافقي</string>
     <string name="overlay_freq_average">متوسط</string>
     <string name="diagnostics_hud_header">التشخيص</string>

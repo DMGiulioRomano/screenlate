@@ -11,7 +11,6 @@ import java.util.Locale
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
-import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeoutOrNull
@@ -20,8 +19,7 @@ import org.junit.Test
 class AndroidSpeechOutputTest {
     private class FakeTtsEngine(
         private val rejectListener: Boolean = false,
-        private val offlineAvailable: Boolean = false,
-        private val supportsLanguages: Boolean = true,
+        private val offlineAvailable: Boolean = true,
     ) : TtsEngine {
         /** The phone's default engine is another one now. */
         @Volatile var replaced = false
@@ -30,17 +28,11 @@ class AndroidSpeechOutputTest {
         @Volatile var closed = false
         val spoken = CopyOnWriteArrayList<String>()
         val shutdowns = AtomicInteger(0)
-        val languagesSet = CopyOnWriteArrayList<Locale>()
         val offlineLanguagesSet = CopyOnWriteArrayList<Locale>()
-        private var selectedOfflineVoice = false
+        @Volatile var selectedOfflineVoice = false
 
         override fun setOnUtteranceProgressListener(listener: UtteranceProgressListener) {
             check(!rejectListener)
-        }
-        override fun setLanguage(locale: Locale): Int {
-            languagesSet += locale
-            selectedOfflineVoice = false
-            return if (supportsLanguages && !closed) TextToSpeech.LANG_AVAILABLE else TextToSpeech.LANG_NOT_SUPPORTED
         }
         override fun setOfflineLanguage(locale: Locale): Boolean {
             offlineLanguagesSet += locale
@@ -64,34 +56,30 @@ class AndroidSpeechOutputTest {
     }
 
     @Test
-    fun `offline preparation only tries installed offline voices`() = runBlocking {
+    fun `only installed voices that need no network are used`() = runBlocking {
         for (installed in listOf(false, true)) {
             val engine = FakeTtsEngine(offlineAvailable = installed)
             val output = AndroidSpeechOutput(
                 createEngine = { onInit -> engine.also { onInit(TextToSpeech.SUCCESS) } },
                 audioAttributes = { null },
-                isOffline = { true },
             )
 
             assertThat(withTimeoutOrNull(2000) { output.prepare(Language.ENGLISH) { true } }).isEqualTo(installed)
             assertThat(engine.offlineLanguagesSet).isNotEmpty()
-            assertThat(engine.languagesSet).isEmpty()
         }
     }
 
     @Test
-    fun `switching offline after preparation blocks both ways of submitting speech to a network voice`() = runBlocking {
+    fun `a voice that turns out to need a network after preparation reads and records nothing`() = runBlocking {
         val engine = FakeTtsEngine()
-        val offline = AtomicBoolean(false)
         val output = AndroidSpeechOutput(
             createEngine = { onInit -> engine.also { onInit(TextToSpeech.SUCCESS) } },
             audioAttributes = { null },
             maxInputLength = { 4000 },
-            isOffline = offline::get,
         )
 
         assertThat(withTimeoutOrNull(2000) { output.prepare(Language.ENGLISH) { true } }).isTrue()
-        offline.set(true)
+        engine.selectedOfflineVoice = false
         assertThat(withTimeoutOrNull(2000) { output.speak("sample", 1f, { true }, {}) }).isFalse()
         assertThat(withTimeoutOrNull(2000) { output.synthesize("sample", File("unused.wav")) { true } }).isFalse()
     }
@@ -111,8 +99,8 @@ class AndroidSpeechOutputTest {
         assertThat(withTimeoutOrNull(2000) { output.prepare(Language.ENGLISH) { true } }).isFalse()
         assertThat(withTimeoutOrNull(2000) { output.prepare(Language.ENGLISH) { true } }).isTrue()
         assertThat(rejected.shutdowns.get()).isEqualTo(1)
-        assertThat(rejected.languagesSet).isEmpty()
-        assertThat(ready.languagesSet).isNotEmpty()
+        assertThat(rejected.offlineLanguagesSet).isEmpty()
+        assertThat(ready.offlineLanguagesSet).isNotEmpty()
     }
 
     @Test
@@ -151,20 +139,16 @@ class AndroidSpeechOutputTest {
         assertThat(recovered).isTrue()
         assertThat(created).hasSize(2)
         assertThat(created[0].shutdowns.get()).isAtLeast(1)
-        assertThat(created[1].languagesSet).isNotEmpty()
+        assertThat(created[1].offlineLanguagesSet).isNotEmpty()
     }
 
     /** Speech output whose engines are kept in the order they were created. */
-    private class Engines(
-        private val offline: Boolean = false,
-        private val create: () -> FakeTtsEngine = { FakeTtsEngine() },
-    ) {
+    private class Engines(private val create: () -> FakeTtsEngine = { FakeTtsEngine() }) {
         val created = CopyOnWriteArrayList<FakeTtsEngine>()
         val output = AndroidSpeechOutput(
             createEngine = { onInit -> create().also { created += it; onInit(TextToSpeech.SUCCESS) } },
             maxInputLength = { 4000 },
             audioAttributes = { null },
-            isOffline = { offline },
         )
 
         suspend fun prepare() = withTimeoutOrNull(2000) { output.prepare(Language.CHINESE) { true } }
@@ -222,7 +206,7 @@ class AndroidSpeechOutputTest {
 
     @Test
     fun `a language the engine cannot read does not restart it`() = runBlocking {
-        val engines = Engines { FakeTtsEngine(supportsLanguages = false) }
+        val engines = Engines { FakeTtsEngine(offlineAvailable = false) }
 
         assertThat(engines.prepare()).isFalse()
 
@@ -231,11 +215,11 @@ class AndroidSpeechOutputTest {
     }
 
     @Test
-    fun `an engine replaced offline still reads only with installed offline voices`() = runBlocking {
+    fun `an engine that replaces another still reads only with installed voices`() = runBlocking {
         val changes = listOf<FakeTtsEngine.() -> Unit>({ replaced = true }, { closed = true })
         for (change in changes) for (installed in listOf(false, true)) {
             var first = true
-            val engines = Engines(offline = true) {
+            val engines = Engines {
                 FakeTtsEngine(offlineAvailable = first || installed).also { first = false }
             }
             assertThat(engines.prepare()).isTrue()
@@ -246,7 +230,6 @@ class AndroidSpeechOutputTest {
 
             assertThat(engines.created).hasSize(2)
             assertThat(engines.created.last().offlineLanguagesSet).isNotEmpty()
-            engines.created.forEach { assertThat(it.languagesSet).isEmpty() }
         }
     }
 

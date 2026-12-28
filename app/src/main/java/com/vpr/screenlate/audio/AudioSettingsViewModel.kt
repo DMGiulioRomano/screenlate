@@ -5,7 +5,6 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.vpr.screenlate.core.anki.audio.AudioCandidate
-import com.vpr.screenlate.core.anki.audio.AudioError
 import com.vpr.screenlate.core.anki.audio.AudioFinder
 import com.vpr.screenlate.core.anki.audio.AudioPlayer
 import com.vpr.screenlate.core.anki.audio.AudioSettings
@@ -13,16 +12,12 @@ import com.vpr.screenlate.core.anki.audio.AudioSettingsRepository
 import com.vpr.screenlate.core.anki.audio.AudioSource
 import com.vpr.screenlate.core.anki.audio.AudioSourceType
 import com.vpr.screenlate.core.anki.audio.OfflineAudioCollection
-import com.vpr.screenlate.core.anki.audio.OfflineAudioOrdering
 import com.vpr.screenlate.core.anki.audio.Pronunciation
 import com.vpr.screenlate.core.anki.note.FieldTemplate
 import com.vpr.screenlate.core.anki.settings.AnkiSettingsRepository
 import com.vpr.screenlate.core.common.Language
 import com.vpr.screenlate.core.common.language.AudioRegion
 import com.vpr.screenlate.core.common.language.support
-import com.vpr.screenlate.core.common.log.Log
-import com.vpr.screenlate.core.common.redacted
-import com.vpr.screenlate.core.common.settings.AppSettingsRepository
 import com.vpr.screenlate.core.common.settings.LanguageProfiles
 import com.vpr.screenlate.core.media.RecordingLimits
 import com.vpr.screenlate.core.media.RecordingSettings
@@ -50,29 +45,18 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-/**
- * What one source offers for the test word.
- *
- * @property error a short reason when the source failed; null while loading or when it answered.
- */
+/** What one source offers for the test word. */
 data class SourceTest(
     val source: AudioSource,
     val loading: Boolean = true,
     val candidates: List<AudioCandidate> = emptyList(),
-    val error: AudioError? = null,
 )
-
-/** Whether the region order is used: Wiktionary is among the [sources], or the popup orders transcriptions by it. */
-internal fun regionsUsed(sources: List<AudioSource>, hasTranscriptions: Boolean): Boolean =
-    hasTranscriptions || sources.any { it.type == AudioSourceType.WIKTIONARY }
 
 /** The test [word] once [language] is shown after [previous]: blank or [previous]'s sample, it becomes [language]'s. */
 internal fun testWordAfter(word: String, previous: Language, language: Language): String =
     if (word.isBlank() || word == previous.support.audioTestWord) language.support.audioTestWord else word
 
 /** A played test clip: which candidate, and whether it turned out to have no audio. */
-enum class AudioCatalogCheck { IDLE, CHECKING, DONE, FAILED }
-
 data class PlayState(val candidateId: String? = null, val sourceIndex: Int = -1, val missing: Boolean = false)
 
 data class PendingImportConflict(
@@ -89,7 +73,6 @@ class AudioSettingsViewModel @Inject constructor(
     private val finder: AudioFinder,
     private val player: AudioPlayer,
     private val lookup: DictionaryLookup,
-    private val appSettings: AppSettingsRepository,
     val offlineAudio: OfflineAudioWork,
     private val overlaySettings: OverlaySettingsRepository,
     private val recordingSettings: RecordingSettingsRepository,
@@ -99,40 +82,7 @@ class AudioSettingsViewModel @Inject constructor(
     profiles: LanguageProfiles,
     savedState: SavedStateHandle,
 ) : ViewModel() {
-    val offlineMode: StateFlow<Boolean> =
-        appSettings.offlineMode.stateIn(viewModelScope, SharingStarted.Eagerly, appSettings.cachedOfflineMode ?: false)
-
     val offlineAudioJob = offlineAudio.current.stateIn(viewModelScope, SharingStarted.Eagerly, null)
-
-    val audioCatalogCheck = MutableStateFlow(AudioCatalogCheck.IDLE)
-
-    fun checkAudioCatalog() {
-        if (audioCatalogCheck.value == AudioCatalogCheck.CHECKING) return
-        audioCatalogCheck.value = AudioCatalogCheck.CHECKING
-        viewModelScope.launch {
-            audioCatalogCheck.value = try {
-                offlineAudio.catalog.update()
-                AudioCatalogCheck.DONE
-            } catch (e: CancellationException) {
-                throw e
-            } catch (_: Exception) {
-                AudioCatalogCheck.FAILED
-            }
-        }
-    }
-
-    fun downloadOfflineAudio(pack: CatalogAudioPack, replaces: String?) {
-        viewModelScope.launch { offlineAudio.download(pack, replaces) }
-    }
-
-    fun setOfflineCollectionsOnly(enabled: Boolean) {
-        testJob?.cancel()
-        playJob?.cancel()
-        tests.value = emptyList()
-        played.value = PlayState()
-        clearDialogTest()
-        update { it.copy(offlineCollectionsOnly = enabled) }
-    }
 
     val pendingImportConflict = MutableStateFlow<PendingImportConflict?>(null)
     val checkingImport = MutableStateFlow(false)
@@ -325,11 +275,7 @@ class AudioSettingsViewModel @Inject constructor(
     val tests = MutableStateFlow<List<SourceTest>>(emptyList())
     val played = MutableStateFlow(PlayState())
 
-    /** The result of testing the source being edited in the dialog. */
-    val dialogTest = MutableStateFlow<SourceTest?>(null)
-
     private var testJob: Job? = null
-    private var dialogJob: Job? = null
     private var playJob: Job? = null
 
     init {
@@ -355,21 +301,16 @@ class AudioSettingsViewModel @Inject constructor(
         tests.value = emptyList()
         played.value = PlayState()
         pendingImportConflict.value = null
-        clearDialogTest()
     }
 
     fun setAutoPlay(enabled: Boolean) = update { it.copy(autoPlay = enabled) }
 
     fun setVolume(volume: Int) = update { it.copy(volume = volume.coerceIn(0, 100)) }
 
-    /** Saves the source edited in the dialog; [index] null adds it at the end. */
-    fun save(index: Int?, source: AudioSource) = update { audio ->
-        val sources = if (index == null) {
-            audio.sources + source
-        } else {
-            audio.sources.mapIndexed { i, old -> if (i == index) source else old }
-        }
-        audio.copy(sources = sources)
+    /** Adds the phone's voice at the end, where it reads only what no collection has. */
+    fun addSpeech() = update { audio ->
+        if (audio.sources.any { it.type == AudioSourceType.TEXT_TO_SPEECH }) audio
+        else audio.copy(sources = audio.sources + AudioSource(AudioSourceType.TEXT_TO_SPEECH))
     }
 
     fun remove(index: Int) = update { audio -> audio.copy(sources = audio.sources.filterIndexed { i, _ -> i != index }) }
@@ -380,7 +321,7 @@ class AudioSettingsViewModel @Inject constructor(
         audio.copy(sources = audio.sources.toMutableList().apply { add(target, removeAt(index)) })
     }
 
-    /** Moves a region of the shown language's Wiktionary recordings by [delta] places. */
+    /** Moves a region of the shown language's transcriptions by [delta] places. */
     fun moveRegion(index: Int, delta: Int) {
         val language = shown.language.value
         update { audio ->
@@ -397,7 +338,7 @@ class AudioSettingsViewModel @Inject constructor(
         update {
             it.copy(
                 sources = AudioSettings.reconcileOfflineSources(
-                    sources = listOf(AudioSource(AudioSourceType.OFFLINE_COLLECTION)) + AudioSettings.defaultSources(language),
+                    sources = listOf(AudioSource(AudioSourceType.OFFLINE_COLLECTION)) + AudioSettings.defaultSources(),
                     language = language,
                     packs = packs,
                 ),
@@ -417,48 +358,16 @@ class AudioSettingsViewModel @Inject constructor(
             val (term, reading) = resolve(testWord.value, language)
             sources.forEachIndexed { index, source ->
                 launch {
-                    val result = finder.test(source, term, reading, language)
+                    val candidates = finder.test(source, term, reading, language)
                     tests.value = tests.value.toMutableList().also { list ->
-                        if (index in list.indices) {
-                            list[index] = SourceTest(
-                                source = source,
-                                loading = false,
-                                candidates = result.getOrDefault(emptyList()),
-                                error = result.exceptionOrNull()?.let(AudioError::of),
-                            )
-                        }
+                        if (index in list.indices) list[index] = SourceTest(source, loading = false, candidates = candidates)
                     }
                 }
             }
         }
     }
 
-    /** Tests the source being edited and plays its first clip. */
-    fun testInDialog(source: AudioSource) {
-        dialogJob?.cancel()
-        dialogTest.value = SourceTest(source)
-        val language = shown.language.value
-        dialogJob = viewModelScope.launch {
-            val (term, reading) = resolve(testWord.value, language)
-            val result = finder.test(source, term, reading, language)
-            val candidates = result.getOrDefault(emptyList())
-            dialogTest.value = SourceTest(
-                source,
-                loading = false,
-                candidates = candidates,
-                error = result.exceptionOrNull()?.let(AudioError::of),
-            )
-            candidates.firstOrNull()?.let { play(it, -1) }
-        }
-    }
-
-    /** Also drops a test still running, so its result does not show up or play after the dialog changed. */
-    fun clearDialogTest() {
-        dialogJob?.cancel()
-        dialogTest.value = null
-    }
-
-    /** The last clip asked for plays; an earlier one still downloading is dropped. */
+    /** The last clip asked for plays; an earlier one still being read is dropped. */
     fun play(candidate: AudioCandidate, sourceIndex: Int) {
         playJob?.cancel()
         val language = shown.language.value
@@ -471,7 +380,7 @@ class AudioSettingsViewModel @Inject constructor(
                 }
                 return@launch
             }
-            val clip = finder.download(candidate, term, reading)
+            val clip = finder.clip(candidate)
             if (clip == null) played.value = PlayState(candidate.id, sourceIndex, missing = true)
             else player.play(Pronunciation.Clip(clip))
         }

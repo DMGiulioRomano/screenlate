@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="audio_pack_title">离线音频</string>
-    <string name="audio_pack_only">仅使用离线录音库</string>
-    <string name="audio_pack_only_hint">播放已安装的录音。没有录音时使用系统语音朗读。</string>
     <string name="audio_pack_import">导入录音库</string>
     <string name="audio_pack_replace">导入替换文件</string>
     <string name="audio_pack_imported">从文件导入 · %1$s</string>
@@ -18,13 +16,7 @@
     <string name="audio_pack_formats">选择此语言的 Forvo 压缩包（.zip、.tar.xz、.tar.gz、.tar.bz2、.tar）或 Android 音频数据库（android.db）。</string>
     <string name="audio_pack_instructions">压缩包下载说明</string>
     <string name="audio_pack_remove_title">移除录音库？</string>
-    <string name="audio_pack_downloading">正在下载离线音频…</string>
     <string name="audio_pack_downloaded">已下载 · %1$s</string>
-    <string name="audio_pack_missing_download">录音库不可用。请重新下载。</string>
-    <string name="audio_pack_credits">许可与致谢</string>
-    <string name="audio_pack_check_done">更新检查已完成。</string>
-    <string name="audio_pack_check_error">无法检查更新。请连接网络后重试。</string>
-    <string name="audio_pack_download_error">无法下载录音库。请重试。</string>
     <string name="audio_pack_remove_error">无法移除录音库。</string>
     <string name="audio_pack_duplicate">此音频合集已导入。</string>
     <string name="audio_pack_conflict_title">合集已安装</string>
@@ -35,7 +27,6 @@
     <string name="audio_source_disable">停用音源</string>
     <string name="audio_source_disabled">已停用</string>
     <string name="audio_source_unavailable">不可用</string>
-    <string name="audio_source_skipped_offline_only">开启“仅使用离线音频包”时跳过</string>
     <string name="audio_pack_error_title">离线音频错误</string>
     <string name="audio_pack_third_party">离线音频包均为第三方录音，由各自作者和社区按其许可证提供。</string>
 </resources>

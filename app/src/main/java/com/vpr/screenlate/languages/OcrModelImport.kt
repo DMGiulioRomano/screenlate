@@ -44,7 +44,7 @@ sealed interface ModelImport {
 
 /**
  * Installs recognition models from files the user picks: only those of the catalog, told by their SHA-256 and installed
- * with the checks of a download ([ModelInstaller]).
+ * with the checks of any other install ([ModelInstaller]).
  */
 class OcrModelImport @Inject constructor(
     @ApplicationContext private val context: Context,
@@ -57,8 +57,7 @@ class OcrModelImport @Inject constructor(
         context.cacheDir.listFiles { file -> file.name.startsWith(COPY_PREFIX) }?.forEach { it.delete() }
         importModel(
             name = runCatching { displayName(uri) }.getOrNull().orEmpty(),
-            // A model the app carries counts in its version too, when a newer catalog was fetched.
-            entries = (catalog.local() + catalog.shipped.values).distinctBy { it.id to it.sha256 },
+            entries = catalog.local(),
             open = { context.contentResolver.openInputStream(uri) },
             copy = File(context.cacheDir, COPY_PREFIX + UUID.randomUUID()),
             hasModel = { store.model(it) != null },
@@ -135,7 +134,7 @@ private suspend fun copyUpTo(input: InputStream, target: File, limit: Long): Boo
 private fun likeModel(models: List<CatalogEntry>, name: String, size: Long): CatalogEntry? {
     val plain = name.replace(Regex("""\s*\(\d+\)(?=\.[^.]*$|$)"""), "")
     return models.firstOrNull { size > 0 && it.downloadSize == size }
-        ?: models.firstOrNull { it.downloadUrl.substringBefore('?').substringAfterLast('/').equals(plain, ignoreCase = true) }
+        ?: models.firstOrNull { it.fileName.equals(plain, ignoreCase = true) }
 }
 
 /** Whether [file], or the start of an archive that is not all there, holds the index of a Yomitan dictionary. */

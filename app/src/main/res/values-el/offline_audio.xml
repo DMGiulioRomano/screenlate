@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="audio_pack_title">Ήχος εκτός σύνδεσης</string>
-    <string name="audio_pack_only">Μόνο συλλογές εκτός σύνδεσης</string>
-    <string name="audio_pack_only_hint">Χρησιμοποιεί τις εγκατεστημένες ηχογραφήσεις. Όταν δεν υπάρχει ηχογράφηση, χρησιμοποιεί τη φωνή του συστήματος.</string>
     <string name="audio_pack_import">Εισαγωγή συλλογής</string>
     <string name="audio_pack_replace">Εισαγωγή αντικατάστασης</string>
     <string name="audio_pack_imported">Εισαγωγή από αρχείο · %1$s</string>
@@ -18,13 +16,7 @@
     <string name="audio_pack_formats">Επιλέξτε αρχείο Forvo (.zip, .tar.xz, .tar.gz, .tar.bz2, .tar) ή βάση ήχου Android (android.db) για αυτή τη γλώσσα.</string>
     <string name="audio_pack_instructions">Οδηγίες λήψης αρχείων</string>
     <string name="audio_pack_remove_title">Να αφαιρεθεί η συλλογή ήχου;</string>
-    <string name="audio_pack_downloading">Λήψη ήχου εκτός σύνδεσης…</string>
     <string name="audio_pack_downloaded">Λήφθηκε · %1$s</string>
-    <string name="audio_pack_missing_download">Η συλλογή δεν είναι διαθέσιμη. Κατεβάστε τη ξανά.</string>
-    <string name="audio_pack_credits">Άδειες και συντελεστές</string>
-    <string name="audio_pack_check_done">Ο έλεγχος ενημερώσεων ολοκληρώθηκε.</string>
-    <string name="audio_pack_check_error">Δεν ήταν δυνατός ο έλεγχος ενημερώσεων. Δοκιμάστε ξανά όταν συνδεθείτε στο διαδίκτυο.</string>
-    <string name="audio_pack_download_error">Αποτυχία λήψης συλλογής. Δοκιμάστε ξανά.</string>
     <string name="audio_pack_remove_error">Δεν ήταν δυνατή η αφαίρεση της συλλογής ήχου.</string>
     <string name="audio_pack_duplicate">Αυτή η συλλογή ήχου έχει ήδη εισαχθεί.</string>
     <string name="audio_pack_conflict_title">Η συλλογή είναι ήδη εγκατεστημένη</string>
@@ -35,7 +27,6 @@
     <string name="audio_source_disable">Απενεργοποίηση πηγής</string>
     <string name="audio_source_disabled">Ανενεργό</string>
     <string name="audio_source_unavailable">Μη διαθέσιμο</string>
-    <string name="audio_source_skipped_offline_only">Παραλείπεται όσο είναι ενεργό το «Μόνο συλλογές εκτός σύνδεσης»</string>
     <string name="audio_pack_error_title">Σφάλμα ήχου εκτός σύνδεσης</string>
     <string name="audio_pack_third_party">Οι συλλογές ήχου εκτός σύνδεσης είναι ηχογραφήσεις τρίτων που δημιουργήθηκαν από τους αντίστοιχους δημιουργούς και κοινότητες με δικές τους άδειες.</string>
 </resources>

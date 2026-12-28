@@ -105,7 +105,7 @@ class AudioPlayerTest {
         val clip = folder.newFile("downloaded.wav").apply { writeBytes(byteArrayOf(1, 2)) }
         val player = AudioPlayer(folder.newFolder(), AudioSettingsRepository(MemoryDataStore()), playback,
             FakeSpeech(), { output }, dispatcher, dispatcher)
-        assertThat(player.play(Pronunciation.Clip(AudioClip(clip, "fixture", "wav")))).isTrue()
+        assertThat(player.play(Pronunciation.Clip(AudioClip(clip, "wav", "fixture")))).isTrue()
         val next = checkNotNull(playback.acquire { true })
         output.ready()
         output.finished()

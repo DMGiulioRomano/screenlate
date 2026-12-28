@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="audio_pack_title">ऑफ़लाइन ऑडियो</string>
-    <string name="audio_pack_only">सिर्फ़ ऑफ़लाइन संग्रह</string>
-    <string name="audio_pack_only_hint">इंस्टॉल की गई रिकॉर्डिंग चलाता है। रिकॉर्डिंग न मिलने पर सिस्टम की आवाज़ शब्द पढ़ती है।</string>
     <string name="audio_pack_import">संग्रह इंपोर्ट करें</string>
     <string name="audio_pack_replace">बदली हुई फ़ाइल इंपोर्ट करें</string>
     <string name="audio_pack_imported">फ़ाइल से इंपोर्ट किया गया · %1$s</string>
@@ -18,13 +16,7 @@
     <string name="audio_pack_formats">इस भाषा के लिए Forvo आर्काइव (.zip, .tar.xz, .tar.gz, .tar.bz2, .tar) या Android ऑडियो डेटाबेस (android.db) चुनें।</string>
     <string name="audio_pack_instructions">आर्काइव डाउनलोड करने के निर्देश</string>
     <string name="audio_pack_remove_title">ऑडियो संग्रह हटाएँ?</string>
-    <string name="audio_pack_downloading">ऑफ़लाइन ऑडियो डाउनलोड हो रहा है…</string>
     <string name="audio_pack_downloaded">डाउनलोड किया गया · %1$s</string>
-    <string name="audio_pack_missing_download">संग्रह उपलब्ध नहीं है। फिर से डाउनलोड करें।</string>
-    <string name="audio_pack_credits">लाइसेंस और श्रेय</string>
-    <string name="audio_pack_check_done">अपडेट की जाँच पूरी हुई।</string>
-    <string name="audio_pack_check_error">अपडेट की जाँच नहीं हो सकी। इंटरनेट से जुड़कर फिर कोशिश करें।</string>
-    <string name="audio_pack_download_error">संग्रह डाउनलोड नहीं हो सका। फिर कोशिश करें।</string>
     <string name="audio_pack_remove_error">ऑडियो संग्रह हटाया नहीं जा सका।</string>
     <string name="audio_pack_duplicate">यह ऑडियो संग्रह पहले से आयात किया जा चुका है।</string>
     <string name="audio_pack_conflict_title">संग्रह पहले से इंस्टॉल है</string>
@@ -35,7 +27,6 @@
     <string name="audio_source_disable">स्रोत बंद करें</string>
     <string name="audio_source_disabled">बंद</string>
     <string name="audio_source_unavailable">अनुपलब्ध</string>
-    <string name="audio_source_skipped_offline_only">“केवल ऑफ़लाइन संग्रह” चालू होने पर छोड़ा जाता है</string>
     <string name="audio_pack_error_title">ऑफ़लाइन ऑडियो त्रुटि</string>
     <string name="audio_pack_third_party">ऑफ़लाइन ऑडियो संग्रह तृतीय-पक्ष की रिकॉर्डिंग हैं जिन्हें उनके संबंधित लेखकों और समुदायों ने अपने लाइसेंस के तहत बनाया है।</string>
 </resources>

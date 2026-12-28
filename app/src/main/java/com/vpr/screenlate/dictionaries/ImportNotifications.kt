@@ -48,8 +48,8 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 /*
- * Imports and downloads show their progress in a foreground notification, which Android 13+ shows only with the
- * notification permission; so does the bubble's keep-alive service. The first import, download or keep-alive switch
+ * Imports show their progress in a foreground notification, which Android 13+ shows only with the
+ * notification permission; so does the bubble's keep-alive service. The first import or keep-alive switch
  * asks for it once; the Dictionaries screen and the keep-alive card offer it again while it is missing. Every request
  * comes after a dialog that says what the permission is for.
  */
@@ -159,7 +159,7 @@ private fun rememberNotificationsExplanation(): (() -> Unit) -> Unit {
             title = { Text(stringResource(R.string.notifications_explain_title)) },
             text = {
                 Text(
-                    stringResource(R.string.notifications_explain_text, stringResource(R.string.background_title)),
+                    stringResource(R.string.notifications_why, stringResource(R.string.background_title)),
                     modifier = Modifier.verticalScroll(rememberScrollState()),
                 )
             },
@@ -179,7 +179,7 @@ fun ImportNotificationsCard(viewModel: ImportNotificationsViewModel = hiltViewMo
         Column(modifier = Modifier.padding(start = 16.dp, top = 12.dp, end = 8.dp, bottom = 4.dp)) {
             Text(stringResource(R.string.dictionaries_notifications_title), style = MaterialTheme.typography.titleSmall)
             Text(
-                stringResource(R.string.dictionaries_notifications_text),
+                stringResource(R.string.dictionaries_notifications_why),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 4.dp, end = 8.dp),

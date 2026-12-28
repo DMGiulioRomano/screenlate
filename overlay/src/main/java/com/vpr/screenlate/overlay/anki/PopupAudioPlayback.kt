@@ -1,9 +1,7 @@
 package com.vpr.screenlate.overlay.anki
 
 import com.vpr.screenlate.core.anki.audio.AudioClip
-import com.vpr.screenlate.core.anki.audio.AudioLookupFailure
 import com.vpr.screenlate.core.anki.audio.Pronunciation
-import com.vpr.screenlate.core.anki.audio.PronunciationLookup
 import com.vpr.screenlate.core.ocr.TextPosition
 import com.vpr.screenlate.dictionary.api.model.LookupResult
 import kotlinx.coroutines.CoroutineScope
@@ -19,7 +17,7 @@ internal class PopupAudioPlayback(
     private val setFailure: (Failure?) -> Unit,
 ) {
     sealed interface Failure {
-        data class NoAudio(val failure: AudioLookupFailure? = null) : Failure
+        data object NoAudio : Failure
         data object NoVoice : Failure
     }
 
@@ -49,7 +47,7 @@ internal class PopupAudioPlayback(
     fun request(
         term: Pair<String, String>,
         rememberClip: (AudioClip) -> Unit = {},
-        resolve: suspend () -> PronunciationLookup,
+        resolve: suspend () -> Pronunciation?,
     ) {
         if (!isShowing()) return
         cancelRequest()
@@ -57,13 +55,12 @@ internal class PopupAudioPlayback(
         activeRequest = next
         val canStart = { activeRequest === next && isShowing() }
         next.job = scope.launch {
-            val lookup = resolve()
+            val pronunciation = resolve()
             if (!canStart()) return@launch
             // The rendered page may have changed while a button event or audio request was in flight.
             if (term !in renderedTerms().orEmpty() || !canStart()) return@launch
-            val pronunciation = lookup.pronunciation
             if (pronunciation == null) {
-                setFailure(Failure.NoAudio(lookup.failure))
+                setFailure(Failure.NoAudio)
                 return@launch
             }
             if (pronunciation is Pronunciation.Clip) rememberClip(pronunciation.clip)

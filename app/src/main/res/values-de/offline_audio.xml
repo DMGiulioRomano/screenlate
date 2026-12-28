@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="audio_pack_title">Offline-Audio</string>
-    <string name="audio_pack_only">Nur Offline-Sammlungen</string>
-    <string name="audio_pack_only_hint">Spielt installierte Aufnahmen ab. Fehlt eine Aufnahme, liest die Systemstimme vor.</string>
     <string name="audio_pack_import">Sammlung importieren</string>
     <string name="audio_pack_replace">Ersatz importieren</string>
     <string name="audio_pack_imported">Aus Datei importiert · %1$s</string>
@@ -18,13 +16,7 @@
     <string name="audio_pack_formats">Wähle ein Forvo-Archiv (.zip, .tar.xz, .tar.gz, .tar.bz2, .tar) oder eine Android-Audiodatenbank (android.db) für diese Sprache.</string>
     <string name="audio_pack_instructions">Download-Anleitung für Archive</string>
     <string name="audio_pack_remove_title">Audiosammlung entfernen?</string>
-    <string name="audio_pack_downloading">Offline-Audio wird heruntergeladen…</string>
     <string name="audio_pack_downloaded">Heruntergeladen · %1$s</string>
-    <string name="audio_pack_missing_download">Sammlung nicht verfügbar. Lade sie erneut herunter.</string>
-    <string name="audio_pack_credits">Lizenzen und Mitwirkende</string>
-    <string name="audio_pack_check_done">Updateprüfung abgeschlossen.</string>
-    <string name="audio_pack_check_error">Updates konnten nicht geprüft werden. Versuche es mit Internetverbindung erneut.</string>
-    <string name="audio_pack_download_error">Download fehlgeschlagen. Versuche es erneut.</string>
     <string name="audio_pack_remove_error">Audiosammlung konnte nicht entfernt werden.</string>
     <string name="audio_pack_duplicate">Diese Audiosammlung wurde bereits importiert.</string>
     <string name="audio_pack_conflict_title">Sammlung bereits installiert</string>
@@ -35,7 +27,6 @@
     <string name="audio_source_disable">Quelle deaktivieren</string>
     <string name="audio_source_disabled">Deaktiviert</string>
     <string name="audio_source_unavailable">Nicht verfügbar</string>
-    <string name="audio_source_skipped_offline_only">Wird übersprungen, solange „Nur Offline-Sammlungen“ aktiv ist</string>
     <string name="audio_pack_error_title">Offline-Audio-Fehler</string>
     <string name="audio_pack_third_party">Offline-Audiosammlungen sind Aufnahmen Dritter, die von ihren jeweiligen Autoren und Gemeinschaften unter eigenen Lizenzen erstellt wurden.</string>
 </resources>

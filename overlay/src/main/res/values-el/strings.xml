@@ -11,7 +11,6 @@
     <string name="overlay_error_secure">Τα στιγμιότυπα οθόνης αποκλείονται από αυτή την εφαρμογή.</string>
     <string name="overlay_error_capture">Αποτυχία λήψης στιγμιοτύπου οθόνης.</string>
     <string name="overlay_error_ocr">Αποτυχία αναγνώρισης κειμένου.</string>
-    <string name="overlay_error_no_device_ocr">Δεν υπάρχει μοντέλο στη συσκευή για αυτή τη γλώσσα. Κατεβάστε ένα στις ρυθμίσεις Αναγνώρισης κειμένου.</string>
     <string name="overlay_open_ocr_models">Μοντέλο στη συσκευή</string>
     <string name="overlay_no_results">Δεν βρέθηκαν καταχωρήσεις λεξικού.</string>
     <string name="overlay_no_dictionaries">Γίνεται εγκατάσταση λεξικών. Δοκιμάστε ξανά σε λίγο.</string>
@@ -29,20 +28,10 @@
     <string name="anki_not_installed">Το AnkiDroid δεν είναι εγκατεστημένο.</string>
     <string name="anki_no_permission">Παραχωρήστε πρόσβαση στο AnkiDroid στις ρυθμίσεις Anki του Screenlate.</string>
     <string name="audio_not_found">Δεν βρέθηκε ήχος.</string>
-    <string name="audio_not_found_reason">Δεν βρέθηκε ήχος (%1$s).</string>
-    <string name="audio_reason_timeout">λήξη χρόνου</string>
-    <string name="audio_reason_not_found">χωρίς δίκτυο</string>
-    <string name="audio_reason_offline">εκτός σύνδεσης</string>
-    <string name="audio_reason_refused">απορρίφθηκε</string>
-    <string name="audio_reason_bad_format">λάθος μορφή</string>
-    <string name="audio_reason_server_error">σφάλμα διακομιστή</string>
-    <string name="audio_reason_local_network">τοπικό δίκτυο</string>
-    <string name="audio_reason_error">σφάλμα δικτύου</string>
     <string name="crop_whole_screen">Όλη η οθόνη</string>
     <string name="crop_frame">Πλαίσιο</string>
     <string name="crop_cancel">Ακύρωση</string>
     <string name="crop_add">Προσθήκη</string>
-    <string name="overlay_no_kanji">Ο χαρακτήρας δεν βρέθηκε σε κανένα λεξικό κάντζι. Κατεβάστε λεξικά κάντζι στα «Λεξικά».</string>
     <string name="overlay_kanji_onyomi">On</string>
     <string name="overlay_kanji_kunyomi">Kun</string>
     <string name="overlay_character_pinyin">Pinyin</string>
@@ -102,7 +91,6 @@
     <string name="translation_no_sentence">Δεν υπάρχει πρόταση προς μετάφραση.</string>
     <string name="crop_whole_photo">Όλη η φωτογραφία</string>
     <string name="crop_remember_area">Απομνημόνευση περιοχής</string>
-    <string name="overlay_error_no_device_ocr_offline">Αυτή η γλώσσα δεν διαθέτει μοντέλο στη συσκευή. Απενεργοποιήστε την επιβεβλημένη λειτουργία εκτός σύνδεσης για να κάνετε λήψη μοντέλου.</string>
     <string name="overlay_freq_harmonic">Αρμ.</string>
     <string name="overlay_freq_average">Μ.Ο.</string>
     <string name="diagnostics_hud_header">Διαγνωστικά</string>

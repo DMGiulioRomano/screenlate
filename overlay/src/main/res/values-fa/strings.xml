@@ -11,7 +11,6 @@
     <string name="overlay_error_secure">نماگرفت توسط این برنامه مسدود شده است.</string>
     <string name="overlay_error_capture">گرفتن نماگرفت ناموفق بود.</string>
     <string name="overlay_error_ocr">تشخیص متن انجام نشد.</string>
-    <string name="overlay_error_no_device_ocr">مدل روی دستگاه برای این زبان موجود نیست. مدلی را در تنظیمات «تشخیص متن» بارگیری کنید.</string>
     <string name="overlay_open_ocr_models">مدل روی دستگاه</string>
     <string name="overlay_no_results">مدخلی در واژه‌نامه‌ها پیدا نشد.</string>
     <string name="overlay_no_dictionaries">واژه‌نامه‌ها در حال نصب هستند. کمی بعد دوباره تلاش کنید.</string>
@@ -29,20 +28,10 @@
     <string name="anki_not_installed">AnkiDroid نصب نیست.</string>
     <string name="anki_no_permission">در تنظیمات Anki در Screenlate، دسترسی AnkiDroid را اعطا کنید.</string>
     <string name="audio_not_found">صوتی یافت نشد.</string>
-    <string name="audio_not_found_reason">صوتی یافت نشد (%1$s).</string>
-    <string name="audio_reason_timeout">اتمام مهلت</string>
-    <string name="audio_reason_not_found">بدون شبکه</string>
-    <string name="audio_reason_offline">آفلاین</string>
-    <string name="audio_reason_refused">رد شد</string>
-    <string name="audio_reason_bad_format">قالب نادرست</string>
-    <string name="audio_reason_server_error">خطای سرور</string>
-    <string name="audio_reason_local_network">شبکه محلی</string>
-    <string name="audio_reason_error">خطای شبکه</string>
     <string name="crop_whole_screen">کل صفحه</string>
     <string name="crop_frame">قاب</string>
     <string name="crop_cancel">لغو</string>
     <string name="crop_add">افزودن</string>
-    <string name="overlay_no_kanji">نویسه در هیچ واژه‌نامه کانجی یافت نشد. واژه‌نامه‌های کانجی را در بخش «واژه‌نامه‌ها» بارگیری کنید.</string>
     <string name="overlay_kanji_onyomi">اون</string>
     <string name="overlay_kanji_kunyomi">کون</string>
     <string name="overlay_character_pinyin">پین‌یین</string>
@@ -102,7 +91,6 @@
     <string name="translation_no_sentence">جمله‌ای برای ترجمه وجود ندارد.</string>
     <string name="crop_whole_photo">کل عکس</string>
     <string name="crop_remember_area">حفظ ناحیه</string>
-    <string name="overlay_error_no_device_ocr_offline">این زبان مدل روی دستگاه ندارد. برای بارگیری مدل، حالت آفلاین اجباری را خاموش کنید.</string>
     <string name="overlay_freq_harmonic">همساز</string>
     <string name="overlay_freq_average">میانگین</string>
     <string name="diagnostics_hud_header">عیب‌یابی</string>

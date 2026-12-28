@@ -48,7 +48,6 @@
     <string name="first_run_intro_bubble_title">Tarik untuk memindai, arahkan ke kata</string>
     <string name="first_run_intro_bubble_body">Tarik gelembung mengambang dari tepi untuk memindai sekali, lalu gerakkan ke atas kata. Ketuk untuk memindai ulang saat teks berubah.</string>
     <string name="first_run_intro_dicts_title">Bahasa dan kamus</string>
-    <string name="first_run_intro_dicts_body">Selanjutnya, pilih bahasa yang dipelajari dan unduh kamus dari katalog atau impor kamus Anda sendiri dalam format Yomitan.</string>
     <string name="first_run_intro_anki_title">Ekspor ke Anki</string>
     <string name="first_run_intro_anki_body">Secara opsional simpan kata beserta definisi, kalimat, audio, dan tangkapan layar langsung ke AnkiDroid.</string>
     <string name="tips_more_yomitan_title">Impor dari Yomitan</string>

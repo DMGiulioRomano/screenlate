@@ -33,7 +33,7 @@ object CssCheck {
 
         /**
          * A file from the internet (`url(https://...)`, `@import "https://..."`); the detail is its host. The lookup
-         * page lets stylesheets and fonts through and blocks the rest, and the server sees when a lookup shows it.
+         * page blocks them all.
          */
         REMOTE_FILE,
     }

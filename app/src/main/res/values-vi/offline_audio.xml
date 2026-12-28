@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="audio_pack_title">Âm thanh ngoại tuyến</string>
-    <string name="audio_pack_only">Chỉ dùng bộ âm thanh ngoại tuyến</string>
-    <string name="audio_pack_only_hint">Dùng bản thu đã cài đặt. Khi thiếu bản thu, thiết bị dùng giọng hệ thống.</string>
     <string name="audio_pack_import">Nhập bộ âm thanh</string>
     <string name="audio_pack_replace">Nhập tệp thay thế</string>
     <string name="audio_pack_imported">Đã nhập từ tệp · %1$s</string>
@@ -18,13 +16,7 @@
     <string name="audio_pack_formats">Chọn tệp nén Forvo (.zip, .tar.xz, .tar.gz, .tar.bz2, .tar) hoặc cơ sở dữ liệu âm thanh Android (android.db) cho ngôn ngữ này.</string>
     <string name="audio_pack_instructions">Hướng dẫn tải tệp nén</string>
     <string name="audio_pack_remove_title">Xóa bộ âm thanh?</string>
-    <string name="audio_pack_downloading">Đang tải âm thanh ngoại tuyến…</string>
     <string name="audio_pack_downloaded">Đã tải xuống · %1$s</string>
-    <string name="audio_pack_missing_download">Không thể dùng bộ âm thanh này. Hãy tải lại.</string>
-    <string name="audio_pack_credits">Giấy phép và tác giả</string>
-    <string name="audio_pack_check_done">Đã kiểm tra bản cập nhật.</string>
-    <string name="audio_pack_check_error">Không kiểm tra được bản cập nhật. Hãy thử lại khi có kết nối mạng.</string>
-    <string name="audio_pack_download_error">Không tải được bộ âm thanh. Hãy thử lại.</string>
     <string name="audio_pack_remove_error">Không xóa được bộ âm thanh.</string>
     <string name="audio_pack_duplicate">Bộ âm thanh này đã được nhập rồi.</string>
     <string name="audio_pack_conflict_title">Bộ âm thanh đã được cài đặt</string>
@@ -35,7 +27,6 @@
     <string name="audio_source_disable">Tắt nguồn</string>
     <string name="audio_source_disabled">Đã tắt</string>
     <string name="audio_source_unavailable">Không khả dụng</string>
-    <string name="audio_source_skipped_offline_only">Bị bỏ qua khi bật “Chỉ bộ sưu tập ngoại tuyến”</string>
     <string name="audio_pack_error_title">Lỗi âm thanh ngoại tuyến</string>
     <string name="audio_pack_third_party">Các bộ sưu tập âm thanh ngoại tuyến là bản ghi của bên thứ ba do các tác giả và cộng đồng tương ứng tạo ra theo giấy phép riêng.</string>
 </resources>

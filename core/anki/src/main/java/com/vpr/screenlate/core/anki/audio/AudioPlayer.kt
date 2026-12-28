@@ -4,7 +4,6 @@ import android.content.Context
 import com.vpr.screenlate.core.common.audio.PlaybackCoordinator
 import com.vpr.screenlate.core.common.log.Log
 import com.vpr.screenlate.core.common.redacted
-import com.vpr.screenlate.core.common.settings.AppSettingsRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.File
 import javax.inject.Inject
@@ -40,9 +39,8 @@ class AudioPlayer internal constructor(
     @Inject
     constructor(
         @ApplicationContext context: Context, settings: AudioSettingsRepository, playback: PlaybackCoordinator,
-        appSettings: AppSettingsRepository,
     ) :
-        this(File(context.cacheDir, "tts_playback"), settings, playback, AndroidSpeechOutput(context, appSettings::blocksRemoteAccess),
+        this(File(context.cacheDir, "tts_playback"), settings, playback, AndroidSpeechOutput(context),
             ::AndroidFileAudioOutput, Dispatchers.Main.immediate)
 
     private val scope = CoroutineScope(SupervisorJob() + main)
