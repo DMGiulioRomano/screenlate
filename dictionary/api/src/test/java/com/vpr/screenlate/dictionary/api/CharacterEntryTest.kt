@@ -89,7 +89,10 @@ class CharacterEntryTest {
         frequencyMode = null, enabled = true, priority = 0, directory = "words", termCount = 1, frequencyCount = 0,
         pitchCount = 0, kanjiCount = 0, mediaCount = 0, isUpdatable = false, indexUrl = null, downloadUrl = null,
         author = null, url = null, description = null, attribution = null, bundled = false, importedAt = 0,
-    ).also { storage.directoryOf(it).mkdirs() }
+    ).also {
+        // A directory without files counts as a damaged dictionary, which is not searched.
+        storage.directoryOf(it).apply { mkdirs() }.resolve("blobs.bin").writeText("words")
+    }
 
     private inner class Engine : DictionaryEngine {
         override suspend fun import(archive: File, outputDir: File, formsOnly: Boolean): ImportedDictionary = error("unused")
