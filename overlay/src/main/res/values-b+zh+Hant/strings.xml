@@ -193,7 +193,6 @@
     <string name="overlay_attach_picture">圖片</string>
     <string name="overlay_attach_audio">音訊</string>
     <string name="overlay_save_as_default">設為預設</string>
-    <string name="crop_find_image">搜尋圖片</string>
     <string name="crop_another_screen">其他畫面</string>
     <string name="crop_gallery">相簿</string>
     <string name="crop_clipboard">剪貼簿</string>
@@ -225,7 +224,6 @@
     <string name="flag_region_ru_ba">巴什科爾托斯坦</string>
     <string name="anki_image_picker_launch_failed">無法開啟圖片選擇器。</string>
     <string name="anki_image_unreadable">無法開啟圖片。</string>
-    <string name="anki_image_search_failed">無法開啟圖片搜尋。</string>
     <string name="anki_image_transfer_failed">無法附加選取的圖片。</string>
     <string name="anki_sentence_audio_open_failed">無法開啟這張卡片的錄音。請重試。</string>
     <string name="anki_pronunciation_transfer_failed">無法附加發音音訊。</string>

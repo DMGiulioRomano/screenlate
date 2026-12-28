@@ -193,7 +193,6 @@
     <string name="overlay_attach_picture">ছবি</string>
     <string name="overlay_attach_audio">অডিও</string>
     <string name="overlay_save_as_default">ডিফল্ট হিসেবে সংরক্ষণ করুন</string>
-    <string name="crop_find_image">ছবি খুঁজুন</string>
     <string name="crop_another_screen">অন্য স্ক্রিন</string>
     <string name="crop_gallery">গ্যালারি</string>
     <string name="crop_clipboard">ক্লিপবোর্ড</string>
@@ -225,7 +224,6 @@
     <string name="flag_region_ru_ba">বাশকোরতোস্তান</string>
     <string name="anki_image_picker_launch_failed">ছবি বেছে নেওয়ার উইন্ডো খোলা যায়নি।</string>
     <string name="anki_image_unreadable">ছবিটি খোলা যায়নি।</string>
-    <string name="anki_image_search_failed">ছবি অনুসন্ধান খোলা যায়নি।</string>
     <string name="anki_image_transfer_failed">বেছে নেওয়া ছবিটি সংযুক্ত করা যায়নি।</string>
     <string name="anki_sentence_audio_open_failed">এই কার্ডের রেকর্ডিং খোলা যায়নি। আবার চেষ্টা করুন।</string>
     <string name="anki_pronunciation_transfer_failed">উচ্চারণের অডিও সংযুক্ত করা যায়নি।</string>

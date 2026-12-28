@@ -72,7 +72,6 @@ import com.vpr.screenlate.dictionary.api.model.LookupResult
 import com.vpr.screenlate.dictionary.api.settings.LookupSettings
 import com.vpr.screenlate.overlay.anki.NoteContext
 import com.vpr.screenlate.overlay.anki.NoteSource
-import com.vpr.screenlate.core.common.network.GoogleDomains
 import com.vpr.screenlate.overlay.anki.ClipboardImageResult
 import com.vpr.screenlate.overlay.anki.ImagePickerCoordinator
 import com.vpr.screenlate.overlay.anki.NoteImage
@@ -358,26 +357,6 @@ class OverlayController(
                 popup.setConcealedForDeferred(false)
             }
             reconcileLookupSource()
-        }
-
-        override fun openImageSearch(word: String, language: Language) {
-            val domain = GoogleDomains.domain(language)
-            val langCode = language.code
-            val hl = if (domain == "www.google.com" && langCode.isNotEmpty() && langCode != "en") {
-                "&hl=${android.net.Uri.encode(langCode)}"
-            } else {
-                ""
-            }
-            val url = "https://$domain/search?q=${android.net.Uri.encode(word)}&tbm=isch$hl"
-            runCatching {
-                service.startActivity(
-                    Intent(Intent.ACTION_VIEW, url.toUri())
-                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-                )
-            }.onFailure {
-                Log.w(TAG, "Opening Google Images failed", it.redacted())
-                Toast.makeText(service, R.string.anki_image_search_failed, Toast.LENGTH_SHORT).show()
-            }
         }
 
         override suspend fun awaitFloatingBarAction(word: String, hasOriginal: Boolean): FloatingCaptureBar.Action =

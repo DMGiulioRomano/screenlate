@@ -193,7 +193,6 @@
     <string name="overlay_attach_picture">Kép</string>
     <string name="overlay_attach_audio">Hang</string>
     <string name="overlay_save_as_default">Mentés alapértelmezettként</string>
-    <string name="crop_find_image">Kép keresése</string>
     <string name="crop_another_screen">Másik képernyő</string>
     <string name="crop_gallery">Galéria</string>
     <string name="crop_clipboard">Vágólap</string>
@@ -225,7 +224,6 @@
     <string name="flag_region_ru_ba">Baskíria</string>
     <string name="anki_image_picker_launch_failed">Nem sikerült megnyitni a képválasztót.</string>
     <string name="anki_image_unreadable">Nem sikerült megnyitni a képet.</string>
-    <string name="anki_image_search_failed">Nem sikerült megnyitni a képkeresőt.</string>
     <string name="anki_image_transfer_failed">Nem sikerült csatolni a kiválasztott képet.</string>
     <string name="anki_sentence_audio_open_failed">Nem sikerült megnyitni a felvételt ehhez a kártyához. Próbáld újra.</string>
     <string name="anki_pronunciation_transfer_failed">Nem sikerült csatolni a kiejtést.</string>

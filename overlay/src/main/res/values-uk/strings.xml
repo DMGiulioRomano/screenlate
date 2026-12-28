@@ -193,7 +193,6 @@
     <string name="overlay_attach_picture">Зображення</string>
     <string name="overlay_attach_audio">Аудіо</string>
     <string name="overlay_save_as_default">Зберегти за замовчуванням</string>
-    <string name="crop_find_image">Знайти зображення</string>
     <string name="crop_another_screen">Інший екран</string>
     <string name="crop_gallery">Галерея</string>
     <string name="crop_clipboard">Буфер обміну</string>
@@ -225,7 +224,6 @@
     <string name="flag_region_ru_ba">Башкортостан</string>
     <string name="anki_image_picker_launch_failed">Не вдалося відкрити вікно вибору зображення.</string>
     <string name="anki_image_unreadable">Не вдалося відкрити зображення.</string>
-    <string name="anki_image_search_failed">Не вдалося відкрити пошук зображень.</string>
     <string name="anki_image_transfer_failed">Не вдалося прикріпити вибране зображення.</string>
     <string name="anki_sentence_audio_open_failed">Не вдалося відкрити запис для цієї картки. Спробуйте знову.</string>
     <string name="anki_pronunciation_transfer_failed">Не вдалося прикріпити запис вимови.</string>

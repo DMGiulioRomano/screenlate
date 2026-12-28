@@ -193,7 +193,6 @@
     <string name="overlay_attach_picture">Gambar</string>
     <string name="overlay_attach_audio">Audio</string>
     <string name="overlay_save_as_default">Simpan sebagai default</string>
-    <string name="crop_find_image">Cari gambar</string>
     <string name="crop_another_screen">Layar lain</string>
     <string name="crop_gallery">Galeri</string>
     <string name="crop_clipboard">Papan klip</string>
@@ -225,7 +224,6 @@
     <string name="flag_region_ru_ba">Bashkortostan</string>
     <string name="anki_image_picker_launch_failed">Pemilih gambar tidak dapat dibuka.</string>
     <string name="anki_image_unreadable">Gambar tidak dapat dibuka.</string>
-    <string name="anki_image_search_failed">Pencarian gambar tidak dapat dibuka.</string>
     <string name="anki_image_transfer_failed">Gambar yang dipilih tidak dapat dilampirkan.</string>
     <string name="anki_sentence_audio_open_failed">Rekaman untuk kartu ini tidak dapat dibuka. Coba lagi.</string>
     <string name="anki_pronunciation_transfer_failed">Audio pelafalan tidak dapat dilampirkan.</string>

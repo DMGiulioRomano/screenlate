@@ -193,7 +193,6 @@
     <string name="overlay_attach_picture">Image</string>
     <string name="overlay_attach_audio">Audio</string>
     <string name="overlay_save_as_default">Définir par défaut</string>
-    <string name="crop_find_image">Chercher une image</string>
     <string name="crop_another_screen">Autre écran</string>
     <string name="crop_gallery">Galerie</string>
     <string name="crop_clipboard">Presse-papiers</string>
@@ -225,7 +224,6 @@
     <string name="flag_region_ru_ba">Bachkortostan</string>
     <string name="anki_image_picker_launch_failed">Impossible d’ouvrir le sélecteur d’images.</string>
     <string name="anki_image_unreadable">Impossible d’ouvrir l’image.</string>
-    <string name="anki_image_search_failed">Impossible d’ouvrir la recherche d’images.</string>
     <string name="anki_image_transfer_failed">Impossible de joindre l’image sélectionnée.</string>
     <string name="anki_sentence_audio_open_failed">Impossible d’ouvrir l’enregistrement de cette carte. Réessayez.</string>
     <string name="anki_pronunciation_transfer_failed">Impossible de joindre l’audio de prononciation.</string>

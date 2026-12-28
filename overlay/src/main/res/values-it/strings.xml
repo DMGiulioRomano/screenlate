@@ -193,7 +193,6 @@
     <string name="overlay_attach_picture">Immagine</string>
     <string name="overlay_attach_audio">Audio</string>
     <string name="overlay_save_as_default">Salva come predefinito</string>
-    <string name="crop_find_image">Cerca immagine</string>
     <string name="crop_another_screen">Altra schermata</string>
     <string name="crop_gallery">Galleria</string>
     <string name="crop_clipboard">Appunti</string>
@@ -225,7 +224,6 @@
     <string name="flag_region_ru_ba">Baschiria</string>
     <string name="anki_image_picker_launch_failed">Impossibile aprire il selettore di immagini.</string>
     <string name="anki_image_unreadable">Impossibile aprire l’immagine.</string>
-    <string name="anki_image_search_failed">Impossibile aprire la ricerca di immagini.</string>
     <string name="anki_image_transfer_failed">Impossibile allegare l’immagine selezionata.</string>
     <string name="anki_sentence_audio_open_failed">Impossibile aprire la registrazione per questa scheda. Riprova.</string>
     <string name="anki_pronunciation_transfer_failed">Impossibile allegare l’audio della pronuncia.</string>

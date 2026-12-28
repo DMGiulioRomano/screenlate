@@ -193,7 +193,6 @@
     <string name="overlay_attach_picture">画像</string>
     <string name="overlay_attach_audio">音声</string>
     <string name="overlay_save_as_default">初期値として保存</string>
-    <string name="crop_find_image">画像を検索</string>
     <string name="crop_another_screen">別の画面</string>
     <string name="crop_gallery">ギャラリー</string>
     <string name="crop_clipboard">クリップボード</string>
@@ -225,7 +224,6 @@
     <string name="flag_region_ru_ba">バシコルトスタン</string>
     <string name="anki_image_picker_launch_failed">画像選択画面を開けませんでした。</string>
     <string name="anki_image_unreadable">画像を開けませんでした。</string>
-    <string name="anki_image_search_failed">画像検索を開けませんでした。</string>
     <string name="anki_image_transfer_failed">選択した画像を添付できませんでした。</string>
     <string name="anki_sentence_audio_open_failed">このカードの録音を開けませんでした。もう一度お試しください。</string>
     <string name="anki_pronunciation_transfer_failed">発音音声を添付できませんでした。</string>

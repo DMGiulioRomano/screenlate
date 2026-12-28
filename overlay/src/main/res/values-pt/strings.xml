@@ -193,7 +193,6 @@
     <string name="overlay_attach_picture">Imagem</string>
     <string name="overlay_attach_audio">Áudio</string>
     <string name="overlay_save_as_default">Salvar como padrão</string>
-    <string name="crop_find_image">Buscar imagem</string>
     <string name="crop_another_screen">Outra tela</string>
     <string name="crop_gallery">Galeria</string>
     <string name="crop_clipboard">Área de transferência</string>
@@ -225,7 +224,6 @@
     <string name="flag_region_ru_ba">Basquiristão</string>
     <string name="anki_image_picker_launch_failed">Não foi possível abrir o seletor de imagens.</string>
     <string name="anki_image_unreadable">Não foi possível abrir a imagem.</string>
-    <string name="anki_image_search_failed">Não foi possível abrir a pesquisa de imagens.</string>
     <string name="anki_image_transfer_failed">Não foi possível anexar a imagem selecionada.</string>
     <string name="anki_sentence_audio_open_failed">Não foi possível abrir a gravação para este cartão. Tente novamente.</string>
     <string name="anki_pronunciation_transfer_failed">Não foi possível anexar o áudio da pronúncia.</string>

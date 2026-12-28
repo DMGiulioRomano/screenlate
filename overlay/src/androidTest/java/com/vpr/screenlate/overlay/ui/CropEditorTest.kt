@@ -316,19 +316,13 @@ class CropEditorTest {
     }
 
     @Test
-    fun alternativeSourceButtonsReturnMatchingOutcomes() = runBlocking(Dispatchers.Main) {
-        val cases = listOf(
-            R.string.crop_find_image to CropEditor.CropResult.SwitchToDeferred(openImageSearch = true),
-            R.string.crop_another_screen to CropEditor.CropResult.SwitchToDeferred(openImageSearch = false),
-        )
-        for ((labelRes, expected) in cases) {
-            val result = async(start = CoroutineStart.UNDISPATCHED) {
-                editor.edit(source, null, allowAlternativeSources = true)
-            }
-            clickSource(shown.single(), labelRes)
-            assertThat(withTimeout(5000) { result.await() }).isEqualTo(expected)
-            assertThat(shown).isEmpty()
+    fun anotherScreenLeavesTheEditorForTheFloatingBar() = runBlocking(Dispatchers.Main) {
+        val result = async(start = CoroutineStart.UNDISPATCHED) {
+            editor.edit(source, null, allowAlternativeSources = true)
         }
+        clickSource(shown.single(), R.string.crop_another_screen)
+        assertThat(withTimeout(5000) { result.await() }).isEqualTo(CropEditor.CropResult.SwitchToDeferred)
+        assertThat(shown).isEmpty()
     }
 
     @Test

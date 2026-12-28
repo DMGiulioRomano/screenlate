@@ -135,14 +135,11 @@ fun interface NoteSource {
 }
 
 /**
- * Host hooks used by [PopupNotes] for deferred screenshots, Google Images search, gallery picker,
- * and clipboard image reading.
+ * Host hooks used by [PopupNotes] for deferred screenshots, gallery picker, and clipboard image reading.
  */
 interface NoteImageHost {
     /** Enters or exits deferred capture mode (hides bubble & popup while keeping pending note alive). */
     fun setDeferredCaptureActive(active: Boolean)
-    /** Opens Google Images for [word] in the browser without docking or cancelling the pending note. */
-    fun openImageSearch(word: String, language: Language)
     /** Shows the draggable floating capture bar and suspends until the user picks an action. */
     suspend fun awaitFloatingBarAction(word: String, hasOriginal: Boolean): FloatingCaptureBar.Action
     /** Captures a fresh screenshot of the current screen, hiding the floating bar briefly. */
@@ -668,19 +665,13 @@ class PopupNotes(
         scan: Int,
         index: Int,
         noteTerm: Pair<String, String>,
-        noteLanguage: Language,
         focus: Box?,
     ): Boolean {
         var showingBar = session.currentImage == null
-        var pendingImageSearch = false
         while (true) {
             if (showingBar) {
                 val host = imageHost ?: break
                 session.enterDeferredMode(host)
-                if (pendingImageSearch) {
-                    pendingImageSearch = false
-                    host.openImageSearch(noteTerm.first, noteLanguage)
-                }
                 when (host.awaitFloatingBarAction(noteTerm.first, hasOriginal = session.originalImage != null)) {
                     FloatingCaptureBar.Action.Capture -> {
                         val shot = host.captureDeferredScreen()
@@ -770,10 +761,7 @@ class PopupNotes(
                     CropEditor.CropResult.Cancelled -> {
                         return false
                     }
-                    is CropEditor.CropResult.SwitchToDeferred -> {
-                        pendingImageSearch = cropResult.openImageSearch
-                        showingBar = true
-                    }
+                    CropEditor.CropResult.SwitchToDeferred -> showingBar = true
                     CropEditor.CropResult.ImageReplaced -> Unit
                     CropEditor.CropResult.ImageUnavailable -> {
                         toast(context.getString(R.string.anki_image_unreadable))
@@ -846,7 +834,7 @@ class PopupNotes(
         }
         // The editor opens first, while the scan it shows is still on the screen.
         if (attachments.screenshot && "screenshot" in used && cropEditor != null && (session.originalImage != null || imageHost != null)) {
-            if (!acquirePicture(session, cropEditor, scan, index, noteTerm, noteLanguage, noteContext.focus)) {
+            if (!acquirePicture(session, cropEditor, scan, index, noteTerm, noteContext.focus)) {
                 return null
             }
         }

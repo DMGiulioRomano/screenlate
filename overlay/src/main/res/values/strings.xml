@@ -204,7 +204,6 @@
     <string name="overlay_attach_picture">Picture</string>
     <string name="overlay_attach_audio">Audio</string>
     <string name="overlay_save_as_default">Save as default</string>
-    <string name="crop_find_image">Find image</string>
     <string name="crop_another_screen">Another screen</string>
     <string name="crop_gallery">Gallery</string>
     <string name="anki_image_picker_launch_failed">Could not open the image picker.</string>
@@ -236,7 +235,6 @@
     <string name="flag_region_ru_ta">Tatarstan</string>
     <string name="flag_region_ru_ba">Bashkortostan</string>
     <string name="anki_image_unreadable">Could not open the image.</string>
-    <string name="anki_image_search_failed">Could not open image search.</string>
     <string name="anki_image_transfer_failed">Could not attach the selected image.</string>
     <string name="anki_sentence_audio_open_failed">Could not open the recording for this note. Try again.</string>
     <string name="anki_pronunciation_transfer_failed">Could not attach the pronunciation audio.</string>

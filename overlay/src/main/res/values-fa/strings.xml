@@ -193,7 +193,6 @@
     <string name="overlay_attach_picture">تصویر</string>
     <string name="overlay_attach_audio">صدا</string>
     <string name="overlay_save_as_default">ذخیره به‌عنوان پیش‌فرض</string>
-    <string name="crop_find_image">جستجوی تصویر</string>
     <string name="crop_another_screen">صفحه دیگر</string>
     <string name="crop_gallery">گالری</string>
     <string name="crop_clipboard">کلیپ‌بورد</string>
@@ -225,7 +224,6 @@
     <string name="flag_region_ru_ba">باشقیرستان</string>
     <string name="anki_image_picker_launch_failed">انتخاب‌گر تصویر باز نشد.</string>
     <string name="anki_image_unreadable">تصویر باز نشد.</string>
-    <string name="anki_image_search_failed">جستجوی تصویر باز نشد.</string>
     <string name="anki_image_transfer_failed">پیوست کردن تصویر انتخاب‌شده ممکن نبود.</string>
     <string name="anki_sentence_audio_open_failed">ضبط این کارت باز نشد. دوباره تلاش کنید.</string>
     <string name="anki_pronunciation_transfer_failed">پیوست کردن صدای تلفظ ممکن نبود.</string>
