@@ -13,6 +13,7 @@ object ChineseSupport : LanguageSupport {
     override val flagCountries = listOf("cn", "tw", "hk", "sg")
     override val searchResolution = SearchResolution.LETTER
     override val hasCharacterEntries = true
+    override val hasChineseTools = true
     override val furiganaMarkers = true
     override val sentenceTerminators = setOf('。', '！', '？', '!', '?', '．', '…', '\n')
     override val softClauseBreaks = setOf('、', '，', '；')

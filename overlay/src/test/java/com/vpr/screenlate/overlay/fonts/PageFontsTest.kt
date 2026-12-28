@@ -1,7 +1,11 @@
 package com.vpr.screenlate.overlay.fonts
 
 import com.google.common.truth.Truth.assertThat
+import com.vpr.screenlate.core.common.Language
+import com.vpr.screenlate.core.common.language.ChineseSupport
 import com.vpr.screenlate.core.common.language.JapaneseSupport
+import com.vpr.screenlate.core.common.language.LanguageSupport
+import com.vpr.screenlate.core.common.language.support
 import com.vpr.screenlate.overlay.settings.DefinitionCopyMode
 import com.vpr.screenlate.overlay.settings.PopupAppearance
 import kotlinx.serialization.json.boolean
@@ -114,6 +118,14 @@ class PageFontsTest {
             PageAppearance.build(JapaneseSupport, PopupAppearance(pronunciationColors = true), emptyList())["pronunciationColors"]
                 ?.jsonPrimitive?.boolean,
         ).isTrue()
+    }
+
+    @Test
+    fun `only Chinese has the sites button, unless it is off`() {
+        fun sites(support: LanguageSupport, appearance: PopupAppearance = PopupAppearance()) =
+            PageAppearance.build(support, appearance, emptyList())["sites"]?.jsonPrimitive?.boolean
+        assertThat(Language.entries.filter { sites(it.support) == true }).containsExactly(Language.CHINESE)
+        assertThat(sites(ChineseSupport, PopupAppearance(sites = false))).isFalse()
     }
 
     @Test

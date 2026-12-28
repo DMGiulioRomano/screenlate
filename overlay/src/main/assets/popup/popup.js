@@ -113,6 +113,7 @@ const Popup = (() => {
         audio: '<svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
         // Material Icons "translate" (Apache 2.0, see NOTICE).
         translate: '<svg viewBox="0 0 24 24" width="17" height="17"><path d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z" fill="currentColor"/></svg>',
+        sites: '<svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
         chevron: '<svg class="dictionary-chevron" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4.5 6l3.5 4 3.5-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
         picture: '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/><path d="M21 16l-5-5-5 5-2-2-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
         waveform: '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4 12h1.5M8 8v8M12 5v14M16 8v8M18.5 12H20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
@@ -149,6 +150,8 @@ const Popup = (() => {
     let drawnTranslation = null;
     /** Dynamic theme colors injected via setAppearance. */
     let appearanceColors = null;
+    /** Whether Chinese entries have the button of ChineseSites. */
+    let sitesEnabled = false;
     let collapsedDictionaries = new Set();
     let tapLookupEnabled = true;
 
@@ -777,6 +780,18 @@ const Popup = (() => {
         });
     }
 
+    /** The button whose menu opens a Chinese word or character on a site; null for other languages and when off. */
+    function sitesButton(word, lang) {
+        if (!sitesEnabled || !lang.startsWith('zh')) return null;
+        const button = iconButton('sites', ICONS.sites, labelOf('sites'));
+        button.addEventListener('click', () => showMenu(button, ChineseSites.of(word).map(site => ({
+            label: site.name,
+            detail: labelOf(site.detail),
+            action: () => ScreenlateBridge.onOpenUrl(site.url),
+        }))));
+        return button;
+    }
+
     function actionButtons(result, index) {
         const container = element('div', 'entry-actions');
         if (index === 0 && document.documentElement.dataset.compact === 'true') {
@@ -784,6 +799,9 @@ const Popup = (() => {
             close.addEventListener('click', () => ScreenlateBridge.onClose());
             container.append(close);
         }
+        const sites = sitesButton(
+            result.term.expression, result.fallbackLanguage || result.lang || document.documentElement.lang);
+        if (sites) container.append(sites);
         const copy = iconButton('copy', ICONS.copy, labelOf('copy'));
         copy.addEventListener('click', () => ScreenlateBridge.onCopy(result.term.expression));
         container.append(copy);
@@ -1360,6 +1378,12 @@ const Popup = (() => {
     function kanjiView(kanji, labels) {
         const view = element('article', 'entry kanji-entry');
         setLang(view, kanji.lang);
+        const sites = sitesButton(kanji.character, kanji.lang || document.documentElement.lang);
+        if (sites) {
+            const buttons = element('div', 'character-actions');
+            buttons.append(sites);
+            view.append(buttons);
+        }
         view.append(element('div', 'kanji-character', kanji.character));
         for (const entry of kanji.entries || []) {
             const section = element('section', 'dictionary');
@@ -2213,6 +2237,10 @@ const Popup = (() => {
         if (appearance.preload && document.fonts) {
             const font = `1em "${appearance.preload.replace(/"/g, '\\"')}"`;
             document.fonts.load(font, appearance.preloadText || undefined).catch(() => {});
+        }
+        if (sitesEnabled !== Boolean(appearance.sites)) {
+            sitesEnabled = Boolean(appearance.sites);
+            if (current) draw(current);
         }
         if (Array.isArray(appearance.collapsedDictionaries)) {
             const next = new Set(appearance.collapsedDictionaries);

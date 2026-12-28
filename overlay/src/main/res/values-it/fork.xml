@@ -1,0 +1,7 @@
+<resources>
+    <string name="overlay_sites">Siti</string>
+    <string name="overlay_site_dong_chinese">Origine dei caratteri, parole</string>
+    <string name="overlay_site_mdbg">Dizionario</string>
+    <string name="overlay_site_grammar">Grammatica spiegata in inglese</string>
+    <string name="overlay_site_tatoeba">Frasi con traduzione italiana</string>
+</resources>

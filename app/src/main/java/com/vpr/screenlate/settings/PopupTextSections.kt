@@ -106,6 +106,10 @@ fun PopupTextSections(viewModel: PopupAppearanceViewModel = hiltViewModel()) {
                 PronunciationColorsRow(it, current, viewModel)
                 HorizontalDivider()
             }
+            if (shown.support.hasChineseTools) {
+                SitesRow(current, viewModel)
+                HorizontalDivider()
+            }
             Text(stringResource(R.string.popup_font_title), style = MaterialTheme.typography.labelLarge)
             FontChoice(current, installed, shown, viewModel)
             FontSources(installed, shown, viewModel)
@@ -115,7 +119,6 @@ fun PopupTextSections(viewModel: PopupAppearanceViewModel = hiltViewModel()) {
     } else {
         SectionCard(title = stringResource(R.string.popup_font_title)) {
             Hint(stringResource(R.string.popup_font_hint))
-            Text(stringResource(R.string.popup_font_title), style = MaterialTheme.typography.labelLarge)
             FontChoice(current, installed, shown, viewModel)
             TextSizes(current, shown.fontStrings.weightInfo, viewModel)
             Preview(previewTypeface, current, shown)
@@ -136,6 +139,17 @@ fun PronunciationColorsRow(strings: PronunciationColorStrings, appearance: Popup
         checked = appearance.pronunciationColors,
         onChange = viewModel::setPronunciationColors,
         hint = stringResource(strings.hint),
+    )
+}
+
+/** The button of Chinese entries that opens the word on a site, in the browser. */
+@Composable
+fun SitesRow(appearance: PopupAppearance, viewModel: PopupAppearanceViewModel) {
+    SwitchRow(
+        label = stringResource(R.string.popup_sites),
+        checked = appearance.sites,
+        onChange = viewModel::setSites,
+        hint = stringResource(R.string.popup_sites_hint),
     )
 }
 

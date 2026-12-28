@@ -318,6 +318,14 @@ object SettingsIndex {
         ),
         SettingsIndexItem(
             page = SettingsPage.POPUP,
+            titleRes = R.string.popup_sites,
+            summaryRes = R.string.popup_sites_hint,
+            sectionRes = R.string.popup_settings_title,
+            iconRes = R.drawable.ic_web_asset,
+            keywords = listOf("sites", "links", "browser", "dong chinese", "mdbg", "tatoeba", "grammar wiki"),
+        ),
+        SettingsIndexItem(
+            page = SettingsPage.POPUP,
             titleRes = R.string.popup_tap_lookup,
             summaryRes = R.string.popup_tap_lookup_hint,
             sectionRes = R.string.popup_settings_title,

@@ -1,0 +1,8 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- Texts of this fork, in English and Italian only; the other languages show the English ones. -->
+    <string name="overlay_sites">Sites</string>
+    <string name="overlay_site_dong_chinese">Origin of characters, words</string>
+    <string name="overlay_site_mdbg">Dictionary</string>
+    <string name="overlay_site_grammar">Grammar explained in English</string>
+    <string name="overlay_site_tatoeba">Sentences with Italian translation</string>
+</resources>

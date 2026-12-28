@@ -1,0 +1,4 @@
+<resources>
+    <string name="popup_sites">Pulsante “Siti” per il cinese</string>
+    <string name="popup_sites_hint">Apre la parola su Dong Chinese, MDBG, Chinese Grammar Wiki o Tatoeba nel browser. Il sito riceve la parola solo quando tocchi il suo nome.</string>
+</resources>

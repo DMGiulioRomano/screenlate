@@ -88,6 +88,7 @@ class PageAppearance @Inject constructor(
                 put("customCss", customCss)
                 put("definitionCopy", if (appearance.copyDefinitions) appearance.copyMode.id else "")
                 put("pronunciationColors", appearance.pronunciationColors)
+                put("sites", appearance.sites && support.hasChineseTools)
                 put("tapLookup", appearance.tapLookup)
                 put(
                     "collapsedDictionaries",

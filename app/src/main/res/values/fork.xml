@@ -1,0 +1,5 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- Texts of this fork, in English and Italian only; the other languages show the English ones. -->
+    <string name="popup_sites">“Sites” button for Chinese</string>
+    <string name="popup_sites_hint">Opens the word on Dong Chinese, MDBG, Chinese Grammar Wiki or Tatoeba in the browser. The site receives the word only when you tap its name.</string>
+</resources>

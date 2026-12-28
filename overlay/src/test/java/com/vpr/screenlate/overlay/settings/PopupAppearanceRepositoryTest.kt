@@ -66,6 +66,16 @@ class PopupAppearanceRepositoryTest {
     }
 
     @Test
+    fun `the sites button is on by default and can be hidden`() = runTest {
+        assertThat(repository.appearance(Language.CHINESE).first().sites).isTrue()
+
+        repository.setSites(false)
+
+        assertThat(repository.appearance(Language.CHINESE).first().sites).isFalse()
+        assertThat(store.state.value.asMap().keys.map { it.name }).containsExactly("popup_sites")
+    }
+
+    @Test
     fun `tap lookup is on by default and can be toggled`() = runTest {
         val initial = repository.appearance(Language.JAPANESE).first()
         assertThat(initial.tapLookup).isTrue()

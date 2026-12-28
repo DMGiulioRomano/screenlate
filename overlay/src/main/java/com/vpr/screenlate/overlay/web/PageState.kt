@@ -145,6 +145,11 @@ object PageState {
         "ocrModels" to context.getString(R.string.overlay_open_ocr_models),
         "freqHarmonic" to context.getString(R.string.overlay_freq_harmonic),
         "freqAverage" to context.getString(R.string.overlay_freq_average),
+        "sites" to context.getString(R.string.overlay_sites),
+        "siteDongChinese" to context.getString(R.string.overlay_site_dong_chinese),
+        "siteMdbg" to context.getString(R.string.overlay_site_mdbg),
+        "siteGrammar" to context.getString(R.string.overlay_site_grammar),
+        "siteTatoeba" to context.getString(R.string.overlay_site_tatoeba),
     )
 
     /** The names of the languages whose dictionaries gave entries of [results] (`LookupResult.fallbackLanguage`). */

@@ -168,6 +168,8 @@ class PopupAppearanceViewModel @Inject constructor(
 
     fun setCopyMode(mode: DefinitionCopyMode) = launch { repository.setCopyMode(mode) }
 
+    fun setSites(enabled: Boolean) = launch { repository.setSites(enabled) }
+
     fun setTapLookup(enabled: Boolean) = launch { repository.setTapLookup(enabled) }
 
     fun setShowSourceText(enabled: Boolean) = launch { overlaySettings.setShowSourceText(enabled) }
