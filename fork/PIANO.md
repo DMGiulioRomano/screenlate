@@ -7,7 +7,7 @@ merge e la prova sul telefono.
 |---|---|---|
 | 0 | Fork, compilazione firmata, controllo privacy | fatto |
 | 1 | Prova sul telefono dell'app ancora com'è | in corso: provate le immagini generate, vedi sotto cosa resta |
-| 2 | Togliere ML Kit, servizi online e `INTERNET` | in corso: 2a, 2b, 2c e popup cinese fatti, resta 2d |
+| 2 | Togliere ML Kit, servizi online e `INTERNET` | in corso: 2a, 2b, 2c, popup cinese e 2d-1 fatti, resta 2d-2 |
 | 3 | Schermata "frase intera" | da fare |
 | 4 | Traduzione della frase sul telefono | da fare |
 
@@ -41,7 +41,7 @@ come traffico di Screenlate**. Togliere `INTERNET` da solo potrebbe quindi non b
 dell'app, ma qui a collegarsi è Play Services, su richiesta di una libreria. Perciò il manifest spegne Safe Browsing e le
 statistiche di WebView e toglie l'avvio automatico di EmojiCompat, che chiede un font a Play Services;
 `fork/check_privacy.py` fallisce se una di queste impostazioni sparisce. Che basti va misurato sul telefono, prima e dopo
-il passo 2d.
+il passo 2d-2.
 
 ## Passo 1: l'app com'è
 
@@ -53,13 +53,13 @@ Provato con le immagini generate. **Restano da provare:** video veri, manhua, gi
 
 ## Passo 2: niente rete e niente componenti proprietari
 
-Conviene dividerlo in quattro pull request, in quest'ordine. Ognuna accorcia `known` in `privacy-rules.json`. Prima del 2d è
-entrata una quinta, sul popup cinese, che non tocca `known`.
+Diviso in più pull request, in quest'ordine. Ognuna accorcia `known` in `privacy-rules.json`, tranne quella sul popup cinese
+e la 2d-1.
 
 **2a. ML Kit (fatto).** Motore e dipendenze tolti. Senza una scelta dell'utente una lingua legge con il modello
 consigliato dal catalogo, poi con PaddleOCR, poi con il primo installato (`defaultModelRank` in `OcrModelChoices.kt`). Il
 nome `ML_KIT` resta solo per aprire le foto già salvate (`MlKitPhotosTest`): non toglierlo da `OcrEngineType`. Fino al
-passo 2d nessun modello è incluso: va scaricato dalla schermata della lingua o dalle impostazioni di riconoscimento.
+passo 2d-1 nessun modello era incluso: andava scaricato dalla schermata della lingua o dalle impostazioni di riconoscimento.
 
 **2b. Riconoscimento nel cloud (fatto).** Tolti Google Lens, le scelte "Entrambi" e "Cloud" e le impostazioni che
 servivano solo al cloud (potenziamento OCR, riduzione del carico). `CompositeOcr` legge prima la fascia attorno al
@@ -87,21 +87,49 @@ soli.
 - **Voce del telefono.** `AndroidSpeechOutput` si ricollega se il motore vocale si chiude o non è più quello predefinito, e
   in modalità offline accetta solo voci installate.
 
-**2d. Rete.** Aggiornamenti dell'app (`app/.../update`), audio online (`AudioFinder.kt`), catalogo e download
-(`DictionaryCatalog.kt`, `ResumableDownload.kt`, `DownloadRouting.kt`, `DictionaryUpdates.kt`), font del popup
-(`PopupFonts.kt`), modulo di rete (`core/common/.../network`), poi il permesso `INTERNET` e gli altri elencati in `known`.
-Attenzione alla pagina del popup, che è una WebView: deve continuare a caricare le sue risorse locali.
+Il passo 2d è diviso in due, perché tocca troppo codice per una pull request sola: prima i dati nell'APK, poi via la rete.
+Così l'app legge il cinese da sola prima di perdere i download.
 
-Senza rete, dizionari e modelli devono arrivare in altro modo:
+**2d-1. Dati nell'APK e modelli da file (fatto).** Non tocca `known`: la rete c'è ancora.
 
-- **Inclusi nell'APK**, scaricati durante la compilazione con checksum fissato: CC-CEDICT (7,7 MB), CC-CEDICT Hanzi
-  (4,4 MB), le frequenze `wordfreq` (1,8 MB) e PaddleOCR v6 con il suo rilevatore (26 MB). Il primo avvio li installa e
-  l'app legge subito il cinese. `build-logic` ha già `DownloadAssetsTask` e `DownloadCache`. Il secondo sa
-  controllare uno SHA-256, il primo ancora non glielo passa. Indirizzi e checksum dei
-  modelli sono in `dictionaries-v2.json`; quelli di CC-CEDICT puntano a `latest` e vanno fissati a una versione.
-- **Da file** per tutto il resto. L'importazione dei dizionari da file esiste già (`DictionaryImports.importFrom`). Per i
-  modelli OCR esistono installazione e controllo (`OcrModelStore.install`), manca la scelta del file.
-- Le licenze di dati e modelli vanno in `NOTICE`: CC BY-SA 4.0 per CC-CEDICT e wordfreq, Apache-2.0 per PaddleOCR.
+- **Inclusi nell'APK:** CC-CEDICT, CC-CEDICT Hanzi, Wiktionary cinese-inglese e cinese-italiano breve, le frequenze
+  `wordfreq` e PaddleOCR v6 con il suo rilevatore, circa 61 MB. Indirizzi e SHA-256 stanno in
+  `dictionary/api/src/main/assets/catalog/bundled.json`: per una versione nuova si cambiano insieme lì, e in `NOTICE` la
+  versione citata. La compilazione li scarica (`DownloadAssetsTask`) e si ferma se il contenuto non corrisponde.
+- `BundledFiles` fa puntare agli asset le voci del catalogo di quei file, anche in un catalogo scaricato.
+  `dictionaries-v2.json` resta identico all'originale, per non avere conflitti negli aggiornamenti.
+- `BundledDictionaries` ora riguarda il cinese. All'avvio l'app installa prima i modelli, poi i dizionari. Chi ha già un
+  dizionario, in qualunque versione, tiene il suo con ordine, stato e impostazioni. Un dizionario eliminato torna solo se lo
+  si reinstalla dalla schermata Dizionari.
+- **Modelli OCR da file:** dalle impostazioni di riconoscimento (`OcrModelImport`). Vale solo un file con uno SHA-256 del
+  catalogo; per gli altri l'app dice perché li rifiuta.
+
+**2d-2. Via la rete.** Togliere tutto ciò che si collega, poi le 11 voci di `known`, a cominciare da `INTERNET`. Misurato sul
+codice: circa 66 file Kotlin dell'app e 50 di test da toccare; circa 3.300 righe stanno in file da cancellare interi.
+
+- **File da cancellare interi:** gli aggiornamenti dell'app (`app/.../update`), il modulo di rete
+  (`core/common/.../network`), `AudioPages.kt`, `ResumableDownload.kt`, `DownloadRouting.kt`, `DictionaryUpdates.kt`,
+  `LocalNetworkAccess.kt`, `OfflineAudioCatalog.kt`. Da `DownloadRouting.kt` va salvato `DownloadRouteKind`: lo usano il
+  registro dei dizionari (`DictionaryEntity.installRoute`, quindi Room) e i backup.
+- **File da ridurre:** audio online (`AudioFinder.kt`), catalogo e download (`DictionaryCatalog.kt`,
+  `DictionaryImports.kt`, `DictionaryImportWorker.kt`), font del popup (`PopupFonts.kt`), schermate Dizionari, lingue, Home,
+  Informazioni e Audio, interruttore della modalità offline.
+- **Testi:** circa 120 stringhe da togliere in 27 lingue. Va riscritto anche il testo che spiega il servizio di
+  accessibilità, dove parla di rete. Controllare `docs/usage.md` e il workflow `catalog-links.yml`, che controlla gli
+  indirizzi del catalogo.
+- **Catalogo:** 1.151 voci, tutte da scaricare tranne una prima del 2d-1; 322 sono modelli OCR. Resta solo come elenco
+  locale: serve per i nomi, le lingue e gli SHA-256 dei modelli da importare. Le voci non incluse vanno mostrate con
+  l'indirizzo da cui l'utente può prendere il file, oppure nascoste: da decidere.
+- **Altre lingue:** la schermata che attiva una lingua dà per scontati i download. Senza rete, tutte tranne il cinese
+  funzionano solo con dizionari e modelli importati da file, e la schermata deve dirlo.
+- **Audio:** smettono di funzionare anche gli indirizzi audio scritti dall'utente, compresi quelli su `localhost`. Restano
+  la voce del telefono e le raccolte audio importate. `AudioSettings.decode` ignora già i tipi di sorgente che non conosce,
+  quindi i vecchi backup si aprono.
+- **Popup:** la pagina è una WebView e deve continuare a caricare le sue risorse locali. Oggi la sua CSP permette font e
+  stili da indirizzi `https`: va ristretta.
+- **Impostazioni:** quelle tolte vanno in `RemovedSettings`, senza riusarne i nomi.
+- **Versione dei dizionari:** chi li aveva scaricati prima del 2d-1 resta alla sua versione, e senza rete non può più
+  aggiornarla. Decidere se offrire "passa alla versione inclusa" quando è più nuova.
 
 **Fatto quando:** `known` è vuoto; l'APK non ha `INTERNET`; Android non conta traffico a nome dell'app, nemmeno quello di
 Play Services; su un telefono pulito l'app legge il cinese senza scaricare niente; l'importazione di un dizionario da
