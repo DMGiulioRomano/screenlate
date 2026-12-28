@@ -148,7 +148,8 @@ fun BackupScreen(
                 Hint(stringResource(R.string.backup_create_hint))
                 val current = state
                 when {
-                    current is BackupState.Working && !current.restoring -> Progress(stringResource(R.string.backup_creating), current.progress)
+                    current is BackupState.Working && !current.restoring ->
+                        Progress(stringResource(if (current.checking) R.string.backup_checking else R.string.backup_creating), current.progress)
                     current is BackupState.Created -> {
                         val size = Formatter.formatShortFileSize(LocalContext.current, current.bytes)
                         Text(
@@ -159,8 +160,10 @@ fun BackupScreen(
                             },
                         )
                     }
-                    current is BackupState.Failed && current.reason == BackupFailure.WRITE ->
-                        Text(stringResource(R.string.backup_write_failed), color = MaterialTheme.colorScheme.error)
+                    current is BackupState.Failed && current.reason.creating -> Text(
+                        stringResource(if (current.reason == BackupFailure.DAMAGED) R.string.backup_damaged else R.string.backup_write_failed),
+                        color = MaterialTheme.colorScheme.error,
+                    )
                 }
                 Button(
                     onClick = viewModel::openCreateChoice,
@@ -189,7 +192,7 @@ fun BackupScreen(
                     }
                     else -> {
                         Hint(stringResource(R.string.backup_restore_hint))
-                        if (current is BackupState.Failed && current.reason != BackupFailure.WRITE) {
+                        if (current is BackupState.Failed && !current.reason.creating) {
                             RestoreFailure(
                                 current,
                                 settingsWorking = yomitanState.isApplying,

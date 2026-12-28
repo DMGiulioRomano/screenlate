@@ -49,8 +49,11 @@ import kotlinx.coroutines.withContext
 sealed interface BackupState {
     data object Idle : BackupState
 
-    /** @property progress 0..1, or null while the size is unknown. */
-    data class Working(val restoring: Boolean, val progress: Float?) : BackupState
+    /**
+     * @property progress 0..1, or null while the size is unknown.
+     * @property checking whether a backup just written is being read again.
+     */
+    data class Working(val restoring: Boolean, val progress: Float?, val checking: Boolean = false) : BackupState
 
     data class Created(val bytes: Long, val dictionaries: Int) : BackupState
 
@@ -84,7 +87,17 @@ sealed interface BackupState {
     ) : BackupState
 }
 
-enum class BackupFailure { NOT_BACKUP, NEWER_VERSION, WRITE, READ }
+/** [DAMAGED]: a new backup was written, but did not read back whole. */
+enum class BackupFailure {
+    NOT_BACKUP,
+    NEWER_VERSION,
+    WRITE,
+    DAMAGED,
+    READ;
+
+    /** Whether it happened while creating a backup rather than restoring one. */
+    val creating: Boolean get() = this == WRITE || this == DAMAGED
+}
 
 /**
  * A font, dictionary or language a backup can hold.
@@ -242,7 +255,8 @@ class BackupManager internal constructor(
      * Writes a backup of [sections] into the document at [uri], with the fonts [fontIds] and the files of the
      * dictionaries titled [dictionaryTitles]. Only the shared settings and dictionaries and those of the [languages]
      * (codes) go in, with the languages' recognition models. Without the dictionary list, only the dictionaries whose
-     * files go in are listed.
+     * files go in are listed. The backup counts as created once the written file reads back whole; one that does not is
+     * deleted where the document provider allows it.
      */
     fun create(
         uri: Uri,
@@ -326,11 +340,12 @@ class BackupManager internal constructor(
                 hold.use {
                     val total = BackupArchive.size(contents)
                     if (total > 0) mutableState.value = BackupState.Working(restoring = false, progress = 0f)
-                    val output = context.contentResolver.openOutputStream(uri, "wt") ?: error("No output")
-                    output.use {
-                        BackupArchive.write(it, contents) { written ->
-                            if (total > 0) mutableState.value = BackupState.Working(false, written.toFloat() / total)
-                        }
+                    BackupArchive.writeChecked(
+                        contents,
+                        openOutput = { context.contentResolver.openOutputStream(uri, "wt") },
+                        openInput = { context.contentResolver.openInputStream(uri)?.let { checked(it, size(uri)) } },
+                    ) { written ->
+                        if (total > 0) mutableState.value = BackupState.Working(false, written.toFloat() / total)
                     }
                 }
                 BackupState.Created(bytes = size(uri) ?: 0, dictionaries = withFiles.size)
@@ -338,7 +353,17 @@ class BackupManager internal constructor(
             mutableState.value = result.getOrElse { error ->
                 Log.w(TAG, "Creating the backup failed", error.redacted())
                 runCatching { DocumentsContract.deleteDocument(context.contentResolver, uri) }
-                BackupState.Failed(BackupFailure.WRITE)
+                BackupState.Failed(if (error is DamagedBackupException) BackupFailure.DAMAGED else BackupFailure.WRITE)
+            }
+        }
+    }
+
+    /** [input], a backup just written of [size] bytes, reporting how much of it the check has read. */
+    private fun checked(input: InputStream, size: Long?): InputStream {
+        mutableState.value = BackupState.Working(restoring = false, progress = null, checking = true)
+        return Counting(input) { read ->
+            if (size != null && size > 0) {
+                mutableState.value = BackupState.Working(restoring = false, progress = read.toFloat() / size, checking = true)
             }
         }
     }
@@ -434,10 +459,12 @@ class BackupManager internal constructor(
         sectionLanguages: Map<BackupSection, Set<String>> = emptyMap(),
     ): RestoreSummary {
         val total = size(uri)
-        val input = context.contentResolver.openInputStream(uri) ?: error("No input")
-        return input.use { restoreFromStream(it, total, sections, fontIds, dictionaryIndices, languages, sectionLanguages) }
+        return readAroundDamage(open = { context.contentResolver.openInputStream(uri) ?: error("No input") }) { input, damaged ->
+            restoreFromStream(input, total, sections, fontIds, dictionaryIndices, languages, sectionLanguages, damaged)
+        }
     }
 
+    /** [damaged] is the entry of a file that is empty in [input] ([readAroundDamage]): its model or dictionary stays out. */
     internal suspend fun restoreFromStream(
         input: InputStream,
         total: Long?,
@@ -446,7 +473,10 @@ class BackupManager internal constructor(
         dictionaryIndices: Set<Int>,
         languages: Set<String>,
         sectionLanguages: Map<BackupSection, Set<String>> = emptyMap(),
+        damaged: String? = null,
     ): RestoreSummary {
+        val damagedModel = damaged?.let(BackupLayout::modelFile)?.first
+        val damagedDictionary = damaged?.let(BackupLayout::dictionaryFile)?.first
         val chosen = Language.entries.filterTo(linkedSetOf()) { it.code in languages }
         val resolvedSectionLanguages = sectionLanguages.mapValues { (_, codes) ->
             Language.entries.filterTo(linkedSetOf()) { it.code in codes }
@@ -487,7 +517,7 @@ class BackupManager internal constructor(
                         }
 
                         override suspend fun dictionaryFile(index: Int, path: String, input: InputStream) {
-                            if (BackupSection.DICTIONARY_FILES !in sections || index !in dictionaryIndices) return
+                            if (BackupSection.DICTIONARY_FILES !in sections || index !in dictionaryIndices || index == damagedDictionary) return
                             val directory = staging.getOrPut(index) { storage.newStagingDirectory() }
                             val file = File(directory, path)
                             file.parentFile?.mkdirs()
@@ -508,6 +538,13 @@ class BackupManager internal constructor(
                         wantedModels = head.manifest.models
                             .filter { model -> model.languages.any { it in resourceCodes } && models.model(model.id)?.version != model.version }
                             .associateBy { it.id }
+                        if (damagedModel != null && damagedModel in wantedModels) {
+                            wantedModels = wantedModels - damagedModel
+                            failed += damagedModel
+                        }
+                        if (damagedDictionary != null && BackupSection.DICTIONARY_FILES in sections && damagedDictionary in dictionaryIndices) {
+                            list.dictionaries.getOrNull(damagedDictionary)?.let { failed += it.title }
+                        }
                     },
             )
             // Phase 2: commit staged assets, dictionary list and settings in order.

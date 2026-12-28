@@ -5,7 +5,10 @@ import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.InputStream
+import java.util.zip.Deflater
+import java.util.zip.DeflaterOutputStream
 import java.util.zip.ZipEntry
+import java.util.zip.ZipFile
 import java.util.zip.ZipOutputStream
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.JsonObject
@@ -247,6 +250,36 @@ class BackupArchiveTest {
             }
         }.toByteArray()
         assertThrows(BackupArchive.NotBackupException::class.java) { BackupArchive.readHead(ByteArrayInputStream(zip)) }
+    }
+
+    @Test
+    fun `every entry is packed at the level set before the first one`() {
+        // Android 11 loses data of the first entry written after the level changes. The JVM does not, so the level of
+        // the entries is what can be tested here.
+        val text = (0 until 3000).joinToString { "word ${it * 7919L % 1000} ${it % 13}" }
+        val model = temp.newFolder("model").apply { File(this, "LICENSE").writeText(text) }
+        val settings = JsonObject(mapOf("custom_css" to JsonPrimitive(text)))
+        val contents = BackupArchive.Contents(
+            manifest = BackupManifest(appVersion = "1.0", createdAt = 1, sections = BackupSection.entries),
+            settings = settings,
+            dictionaries = BackupDictionaryList(emptyList()),
+            models = mapOf("detector" to (model to listOf(File(model, "LICENSE")))),
+        )
+        val file = temp.newFile("backup.zip")
+        file.outputStream().use { BackupArchive.write(it, contents) }
+
+        ZipFile(file).use { zip ->
+            fun packed(name: String) = zip.getEntry(name).compressedSize
+            assertThat(packed(BackupLayout.SETTINGS)).isEqualTo(packedSize(settings.toString(), Deflater.BEST_SPEED))
+            assertThat(packed("models/detector/LICENSE")).isEqualTo(packedSize(text, Deflater.BEST_SPEED))
+        }
+        assertThat(packedSize(text, Deflater.BEST_SPEED)).isNotEqualTo(packedSize(text, Deflater.DEFAULT_COMPRESSION))
+    }
+
+    private fun packedSize(text: String, level: Int): Long {
+        val deflater = Deflater(level, true)
+        return ByteArrayOutputStream().also { out -> DeflaterOutputStream(out, deflater).use { it.write(text.toByteArray()) } }
+            .size().toLong().also { deflater.end() }
     }
 
     private class Recorder : BackupArchive.Reader {

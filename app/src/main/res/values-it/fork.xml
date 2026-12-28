@@ -14,4 +14,6 @@
     <string name="ocr_import_unknown">Non installato: il file non è uno dei modelli dell’elenco dell’app.</string>
     <string name="ocr_import_checksum">SHA-256 del file: %1$s</string>
     <string name="ocr_import_failed">Non installato: non è stato possibile leggere o salvare il file. %1$s</string>
+    <string name="backup_checking">Controllo del backup…</string>
+    <string name="backup_damaged">Backup non salvato: l’app ha riletto il file e lo ha trovato danneggiato o incompleto. Riprova o seleziona un’altra destinazione. Se il file è ancora lì, eliminalo.</string>
 </resources>
