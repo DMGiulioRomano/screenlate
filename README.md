@@ -4,6 +4,7 @@
 > affiliated with its author. The goal is a fully offline reader for Chinese: no network permission, no proprietary
 > recognition, no telemetry. The work is in progress, so today's builds still contain them; what is left is listed in
 > [`fork/privacy-rules.json`](fork/privacy-rules.json) and the plan (in Italian) in [`fork/PIANO.md`](fork/PIANO.md).
+> The Chinese dictionaries and recognition models are part of the app; [`NOTICE`](NOTICE) credits their authors.
 > The rest of this page describes the original app.
 
 <img src="docs/images/icon.svg" width="96" height="96" alt="">

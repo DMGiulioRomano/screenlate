@@ -90,9 +90,10 @@ Copyright (c) Google Inc., Robert Theis. It bundles native builds of:
 MNN 3.6.1 (https://github.com/alibaba/MNN), Apache License 2.0, Copyright (c) Alibaba Group Holding Limited. Built
 from source (git submodule core/ocr-mnn/src/main/cpp/MNN) with its CPU backend only.
   The PaddleOCR models it runs (PP-OCRv5 and PP-OCRv6 text detection and recognition,
-  https://github.com/PaddlePaddle/PaddleOCR), Apache License 2.0, Copyright (c) PaddlePaddle Authors, are downloaded
-  separately and are not part of the APK; they are converted from the published ONNX files to MNN's format, each
-  archive with the license and a note on the conversion.
+  https://github.com/PaddlePaddle/PaddleOCR), Apache License 2.0, Copyright (c) PaddlePaddle Authors, are converted
+  from the published ONNX files to MNN's format, each archive with the license and a note on the conversion. The
+  models that read Chinese are part of the APK (see "Dictionaries and models in the APK" below); the others are
+  downloaded separately and are not.
 
 Libraries from Maven repositories (AndroidX with CameraX, Kotlin, Hilt, OkHttp and others) are listed
 with their licenses in the app under About → Open-source libraries; the list is generated at build time by
@@ -135,7 +136,40 @@ from CJKlib (https://github.com/cburgmer/cjklib).
   explanations. The table is changed in form only and stays under the same license.
   Nothing is taken from graphics.txt of the same project, which has another license.
 
-Dictionaries offered for download are not part of the APK; each one carries its own license and
+Dictionaries and models in the APK
+  The build downloads these files, unchanged, into assets/bundled/ of the APK; their addresses and checksums are in
+  dictionary/api/src/main/assets/catalog/bundled.json. The app installs them for Chinese. CC BY-SA 4.0 is the Creative
+  Commons Attribution-ShareAlike 4.0 International License (https://creativecommons.org/licenses/by-sa/4.0/).
+
+  CC-CEDICT and CC-CEDICT Hanzi (110-cc-cedict.zip, 140-cc-cedict-hanzi.zip): the Chinese-English dictionary CC-CEDICT
+  by MDBG and the CC-CEDICT contributors (https://cc-cedict.org/wiki/), a continuation of CEDICT by Paul Andrew
+  Denisowski, under CC BY-SA 4.0 as published by MDBG (https://www.mdbg.net/chinese/dictionary?page=cc-cedict).
+    Converted to Yomitan's format by cc-cedict-yomitan (https://github.com/MarvNC/cc-cedict-yomitan, release
+    2026-12-28) by Marv. Its code is under the MIT License, Copyright (c) 2023 marv; its readme declares the released
+    dictionaries under CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/).
+
+  Wiktionary, Chinese-English (120-wiktionary-zh-en.zip) and Chinese-Italian short translations
+  (130-wiktionary-zh-it-glossary.zip): entries by the contributors of Wiktionary (https://www.wiktionary.org/), under
+  CC BY-SA 4.0, extracted with Wiktextract by Tatu Ylonen and published by Kaikki (https://kaikki.org/).
+    Converted to Yomitan's format by wiktionary-to-yomitan (https://github.com/yomidevs/wiktionary-to-yomitan), whose
+    code is under the MIT License, Copyright (c) 2025 daxida, and published under CC BY-SA 4.0 at
+    https://huggingface.co/datasets/daxida/wty-release (commit 5b99342dc0c3e05f1efb7ea1d6c78004a600096d).
+
+  The Chinese word list of wordfreq 3.2 (150-wordfreq-zh.msgpack, wordfreq/data/large_zh.msgpack.gz of
+  https://github.com/rspeer/wordfreq) by Robyn Speer, data under CC BY-SA 4.0. No code of wordfreq is used.
+  wordfreq's data comes from Wikipedia, OPUS OpenSubtitles 2018 (http://opus.nlpl.eu/OpenSubtitles.php, from
+  http://www.opensubtitles.org/), the SUBTLEX word lists by Marc Brysbaert et al. (freely available at
+  http://crr.ugent.be/programs-data/subtitle-frequencies), Google Books Ngrams (http://books.google.com/ngrams), the
+  Leeds Internet Corpus, ParaCrawl and other sources that wordfreq names. The app builds a frequency dictionary from
+  it on the device, which is shared under CC BY-SA 4.0.
+
+  PP-OCRv6_small_rec and PP-OCRv6_small_det (paddle-v6.zip, paddle-detector-v6.zip) by the PaddlePaddle Authors
+  (https://github.com/PaddlePaddle/PaddleOCR), Apache License 2.0, converted to MNN's format for Screenlate from
+  https://huggingface.co/PaddlePaddle/PP-OCRv6_small_rec_onnx (commit b8f84f0b80c529de40b4fbb3544b84fa7233a513) and
+  https://huggingface.co/PaddlePaddle/PP-OCRv6_small_det_onnx (commit 28fe5895c24fd108c19eb3e8479f4ab385fbfc62). Each
+  archive holds the license and a note on the conversion.
+
+Other dictionaries offered for download are not part of the APK; each one carries its own license and
 attribution, shown in the app under Dictionaries. Optional Cantonese dictionaries from Words.hk
 (https://words.hk/), converted by Marv (https://github.com/MarvNC/wordshk-yomitan), are under the
 words.hk Non-Commercial Open Data License 1.0 (https://words.hk/base/hoifong/); they are not bundled
