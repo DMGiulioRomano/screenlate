@@ -343,11 +343,13 @@ class DictionaryRepository @Inject constructor(
 
     /**
      * Adds a dictionary from a backup: [files] is a directory in the engine's format (see
-     * [DictionaryStorage.newStagingDirectory]) that is moved into storage. One with the same title is replaced and
-     * keeps its position and switch; a new one goes last with the switch from [dictionary].
+     * [DictionaryStorage.newStagingDirectory]) that is moved into storage. One with the same title, or the copy the app
+     * brought in another revision, is replaced and keeps its position and switch; a new one goes last with the switch
+     * from [dictionary].
      */
     suspend fun restore(dictionary: DictionaryEntity, files: File): DictionaryEntity = mutex.withLock {
         val existing = dao.findByTitle(dictionary.title)
+            ?: sameDictionary(dao.getAll(), dictionary.title, dictionary.kind, bundled = false)?.takeIf { it.bundled }
         val entity = dictionary.copy(
             id = existing?.id ?: 0,
             enabled = existing?.enabled ?: dictionary.enabled,
