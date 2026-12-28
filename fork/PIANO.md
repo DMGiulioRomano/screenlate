@@ -7,7 +7,8 @@ merge e la prova sul telefono.
 |---|---|---|
 | 0 | Fork, compilazione firmata, controllo privacy | fatto |
 | 1 | Prova sul telefono dell'app ancora com'è | in corso: provate le immagini generate, vedi sotto cosa resta |
-| 2 | Togliere ML Kit, servizi online e `INTERNET` | in corso: 2a, 2b, 2c, popup cinese e 2d-1 fatti, resta 2d-2 |
+| 2 | Togliere ML Kit, servizi online e `INTERNET` | fatto, resta da misurare il traffico sul telefono |
+| 2e | Aggiornamenti da un archivio F-Droid nostro | da fare |
 | 3 | Schermata "frase intera" | da fare |
 | 4 | Traduzione della frase sul telefono | da fare |
 
@@ -40,8 +41,12 @@ Una seconda causa si è vista dopo: all'avvio di una WebView, **Google Play Serv
 come traffico di Screenlate**. Togliere `INTERNET` da solo potrebbe quindi non bastare: il permesso ferma le connessioni
 dell'app, ma qui a collegarsi è Play Services, su richiesta di una libreria. Perciò il manifest spegne Safe Browsing e le
 statistiche di WebView e toglie l'avvio automatico di EmojiCompat, che chiede un font a Play Services;
-`fork/check_privacy.py` fallisce se una di queste impostazioni sparisce. Che basti va misurato sul telefono, prima e dopo
-il passo 2d-2.
+`fork/check_privacy.py` fallisce se una di queste impostazioni sparisce. Che basti va misurato sul telefono, ora che il
+passo 2d-2 è fatto.
+
+Una terza osservazione: dopo una reinstallazione, con il servizio di accessibilità spento, Android ha contato circa 230 KB
+ricevuti. Causa non accertata. Quella compatibile con i numeri: il catalogo dei dizionari (circa 104 KB compressi) veniva
+riscaricato da ogni schermata che lo mostrava, e dopo una reinstallazione la modalità offline era spenta.
 
 ## Passo 1: l'app com'è
 
@@ -109,36 +114,40 @@ compressione cambiava a metà archivio e la prima voce scritta dopo perdeva 512 
 sola, prima della prima voce: non cambiarlo più in là. L'app rilegge ogni backup prima di dire "Backup salvato"
 (`BackupCheck.kt`) e ripristina anche quelli già rovinati, senza il modello o il dizionario colpito (`BackupRepair.kt`).
 
-**2d-2. Via la rete.** Togliere tutto ciò che si collega, poi le 11 voci di `known`, a cominciare da `INTERNET`. Misurato sul
-codice: circa 66 file Kotlin dell'app e 50 di test da toccare; circa 3.300 righe stanno in file da cancellare interi.
+**2d-2. Via la rete (fatto).** `known` è vuoto e l'app non ha più `INTERNET`. Tolti gli aggiornamenti dell'app, l'audio
+online, i download di dizionari, modelli, font e raccolte audio, la modalità offline e OkHttp.
 
-- **File da cancellare interi:** gli aggiornamenti dell'app (`app/.../update`), il modulo di rete
-  (`core/common/.../network`), `AudioPages.kt`, `ResumableDownload.kt`, `DownloadRouting.kt`, `DictionaryUpdates.kt`,
-  `LocalNetworkAccess.kt`, `OfflineAudioCatalog.kt`. Da `DownloadRouting.kt` va salvato `DownloadRouteKind`: lo usano il
-  registro dei dizionari (`DictionaryEntity.installRoute`, quindi Room) e i backup.
-- **File da ridurre:** audio online (`AudioFinder.kt`), catalogo e download (`DictionaryCatalog.kt`,
-  `DictionaryImports.kt`, `DictionaryImportWorker.kt`), font del popup (`PopupFonts.kt`), schermate Dizionari, lingue, Home,
-  Informazioni e Audio, interruttore della modalità offline.
-- **Testi:** circa 120 stringhe da togliere in 27 lingue. Va riscritto anche il testo che spiega il servizio di
-  accessibilità, dove parla di rete. Controllare `docs/usage.md` e il workflow `catalog-links.yml`, che controlla gli
-  indirizzi del catalogo.
-- **Catalogo:** 1.151 voci, tutte da scaricare tranne una prima del 2d-1; 322 sono modelli OCR. Resta solo come elenco
-  locale: serve per i nomi, le lingue e gli SHA-256 dei modelli da importare. Le voci non incluse vanno mostrate con
-  l'indirizzo da cui l'utente può prendere il file, oppure nascoste: da decidere.
-- **Altre lingue:** la schermata che attiva una lingua dà per scontati i download. Senza rete, tutte tranne il cinese
-  funzionano solo con dizionari e modelli importati da file, e la schermata deve dirlo.
-- **Audio:** smettono di funzionare anche gli indirizzi audio scritti dall'utente, compresi quelli su `localhost`. Restano
-  la voce del telefono e le raccolte audio importate. `AudioSettings.decode` ignora già i tipi di sorgente che non conosce,
-  quindi i vecchi backup si aprono.
-- **Popup:** la pagina è una WebView e deve continuare a caricare le sue risorse locali. Oggi la sua CSP permette font e
-  stili da indirizzi `https`: va ristretta.
-- **Impostazioni:** quelle tolte vanno in `RemovedSettings`, senza riusarne i nomi.
-- **Versione dei dizionari:** chi li aveva scaricati prima del 2d-1 resta alla sua versione, e senza rete non può più
-  aggiornarla. Decidere se offrire "passa alla versione inclusa" quando è più nuova.
+- **Permessi:** WorkManager dichiara `ACCESS_NETWORK_STATE`, che il manifest dell'app toglie. `INTERNET` non è tolto allo
+  stesso modo: se una libreria lo porta, il controllo deve segnalarla. Nessun lavoro deve chiedere una rete a WorkManager,
+  altrimenti senza quel permesso si blocca o va in errore; per questo `NetworkWorks` libera all'avvio i download rimasti in
+  coda dalle versioni precedenti, prima che WorkManager apra il suo archivio.
+- **Catalogo:** `dictionaries-v2.json` resta identico all'originale e serve per nomi, lingue e SHA-256. Si possono
+  installare solo le voci incluse nell'APK (`CatalogEntry.isBundled`); le altre non si mostrano.
+- **"Passa alla versione inclusa":** compare quando la copia installata è più vecchia (`olderThanShipped`), e agisce solo
+  se l'utente lo preme. Il titolo di CC-CEDICT contiene la data, quindi `RenamedDictionarySettings` sposta anche le
+  impostazioni che lo nominano: riquadri chiusi, campi di Anki e CSS.
+- **Altre lingue:** restano, e la schermata dice che dizionari e modelli si importano da file.
+- **Popup:** la CSP permette solo le risorse dell'app.
+- **Impostazioni e file rimasti:** `RemovedSettings` e `RemovedNetworkFiles` li cancellano all'avvio. Non riusare quei nomi.
+- **Restano apposta:** `DownloadRouteKind` (colonna di Room e backup), gli indirizzi nel catalogo e le regole di lingua
+  delle vecchie sorgenti audio in `core/common`: sono testo, nessun codice li apre.
 
 **Fatto quando:** `known` è vuoto; l'APK non ha `INTERNET`; Android non conta traffico a nome dell'app, nemmeno quello di
 Play Services; su un telefono pulito l'app legge il cinese senza scaricare niente; l'importazione di un dizionario da
-file funziona; AnkiDroid funziona ancora.
+file funziona; AnkiDroid funziona ancora. Le prime due condizioni le controlla la compilazione, le altre si provano sul
+telefono.
+
+## Passo 2e: gli aggiornamenti
+
+L'app non cerca più versioni nuove da sola. Serve un archivio F-Droid nostro, pubblicato su GitHub, che il client F-Droid
+controlla al posto dell'app.
+
+- Il numero di versione deve crescere a ogni build. Oggi `versionCode` è sempre 10200, quindi nessun aggiornamento verrebbe
+  riconosciuto.
+- L'indice dell'archivio va firmato con una chiave sua, diversa da quella dell'APK.
+
+**Fatto quando:** un client F-Droid con il nostro archivio propone e installa una build più nuova sopra la precedente,
+senza perdere dizionari e impostazioni.
 
 ## Passo 3: la frase intera
 

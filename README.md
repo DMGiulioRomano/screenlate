@@ -1,10 +1,11 @@
 # Screenlate Offline
 
 > **This is a modified version of [Screenlate](https://github.com/v1p3rrr/screenlate)**, changed since 2026-12-27 and not
-> affiliated with its author. The goal is a fully offline reader for Chinese: no network permission, no proprietary
-> recognition, no telemetry. The work is in progress, so today's builds still contain them; what is left is listed in
-> [`fork/privacy-rules.json`](fork/privacy-rules.json) and the plan (in Italian) in [`fork/PIANO.md`](fork/PIANO.md).
-> The Chinese dictionaries and recognition models are part of the app; [`NOTICE`](NOTICE) credits their authors.
+> affiliated with its author. It is a fully offline reader for Chinese: no network permission, no proprietary
+> recognition, no telemetry. Every build is checked against [`fork/privacy-rules.json`](fork/privacy-rules.json); the plan
+> (in Italian) is in [`fork/PIANO.md`](fork/PIANO.md). The Chinese dictionaries and recognition models are part of the
+> app; [`NOTICE`](NOTICE) credits their authors. It downloads nothing: dictionaries, recognition models, fonts and audio
+> for other languages are imported from files.
 > The rest of this page describes the original app.
 
 <img src="docs/images/icon.svg" width="96" height="96" alt="">
@@ -32,11 +33,11 @@ A pop-up dictionary for Android with lookup in 70 languages. Pull the bubble out
 - **Text recognition.** Text is recognized on the device only. Choose from the PaddleOCR and Tesseract models available for each language. Screenlate can also use text exposed by the app on screen, including an app-text-only mode for e-ink readers.
 - **Camera and images.** Take a photo, pick an image, or share one to Screenlate. Pan and zoom while looking up words on the image, reread small text with high-accuracy recognition, and save images with their recognized text in a private history.
 - **Language profiles.** Switch between favorite languages from Home or the bubble's hold menu. Each language has its own dictionaries and lookup, popup, Anki and audio settings.
-- **Dictionaries.** Download dictionaries from the built-in catalog, including Japanese dictionaries such as JMdict, Jitendex and KANJIDIC. Choose the languages of definitions and add word forms, frequencies, pronunciation or character dictionaries where available. Import Yomitan `.zip` archives, whole dictionary collections or settings exports.
+- **Dictionaries.** The Chinese ones are part of the app. For any other language import Yomitan `.zip` archives, whole dictionary collections or settings exports.
 - **Dictionary entries.** See structured definitions, examples and images, inflections and pronunciation where supported. Look up Chinese by pinyin or Cantonese by Jyutping, tap characters for separate entries, and optionally color Japanese pitch accents or Chinese and Cantonese tones.
 - **Search.** Type a word in Search or use “Look up in Screenlate” from another app's text selection menu. The popup can copy definitions.
-- **Pronunciation and Anki.** Play recordings or use the device's text-to-speech. Add cards through AnkiDroid with configurable fields, duplicate checks, audio, a screen capture or a crop from the original photo.
-- **Appearance and backups.** Customize the popup font, size, weight and CSS, or use light, dark or e-ink mode. Back up selected language profiles, settings, fonts, dictionaries and recognition models in one file. Check for app updates from About.
+- **Pronunciation and Anki.** Play recordings from imported collections or use the device's text-to-speech. Add cards through AnkiDroid with configurable fields, duplicate checks, audio, a screen capture or a crop from the original photo.
+- **Appearance and backups.** Customize the popup font, size, weight and CSS, or use light, dark or e-ink mode. Back up selected language profiles, settings, fonts, dictionaries and recognition models in one file.
 
 ## Supported languages
 
@@ -61,7 +62,7 @@ Translations of the interface were made with AI and have not been reviewed by na
 This README describes the current source tree. See the release notes for the changes available in each APK.
 
 1. Download an APK from [Releases](https://github.com/v1p3rrr/screenlate/releases/latest). Use `arm64-v8a` for most phones, `armeabi-v7a` for older 32-bit devices, `x86_64` for compatible emulators or `universal` for all supported architectures. Obtainium can track the releases too.
-2. Open Screenlate and choose a language and dictionaries to download. For bubble lookup, enable the accessibility service from Home. The service draws the bubble and reads the screen when you scan.
+2. Open Screenlate and choose a language. For bubble lookup, enable the accessibility service from Home. The service draws the bubble and reads the screen when you scan.
 3. If the switch is greyed out after installing from a file: App info → ⋮ → Allow restricted settings.
 4. On phones with aggressive battery management, let Screenlate run in the background, or the system may stop the service.
 
@@ -71,7 +72,6 @@ This README describes the current source tree. See the release notes for the cha
 
 - Android 11 or newer.
 - AnkiDroid, for Anki cards.
-- A network connection for online audio and downloads. Installed dictionaries, on-device recognition where a model is available, and text exposed by apps work offline.
 
 ## Limitations
 
@@ -85,7 +85,7 @@ This README describes the current source tree. See the release notes for the cha
 - No accounts, ads or analytics.
 - Screen captures and photos are recognized on the device and never sent. Text exposed by apps is processed locally too.
 - Camera history stores photos and their recognized text in Screenlate's private storage. Saving a photo to the gallery makes a separate copy.
-- Audio sources receive the word being played. Dictionary downloads and update checks contact the dictionary hosts and GitHub.
+- The app has no network permission. A word or a sentence leaves it only for another app, when you use “Sites”, “Share” or a link.
 - The accessibility service reads the screen only when you scan. It also notices which app is in front, to hide the bubble in the apps you choose. The app shows this before opening the accessibility settings and under About.
 - The app's log never contains recognized text or looked-up words and leaves the phone only when shared by the user.
 

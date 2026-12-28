@@ -165,8 +165,9 @@ stopped explicitly after use. Codec-only fixtures do not play sound.
 
 ## Dictionary catalog
 
-The download catalog is `dictionary/api/src/main/assets/catalog/dictionaries-v2.json` (format 2); the app also fetches
-it from the repository's `main` branch. Entries have a category (main, forms, frequency, pronunciation, short
+The catalog is `dictionary/api/src/main/assets/catalog/dictionaries-v2.json` (format 2), kept identical to the original
+app's. The fork downloads nothing: it installs the entries whose files the APK carries (`catalog/bundled.json`) and uses
+the others only for the names, languages and checksums of the files the user imports. Entries have a category (main, forms, frequency, pronunciation, short
 translations, characters, on-device recognition model), the source and gloss language, a "recommended" mark (ticked when a language is turned on),
 the archive size in bytes and, where measured, the size after import. Hand-written entries carry their descriptions in
 all interface languages. Wiktionary entries come from `node scripts/catalog/generate.mjs`, which reads the Hugging Face
@@ -185,10 +186,10 @@ The download screen's size after import comes from the entry's `installedSize`, 
 `catalog/installed-sizes.json` (sizes measured on a device, scaled to the entry's current archive), else from a share
 of the archive per kind. After importing new catalog dictionaries on an emulator, refresh the file with the debug
 build's listing and registry: `python -I scripts/catalog/installed_sizes.py <du listing> <dictionaries.db>` (the
-script's header has the `adb` commands); it keeps the sizes of entries not installed there. To check outside CI whether all external URLs across `dictionaries-v2.json` and `overlay/src/main/assets/fonts/catalog.json` remain reachable, run `node scripts/catalog/check-links.mjs` (`--verify-sha256` also checks pinned SHA-256 downloads); `.github/workflows/catalog-links.yml` runs this check monthly.
+script's header has the `adb` commands); it keeps the sizes of entries not installed there.
 
 A model entry (category `OCR_MODEL`) has no dictionary kind but names its model id, engine, version and SHA-256; the
-app installs the download only when the checksum matches. Entries of several languages may name the same model.
+app installs a file only when the checksum matches. Entries of several languages may name the same model.
 
 Frequency dictionaries for languages without one are built from wordfreq on the device: a catalog entry with
 `"build": "wordfreq"` points at one of wordfreq's word lists at a pinned commit, with its size, SHA-256 and wordfreq
@@ -244,7 +245,8 @@ class lists its flag countries (`flagCountries`); add a new country to `COUNTRIE
 lists it as `lang_<code>`, taken from circle-flags' `language/<code>.svg`; a region's flag (Wales) by its circle-flags
 name (`gb-wls`), whose drawable takes `_` for the hyphen (`flag_gb_wls`).
 
-Downloadable fonts in `overlay/src/main/assets/fonts/catalog.json` are offered either for the languages they list in
+The fonts in `overlay/src/main/assets/fonts/catalog.json` are no longer downloaded; the list names the languages of those
+an earlier version downloaded. They are offered either for the languages they list in
 `languages` (one download serves all of them) or by their Google Fonts subsets. Those offered by subsets list the
 letters they have: `python scripts/fonts/font_letters.py overlay/src/main/assets/fonts/catalog.json --write`
 (fontTools) writes them as hex ranges. Such a font is offered for a language only when it has the letters of the
