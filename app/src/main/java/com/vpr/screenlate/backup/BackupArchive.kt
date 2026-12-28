@@ -73,13 +73,15 @@ object BackupArchive {
             }
         }
         ZipOutputStream(output.buffered()).use { zip ->
+            // Model and dictionary files are large and partly compressed already; speed matters more than size here. The
+            // level is set once, before the first entry: when it changes later, Android 11 drops the start of the next
+            // entry's data (its Deflater ignores the output zlib flushes with the old level).
+            zip.setLevel(Deflater.BEST_SPEED)
             zip.putText(BackupLayout.MANIFEST, json.encodeToString(BackupManifest.serializer(), manifest))
             zip.putText(BackupLayout.SETTINGS, contents.settings.toString())
             zip.putText(BackupLayout.DICTIONARIES, json.encodeToString(BackupDictionaryList.serializer(), contents.dictionaries))
             contents.fontIndex?.let { zip.putText(BackupLayout.FONTS + FontBackup.INDEX, it) }
             contents.fonts.forEach { zip.putFile(BackupLayout.FONTS + it.name, it) }
-            // Model and dictionary files are large and partly compressed already; speed matters more than size here.
-            zip.setLevel(Deflater.BEST_SPEED)
             var written = 0L
             for ((id, model) in contents.models.toSortedMap()) {
                 val (directory, files) = model
