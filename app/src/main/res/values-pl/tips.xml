@@ -18,8 +18,6 @@
     <string name="tips_popup_anki_hold_body">Przytrzymaj ➕, aby zobaczyć opcje obrazu. Przytrzymaj 📖, aby zobaczyć działania dla istniejącej notatki.</string>
     <string name="tips_popup_audio_hold_title">Przytrzymaj 🔊 (Audio)</string>
     <string name="tips_popup_audio_hold_body">Wyświetla listę nagrań znalezionych w skonfigurowanych źródłach audio, aby wybrać konkretne nagranie.</string>
-    <string name="tips_popup_translate_hold_title">Przytrzymaj przycisk tłumaczenia</string>
-    <string name="tips_popup_translate_hold_body">Wybierz usługę tłumaczenia lub zainstalowaną aplikację tłumaczącą.</string>
     <string name="tips_popup_collapse_title">Zwijanie słowników</string>
     <string name="tips_popup_collapse_body">Stuknij etykietę z nazwą słownika, aby zwinąć lub rozwinąć jego definicje we wszystkich hasłach. Stan jest zapamiętywany.</string>
     <string name="tips_popup_freq_title">Częstotliwości i +N</string>
@@ -32,8 +30,6 @@
     <string name="tips_popup_selection_body">Przytrzymaj tekst we wpisie, aby zaznaczyć i skopiować bez furigany (wypełnia też {popup-selection-text}). Ikona kopiowania w nagłówku kopiuje całe zdanie.</string>
     <string name="tips_more_external_title">Przyciski ikon linków zewnętrznych</string>
     <string name="tips_more_external_body">Domyślnie wyłączone. Dodają w okienku przyciski ikon wyszukiwania słowa w Google Grafice, a dla japońskiego także w JPDB, Nadeshiko i Immersion Kit.</string>
-    <string name="tips_more_translation_title">Tłumaczenie zdań</string>
-    <string name="tips_more_translation_body">Włącz tłumaczenie zdań w okienku. W szablonach Anki użyj {sentence-translation}.</string>
     <string name="tips_more_popup_options_title">Opcje okienka</string>
     <string name="tips_more_popup_options_body">Domyślnie wyłączone. Przyciski kopiowania definicji, automatyczne ukrywanie (po dodaniu, poza słowem, stuknięcie poza) oraz kolory akcentów lub tonów.</string>
     <string name="tips_more_other_apps_title">Z innych aplikacji</string>

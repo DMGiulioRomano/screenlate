@@ -37,19 +37,14 @@ class BackupFormatTest {
         assertThat(BackupPreferences.sectionOf("audio_settings")).isEqualTo(BackupSection.AUDIO)
         assertThat(BackupPreferences.sectionOf("sentence_audio_default_editor")).isEqualTo(BackupSection.AUDIO)
         assertThat(BackupPreferences.sectionOf("sentence_audio_normalize")).isEqualTo(BackupSection.AUDIO)
-        assertThat(BackupPreferences.sectionOf("translation_services")).isEqualTo(BackupSection.TRANSLATION)
-        assertThat(BackupPreferences.sectionOf("translation_favorites")).isEqualTo(BackupSection.TRANSLATION)
-        assertThat(BackupPreferences.sectionOf("translation_external_app")).isEqualTo(BackupSection.TRANSLATION)
-        assertThat(BackupPreferences.sectionOf("ai_profiles")).isEqualTo(BackupSection.AI)
-        assertThat(BackupPreferences.sectionOf("ai_external_apps")).isEqualTo(BackupSection.AI)
-        assertThat(BackupPreferences.sectionOf("ai_default_target")).isEqualTo(BackupSection.AI)
-        assertThat(BackupPreferences.sectionOf("ai_scenarios")).isEqualTo(BackupSection.AI)
-        assertThat(BackupPreferences.sectionOf("ai_answer_language")).isEqualTo(BackupSection.AI)
         listOf(
             "e_ink_hint_seen", "update_last_check", "update_announced_tag", "sort_dictionary_id", "index_texts_decoded",
             "bundled_dictionaries_installed", "background_tip_seen", "notification_permission_asked",
             "installed_languages_filled", "e_ink_bubble_before", "e_ink_font_after", "accessibility_agreed",
             "backup_sections_off", "backup_fonts_flipped", "sentence_recording_enabled",
+            // Settings of the removed online translators and AI services, which older backups still hold.
+            "translation_button", "translation_anki", "translation_services", "translation_external_app",
+            "ai_profiles", "ai_scenarios", "ai_anki_auto_translate",
         ).forEach { assertThat(BackupPreferences.sectionOf(it)).isNull() }
     }
 
@@ -297,23 +292,6 @@ class BackupFormatTest {
     }
 
     @Test
-    fun `an older backup without the translation button keeps it on`() {
-        val button = booleanPreferencesKey("translation_button")
-        val current = mutablePreferencesOf(button to false)
-        val older = BackupPreferences.decode(BackupPreferences.encode(mutablePreferencesOf(booleanPreferencesKey("translation_anki") to false)))
-        BackupPreferences.restore(current, older, setOf(BackupSection.TRANSLATION))
-        assertThat(current[button]).isTrue()
-
-        val switchedOff = BackupPreferences.decode(BackupPreferences.encode(mutablePreferencesOf(button to false)))
-        BackupPreferences.restore(current, switchedOff, setOf(BackupSection.TRANSLATION))
-        assertThat(current[button]).isFalse()
-
-        val other = mutablePreferencesOf()
-        BackupPreferences.restore(other, older, setOf(BackupSection.BUBBLE))
-        assertThat(other[button]).isNull()
-    }
-
-    @Test
     fun `dictionary list sets order, switches and languages of installed dictionaries`() {
         val installed = listOf(
             entity(1, "JMdict", priority = 0),
@@ -437,35 +415,5 @@ class BackupFormatTest {
             booleanPreferencesKey("sentence_audio_fine_controls_open"), true,
             longPreferencesKey("sentence_audio_nudge_step_millis"), 200L,
         )
-    }
-
-    @Test
-    fun `ai backup round-trips profiles and scenarios while excluding api keys`() {
-        val secretApiKey = "sk-live-secret-never-export"
-        val prefs = mutablePreferencesOf(
-            stringPreferencesKey("ai_profiles") to """[{"id":"p1","name":"OpenAI","presetId":"openai","wireFormat":"OPENAI_COMPAT","baseUrl":"https://api.openai.com/v1","modelId":"gpt-4o-mini"}]""",
-            stringPreferencesKey("ai_active_profile") to "p1",
-            stringPreferencesKey("ai_external_apps") to """[{"id":"ext1","packageName":"com.example.assistant","label":"Assistant","delivery":"AUTO"}]""",
-            stringPreferencesKey("ai_default_target") to """{"type":"external_app","appId":"ext1"}""",
-            stringPreferencesKey("ai_answer_language") to """{"type":"custom","name":"Esperanto"}""",
-            stringPreferencesKey("ai_scenarios") to """[{"id":"custom_1","customTitle":"Nuance","systemPrompt":"Sys","userPrompt":"{word}"}]""",
-            booleanPreferencesKey("ai_translation_default") to true,
-            booleanPreferencesKey("ai_anki_auto_translate") to true,
-            intPreferencesKey("ai_anki_timeout_sec") to 20,
-        )
-        val encoded = BackupPreferences.encode(prefs, setOf(BackupSection.AI))
-        val serialized = encoded.toString()
-        assertThat(serialized).doesNotContain(secretApiKey)
-        assertThat(serialized).doesNotContain("apiKey")
-        assertThat(serialized).doesNotContain("api_key")
-
-        val decoded = BackupPreferences.decode(encoded)
-        val target = mutablePreferencesOf()
-        BackupPreferences.restore(target, decoded, setOf(BackupSection.AI))
-        assertThat(target[stringPreferencesKey("ai_active_profile")]).isEqualTo("p1")
-        assertThat(target[stringPreferencesKey("ai_external_apps")]).contains("com.example.assistant")
-        assertThat(target[stringPreferencesKey("ai_default_target")]).contains("ext1")
-        assertThat(target[intPreferencesKey("ai_anki_timeout_sec")]).isEqualTo(20)
-        assertThat(target[booleanPreferencesKey("ai_translation_default")]).isTrue()
     }
 }

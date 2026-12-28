@@ -18,8 +18,6 @@
     <string name="tips_popup_anki_hold_body">चित्र के विकल्पों के लिए ➕ दबाकर रखें। मौजूदा नोट की कार्रवाइयों के लिए 📖 दबाकर रखें।</string>
     <string name="tips_popup_audio_hold_title">🔊 दबाए रखें (ऑडियो)</string>
     <string name="tips_popup_audio_hold_body">कॉन्फ़िगर किए गए ऑडियो स्रोतों में मिली रिकॉर्डिंग की सूची दिखाता है ताकि आप चुन सकें कि किसे चलाना है।</string>
-    <string name="tips_popup_translate_hold_title">अनुवाद बटन दबाए रखें</string>
-    <string name="tips_popup_translate_hold_body">कोई अनुवाद सेवा या इंस्टॉल किया गया अनुवाद ऐप चुनें।</string>
     <string name="tips_popup_collapse_title">शब्दकोश समेटें</string>
     <string name="tips_popup_collapse_body">सभी प्रविष्टियों में उसकी परिभाषाएँ समेटने या फैलाने के लिए शब्दकोश नाम चिप पर टैप करें। स्थिति याद रखी जाती है।</string>
     <string name="tips_popup_freq_title">आवृत्तियाँ और +N</string>
@@ -32,8 +30,6 @@
     <string name="tips_popup_selection_body">फ़ुरिगाना के बिना चुनने और कॉपी करने के लिए प्रविष्टि में टेक्स्ट दबाए रखें ({popup-selection-text} भी भरता है)। हेडर का कॉपी आइकन पूरा वाक्य कॉपी करता है।</string>
     <string name="tips_more_external_title">बाहरी लिंक आइकन बटन</string>
     <string name="tips_more_external_body">डिफ़ॉल्ट रूप से बंद। Google छवियों में और जापानी के लिए JPDB, Nadeshiko व Immersion Kit में शब्द खोजने के आइकन बटन पॉप-अप में जोड़ता है।</string>
-    <string name="tips_more_translation_title">वाक्य अनुवाद</string>
-    <string name="tips_more_translation_body">पॉपअप में वाक्य का अनुवाद चालू करें। Anki टेम्प्लेट में {sentence-translation} का उपयोग करें।</string>
     <string name="tips_more_popup_options_title">पॉप-अप विकल्प</string>
     <string name="tips_more_popup_options_body">डिफ़ॉल्ट रूप से बंद। परिभाषा कॉपी बटन, ऑटो-छिपाना (जोड़ने के बाद, शब्द से हटने पर, बाहर टैप) और पिच एक्सेंट या टोन रंग।</string>
     <string name="tips_more_other_apps_title">अन्य ऐप्स से</string>

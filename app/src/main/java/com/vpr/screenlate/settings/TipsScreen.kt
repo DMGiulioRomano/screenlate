@@ -54,8 +54,6 @@ enum class TipTarget(@param:StringRes val labelRes: Int) {
     BACKUP(R.string.backup_title),
     BUBBLE(R.string.bubble_title),
     POPUP(R.string.popup_settings_title),
-    TRANSLATION(R.string.translation_title),
-    AI(R.string.ai_title),
     RECOGNITION(R.string.recognition_title),
     BACKGROUND(R.string.background_title),
     ANKI(R.string.anki_title),
@@ -133,17 +131,6 @@ object TipsCatalog {
                     visual = TipVisual.Badge(TipBadge.AUDIO_HOLD),
                 ),
                 TipItem(
-                    titleRes = R.string.tips_popup_translate_hold_title,
-                    bodyRes = R.string.tips_popup_translate_hold_body,
-                    visual = TipVisual.Badge(TipBadge.TRANSLATE_HOLD),
-                ),
-                TipItem(
-                    titleRes = R.string.tips_popup_ai_title,
-                    bodyRes = R.string.tips_popup_ai_body,
-                    visual = TipVisual.Icon(R.drawable.ic_ai),
-                    target = TipTarget.AI,
-                ),
-                TipItem(
                     titleRes = R.string.tips_popup_ocr_badges_title,
                     bodyRes = R.string.tips_popup_ocr_badges_body,
                     visual = TipVisual.Icon(R.drawable.ic_engine_device),
@@ -192,14 +179,6 @@ object TipsCatalog {
                         bodyRes = R.string.tips_more_external_body,
                         visual = TipVisual.Icon(R.drawable.ic_manage_search),
                         target = TipTarget.POPUP,
-                    ),
-                )
-                add(
-                    TipItem(
-                        titleRes = R.string.tips_more_translation_title,
-                        bodyRes = R.string.tips_more_translation_body,
-                        visual = TipVisual.Icon(R.drawable.ic_translate),
-                        target = TipTarget.TRANSLATION,
                     ),
                 )
                 add(
@@ -278,9 +257,7 @@ fun TipsScreen(
     onBack: () -> Unit,
     onOpenBubble: () -> Unit,
     onOpenPopup: () -> Unit,
-    onOpenTranslation: () -> Unit,
     onOpenRecognition: () -> Unit,
-    onOpenAi: () -> Unit = {},
     onOpenBackground: () -> Unit = {},
     onOpenAnki: () -> Unit = {},
     onOpenAudio: () -> Unit = {},
@@ -307,8 +284,6 @@ fun TipsScreen(
                                 when (target) {
                                     TipTarget.BUBBLE -> onOpenBubble()
                                     TipTarget.POPUP -> onOpenPopup()
-                                    TipTarget.TRANSLATION -> onOpenTranslation()
-                                    TipTarget.AI -> onOpenAi()
                                     TipTarget.RECOGNITION -> onOpenRecognition()
                                     TipTarget.BACKGROUND -> onOpenBackground()
                                     TipTarget.ANKI -> onOpenAnki()
@@ -393,8 +368,6 @@ private fun PopupIconGuide() {
     if (expanded) {
         PopupIconLine(R.drawable.ic_add, OverlayR.string.overlay_add_note_action)
         PopupIconLine(R.drawable.ic_volume_up, OverlayR.string.overlay_play_audio)
-        PopupIconLine(R.drawable.ic_translate, R.string.tips_more_translation_title)
-        PopupIconLine(R.drawable.ic_ai, R.string.tips_popup_ai_title)
         PopupIconLine(R.drawable.ic_engine_device, R.string.tips_engine_device_short)
         PopupIconLine(R.drawable.ic_engine_app_text, R.string.tips_engine_app_text_short)
         PopupIconLine(R.drawable.ic_arrow_back, R.string.action_back)

@@ -8,8 +8,6 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import com.vpr.screenlate.BuildConfig
-import com.vpr.screenlate.core.ai.AiSecretStore
-import com.vpr.screenlate.core.ai.AiService
 import com.vpr.screenlate.core.common.Language
 import com.vpr.screenlate.core.common.displayName
 import com.vpr.screenlate.core.common.language.lookupDictionaryCodes
@@ -18,7 +16,6 @@ import com.vpr.screenlate.core.common.redacted
 import com.vpr.screenlate.core.common.settings.AppSettingsRepository
 import com.vpr.screenlate.core.common.settings.LanguageProfiles
 import com.vpr.screenlate.core.ocr.model.OcrModelStore
-import com.vpr.screenlate.core.translate.TranslationSettingsRepository
 import com.vpr.screenlate.dictionary.api.FrequencySort
 import com.vpr.screenlate.dictionary.api.catalog.DictionaryCatalog
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImports
@@ -152,8 +149,6 @@ class BackupManager internal constructor(
     private val profiles: LanguageProfiles,
     private val models: OcrModelStore,
     private val catalog: DictionaryCatalog,
-    private val aiService: AiService,
-    private val aiSecretStore: AiSecretStore,
     private val cancelActiveImports: suspend () -> Unit,
     private val restoreWhileImportsPaused: suspend (suspend () -> RestoreSummary) -> RestoreSummary = { it() },
 ) {
@@ -169,8 +164,6 @@ class BackupManager internal constructor(
         profiles: LanguageProfiles,
         models: OcrModelStore,
         catalog: DictionaryCatalog,
-        aiService: AiService,
-        aiSecretStore: AiSecretStore,
         imports: DictionaryImports,
     ) : this(
         context = context,
@@ -183,8 +176,6 @@ class BackupManager internal constructor(
         profiles = profiles,
         models = models,
         catalog = catalog,
-        aiService = aiService,
-        aiSecretStore = aiSecretStore,
         cancelActiveImports = { imports.cancelAll() },
         restoreWhileImportsPaused = { block -> imports.withImportsPaused(block) },
     )
@@ -293,7 +284,7 @@ class BackupManager internal constructor(
                 }
                 val modelLanguages = modelLanguages()
                 val chosenModels = models.models.value.filter { model -> modelLanguages(model.id).any { it in resourceCodes } }
-                val settings = TranslationSettingsRepository.withButton(preferences.data.first()).toMutablePreferences()
+                val settings = preferences.data.first().toMutablePreferences()
                 val limited = BackupLanguages.limited(profile, chosen)
                 if (limited != null) LanguageProfiles.write(settings, limited) else PROFILE_KEYS.forEach { settings.remove(it) }
                 val contents = BackupArchive.Contents(
@@ -620,15 +611,8 @@ class BackupManager internal constructor(
         // E-ink mode turned off by the backup brings back the sizes it enlarged, as the switch does; sizes the backup
         // holds are written after that and win.
         if (BackupSection.GENERAL in sections && !BackupPreferences.eInk(backup) && appSettings.eInk.first()) eInkSizes.restore()
-        if (BackupSection.AI in sections) {
-            aiSecretStore.clearAll()
-            aiService.invalidateCache()
-        }
         preferences.edit {
             BackupPreferences.restore(it, backup, sections, allowedLanguages, effectiveSectionLanguages, legacySectionOnlyLanguages)
-        }
-        if (BackupSection.AI in sections) {
-            aiService.invalidateCache()
         }
     }
 
@@ -679,8 +663,6 @@ class BackupManager internal constructor(
             BackupSection.POPUP,
             BackupSection.ANKI,
             BackupSection.AUDIO,
-            BackupSection.TRANSLATION,
-            BackupSection.AI,
         )
     }
 }

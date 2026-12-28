@@ -18,8 +18,6 @@
     <string name="tips_popup_anki_hold_body">Maintenez ➕ pour les options d’image. Maintenez 📖 pour les actions sur la note existante.</string>
     <string name="tips_popup_audio_hold_title">Maintenir 🔊 (Audio)</string>
     <string name="tips_popup_audio_hold_body">Affiche la liste des enregistrements trouvés parmi vos sources audio afin de choisir celui à lire.</string>
-    <string name="tips_popup_translate_hold_title">Maintenir le bouton de traduction</string>
-    <string name="tips_popup_translate_hold_body">Choisissez un service de traduction ou une appli de traduction installée.</string>
     <string name="tips_popup_collapse_title">Réduire les dictionnaires</string>
     <string name="tips_popup_collapse_body">Touchez le nom d’un dictionnaire pour réduire ou développer ses définitions dans toutes les entrées. L’état est mémorisé.</string>
     <string name="tips_popup_freq_title">Fréquences et +N</string>
@@ -32,8 +30,6 @@
     <string name="tips_popup_selection_body">Maintenez le texte d’une entrée pour le sélectionner et le copier sans furigana (remplit aussi {popup-selection-text}). Le bouton copier de l’en-tête copie la phrase entière.</string>
     <string name="tips_more_external_title">Boutons d’icône de liens externes</string>
     <string name="tips_more_external_body">Désactivés par défaut. Ajoutent des boutons d’icône dans la fenêtre contextuelle pour chercher le mot sur Google Images et, en japonais, sur JPDB, Nadeshiko et Immersion Kit.</string>
-    <string name="tips_more_translation_title">Traduction de phrase</string>
-    <string name="tips_more_translation_body">Activez la traduction de phrases dans la fenêtre contextuelle. Utilisez {sentence-translation} dans les modèles Anki.</string>
     <string name="tips_more_popup_options_title">Options de la fenêtre contextuelle</string>
     <string name="tips_more_popup_options_body">Désactivé par défaut. Boutons de copie des définitions, masquage automatique (après ajout, hors du mot, appui à l’extérieur) et couleurs d’accent de hauteur ou de tons.</string>
     <string name="tips_more_other_apps_title">Depuis d’autres applis</string>

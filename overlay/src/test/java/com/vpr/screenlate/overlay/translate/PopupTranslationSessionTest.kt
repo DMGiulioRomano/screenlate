@@ -1,30 +1,11 @@
 package com.vpr.screenlate.overlay.translate
 
 import com.google.common.truth.Truth.assertThat
-import com.vpr.screenlate.core.translate.TranslationService
 import org.junit.Test
 
 class PopupTranslationSessionTest {
 
     private val session = PopupTranslationSession()
-
-    @Test
-    fun `default session has no chosen service and no cached translations`() {
-        assertThat(session.chosenService).isNull()
-        assertThat(session.getTranslation("Hello")).isNull()
-    }
-
-    @Test
-    fun `chosen service persists and updates across standard and AI choices`() {
-        session.chosenService = TranslationChoice.Standard(TranslationService.BING)
-        assertThat(session.chosenService).isEqualTo(TranslationChoice.Standard(TranslationService.BING))
-
-        session.chosenService = TranslationChoice.Ai
-        assertThat(session.chosenService).isEqualTo(TranslationChoice.Ai)
-
-        session.chosenService = TranslationChoice.Standard(TranslationService.GOOGLE)
-        assertThat(session.chosenService).isEqualTo(TranslationChoice.Standard(TranslationService.GOOGLE))
-    }
 
     @Test
     fun `stored translation is retrieved for matching sentence`() {
@@ -43,24 +24,11 @@ class PopupTranslationSessionTest {
     }
 
     @Test
-    fun `clear resets chosen service and clears all translations`() {
-        session.chosenService = TranslationChoice.Ai
+    fun `clear drops all translations`() {
         session.setTranslation("テスト", "Test")
 
         session.clear()
 
-        assertThat(session.chosenService).isNull()
-        assertThat(session.getTranslation("テスト")).isNull()
-    }
-
-    @Test
-    fun `clearTranslations clears cached translations while preserving chosenService`() {
-        session.chosenService = TranslationChoice.Standard(TranslationService.GOOGLE)
-        session.setTranslation("テスト", "Test")
-
-        session.clearTranslations()
-
-        assertThat(session.chosenService).isEqualTo(TranslationChoice.Standard(TranslationService.GOOGLE))
         assertThat(session.getTranslation("テスト")).isNull()
     }
 }

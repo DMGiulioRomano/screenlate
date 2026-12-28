@@ -21,14 +21,11 @@ dependencies {
     implementation(project(":dictionary:api"))
     implementation(project(":core:anki"))
     implementation(project(":core:media"))
-    implementation(project(":core:translate"))
-    implementation(project(":core:ai"))
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.androidx.webkit)
     // The app provides the renderer's render.js to the lookup page; the page tests need its assets too.
     androidTestImplementation(project(":dictionary:render-yomitan"))
-    testImplementation(libs.mockwebserver)
 }
 
 disableAnkiDroidLintChecks()

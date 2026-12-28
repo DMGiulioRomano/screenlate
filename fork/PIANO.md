@@ -7,7 +7,7 @@ merge e la prova sul telefono.
 |---|---|---|
 | 0 | Fork, compilazione firmata, controllo privacy | fatto |
 | 1 | Prova sul telefono dell'app ancora com'è | in corso: provate le immagini generate, vedi sotto cosa resta |
-| 2 | Togliere ML Kit, servizi online e `INTERNET` | in corso: 2a e 2b fatti |
+| 2 | Togliere ML Kit, servizi online e `INTERNET` | in corso: 2a, 2b e 2c fatti |
 | 3 | Schermata "frase intera" | da fare |
 | 4 | Traduzione della frase sul telefono | da fare |
 
@@ -34,7 +34,14 @@ Tempi: prima parola in 1-1,5 secondi, schermo intero in 1-5 secondi. Memoria: ci
 ancora stati provati.
 
 Con la modalità offline attiva e solo riconoscimento sul dispositivo, in due prove l'app ha comunque inviato 8 KB e 1 KB,
-di origine non accertata. L'APK contiene l'indirizzo della telemetria di Google. Togliere `INTERNET` chiude la questione.
+di origine non accertata. L'APK conteneva l'indirizzo della telemetria di Google, tolto con ML Kit nel passo 2a.
+
+Una seconda causa si è vista dopo: all'avvio di una WebView, **Google Play Services apre una connessione che Android conta
+come traffico di Screenlate**. Togliere `INTERNET` da solo potrebbe quindi non bastare: il permesso ferma le connessioni
+dell'app, ma qui a collegarsi è Play Services, su richiesta di una libreria. Perciò il manifest spegne Safe Browsing e le
+statistiche di WebView e toglie l'avvio automatico di EmojiCompat, che chiede un font a Play Services;
+`fork/check_privacy.py` fallisce se una di queste impostazioni sparisce. Che basti va misurato sul telefono, prima e dopo
+il passo 2d.
 
 ## Passo 1: l'app com'è
 
@@ -59,9 +66,12 @@ puntatore, poi tutto lo schermo. Le scelte salvate, anche nei vecchi backup, non
 deve scaricare un modello. I nomi `LENS`, `BOTH` e `CLOUD` restano solo per aprire le foto già salvate (`LensPhotosTest`):
 non toglierli da `OcrEngineType` e `OcrEngines`.
 
-**2c. Traduttori online e AI.** I moduli `core/translate` (circa 1.200 righe) e `core/ai` (circa 2.700), con le schermate
-`app/.../translate` e `app/.../ai` e gli usi in `overlay`. Conservare l'interfaccia che collega il popup a una traduzione
-della frase: serve al passo 4.
+**2c. Traduttori online e AI (fatto).** Tolti i moduli `core/translate` e `core/ai`, le loro schermate e il passaggio del
+testo alle app di traduzione o AI. Resta l'interfaccia `SentenceTranslation` (`overlay/.../translate`), che collega il popup
+e le note a un traduttore: finché c'è `NoSentenceTranslation` il pulsante non si vede e `{sentence-translation}` lascia il
+campo vuoto. I vecchi backup si aprono senza quelle sezioni. `RemovedSettings` cancella all'avvio le impostazioni e le
+chiavi API rimaste: il passo 4 non deve riusare quei nomi (`translation_button` e gli altri), altrimenti si cancellano da
+soli.
 
 **2d. Rete.** Aggiornamenti dell'app (`app/.../update`), audio online (`AudioFinder.kt`), catalogo e download
 (`DictionaryCatalog.kt`, `ResumableDownload.kt`, `DownloadRouting.kt`, `DictionaryUpdates.kt`), font del popup
@@ -78,8 +88,9 @@ Senza rete, dizionari e modelli devono arrivare in altro modo:
   modelli OCR esistono installazione e controllo (`OcrModelStore.install`), manca la scelta del file.
 - Le licenze di dati e modelli vanno in `NOTICE`: CC BY-SA 4.0 per CC-CEDICT e wordfreq, Apache-2.0 per PaddleOCR.
 
-**Fatto quando:** `known` è vuoto; l'APK non ha `INTERNET`; su un telefono pulito l'app legge il cinese senza scaricare
-niente; l'importazione di un dizionario da file funziona; AnkiDroid funziona ancora.
+**Fatto quando:** `known` è vuoto; l'APK non ha `INTERNET`; Android non conta traffico a nome dell'app, nemmeno quello di
+Play Services; su un telefono pulito l'app legge il cinese senza scaricare niente; l'importazione di un dizionario da
+file funziona; AnkiDroid funziona ancora.
 
 ## Passo 3: la frase intera
 
@@ -120,6 +131,8 @@ Prima versione: chiedere la traduzione a [Offline Translator](https://github.com
 (GPL-3.0, su F-Droid), che espone un servizio locale ad altre app: `ITranslationService.aidl`, con doppia licenza GPL e
 MIT, presente anche nella 0.8.8. Screenlate Offline resta senza `INTERNET`.
 
+- Si collega scrivendo un'altra implementazione di `SentenceTranslation` al posto di `NoSentenceTranslation`: quando
+  `available` è vero il popup mostra il pulsante, e la traduzione arriva anche nelle note. La frase non va nei log.
 - Usare `translateHtml` e indicare sempre la lingua di partenza. Nel codice attuale `translate` scrive il testo tradotto
   nei log di sistema (`AidlTranslationService.kt`), `translateHtml` solo la lunghezza. Ricontrollarlo nella versione
   installata.

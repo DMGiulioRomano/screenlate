@@ -18,8 +18,6 @@
     <string name="tips_popup_anki_hold_body">تصویر کے اختیارات کے لیے ➕ کو دبا کر رکھیں۔ موجودہ نوٹ پر کارروائی کے لیے 📖 کو دبا کر رکھیں۔</string>
     <string name="tips_popup_audio_hold_title">🔊 دبائے رکھیں (آڈیو)</string>
     <string name="tips_popup_audio_hold_body">ترتیب دیے گئے آڈیو ذرائع میں ملی ریکارڈنگز کی فہرست دکھاتا ہے تاکہ آپ چلائی جانے والی ریکارڈنگ منتخب کریں۔</string>
-    <string name="tips_popup_translate_hold_title">ترجمہ بٹن دبائے رکھیں</string>
-    <string name="tips_popup_translate_hold_body">کوئی ترجمے کی سروس یا نصب شدہ ترجمہ ایپ منتخب کریں۔</string>
     <string name="tips_popup_collapse_title">لغات سمیٹیں</string>
     <string name="tips_popup_collapse_body">تمام اندراجات میں اس کی تعریفیں سمیٹنے یا پھیلانے کے لیے لغت کے نام کی چپ پر ٹیپ کریں۔ حالت یاد رکھی جاتی ہے۔</string>
     <string name="tips_popup_freq_title">تعدد اور +N</string>
@@ -32,8 +30,6 @@
     <string name="tips_popup_selection_body">فوریگانا کے بغیر منتخب کرنے اور کاپی کرنے کے لیے اندراج میں متن دبائے رکھیں ({popup-selection-text} بھی بھرتا ہے)۔ ہیڈر کا کاپی آئیکن پورا جملہ کاپی کرتا ہے۔</string>
     <string name="tips_more_external_title">بیرونی روابط کے آئیکن بٹن</string>
     <string name="tips_more_external_body">بطور ڈیفالٹ بند۔ Google تصاویر میں اور جاپانی کے لیے JPDB، Nadeshiko اور Immersion Kit میں لفظ تلاش کرنے کے آئیکن بٹن پاپ اپ میں شامل کرتا ہے۔</string>
-    <string name="tips_more_translation_title">جملے کا ترجمہ</string>
-    <string name="tips_more_translation_body">پاپ اَپ میں جملے کا ترجمہ فعال کریں۔ Anki ٹیمپلیٹس میں {sentence-translation} استعمال کریں۔</string>
     <string name="tips_more_popup_options_title">پاپ اپ اختیارات</string>
     <string name="tips_more_popup_options_body">بطور ڈیفالٹ بند۔ تعریف کاپی بٹن، خودکار چھپانا (شامل کرنے کے بعد، لفظ سے ہٹنے پر، باہر ٹیپ) اور پچ ایکسنٹ یا ٹون رنگ۔</string>
     <string name="tips_more_other_apps_title">دیگر ایپس سے</string>

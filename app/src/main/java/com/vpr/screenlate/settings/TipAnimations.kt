@@ -50,7 +50,6 @@ enum class WelcomeIllustration {
 enum class TipBadge {
     ANKI_HOLD,
     AUDIO_HOLD,
-    TRANSLATE_HOLD,
     COLLAPSE_DICT,
     FREQ_MORE,
     TAG_INFO,
@@ -351,15 +350,6 @@ fun TipBadgeVisual(
                 HoldRingCanvas(accent)
                 Icon(
                     painterResource(R.drawable.ic_volume_up),
-                    contentDescription = null,
-                    tint = accent,
-                    modifier = Modifier.size(20.dp),
-                )
-            }
-            TipBadge.TRANSLATE_HOLD -> {
-                HoldRingCanvas(accent)
-                Icon(
-                    painterResource(R.drawable.ic_translate),
                     contentDescription = null,
                     tint = accent,
                     modifier = Modifier.size(20.dp),

@@ -103,31 +103,11 @@
     <string name="overlay_service_off_title">Screenlate service stopped</string>
     <string name="overlay_service_off_text">The Screenlate accessibility service stopped. Tap to re-enable.</string>
     <string name="overlay_translate">Translate sentence</string>
-    <string name="overlay_hide_translation">Hide translation</string>
     <string name="overlay_translating">Translating…</string>
     <!-- Above the entries of a word found only as its parts; %1$s: the parts joined with " + ". -->
     <string name="overlay_compound">Compound: %1$s</string>
-    <string name="translation_failed">Sentence translation failed.</string>
     <string name="translation_failed_other">Translation failed.</string>
-    <string name="translation_service_auto">Auto (cascade)</string>
-    <string name="translation_service_auto_detail">Uses enabled services in order</string>
-    <string name="translation_none_enabled">No translation service is enabled. Configure services under Translation in Screenlate settings.</string>
     <string name="translation_no_sentence">No sentence to translate.</string>
-    <string name="translation_service_error">%1$s: %2$s</string>
-    <string name="translation_error_offline">No network connection.</string>
-    <string name="translation_error_offline_mode">Forced Offline Mode active.</string>
-    <string name="translation_error_timeout">Request timed out.</string>
-    <string name="translation_error_clock">Invalid server certificate for the current device date; verify the date and time.</string>
-    <string name="translation_error_secure">Secure connection failed (certificate or TLS).</string>
-    <string name="translation_error_network">Server unreachable.</string>
-    <string name="translation_error_http">Server error (%1$d).</string>
-    <string name="translation_error_limited">Rate-limited; try again later.</string>
-    <string name="translation_error_captcha">CAPTCHA required by service; try again later.</string>
-    <string name="translation_error_rejected">Request rejected.</string>
-    <string name="translation_error_language">Language unsupported.</string>
-    <string name="translation_error_too_long">Text too long.</string>
-    <string name="translation_error_bad_answer">Invalid server response.</string>
-    <string name="translation_error_other">Unknown error.</string>
     <string name="crop_whole_photo">Whole photo</string>
     <string name="crop_remember_area">Remember area</string>
     <string name="overlay_external_google_images">Google Images</string>
@@ -263,37 +243,6 @@
     <string name="anki_note_write_delayed">AnkiDroid has not confirmed the save yet. It may still finish.</string>
     <string name="anki_note_write_confirmed">AnkiDroid confirmed the note was saved.</string>
 
-    <!-- AI translation and popup panel -->
-    <string name="translation_service_ai">AI</string>
-    <string name="overlay_ai_button">AI</string>
-    <string name="overlay_ai_scenario_word_context">Word in context</string>
-    <string name="overlay_ai_scenario_sentence_breakdown">Sentence breakdown</string>
-    <string name="overlay_ai_regenerate">Regenerate</string>
-    <string name="overlay_ai_loading">Processing…</string>
-    <string name="overlay_ai_cancel">Cancel</string>
-    <string name="overlay_ai_cancel_note">Cancelling stops waiting; the provider may still bill an in-flight request.</string>
-    <string name="overlay_ai_truncated">Response truncated (token limit reached).</string>
-    <string name="overlay_ai_expand">Expand</string>
-    <string name="overlay_ai_collapse">Collapse</string>
-    <string name="overlay_ai_error_offline">Forced Offline Mode is active.</string>
-    <string name="overlay_ai_error_not_configured">No AI connection profile is configured.</string>
-    <string name="overlay_ai_error_local_network">Local network permission is required for this address.</string>
-    <string name="overlay_ai_error_invalid_endpoint">Invalid base URL.</string>
-    <string name="overlay_ai_error_auth">Authentication failed (%1$d). Check the API key.</string>
-    <string name="overlay_ai_error_not_found">Endpoint or model not found (%1$d).</string>
-    <string name="overlay_ai_error_rate_limited">Rate limit exceeded (%1$d).</string>
-    <string name="overlay_ai_error_server">AI server error (%1$d).</string>
-    <string name="overlay_ai_error_http">AI endpoint returned error %1$d.</string>
-    <string name="overlay_ai_error_tls">TLS certificate verification failed.</string>
-    <string name="overlay_ai_error_timeout">The request timed out.</string>
-    <string name="overlay_ai_error_network">AI endpoint unreachable.</string>
-    <string name="overlay_ai_error_empty">The model returned an empty reply.</string>
-    <string name="overlay_ai_error_malformed">Unexpected response format from the AI endpoint.</string>
-    <string name="overlay_ai_error_cancelled">Request cancelled.</string>
-    <string name="overlay_ai_prompt_copied">Prompt copied</string>
-    <string name="overlay_ai_prompt_copied_opening">Prompt copied; opening app…</string>
-    <string name="overlay_ai_app_unavailable">Selected app is unavailable.</string>
-    <string name="overlay_ai_share_title">Send AI prompt</string>
     <string name="webview_unavailable_title">WebView unavailable</string>
     <string name="webview_unavailable_message">Android System WebView is updating or disabled. Wait a moment and try again, or enable Android System WebView in system settings.</string>
     <string name="overlay_recording_failed_source_start">Could not start playback audio capture.</string>
@@ -334,5 +283,4 @@
     <string name="overlay_sentence_back_to_boundaries_message">Manual text changes will be replaced with the boundary selection.</string>
     <string name="overlay_sentence_word_missing">Looked-up word not found in sentence; Anki highlight will be empty.</string>
     <string name="overlay_sentence_too_long">Maximum %1$d characters.</string>
-    <string name="overlay_ai_sentence_changed">Sentence changed</string>
 </resources>

@@ -35,7 +35,7 @@ class PopupNotesSentenceTest {
     }
 
     @Test
-    fun cachedTranslationCheckSkipsNetworkLookupWhenUncachedAndUsesExactCacheWhenPresent() {
+    fun cachedTranslationCheckIsSkippedWhenUncachedAndUsesExactCacheWhenPresent() {
         val session = PopupTranslationSession()
         val sentence1 = Sentence("First ", "word", ".")
         val sentence2 = Sentence("Second ", "word", ".")
@@ -44,6 +44,7 @@ class PopupNotesSentenceTest {
         val uncached = cachedTranslationForDuplicateCheck(
             markers = setOf(FieldTemplate.SENTENCE_TRANSLATION),
             sentence = sentence2,
+            canTranslate = true,
             lookupCached = session::getTranslation,
         )
         assertThat(uncached.skipDuplicateCheck).isTrue()
@@ -52,6 +53,7 @@ class PopupNotesSentenceTest {
         val cached = cachedTranslationForDuplicateCheck(
             markers = setOf(FieldTemplate.SENTENCE_TRANSLATION),
             sentence = sentence1,
+            canTranslate = true,
             lookupCached = session::getTranslation,
         )
         assertThat(cached.skipDuplicateCheck).isFalse()
@@ -60,10 +62,23 @@ class PopupNotesSentenceTest {
         val nonTranslationMarker = cachedTranslationForDuplicateCheck(
             markers = setOf("sentence"),
             sentence = sentence2,
+            canTranslate = true,
             lookupCached = session::getTranslation,
         )
         assertThat(nonTranslationMarker.skipDuplicateCheck).isFalse()
         assertThat(nonTranslationMarker.cachedTranslation).isNull()
+    }
+
+    @Test
+    fun withoutATranslatorTheDuplicateCheckRunsWithAnEmptyTranslation() {
+        val check = cachedTranslationForDuplicateCheck(
+            markers = setOf("expression", FieldTemplate.SENTENCE_TRANSLATION),
+            sentence = Sentence("First ", "word", "."),
+            canTranslate = false,
+            lookupCached = { null },
+        )
+        assertThat(check.skipDuplicateCheck).isFalse()
+        assertThat(check.cachedTranslation).isNull()
     }
 
     @Test

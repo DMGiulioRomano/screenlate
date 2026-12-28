@@ -13,7 +13,7 @@ import java.text.Normalizer
  * @param page The settings page that hosts this setting.
  * @param titleRes The title string resource.
  * @param summaryRes Optional summary/hint string resource.
- * @param sectionRes The section title string resource (e.g. Bubble, Translation).
+ * @param sectionRes The section title string resource (e.g. Bubble, Anki).
  * @param iconRes The icon of the section.
  * @param keywords Additional search terms in English.
  */
@@ -371,103 +371,6 @@ object SettingsIndex {
             sectionRes = R.string.popup_settings_title,
             iconRes = R.drawable.ic_web_asset,
             keywords = listOf("font", "scale", "css"),
-        ),
-
-        // Translation
-        SettingsIndexItem(
-            page = SettingsPage.TRANSLATION,
-            titleRes = R.string.translation_button,
-            summaryRes = R.string.translation_button_hint,
-            sectionRes = R.string.translation_title,
-            iconRes = R.drawable.ic_translate,
-            keywords = listOf("translate button"),
-        ),
-        SettingsIndexItem(
-            page = SettingsPage.TRANSLATION,
-            titleRes = R.string.translation_anki,
-            summaryRes = R.string.translation_anki_hint,
-            sectionRes = R.string.translation_title,
-            iconRes = R.drawable.ic_translate,
-            keywords = listOf("sentence translation"),
-        ),
-        SettingsIndexItem(
-            page = SettingsPage.TRANSLATION,
-            titleRes = R.string.translation_services_title,
-            summaryRes = R.string.translation_services_hint,
-            sectionRes = R.string.translation_title,
-            iconRes = R.drawable.ic_translate,
-            keywords = listOf("bing", "google", "edge"),
-        ),
-        SettingsIndexItem(
-            page = SettingsPage.TRANSLATION,
-            titleRes = R.string.translation_external_app_title,
-            summaryRes = R.string.translation_external_app_hint,
-            sectionRes = R.string.translation_title,
-            iconRes = R.drawable.ic_translate,
-            keywords = listOf("deepl", "papago", "yandex", "external", "app"),
-        ),
-        SettingsIndexItem(
-            page = SettingsPage.TRANSLATION,
-            titleRes = R.string.translation_language_title,
-            sectionRes = R.string.translation_title,
-            iconRes = R.drawable.ic_translate,
-            keywords = listOf("target language"),
-        ),
-        SettingsIndexItem(
-            page = SettingsPage.TRANSLATION,
-            titleRes = R.string.translation_test_title,
-            sectionRes = R.string.translation_title,
-            iconRes = R.drawable.ic_translate,
-        ),
-        SettingsIndexItem(
-            page = SettingsPage.TRANSLATION,
-            titleRes = R.string.translation_ai_default,
-            summaryRes = R.string.translation_ai_default_hint,
-            sectionRes = R.string.translation_title,
-            iconRes = R.drawable.ic_translate,
-            keywords = listOf("ai", "translation", "default"),
-        ),
-        SettingsIndexItem(
-            page = SettingsPage.TRANSLATION,
-            titleRes = R.string.translation_ai_anki,
-            summaryRes = R.string.translation_ai_anki_hint,
-            sectionRes = R.string.translation_title,
-            iconRes = R.drawable.ic_translate,
-            keywords = listOf("ai", "anki", "timeout", "translation"),
-        ),
-
-        // AI
-        SettingsIndexItem(
-            page = SettingsPage.AI,
-            titleRes = R.string.ai_connection_title,
-            summaryRes = R.string.ai_connection_hint,
-            sectionRes = R.string.ai_title,
-            iconRes = R.drawable.ic_ai,
-            keywords = listOf("ai", "llm", "openai", "claude", "anthropic", "gemini", "deepseek", "ollama", "api key", "model", "endpoint"),
-        ),
-        SettingsIndexItem(
-            page = SettingsPage.AI,
-            titleRes = R.string.ai_external_apps_title,
-            summaryRes = R.string.ai_external_apps_hint,
-            sectionRes = R.string.ai_title,
-            iconRes = R.drawable.ic_ai,
-            keywords = listOf("ai", "external", "app", "share", "copy", "prompt", "intent"),
-        ),
-        SettingsIndexItem(
-            page = SettingsPage.AI,
-            titleRes = R.string.ai_answer_language_title,
-            summaryRes = R.string.ai_answer_language_hint,
-            sectionRes = R.string.ai_title,
-            iconRes = R.drawable.ic_ai,
-            keywords = listOf("ai", "answer language", "explanation"),
-        ),
-        SettingsIndexItem(
-            page = SettingsPage.AI,
-            titleRes = R.string.ai_scenarios_title,
-            summaryRes = R.string.ai_scenarios_hint,
-            sectionRes = R.string.ai_title,
-            iconRes = R.drawable.ic_ai,
-            keywords = listOf("ai", "prompts", "scenarios", "explain", "breakdown"),
         ),
 
         // Camera

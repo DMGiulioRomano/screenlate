@@ -18,8 +18,6 @@
     <string name="tips_popup_anki_hold_body">Görsel seçenekleri için ➕ simgesini basılı tutun. Mevcut notla ilgili işlemler için 📖 simgesini basılı tutun.</string>
     <string name="tips_popup_audio_hold_title">🔊 basılı tutun (Ses)</string>
     <string name="tips_popup_audio_hold_body">Yapılandırılmış ses kaynaklarında bulunan kayıtları listeler ve çalınacak kaydı seçmenizi sağlar.</string>
-    <string name="tips_popup_translate_hold_title">Çeviri düğmesini basılı tutun</string>
-    <string name="tips_popup_translate_hold_body">Bir çeviri hizmeti veya yüklü bir çeviri uygulaması seçin.</string>
     <string name="tips_popup_collapse_title">Sözlükleri daraltın</string>
     <string name="tips_popup_collapse_body">Tüm maddelerde tanımlarını daraltmak veya genişletmek için sözlük adı etiketine dokunun. Durum hatırlanır.</string>
     <string name="tips_popup_freq_title">Sıklıklar ve +N</string>
@@ -32,8 +30,6 @@
     <string name="tips_popup_selection_body">Furigana olmadan seçip kopyalamak için maddedeki metni basılı tutun ({popup-selection-text} alanını da doldurur). Başlıktaki kopyalama simgesi tüm cümleyi kopyalar.</string>
     <string name="tips_more_external_title">Harici bağlantı simge düğmeleri</string>
     <string name="tips_more_external_body">Varsayılan olarak kapalıdır. Açılır pencereye kelimeyi Google Görseller’de, Japonca için ayrıca JPDB, Nadeshiko ve Immersion Kit’te arayan simge düğmeleri ekler.</string>
-    <string name="tips_more_translation_title">Cümle çevirisi</string>
-    <string name="tips_more_translation_body">Açılır pencerede cümle çevirisini açın. Anki şablonlarında {sentence-translation} kullanın.</string>
     <string name="tips_more_popup_options_title">Açılır pencere seçenekleri</string>
     <string name="tips_more_popup_options_body">Varsayılan olarak kapalıdır. Tanım kopyalama düğmeleri, otomatik gizleme (ekleme sonrası, kelime dışı, dışarı dokunma) ve perde vurgusu veya ton renkleri.</string>
     <string name="tips_more_other_apps_title">Diğer uygulamalardan</string>

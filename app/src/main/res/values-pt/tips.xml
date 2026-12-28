@@ -18,8 +18,6 @@
     <string name="tips_popup_anki_hold_body">Mantenha ➕ pressionado para ver as opções de imagem. Mantenha 📖 pressionado para ver as ações da nota existente.</string>
     <string name="tips_popup_audio_hold_title">Segurar 🔊 (Áudio)</string>
     <string name="tips_popup_audio_hold_body">Lista as gravações encontradas nas fontes de áudio configuradas para escolher qual reproduzir.</string>
-    <string name="tips_popup_translate_hold_title">Segurar botão de tradução</string>
-    <string name="tips_popup_translate_hold_body">Escolha um serviço de tradução ou um app de tradução instalado.</string>
     <string name="tips_popup_collapse_title">Recolher dicionários</string>
     <string name="tips_popup_collapse_body">Toque no nome de um dicionário para recolher ou expandir suas definições em todas as entradas. O estado é lembrado.</string>
     <string name="tips_popup_freq_title">Frequências e +N</string>
@@ -32,8 +30,6 @@
     <string name="tips_popup_selection_body">Segure o texto de uma entrada para selecionar e copiar sem furigana (também preenche {popup-selection-text}). O botão de cópia no cabeçalho copia a frase inteira.</string>
     <string name="tips_more_external_title">Botões de ícone de links externos</string>
     <string name="tips_more_external_body">Desativados por padrão. Adicionam botões de ícone no pop-up para buscar a palavra no Google Imagens e, para japonês, também no JPDB, Nadeshiko e Immersion Kit.</string>
-    <string name="tips_more_translation_title">Tradução de frases</string>
-    <string name="tips_more_translation_body">Ative a tradução de frases no pop-up. Use {sentence-translation} nos modelos do Anki.</string>
     <string name="tips_more_popup_options_title">Opções do pop-up</string>
     <string name="tips_more_popup_options_body">Desativado por padrão. Botões para copiar definições, ocultação automática (após adicionar, fora da palavra, toque fora) e cores de acento tonal ou tons.</string>
     <string name="tips_more_other_apps_title">De outros apps</string>

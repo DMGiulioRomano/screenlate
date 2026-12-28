@@ -18,8 +18,6 @@
     <string name="tips_popup_anki_hold_body">Tekan lama ➕ untuk opsi gambar. Tekan lama 📖 untuk tindakan pada catatan yang sudah ada.</string>
     <string name="tips_popup_audio_hold_title">Tahan 🔊 (Audio)</string>
     <string name="tips_popup_audio_hold_body">Menampilkan daftar rekaman yang ditemukan dari sumber audio terkonfigurasi agar Anda dapat memilih mana yang diputar.</string>
-    <string name="tips_popup_translate_hold_title">Tahan tombol terjemahan</string>
-    <string name="tips_popup_translate_hold_body">Pilih layanan terjemahan atau aplikasi penerjemah yang terpasang.</string>
     <string name="tips_popup_collapse_title">Ciutkan kamus</string>
     <string name="tips_popup_collapse_body">Ketuk chip nama kamus untuk menciutkan atau meluaskan definisinya di semua entri. Statusnya diingat.</string>
     <string name="tips_popup_freq_title">Frekuensi &amp; +N</string>
@@ -32,8 +30,6 @@
     <string name="tips_popup_selection_body">Tahan teks pada entri untuk memilih dan menyalin tanpa furigana (juga mengisi {popup-selection-text}). Ikon salin di header menyalin seluruh kalimat.</string>
     <string name="tips_more_external_title">Tombol ikon tautan eksternal</string>
     <string name="tips_more_external_body">Nonaktif secara default. Menambahkan tombol ikon di popup untuk mencari kata di Google Gambar, serta JPDB, Nadeshiko, dan Immersion Kit untuk bahasa Jepang.</string>
-    <string name="tips_more_translation_title">Terjemahan kalimat</string>
-    <string name="tips_more_translation_body">Aktifkan terjemahan kalimat di pop-up. Gunakan {sentence-translation} di templat Anki.</string>
     <string name="tips_more_popup_options_title">Opsi popup</string>
     <string name="tips_more_popup_options_body">Nonaktif secara default. Tombol salin definisi, sembunyikan otomatis (setelah tambah, keluar kata, ketuk luar), serta warna aksen nada atau nada.</string>
     <string name="tips_more_other_apps_title">Dari aplikasi lain</string>

@@ -18,8 +18,6 @@
     <string name="tips_popup_anki_hold_body">➕를 길게 눌러 이미지 옵션을 엽니다. 📖를 길게 눌러 기존 노트의 작업 메뉴를 엽니다.</string>
     <string name="tips_popup_audio_hold_title">🔊 길게 누르기 (오디오)</string>
     <string name="tips_popup_audio_hold_body">설정한 오디오 소스에서 찾은 녹음 목록을 표시해 재생할 음성을 선택할 수 있습니다.</string>
-    <string name="tips_popup_translate_hold_title">번역 버튼 길게 누르기</string>
-    <string name="tips_popup_translate_hold_body">번역 서비스 또는 설치된 번역 앱을 선택합니다.</string>
     <string name="tips_popup_collapse_title">사전 접기</string>
     <string name="tips_popup_collapse_body">사전 이름 칩을 탭하면 모든 항목에서 해당 사전의 뜻풀이를 접거나 펼칩니다. 상태는 기억됩니다.</string>
     <string name="tips_popup_freq_title">빈도 및 +N</string>
@@ -32,8 +30,6 @@
     <string name="tips_popup_selection_body">항목의 텍스트를 길게 눌러 후리가나 없이 선택 및 복사합니다({popup-selection-text}에도 사용). 상단 복사 아이콘으로 문장 전체를 복사합니다.</string>
     <string name="tips_more_external_title">외부 링크 아이콘 버튼</string>
     <string name="tips_more_external_body">기본값은 꺼짐입니다. 팝업에 Google 이미지 검색 아이콘 버튼을 추가하며, 일본어의 경우 JPDB, Nadeshiko, Immersion Kit 버튼도 추가합니다.</string>
-    <string name="tips_more_translation_title">문장 번역</string>
-    <string name="tips_more_translation_body">팝업에서 문장 번역을 켭니다. Anki 템플릿에는 {sentence-translation}을 사용합니다.</string>
     <string name="tips_more_popup_options_title">팝업 옵션</string>
     <string name="tips_more_popup_options_body">기본값은 꺼짐입니다. 뜻풀이 복사 버튼, 자동 숨김(추가 후, 단어 이탈 시, 바깥 탭), 피치 악센트 또는 성조 색상을 설정합니다.</string>
     <string name="tips_more_other_apps_title">다른 앱에서</string>

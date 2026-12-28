@@ -8,9 +8,6 @@ import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.mutablePreferencesOf
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.google.common.truth.Truth.assertThat
-import com.vpr.screenlate.core.ai.AiSecretStore
-import com.vpr.screenlate.core.ai.AiService
-import com.vpr.screenlate.core.ai.AiSettingsRepository
 import com.vpr.screenlate.core.common.Language
 import com.vpr.screenlate.core.common.settings.AppSettingsRepository
 import com.vpr.screenlate.core.common.settings.LanguageProfiles
@@ -50,6 +47,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.json.JsonPrimitive
 import okhttp3.OkHttpClient
 import org.junit.After
 import org.junit.Test
@@ -71,7 +69,7 @@ class BackupManagerTest {
         val context = TestContext(File(temp, "partial"))
         val storage = DictionaryStorage(context)
         val repo = DictionaryRepository(FakeDao(), FakeEngine(), storage, store, DictionaryLanguageDetector(context))
-        val manager = createManager(context, store, repo, storage, FakeAiSecretStore())
+        val manager = createManager(context, store, repo, storage)
         val sections = setOf(BackupSection.ANKI)
         val bytes = ByteArrayOutputStream().also {
             BackupArchive.write(it, BackupArchive.Contents(
@@ -107,7 +105,7 @@ class BackupManagerTest {
         val context = TestContext(File(temp, "legacy-section"))
         val storage = DictionaryStorage(context)
         val repo = DictionaryRepository(FakeDao(), FakeEngine(), storage, store, DictionaryLanguageDetector(context))
-        val manager = createManager(context, store, repo, storage, FakeAiSecretStore())
+        val manager = createManager(context, store, repo, storage)
         val entries = mapOf(
             BackupLayout.MANIFEST to
                 """{"appVersion":"1.2","createdAt":0,"sections":["GENERAL","ANKI","LOOKUP"],"languages":["ja"],"sectionLanguages":{"ANKI":["en"]}}""",
@@ -137,11 +135,63 @@ class BackupManagerTest {
         assertThat(LanguageProfiles(store).current().turnedOn).doesNotContain(Language.ENGLISH)
     }
 
+    /** Backups made before the online translators and the AI services were removed. */
     @Test
-    fun `truncated backup after head leaves Keystore AI keys, DataStore and dictionaries untouched`() = runTest {
+    fun `an older backup with translators and AI services restores the rest without them`() = runTest {
+        val theme = stringPreferencesKey("theme_mode")
+        val anki = stringPreferencesKey("anki_settings")
+        val store = MemoryStore(mutablePreferencesOf(theme to "LIGHT"))
+        val context = TestContext(File(temp, "translators"))
+        val storage = DictionaryStorage(context)
+        val repo = DictionaryRepository(FakeDao(), FakeEngine(), storage, store, DictionaryLanguageDetector(context))
+        val manager = createManager(context, store, repo, storage)
+        val template = """{"fields":{"Sentence":"{sentence}","Translation":"{sentence-translation}"}}"""
+        val entries = mapOf(
+            BackupLayout.MANIFEST to
+                """{"format":2,"appVersion":"1.2","createdAt":0,"sections":["GENERAL","ANKI","TRANSLATION","AI"],""" +
+                """"languages":["ja"],"sectionLanguages":{"TRANSLATION":["ja"],"AI":["ja"]}}""",
+            BackupLayout.SETTINGS to """
+                {
+                  "theme_mode": {"type": "string", "value": "DARK"},
+                  "anki_settings": {"type": "string", "value": ${JsonPrimitive(template)}},
+                  "translation_button": {"type": "boolean", "value": true},
+                  "translation_services": {"type": "string", "value": "[]"},
+                  "translation_favorites": {"type": "stringSet", "value": ["en", "it"]},
+                  "translation_external_app": {"type": "string", "value": "com.example.translator"},
+                  "ai_profiles": {"type": "string", "value": "[]"},
+                  "ai_translation_default": {"type": "boolean", "value": true},
+                  "ai_anki_timeout_sec": {"type": "int", "value": 20}
+                }
+            """.trimIndent(),
+        )
+        val bytes = ByteArrayOutputStream().also { out ->
+            ZipOutputStream(out).use { zip ->
+                for ((name, value) in entries) {
+                    zip.putNextEntry(ZipEntry(name))
+                    zip.write(value.toByteArray())
+                    zip.closeEntry()
+                }
+            }
+        }.toByteArray()
+
+        val head = BackupArchive.readHead(ByteArrayInputStream(bytes))
+        assertThat(head.manifest.sections).containsExactly(BackupSection.GENERAL, BackupSection.ANKI).inOrder()
+
+        manager.restoreFromStream(
+            ByteArrayInputStream(bytes), bytes.size.toLong(), head.manifest.sections.toSet(),
+            fontIds = emptySet(), dictionaryIndices = emptySet(), languages = setOf("ja"),
+        )
+
+        val restored = store.data.first()
+        assertThat(restored[theme]).isEqualTo("DARK")
+        assertThat(restored[anki]).isEqualTo(template)
+        assertThat(restored.asMap().keys.map { it.name }.filter { it.startsWith("translation_") || it.startsWith("ai_") }).isEmpty()
+    }
+
+    @Test
+    fun `truncated backup after head leaves DataStore and dictionaries untouched`() = runTest {
         val existingKey = stringPreferencesKey("theme_mode")
         val store = MemoryStore(mutablePreferencesOf(existingKey to "dark"))
-        val secretStore = FakeAiSecretStore(mutableMapOf("p1" to "secret-key"))
         val ctx = TestContext(File(temp, "app1"))
         val storage = DictionaryStorage(ctx)
         val repo = DictionaryRepository(
@@ -163,7 +213,7 @@ class BackupManagerTest {
         }
         val backupSettings = BackupPreferences.encode(
             mutablePreferencesOf(existingKey to "light", booleanPreferencesKey("e_ink") to true),
-            setOf(BackupSection.GENERAL, BackupSection.AI),
+            setOf(BackupSection.GENERAL),
             setOf(Language.JAPANESE),
         )
         val fullZip = ByteArrayOutputStream().also { out ->
@@ -173,7 +223,7 @@ class BackupManagerTest {
                     manifest = BackupManifest(
                         appVersion = "1.2.0",
                         createdAt = 1L,
-                        sections = listOf(BackupSection.GENERAL, BackupSection.AI, BackupSection.DICTIONARY_LIST, BackupSection.DICTIONARY_FILES),
+                        sections = listOf(BackupSection.GENERAL, BackupSection.DICTIONARY_LIST, BackupSection.DICTIONARY_FILES),
                         languages = listOf("ja"),
                     ),
                     settings = backupSettings,
@@ -195,7 +245,7 @@ class BackupManagerTest {
                 ),
             )
         }.toByteArray()
-        val manager = createManager(ctx, store, repo, storage, secretStore)
+        val manager = createManager(ctx, store, repo, storage)
 
         val centralDirectoryOffset = ByteBuffer.wrap(fullZip).order(ByteOrder.LITTLE_ENDIAN).getInt(fullZip.size - 6)
         for (end in listOf(fullZip.size - 4000, centralDirectoryOffset)) {
@@ -204,7 +254,7 @@ class BackupManagerTest {
                 manager.restoreFromStream(
                     input = ByteArrayInputStream(truncated),
                     total = truncated.size.toLong(),
-                    sections = setOf(BackupSection.GENERAL, BackupSection.AI, BackupSection.DICTIONARY_LIST, BackupSection.DICTIONARY_FILES),
+                    sections = setOf(BackupSection.GENERAL, BackupSection.DICTIONARY_LIST, BackupSection.DICTIONARY_FILES),
                     fontIds = emptySet(),
                     dictionaryIndices = setOf(0),
                     languages = setOf("ja"),
@@ -212,8 +262,6 @@ class BackupManagerTest {
             }.exceptionOrNull()
 
             assertThat(error).isNotNull()
-            assertThat(secretStore.getKey("p1")).isEqualTo("secret-key")
-            assertThat(secretStore.clearAllCalls).isEqualTo(0)
             assertThat(store.data.first()[existingKey]).isEqualTo("dark")
             assertThat(repo.getAll().map { it.title }).containsExactly(existingDict.title)
         }
@@ -225,7 +273,6 @@ class BackupManagerTest {
         val initialPrefs = mutablePreferencesOf(csLookupKey to "keep-czech")
         LanguageProfiles.write(initialPrefs, LanguageProfilesState(turnedOn = listOf(Language.JAPANESE), active = Language.JAPANESE, starred = emptyList()))
         val store = MemoryStore(initialPrefs)
-        val secretStore = FakeAiSecretStore()
         val ctx = TestContext(File(temp, "app2"))
         val storage = DictionaryStorage(ctx)
         val repo = DictionaryRepository(
@@ -274,7 +321,7 @@ class BackupManagerTest {
             )
         }.toByteArray()
 
-        val manager = createManager(ctx, store, repo, storage, secretStore)
+        val manager = createManager(ctx, store, repo, storage)
 
         val summary = manager.restoreFromStream(
             input = ByteArrayInputStream(zipBytes),
@@ -299,7 +346,7 @@ class BackupManagerTest {
         val store = MemoryStore()
         val storage = DictionaryStorage(ctx)
         val repo = DictionaryRepository(FakeDao(), FakeEngine(), storage, store, DictionaryLanguageDetector(ctx))
-        val manager = createManager(ctx, store, repo, storage, FakeAiSecretStore())
+        val manager = createManager(ctx, store, repo, storage)
         val stage = File(ctx.cacheDir, "backup-fonts-active").apply { mkdirs() }
         val unrelated = File(ctx.cacheDir, "other-cache").apply { mkdirs() }
 
@@ -321,12 +368,9 @@ class BackupManagerTest {
         store: DataStore<Preferences>,
         repo: DictionaryRepository,
         storage: DictionaryStorage,
-        secretStore: AiSecretStore,
     ): BackupManager {
         val appSettings = AppSettingsRepository(store)
         val http = OkHttpClient()
-        val aiSettings = AiSettingsRepository(store)
-        val aiService = AiService(aiSettings, secretStore, { false }, http, { false })
         return BackupManager(
             context = ctx,
             preferences = store,
@@ -338,8 +382,6 @@ class BackupManagerTest {
             profiles = LanguageProfiles(store),
             models = OcrModelStore(ctx),
             catalog = DictionaryCatalog(ctx, http),
-            aiService = aiService,
-            aiSecretStore = secretStore,
             cancelActiveImports = {},
         )
     }
@@ -378,23 +420,6 @@ class BackupManagerTest {
         bundled = false,
         importedAt = 0L,
     )
-
-    private class FakeAiSecretStore(private val keys: MutableMap<String, String> = mutableMapOf()) : AiSecretStore {
-        var clearAllCalls = 0
-        override fun getKey(profileId: String): String? = keys[profileId]
-        override fun hasKey(profileId: String): Boolean = profileId in keys
-        override fun setKey(profileId: String, key: String) {
-            keys[profileId] = key
-        }
-        override fun removeKey(profileId: String) {
-            keys.remove(profileId)
-        }
-        override fun clearAll() {
-            clearAllCalls++
-            keys.clear()
-        }
-        override fun isCorrupted(): Boolean = false
-    }
 
     private class MemoryStore(initial: Preferences = emptyPreferences()) : DataStore<Preferences> {
         private val flow = MutableStateFlow(initial)

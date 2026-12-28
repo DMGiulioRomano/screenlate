@@ -18,8 +18,6 @@
     <string name="tips_popup_anki_hold_body">Tieni premuto ➕ per le opzioni delle immagini. Tieni premuto 📖 per le azioni sulla nota esistente.</string>
     <string name="tips_popup_audio_hold_title">Tieni premuto 🔊 (Audio)</string>
     <string name="tips_popup_audio_hold_body">Mostra l’elenco delle registrazioni trovate nelle fonti audio configurate per scegliere quale riprodurre.</string>
-    <string name="tips_popup_translate_hold_title">Tieni premuto il pulsante di traduzione</string>
-    <string name="tips_popup_translate_hold_body">Scegli un servizio di traduzione o un’app di traduzione installata.</string>
     <string name="tips_popup_collapse_title">Comprimi dizionari</string>
     <string name="tips_popup_collapse_body">Tocca il nome di un dizionario per comprimerne o espanderne le definizioni in tutte le voci. Lo stato viene ricordato.</string>
     <string name="tips_popup_freq_title">Frequenze e +N</string>
@@ -32,8 +30,6 @@
     <string name="tips_popup_selection_body">Tieni premuto il testo in una voce per selezionarlo e copiarlo senza furigana (compila anche {popup-selection-text}). Il pulsante di copia nell’intestazione copia l’intera frase.</string>
     <string name="tips_more_external_title">Pulsanti icona di collegamenti esterni</string>
     <string name="tips_more_external_body">Disattivati per impostazione predefinita. Aggiungono pulsanti icona nel popup per cercare la parola su Google Immagini e, per il giapponese, su JPDB, Nadeshiko e Immersion Kit.</string>
-    <string name="tips_more_translation_title">Traduzione della frase</string>
-    <string name="tips_more_translation_body">Attiva la traduzione delle frasi nel popup. Usa {sentence-translation} nei modelli Anki.</string>
     <string name="tips_more_popup_options_title">Opzioni popup</string>
     <string name="tips_more_popup_options_body">Disattivate per impostazione predefinita. Pulsanti per copiare le definizioni, scomparsa automatica (dopo l’aggiunta, fuori dalla parola, tocco esterno) e colori degli accenti o dei toni.</string>
     <string name="tips_more_other_apps_title">Da altre app</string>

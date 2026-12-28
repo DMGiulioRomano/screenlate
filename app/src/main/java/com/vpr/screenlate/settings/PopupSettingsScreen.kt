@@ -29,14 +29,13 @@ import com.vpr.screenlate.ui.components.SettingsScaffold
 import com.vpr.screenlate.ui.components.SwitchRow
 
 /**
- * The lookup page (popup and search): popup elements (the recognized text, the translation button, pronunciation colors,
+ * The lookup page (popup and search): popup elements (the recognized text, pronunciation colors,
  * definition copying), auto-hide, its font, text size and weight, and custom CSS.
  */
 @Composable
 fun PopupSettingsScreen(onBack: () -> Unit, viewModel: PopupAppearanceViewModel = hiltViewModel()) {
     val appearance by viewModel.appearance.collectAsStateWithLifecycle()
     val overlay by viewModel.overlay.collectAsStateWithLifecycle()
-    val translation by viewModel.translation.collectAsStateWithLifecycle()
     val profiles by viewModel.shown.profiles.collectAsStateWithLifecycle()
     val shown by viewModel.shown.language.collectAsStateWithLifecycle()
     SettingsScaffold(
@@ -57,7 +56,7 @@ fun PopupSettingsScreen(onBack: () -> Unit, viewModel: PopupAppearanceViewModel 
             if (current != null && stored != null) {
                 // With several languages the pronunciation colors are in the language's card.
                 val pronunciation = if (profiles.several) null else shown.pronunciationColorStrings
-                PopupContentCard(current, stored.showSourceText, translation?.button, pronunciation, viewModel)
+                PopupContentCard(current, stored.showSourceText, pronunciation, viewModel)
                 AutoHideCard(stored, viewModel)
                 VideoAutoPauseCard(
                     settings = stored,
@@ -99,7 +98,6 @@ private fun AutoHideCard(settings: OverlaySettings, viewModel: PopupAppearanceVi
 private fun PopupContentCard(
     appearance: PopupAppearance,
     showSourceText: Boolean,
-    translateButton: Boolean?,
     pronunciation: PronunciationColorStrings?,
     viewModel: PopupAppearanceViewModel,
 ) {
@@ -110,14 +108,6 @@ private fun PopupContentCard(
             onChange = viewModel::setShowSourceText,
             hint = stringResource(R.string.popup_show_source_hint),
         )
-        if (translateButton != null) {
-            SwitchRow(
-                label = stringResource(R.string.translation_button),
-                checked = translateButton,
-                onChange = viewModel::setTranslateButton,
-                hint = stringResource(R.string.translation_button_hint),
-            )
-        }
         if (pronunciation != null) PronunciationColorsRow(pronunciation, appearance, viewModel)
         SwitchRow(
             label = stringResource(R.string.popup_tap_lookup),

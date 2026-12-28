@@ -18,8 +18,6 @@
     <string name="tips_popup_anki_hold_body">ছবির বিকল্প দেখতে ➕ চেপে ধরুন। বিদ্যমান নোটের কাজগুলো দেখতে 📖 চেপে ধরুন।</string>
     <string name="tips_popup_audio_hold_title">🔊 ধরে রাখুন (অডিও)</string>
     <string name="tips_popup_audio_hold_body">কনফিগার করা অডিও উৎসগুলোতে পাওয়া রেকর্ডিংয়ের তালিকা দেখায় যাতে আপনি কোনটি চালাবেন তা বেছে নিতে পারেন।</string>
-    <string name="tips_popup_translate_hold_title">অনুবাদ বোতাম ধরে রাখুন</string>
-    <string name="tips_popup_translate_hold_body">একটি অনুবাদ পরিষেবা বা ইনস্টল করা অনুবাদ অ্যাপ বেছে নিন।</string>
     <string name="tips_popup_collapse_title">অভিধান গুটিয়ে রাখুন</string>
     <string name="tips_popup_collapse_body">সব ভুক্তিতে অভিধানের সংজ্ঞা গুটিয়ে রাখতে বা খুলতে অভিধানের নামের চিপে ট্যাপ করুন। অবস্থা মনে রাখা হয়।</string>
     <string name="tips_popup_freq_title">ফ্রিকোয়েন্সি ও +N</string>
@@ -32,8 +30,6 @@
     <string name="tips_popup_selection_body">ফুরিগানা ছাড়া নির্বাচন ও কপি করতে ভুক্তির লেখায় ধরে রাখুন ({popup-selection-text}-ও পূরণ করে)। হেডারের কপি আইকন পুরো বাক্য কপি করে।</string>
     <string name="tips_more_external_title">বাহ্যিক লিংক আইকন বোতাম</string>
     <string name="tips_more_external_body">ডিফল্টভাবে বন্ধ। Google ছবিতে এবং জাপানির জন্য JPDB, Nadeshiko ও Immersion Kit-এ শব্দ খোঁজার আইকন বোতাম পপ-আপে যোগ করে।</string>
-    <string name="tips_more_translation_title">বাক্য অনুবাদ</string>
-    <string name="tips_more_translation_body">পপআপে বাক্য অনুবাদ চালু করুন। Anki টেমপ্লেটে {sentence-translation} ব্যবহার করুন।</string>
     <string name="tips_more_popup_options_title">পপ-আপ বিকল্প</string>
     <string name="tips_more_popup_options_body">ডিফল্টভাবে বন্ধ। সংজ্ঞা কপি বোতাম, স্বয়ংক্রিয় লুকানো (যোগ করার পর, শব্দের বাইরে, বাইরে ট্যাপ) এবং পিচ অ্যাকসেন্ট বা টোন রং।</string>
     <string name="tips_more_other_apps_title">অন্যান্য অ্যাপ থেকে</string>

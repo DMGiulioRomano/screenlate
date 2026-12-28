@@ -20,12 +20,6 @@ import android.view.WindowManager
 import android.view.WindowMetrics
 import android.widget.Toast
 import androidx.core.net.toUri
-import com.vpr.screenlate.core.ai.AiActionDispatcher
-import com.vpr.screenlate.core.ai.AiAvailability
-import com.vpr.screenlate.core.ai.AiDispatchOutcome
-import com.vpr.screenlate.core.ai.AiError
-import com.vpr.screenlate.core.ai.AiOutcome
-import com.vpr.screenlate.core.ai.AiSettingsRepository
 import com.vpr.screenlate.core.anki.AnkiDroid
 import com.vpr.screenlate.core.anki.AnkiNotes
 import com.vpr.screenlate.core.anki.AnkiStatus
@@ -76,9 +70,6 @@ import com.vpr.screenlate.dictionary.api.model.DictionaryTagNotes
 import com.vpr.screenlate.dictionary.api.model.KanjiResult
 import com.vpr.screenlate.dictionary.api.model.LookupResult
 import com.vpr.screenlate.dictionary.api.settings.LookupSettings
-import com.vpr.screenlate.overlay.ai.AiContextHelper
-import com.vpr.screenlate.overlay.ai.AiExternalHandoff
-import com.vpr.screenlate.overlay.ai.HandoffResult
 import com.vpr.screenlate.overlay.anki.NoteContext
 import com.vpr.screenlate.overlay.anki.NoteSource
 import com.vpr.screenlate.core.common.network.GoogleDomains
@@ -142,9 +133,8 @@ import com.vpr.screenlate.overlay.ui.TextSelectionModel
 import com.vpr.screenlate.overlay.ui.TextSelectionOverlay
 import com.vpr.screenlate.overlay.ui.WindowMetricsCompat
 import com.vpr.screenlate.overlay.web.LookupPage
-import com.vpr.screenlate.overlay.translate.ExternalTranslatorApps
 import com.vpr.screenlate.overlay.translate.SentenceTranslation
-import com.vpr.screenlate.overlay.translate.TranslationChoice
+import com.vpr.screenlate.overlay.translate.forPopup
 import com.vpr.screenlate.overlay.web.PageState
 import com.vpr.screenlate.overlay.web.PageTheme
 import com.vpr.screenlate.overlay.web.noResultsText
@@ -155,7 +145,6 @@ import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.hypot
 import kotlin.math.roundToInt
-import com.vpr.screenlate.core.translate.TranslationService
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
@@ -200,7 +189,6 @@ class OverlayController(
     private val pageAppearance: PageAppearance,
     private val anki: AnkiServices,
     private val translation: SentenceTranslation,
-    private val ai: AiServices? = null,
     private val profiles: LanguageProfiles,
     private val installation: LanguageInstallation,
     private val lookupSources: LookupSources,
@@ -222,13 +210,6 @@ class OverlayController(
         val player: AudioPlayer,
         val cropAreaSettings: CropAreaRepository,
         val sentenceAudioStaging: SentenceAudioStaging,
-    )
-
-    /** AI scenario and dispatch dependencies, grouped to keep the constructor short. */
-    class AiServices(
-        val settings: AiSettingsRepository,
-        val availability: AiAvailability,
-        val dispatcher: AiActionDispatcher,
     )
 
     private enum class State { DOCKED, DRAGGING, FLOATING }
@@ -347,7 +328,6 @@ class OverlayController(
             } else {
                 floatingCaptureBar.dismiss()
                 if (!popup.isAudioEditorActive) {
-                    cancelAiPanelJob()
                     cancelTranslateJob()
                     popup.hide()
                 }
@@ -561,9 +541,6 @@ class OverlayController(
     private var lookupJob: Job? = null
     private var popupRefreshJob: Job? = null
     private var shownLookup: LookupView? = null
-    private val hasSentenceContextFlow = MutableStateFlow(false)
-    private val aiMenuRefreshTick = MutableStateFlow(0)
-    private val aiPanelRunner = AiPanelRunner(scope)
     private var lastWebViewUnavailableToastAt: Long? = null
     private var translateJob: Job? = null
     private var translateRequestId = 0
@@ -649,52 +626,7 @@ class OverlayController(
         scope.launch { scanLanguage.flatMapLatest { pageAppearance.json(it) }.collect { popup.page.setAppearance(it) } }
         // A model chosen in the settings, or one installed or deleted, is loaded before the next scan needs it.
         scope.launch { scanLanguage.flatMapLatest { ocr.deviceModelChanges(it) }.collect { if (onDeviceLoaded) ocr.warmUp(language) } }
-        scope.launch {
-            combine(translation.settings.settings.map { it.button }, appSettings.offlineMode) { button, offline ->
-                button && !offline
-            }.distinctUntilChanged().collect { popup.page.setTranslation(it) }
-        }
-        ai?.let { aiServices ->
-            scope.launch {
-                combine(
-                    aiServices.settings.settings,
-                    appSettings.offlineMode,
-                    hasSentenceContextFlow,
-                    aiMenuRefreshTick,
-                ) { aiSettings, offline, hasSentence, _ ->
-                    val scenarios = aiServices.availability.availableMenuScenarios(aiSettings, offline, hasSentence)
-                    withContext(Dispatchers.IO) {
-                        scenarios.mapNotNull { scenario ->
-                            val effective = aiSettings.effectiveTarget(scenario.target)
-                            val externalApp = aiSettings.resolveExternalApp(effective)
-                            val (targetKind, targetLabel, iconUri) = when (effective) {
-                                is com.vpr.screenlate.core.ai.AiTargetRef.ExternalApp -> {
-                                    val pkg = externalApp?.packageName
-                                    if (pkg.isNullOrBlank() || !AiExternalHandoff.isAppInstalled(service, pkg)) {
-                                        return@mapNotNull null
-                                    }
-                                    Triple(
-                                        "app",
-                                        externalApp.label,
-                                        AiExternalHandoff.loadAppIconDataUri(service, pkg),
-                                    )
-                                }
-                                com.vpr.screenlate.core.ai.AiTargetRef.ShareSheet -> Triple("share", null, null)
-                                com.vpr.screenlate.core.ai.AiTargetRef.CopyPrompt -> Triple("copy", null, null)
-                                else -> Triple("", null, null)
-                            }
-                            LookupPage.AiMenuItem(
-                                id = scenario.id,
-                                title = AiContextHelper.scenarioTitle(service, scenario),
-                                targetKind = targetKind,
-                                targetLabel = targetLabel,
-                                iconDataUri = iconUri,
-                            )
-                        }
-                    }
-                }.distinctUntilChanged().collect { popup.page.setAiScenarios(it) }
-            }
-        }
+        scope.launch { translation.available.distinctUntilChanged().collect { popup.page.setTranslation(it) } }
         scope.launch {
             appSettings.themeMode.collect {
                 themeMode = it
@@ -726,7 +658,6 @@ class OverlayController(
         lookupJob?.cancel()
         popupRefreshJob?.cancel()
         pageStylesJob?.cancel()
-        cancelAiPanelJob()
         cancelTranslateJob()
         popupNotes.release()
         sentenceEditorReturnJob?.cancel()
@@ -1080,8 +1011,6 @@ class OverlayController(
             lookupDeferredByEditor = lookupJob?.isActive == true
             lookupJob?.cancel()
             popupRefreshJob?.cancel()
-            cancelAiPanelJob()
-            popup.page.closeAiPanel()
             popupNotes.cancelPendingAudio()
             scope.launch(start = CoroutineStart.UNDISPATCHED) { anki.player.stop() }
         }
@@ -1284,7 +1213,6 @@ class OverlayController(
         pushedViewDepth = 0
         lookupJob?.cancel()
         lookupJob = null
-        cancelAiPanelJob()
         cancelTranslateJob()
         popup.hide()
         popupNotes.onResultsHidden()
@@ -1758,7 +1686,6 @@ class OverlayController(
         popupDismissed = false
         lookupJob?.cancel()
         lookupJob = null
-        cancelAiPanelJob()
         cancelTranslateJob()
         setShownLookup(null)
         hapticWord = null
@@ -1774,7 +1701,6 @@ class OverlayController(
     /** Reads the lookup source of this moment: the screen, a photo's stored text, or nothing on the Camera page. */
     private fun startScan(flashLines: Boolean, fromDock: Boolean = false) {
         if (!attached || service.getSystemService(PowerManager::class.java)?.isInteractive == false) return
-        aiMenuRefreshTick.value += 1
         if (popupNotes.retainsContext) {
             val token = popupNotes.pendingToken ?: return
             val intent = { startScan(flashLines, fromDock) }
@@ -2257,7 +2183,6 @@ class OverlayController(
             // Nothing found: no popup, as with Yomitan's auto-hide. Only a missing dictionary is worth a message.
             if (results.isEmpty() && kanji == null && lookup.hasTermDictionaries(language)) {
                 if (!popup.hideLookup()) return@launch
-                cancelAiPanelJob()
                 cancelTranslateJob()
                 layerView.setWordBoxes(emptyList())
                 setShownLookup(null)
@@ -2394,7 +2319,6 @@ class OverlayController(
         // A lookup still running would draw its word over the message.
         lookupJob?.cancel()
         lookupJob = null
-        cancelAiPanelJob()
         cancelTranslateJob()
         pushedViewDepth = 0
         val (x, y) = aim ?: aimPoint()
@@ -2539,15 +2463,6 @@ class OverlayController(
         popupRefreshJob?.cancel()
         popupRefreshJob = null
         shownLookup = view
-        hasSentenceContextFlow.value = computeHasSentenceContext(view)
-    }
-
-    private fun computeHasSentenceContext(view: LookupView?, precomputedSentence: Sentence? = null): Boolean {
-        if (view == null) return false
-        val sentence = precomputedSentence ?: sentenceOf(view)
-        val matchedWord = sentence?.body?.ifBlank { null } ?: matchedPrefix(view.text, view.matched)
-        val headword = view.results.firstOrNull()?.term?.expression ?: view.kanji?.character
-        return AiContextHelper.hasSentenceContext(sentence?.text, matchedWord, headword)
     }
 
     private fun dismissSentenceEditorForced(restoreBubble: Boolean, startReturnWindow: Boolean = true) {
@@ -2584,20 +2499,6 @@ class OverlayController(
             reconcileLookupSource()
             reveal?.invoke()
         }
-    }
-
-    private fun matchedPrefix(text: String, matchedCodePoints: Int): String {
-        if (text.isEmpty() || matchedCodePoints <= 0) return text
-        val end = try {
-            text.offsetByCodePoints(0, matchedCodePoints.coerceAtMost(text.codePointCount(0, text.length)))
-        } catch (_: IndexOutOfBoundsException) {
-            text.length
-        }
-        return text.substring(0, end)
-    }
-
-    private fun cancelAiPanelJob() {
-        aiPanelRunner.cancelAll()
     }
 
     private fun cancelTranslateJob() {
@@ -2857,12 +2758,7 @@ class OverlayController(
         override fun media(dictionary: String, path: String): ByteArray? =
             runBlocking { lookup.media(dictionary, path, language) }
 
-        private fun translateSentence(
-            request: Int,
-            serviceChoice: TranslationChoice?,
-            forceRefresh: Boolean = false,
-            allowExternalApp: Boolean = false,
-        ) {
+        override fun onTranslate(request: Int) {
             val sentence = shownSentence()?.text
             val expectedRevision = sentenceOverrides.revision
             val expectedSourceId = shownLookup?.noteSourceId
@@ -2871,37 +2767,7 @@ class OverlayController(
             translateJob = scope.launch {
                 ProcessDiagnostics.setLifecycleState(OverlayLifecycleState.TRANSLATE)
                 try {
-                    if (allowExternalApp && serviceChoice == null && !sentence.isNullOrBlank()) {
-                        val extPkg = translation.settings.current().externalAppPackage
-                        if (extPkg != null) {
-                            val installed = withContext(Dispatchers.IO) { AiExternalHandoff.isAppInstalled(service, extPkg) }
-                            if (!isActive || translateRequestId != request ||
-                                sentenceOverrides.revision != expectedRevision ||
-                                shownLookup?.noteSourceId != expectedSourceId
-                            ) {
-                                return@launch
-                            }
-                            if (installed) {
-                                val result = ExternalTranslatorApps.launch(
-                                    context = service,
-                                    packageName = extPkg,
-                                    sentence = sentence,
-                                    onDockForExternal = {
-                                        popup.page.clearTranslation(request)
-                                        dock(resumeVideo = false)
-                                    },
-                                )
-                                if (result == HandoffResult.Launched) return@launch
-                            }
-                        }
-                    }
-                    val result = translation.translateForPopup(
-                        context = service,
-                        sentence = sentence,
-                        language = language,
-                        explicitChoice = serviceChoice,
-                        forceRefresh = forceRefresh,
-                    )
+                    val result = translation.forPopup(service, sentence, language)
                     if (!isActive || translateRequestId != request ||
                         sentenceOverrides.revision != expectedRevision ||
                         shownLookup?.noteSourceId != expectedSourceId
@@ -2909,11 +2775,8 @@ class OverlayController(
                         return@launch
                     }
                     val text = (result["text"] as? JsonPrimitive)?.contentOrNull
-                    if (text != null && sentence != null) {
-                        // Store every visible popup translation (standard or AI, auto or manual)
-                        // so Anki Add always reuses it with zero extra network calls.
-                        popupNotes.translationSession.setTranslation(sentence, text)
-                    }
+                    // A note made from this popup takes the translation shown here.
+                    if (text != null && sentence != null) popupNotes.translationSession.setTranslation(sentence, text)
                     popup.page.showTranslation(request, result)
                 } finally {
                     ProcessDiagnostics.setLifecycleState(OverlayLifecycleState.IDLE)
@@ -2921,247 +2784,9 @@ class OverlayController(
             }
         }
 
-        override fun onTranslate(request: Int) {
-            val chosen = popupNotes.translationSession.chosenService
-            translateSentence(request, chosen, allowExternalApp = chosen == null)
-        }
-
         override fun onCancelTranslation() {
             cancelTranslateJob()
             translateRequestId++
-        }
-
-        override fun onTranslationMenu(request: Int) {
-            scope.launch {
-                val aiAvailable = translation.isAiAvailable()
-                val aiDetail = if (aiAvailable) translation.aiMenuDetail() else null
-                val externalApps = withContext(Dispatchers.IO) {
-                    ExternalTranslatorApps.queryInstalled(service).map { app ->
-                        LookupPage.TranslationMenuItem(
-                            id = "${ExternalTranslatorApps.MENU_ID_PREFIX}${app.packageName}",
-                            label = app.label,
-                            iconDataUri = AiExternalHandoff.loadAppIconDataUri(service, app.packageName),
-                            external = true,
-                        )
-                    }
-                }
-                val items = buildList {
-                    add(
-                        LookupPage.TranslationMenuItem(
-                            "auto",
-                            service.getString(R.string.translation_service_auto),
-                            service.getString(R.string.translation_service_auto_detail),
-                        ),
-                    )
-                    if (aiAvailable) {
-                        add(
-                            LookupPage.TranslationMenuItem(
-                                "ai",
-                                service.getString(R.string.translation_service_ai),
-                                aiDetail,
-                            ),
-                        )
-                    }
-                    for (svc in TranslationService.entries) {
-                        add(LookupPage.TranslationMenuItem(svc.name.lowercase(), svc.label))
-                    }
-                    addAll(externalApps)
-                }
-                popup.page.showTranslationMenu(request, items)
-            }
-        }
-
-        override fun onSelectTranslationService(request: Int, serviceId: String) {
-            if (serviceId.startsWith(ExternalTranslatorApps.MENU_ID_PREFIX)) {
-                val pkg = serviceId.removePrefix(ExternalTranslatorApps.MENU_ID_PREFIX)
-                val sentence = shownSentence()?.text.orEmpty()
-                if (sentence.isBlank()) return
-                val result = ExternalTranslatorApps.launch(
-                    context = service,
-                    packageName = pkg,
-                    sentence = sentence,
-                    onDockForExternal = { dock(resumeVideo = false) },
-                )
-                if (result == HandoffResult.AppUnavailable) {
-                    Toast.makeText(service, R.string.overlay_ai_app_unavailable, Toast.LENGTH_SHORT).show()
-                }
-                return
-            }
-            val choice: TranslationChoice? = when {
-                serviceId.equals("auto", ignoreCase = true) -> null
-                serviceId.equals("ai", ignoreCase = true) -> TranslationChoice.Ai
-                else -> TranslationService.entries.firstOrNull {
-                    it.name.equals(serviceId, ignoreCase = true)
-                }?.let { TranslationChoice.Standard(it) }
-            }
-            popupNotes.translationSession.chosenService = choice
-            // Clear cached translations while keeping chosenService intact (unless returning to auto).
-            if (choice == null) {
-                popupNotes.translationSession.clear()
-            } else {
-                popupNotes.translationSession.clearTranslations()
-            }
-            translateSentence(request, choice)
-        }
-
-        override fun onRegenerateTranslation(request: Int) {
-            popupNotes.translationSession.clearTranslations()
-            translateSentence(request, TranslationChoice.Ai, forceRefresh = true)
-        }
-
-        override fun onAiRun(requestId: Int, scenarioId: String, forceRefresh: Boolean) {
-            val aiServices = ai ?: return
-            val view = shownLookup ?: return
-            val effective = effectiveSentence(view)
-            val sentenceObj = effective?.sentence
-            val matchedWord = sentenceObj?.body?.ifBlank { null } ?: matchedPrefix(view.text, view.matched)
-            val firstTerm = view.results.firstOrNull()?.term
-            val headword = firstTerm?.expression ?: view.kanji?.character
-            val reading = firstTerm?.reading?.ifBlank { null }
-            val currentLang = language
-            val appLocale = service.resources.configuration.locales[0]
-            val expectedRevision = sentenceOverrides.revision
-            val expectedSourceId = view.noteSourceId
-            aiPanelRunner.run(requestId) { isCurrent ->
-                fun stillValid() = isCurrent() &&
-                    sentenceOverrides.revision == expectedRevision &&
-                    shownLookup?.noteSourceId == expectedSourceId
-                val aiSettings = aiServices.settings.current()
-                if (!stillValid()) return@run
-                val scenario = aiSettings.scenarios.firstOrNull { it.id == scenarioId }
-                if (scenario == null) {
-                    popup.page.showAiError(requestId, service.getString(R.string.overlay_ai_error_not_configured))
-                    return@run
-                }
-                val context = buildScenarioPromptContext(
-                    scenario = scenario,
-                    aiSettings = aiSettings,
-                    word = matchedWord,
-                    headword = headword,
-                    reading = reading,
-                    sentence = sentenceObj?.text,
-                    sourceLanguage = currentLang,
-                    appLocale = appLocale,
-                    wordStartOffset = effective?.wordStartOffset,
-                )
-                if (!stillValid()) return@run
-                if (aiSettings.isExternalTarget(scenario.target)) {
-                    val dispatched = aiServices.dispatcher.dispatch(
-                        scenario = scenario,
-                        context = context,
-                        forceRefresh = false,
-                    )
-                    if (!stillValid()) return@run
-                    if (dispatched is AiDispatchOutcome.Handoff) {
-                        val result = AiExternalHandoff.dispatchHandoff(
-                            context = service,
-                            target = dispatched.target,
-                            externalApp = dispatched.externalApp,
-                            promptText = dispatched.promptText,
-                            onDockForExternal = { dock(resumeVideo = false) },
-                        )
-                        if (result == HandoffResult.AppUnavailable) {
-                            Toast.makeText(service, R.string.overlay_ai_app_unavailable, Toast.LENGTH_SHORT).show()
-                        }
-                    }
-                    return@run
-                }
-                val dispatched = aiServices.dispatcher.dispatch(
-                    scenario = scenario,
-                    context = context,
-                    forceRefresh = forceRefresh,
-                )
-                if (!stillValid()) return@run
-                when (dispatched) {
-                    is AiDispatchOutcome.InPopup -> when (val outcome = dispatched.outcome) {
-                        is AiOutcome.Success -> popup.page.showAiResult(
-                            requestId = requestId,
-                            text = outcome.text,
-                            truncated = outcome.truncated,
-                            fromCache = outcome.fromCache,
-                        )
-                        is AiOutcome.Failure -> {
-                            if (outcome.error !is AiError.Cancelled) {
-                                popup.page.showAiError(requestId, SentenceTranslation.aiErrorText(service, outcome.error))
-                            }
-                        }
-                    }
-                    is AiDispatchOutcome.Handoff -> {
-                        popup.page.closeAiPanel()
-                        val result = AiExternalHandoff.dispatchHandoff(
-                            context = service,
-                            target = dispatched.target,
-                            externalApp = dispatched.externalApp,
-                            promptText = dispatched.promptText,
-                            onDockForExternal = { dock(resumeVideo = false) },
-                        )
-                        if (result == HandoffResult.AppUnavailable) {
-                            Toast.makeText(service, R.string.overlay_ai_app_unavailable, Toast.LENGTH_SHORT).show()
-                        }
-                    }
-                }
-            }
-        }
-
-        override fun onAiCopyPrompt(scenarioId: String) {
-            val aiServices = ai ?: return
-            val view = shownLookup ?: return
-            val effective = effectiveSentence(view)
-            val sentenceObj = effective?.sentence
-            val matchedWord = sentenceObj?.body?.ifBlank { null } ?: matchedPrefix(view.text, view.matched)
-            val firstTerm = view.results.firstOrNull()?.term
-            val headword = firstTerm?.expression ?: view.kanji?.character
-            val reading = firstTerm?.reading?.ifBlank { null }
-            val currentLang = language
-            val appLocale = service.resources.configuration.locales[0]
-            scope.launch {
-                val aiSettings = aiServices.settings.current()
-                val scenario = aiSettings.scenarios.firstOrNull { it.id == scenarioId } ?: return@launch
-                val context = buildScenarioPromptContext(
-                    scenario = scenario,
-                    aiSettings = aiSettings,
-                    word = matchedWord,
-                    headword = headword,
-                    reading = reading,
-                    sentence = sentenceObj?.text,
-                    sourceLanguage = currentLang,
-                    appLocale = appLocale,
-                    wordStartOffset = effective?.wordStartOffset,
-                )
-                val rendered = com.vpr.screenlate.core.ai.AiPromptRenderer.render(scenario, context)
-                AiExternalHandoff.copyPrompt(service, rendered.externalText)
-            }
-        }
-
-        private suspend fun buildScenarioPromptContext(
-            scenario: com.vpr.screenlate.core.ai.AiScenario,
-            aiSettings: com.vpr.screenlate.core.ai.AiSettings,
-            word: String,
-            headword: String?,
-            reading: String?,
-            sentence: String?,
-            sourceLanguage: Language,
-            appLocale: java.util.Locale,
-            wordStartOffset: Int?,
-        ): com.vpr.screenlate.core.ai.AiPromptContext {
-            val base = AiContextHelper.buildPromptContext(
-                word = word,
-                headword = headword,
-                reading = reading,
-                sentence = sentence,
-                sourceLanguage = sourceLanguage,
-                answerLanguage = aiSettings.answerLanguage,
-                appLocale = appLocale,
-                wordStartOffset = wordStartOffset,
-            )
-            if (scenario.builtInKind != com.vpr.screenlate.core.ai.BuiltInScenarioKind.TRANSLATE) return base
-            val trSettings = translation.settings.current()
-            val transTarget = translation.translator.target(trSettings, sourceLanguage).englishName
-            return base.copy(answerLanguageName = transTarget)
-        }
-
-        override fun onAiCancel(requestId: Int) {
-            aiPanelRunner.cancel(requestId)
         }
 
         override fun onToggleDictionary(dictionary: String, collapsed: Boolean) {
@@ -3232,7 +2857,6 @@ class OverlayController(
                     committedChange = true
                     cancelTranslateJob()
                     translateRequestId++
-                    cancelAiPanelJob()
                     val currentView = shownLookup ?: return@show
                     val updatedView = currentView.copy(noteSourceId = (++noteSourceSequence).toString())
                     setShownLookup(updatedView)
@@ -3323,33 +2947,4 @@ class OverlayController(
         val page: OcrPage?,
         val final: Boolean,
     )
-}
-
-/**
- * Serializes AI panel requests so that immediate cancel or rapid scenario switching cancels any in-flight
- * preamble (settings/context lookup) as well as dispatch, preventing stale completions from clobbering newer runs.
- */
-internal class AiPanelRunner(private val scope: CoroutineScope) {
-    private var job: Job? = null
-    private var currentRequestId: Int = 0
-
-    fun run(requestId: Int, block: suspend (isCurrent: () -> Boolean) -> Unit) {
-        cancelAll()
-        currentRequestId = requestId
-        job = scope.launch {
-            val isCurrent = { isActive && currentRequestId == requestId }
-            block(isCurrent)
-        }
-    }
-
-    fun cancel(requestId: Int) {
-        if (currentRequestId == requestId) {
-            cancelAll()
-        }
-    }
-
-    fun cancelAll() {
-        job?.cancel()
-        job = null
-    }
 }

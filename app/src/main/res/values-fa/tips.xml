@@ -18,8 +18,6 @@
     <string name="tips_popup_anki_hold_body">➕ را نگه دارید تا گزینه‌های تصویر باز شوند. 📖 را نگه دارید تا کارهای مربوط به یادداشت موجود را ببینید.</string>
     <string name="tips_popup_audio_hold_title">نگه‌داشتن 🔊 (صدا)</string>
     <string name="tips_popup_audio_hold_body">فهرست ضبط‌های یافت‌شده در منابع صدای تنظیم‌شده را نشان می‌دهد تا مورد دلخواه را پخش کنید.</string>
-    <string name="tips_popup_translate_hold_title">نگه‌داشتن دکمه ترجمه</string>
-    <string name="tips_popup_translate_hold_body">یک سرویس ترجمه یا برنامهٔ ترجمهٔ نصب‌شده را انتخاب کنید.</string>
     <string name="tips_popup_collapse_title">جمع‌کردن واژه‌نامه‌ها</string>
     <string name="tips_popup_collapse_body">روی برچسب نام واژه‌نامه ضربه بزنید تا تعریف‌های آن در همه مدخل‌ها جمع یا باز شود. وضعیت به‌خاطر سپرده می‌شود.</string>
     <string name="tips_popup_freq_title">بسامدها و +N</string>
@@ -32,8 +30,6 @@
     <string name="tips_popup_selection_body">متن مدخل را نگه دارید تا بدون فوریگانا انتخاب و کپی شود (در {popup-selection-text} نیز قرار می‌گیرد). دکمه کپی در سرصفحه کل جمله را کپی می‌کند.</string>
     <string name="tips_more_external_title">دکمه‌های آیکونی پیوندهای بیرونی</string>
     <string name="tips_more_external_body">به‌طور پیش‌فرض خاموش است. دکمه‌های آیکونی در پنجره بازشو برای جستجوی واژه در تصاویر Google و برای ژاپنی در JPDB، Nadeshiko و Immersion Kit می‌افزاید.</string>
-    <string name="tips_more_translation_title">ترجمه جمله</string>
-    <string name="tips_more_translation_body">ترجمهٔ جمله را در پنجرهٔ بازشو فعال کنید. در قالب‌های Anki از {sentence-translation} استفاده کنید.</string>
     <string name="tips_more_popup_options_title">گزینه‌های پنجره بازشو</string>
     <string name="tips_more_popup_options_body">به‌طور پیش‌فرض خاموش است. دکمه‌های کپی تعریف، پنهان‌شدن خودکار (پس از افزودن، خروج از واژه، ضربه بیرون) و رنگ‌های تکیه یا نواخت.</string>
     <string name="tips_more_other_apps_title">از برنامه‌های دیگر</string>

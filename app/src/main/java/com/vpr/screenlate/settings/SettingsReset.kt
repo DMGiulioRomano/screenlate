@@ -6,24 +6,18 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import com.vpr.screenlate.backup.BackupChoiceStore
 import com.vpr.screenlate.backup.BackupManager
-import com.vpr.screenlate.core.ai.AiSecretStore
-import com.vpr.screenlate.core.ai.AiService
-import com.vpr.screenlate.core.ai.AiSettingsRepository
 import com.vpr.screenlate.core.anki.audio.AudioSettingsRepository
 import com.vpr.screenlate.core.anki.settings.CropAreaRepository
 import com.vpr.screenlate.core.common.Language
 import com.vpr.screenlate.core.common.settings.preferenceKey
 import com.vpr.screenlate.core.ocr.model.OcrModelChoices
-import com.vpr.screenlate.core.translate.TranslationSettingsRepository
 import com.vpr.screenlate.overlay.BubbleKeepAliveService
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 
 /** Settings pages with their own reset. */
-enum class SettingsSection { BUBBLE, RECOGNITION, LOOKUP, ANKI, AUDIO, POPUP, TRANSLATION, AI, APPEARANCE, BACKGROUND }
+enum class SettingsSection { BUBBLE, RECOGNITION, LOOKUP, ANKI, AUDIO, POPUP, APPEARANCE, BACKGROUND }
 
 /**
  * Returns settings to their defaults by removing the stored values. The dictionaries, the bundled dictionary
@@ -36,8 +30,6 @@ class SettingsReset internal constructor(
     private val dataStore: DataStore<Preferences>,
     private val eInkSizes: EInkSizes,
     private val audioSettings: AudioSettingsRepository,
-    private val aiSecretStore: AiSecretStore,
-    private val aiService: AiService,
     private val runWhenBackupIdle: suspend (suspend () -> Unit) -> Unit = { it() },
 ) {
     @Inject
@@ -46,16 +38,12 @@ class SettingsReset internal constructor(
         dataStore: DataStore<Preferences>,
         eInkSizes: EInkSizes,
         audioSettings: AudioSettingsRepository,
-        aiSecretStore: AiSecretStore,
-        aiService: AiService,
         backupManager: BackupManager,
     ) : this(
         context = context,
         dataStore = dataStore,
         eInkSizes = eInkSizes,
         audioSettings = audioSettings,
-        aiSecretStore = aiSecretStore,
-        aiService = aiService,
         runWhenBackupIdle = backupManager::runWhenIdle,
     )
     /** Every section of every language, update announcements and the one-time hints. */
@@ -83,10 +71,6 @@ class SettingsReset internal constructor(
         // As the switch does: the running service stops it too, but the system may have restarted the notification
         // without the service.
         if (SettingsSection.BACKGROUND in sections) BubbleKeepAliveService.keepAlive(context, false)
-        if (SettingsSection.AI in sections) {
-            withContext(Dispatchers.IO) { aiSecretStore.clearAll() }
-            aiService.invalidateCache()
-        }
     }
 }
 
@@ -164,8 +148,6 @@ object SettingsKeys {
         key in sharedAnkiKeys || (languageOf(key) != null && key.startsWith("anki_settings")) -> SettingsSection.ANKI
         key.startsWith("audio_") || key.startsWith("sentence_") -> SettingsSection.AUDIO
         key.startsWith("popup_") -> SettingsSection.POPUP
-        key.startsWith(TranslationSettingsRepository.KEY_PREFIX) -> SettingsSection.TRANSLATION
-        key.startsWith(AiSettingsRepository.KEY_PREFIX) -> SettingsSection.AI
         key == "theme_mode" || key.startsWith("theme_color") || key == "e_ink" -> SettingsSection.APPEARANCE
         // What e-ink's "Make larger" changed goes with the size it belongs to, so turning e-ink off later does not
         // change a size that was reset.

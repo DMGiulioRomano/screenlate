@@ -54,6 +54,13 @@
     "assets/mlkit-google-ocr-models/*",
     "lib/*/libmlkit*"
   ],
+  "forbidden_metadata": [
+    "androidx.emoji2.text.EmojiCompatInitializer"
+  ],
+  "required_metadata": {
+    "android.webkit.WebView.EnableSafeBrowsing": false,
+    "android.webkit.WebView.MetricsOptOut": true
+  },
   "known": {
     "code:Lokhttp3/": "step 2d: network access",
     "permission:android.permission.ACCESS_LOCAL_NETWORK": "step 2d: network access",
@@ -61,24 +68,10 @@
     "permission:android.permission.INTERNET": "step 2d: network access",
     "permission:android.permission.REQUEST_INSTALL_PACKAGES": "step 2d: network access",
     "permission:android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION": "step 2d: network access",
-    "string:api.anthropic.com": "step 2c: online translators and AI",
-    "string:api.deepseek.com": "step 2c: online translators and AI",
-    "string:api.groq.com": "step 2c: online translators and AI",
-    "string:api.mistral.ai": "step 2c: online translators and AI",
-    "string:api.moonshot.ai": "step 2c: online translators and AI",
-    "string:api.openai.com": "step 2c: online translators and AI",
-    "string:api.x.ai/v1": "step 2c: online translators and AI",
-    "string:api.z.ai/api": "step 2c: online translators and AI",
     "string:assets.languagepod101.com": "step 2d: network access",
     "string:commons.wikimedia.org/w/api.php": "step 2d: network access",
-    "string:dashscope-intl.aliyuncs.com": "step 2c: online translators and AI",
-    "string:edge.microsoft.com/translate": "step 2c: online translators and AI",
-    "string:generativelanguage.googleapis.com": "step 2c: online translators and AI",
     "string:huggingface.co/datasets/vprlol": "step 2d: network access",
     "string:japanesepod101.com/learningcenter": "step 2d: network access",
-    "string:openrouter.ai/api": "step 2c: online translators and AI",
-    "string:raw.githubusercontent.com/v1p3rrr": "step 2d: network access",
-    "string:translate.googleapis.com": "step 2c: online translators and AI",
-    "string:www.bing.com/translator": "step 2c: online translators and AI"
+    "string:raw.githubusercontent.com/v1p3rrr": "step 2d: network access"
   }
 }

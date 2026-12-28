@@ -18,8 +18,6 @@
     <string name="tips_popup_anki_hold_body">Tartsa lenyomva a ➕ gombot a kép beállításaihoz. Tartsa lenyomva a 📖 gombot a meglévő jegyzet műveleteihez.</string>
     <string name="tips_popup_audio_hold_title">🔊 nyomva tartása (Hang)</string>
     <string name="tips_popup_audio_hold_body">Listázza a beállított hangforrásokban talált felvételeket, hogy kiválaszthasd a lejátszandót.</string>
-    <string name="tips_popup_translate_hold_title">Fordítás gomb nyomva tartása</string>
-    <string name="tips_popup_translate_hold_body">Válasszon fordítási szolgáltatást vagy telepített fordítóalkalmazást.</string>
     <string name="tips_popup_collapse_title">Szótárak összecsukása</string>
     <string name="tips_popup_collapse_body">Koppints egy szótárnév címkére a meghatározások összecsukásához vagy kinyitásához az összes találatnál. Az állapot megmarad.</string>
     <string name="tips_popup_freq_title">Gyakoriságok és +N</string>
@@ -32,8 +30,6 @@
     <string name="tips_popup_selection_body">Tartsd nyomva a szócikk szövegét furigana nélküli kijelöléshez és másoláshoz (kitölti a {popup-selection-text} mezőt is). A fejléc másolás ikonja a teljes mondatot másolja.</string>
     <string name="tips_more_external_title">Külső hivatkozás ikongombok</string>
     <string name="tips_more_external_body">Alapértelmezés szerint ki van kapcsolva. Ikongombokat ad a felugró ablakhoz a szó kereséséhez a Google Képekben, japánnál pedig a JPDB, Nadeshiko és Immersion Kit oldalakon is.</string>
-    <string name="tips_more_translation_title">Mondatfordítás</string>
-    <string name="tips_more_translation_body">Kapcsolja be a mondatfordítást a felugró ablakban. Az Anki sablonjaiban használja a {sentence-translation} mezőt.</string>
     <string name="tips_more_popup_options_title">Felugró ablak beállításai</string>
     <string name="tips_more_popup_options_body">Alapértelmezés szerint ki van kapcsolva. Meghatározás-másoló gombok, automatikus elrejtés (hozzáadás után, szón kívül, külső koppintásra) és hangsúly- vagy tónusszínek.</string>
     <string name="tips_more_other_apps_title">Más alkalmazásokból</string>

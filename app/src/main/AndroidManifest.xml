@@ -15,19 +15,11 @@
     <!-- The app installs and works without a camera; the Camera page then says there is none. -->
     <uses-feature android:name="android.hardware.camera.any" android:required="false" />
 
-    <!-- Lists launcher apps for "hide the bubble in these apps" and text targets for external AI prompt handoff. -->
+    <!-- Lists launcher apps for "hide the bubble in these apps". -->
     <queries>
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
-        </intent>
-        <intent>
-            <action android:name="android.intent.action.SEND" />
-            <data android:mimeType="text/plain" />
-        </intent>
-        <intent>
-            <action android:name="android.intent.action.PROCESS_TEXT" />
-            <data android:mimeType="text/plain" />
         </intent>
         <!-- Phone makers' startup and background settings, opened from Background work (StartupScreens). -->
         <package android:name="com.hihonor.systemmanager" />
@@ -62,6 +54,15 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Screenlate"
         tools:replace="android:allowBackup,android:label">
+        <!-- WebView shows only the app's own pages. Both make it ask Google Play Services, which then connects in the
+             app's name: Safe Browsing for its lists, metrics for its reports. fork/check_privacy.py wants them here. -->
+        <meta-data
+            android:name="android.webkit.WebView.EnableSafeBrowsing"
+            android:value="false" />
+        <meta-data
+            android:name="android.webkit.WebView.MetricsOptOut"
+            android:value="true" />
+
         <service
             android:name="androidx.work.impl.foreground.SystemForegroundService"
             android:foregroundServiceType="dataSync"
@@ -128,7 +129,8 @@
                 android:resource="@xml/log_paths" />
         </provider>
 
-        <!-- WorkManager is initialized on demand with the Hilt worker factory (ScreenlateApplication). -->
+        <!-- WorkManager is initialized on demand with the Hilt worker factory (ScreenlateApplication). EmojiCompat would
+             ask Google Play Services for its font: without it, emoji are drawn with the system's font. -->
         <provider
             android:name="androidx.startup.InitializationProvider"
             android:authorities="${applicationId}.androidx-startup"
@@ -136,6 +138,10 @@
             tools:node="merge">
             <meta-data
                 android:name="androidx.work.WorkManagerInitializer"
+                android:value="androidx.startup"
+                tools:node="remove" />
+            <meta-data
+                android:name="androidx.emoji2.text.EmojiCompatInitializer"
                 android:value="androidx.startup"
                 tools:node="remove" />
         </provider>

@@ -103,8 +103,6 @@ dependencies {
     implementation(project(":core:photos"))
     implementation(project(":core:anki"))
     implementation(project(":core:media"))
-    implementation(project(":core:translate"))
-    implementation(project(":core:ai"))
     implementation(project(":dictionary:api"))
     implementation(project(":dictionary:engine-hoshidicts"))
     implementation(project(":dictionary:render-yomitan"))

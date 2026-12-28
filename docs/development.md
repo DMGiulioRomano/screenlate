@@ -342,7 +342,6 @@ them.
 | `core:ocr` | On-device OCR, hit testing |
 | `core:photos` | Stored photos with their recognized text, the bubble's lookup source |
 | `core:anki` | AnkiDroid integration, note templates, audio sources |
-| `core:translate` | Sentence translation through free online services |
 | `dictionary:api` | Dictionary engine interface, dictionary registry |
 | `dictionary:engine-hoshidicts` | Engine based on hoshidicts, Yomitan's language code in QuickJS (GPL-3.0) |
 | `dictionary:render-yomitan` | Yomitan-style entry renderer (GPL-3.0) |

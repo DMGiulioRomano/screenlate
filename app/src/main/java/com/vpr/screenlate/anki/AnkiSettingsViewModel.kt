@@ -3,7 +3,6 @@ package com.vpr.screenlate.anki
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.vpr.screenlate.core.ai.AiSettingsRepository
 import com.vpr.screenlate.core.anki.AnkiAvailability
 import com.vpr.screenlate.core.anki.AnkiCheck
 import com.vpr.screenlate.core.anki.AnkiDeck
@@ -21,7 +20,6 @@ import com.vpr.screenlate.core.anki.settings.NoteTemplate
 import com.vpr.screenlate.core.anki.settings.OverwriteMode
 import com.vpr.screenlate.core.common.Language
 import com.vpr.screenlate.core.common.settings.LanguageProfiles
-import com.vpr.screenlate.core.translate.TranslationSettingsRepository
 import com.vpr.screenlate.dictionary.api.registry.DictionaryRepository
 import com.vpr.screenlate.dictionary.api.registry.isFor
 import com.vpr.screenlate.languages.ShownLanguage
@@ -70,7 +68,7 @@ data class ConnectionCheck(
     val running: Boolean = false,
 )
 
-/** The [shown] language's note setup; the translation switch is shared by every language. */
+/** The [shown] language's note setup. */
 @OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
 class AnkiSettingsViewModel @Inject constructor(
@@ -79,8 +77,6 @@ class AnkiSettingsViewModel @Inject constructor(
     private val settingsRepository: AnkiSettingsRepository,
     private val settingsReset: SettingsReset,
     private val cache: AnkiConnectionCache,
-    private val translationSettings: TranslationSettingsRepository,
-    private val aiSettings: AiSettingsRepository,
     private val cropAreaSettings: CropAreaRepository,
     private val recordingSettings: RecordingSettingsRepository,
     dictionaries: DictionaryRepository,
@@ -89,13 +85,6 @@ class AnkiSettingsViewModel @Inject constructor(
 ) : ViewModel() {
     /** Opens on the route's `language` (a problem of that language on the home screen), otherwise the active one. */
     val shown = ShownLanguage(profiles, viewModelScope).apply { Language.of(savedState.get<String>(ARG_LANGUAGE))?.let(::show) }
-
-    /** Whether notes get `{sentence-translation}`; the Translation page has this switch too. */
-    val translationInNotes: StateFlow<Boolean?> = translationSettings.settings.map { it.ankiField }
-        .stateIn(viewModelScope, SharingStarted.Eagerly, translationSettings.cachedSettings?.ankiField)
-
-    val aiConfigured: StateFlow<Boolean> = aiSettings.settings.map { it.hasConfiguredProfile }
-        .stateIn(viewModelScope, SharingStarted.Eagerly, aiSettings.cachedSettings?.hasConfiguredProfile ?: false)
 
     /** Whether screenshot cropping remembers the last confirmed region; synchronized with the crop editor toggle. */
     val rememberCropArea: StateFlow<Boolean?> = cropAreaSettings.settings.map { it.rememberArea }
@@ -241,10 +230,6 @@ class AnkiSettingsViewModel @Inject constructor(
             withContext(NonCancellable) { settingsReset.reset(SettingsSection.ANKI, language) }
             refresh()
         }
-    }
-
-    fun setTranslationInNotes(enabled: Boolean) {
-        viewModelScope.launch { translationSettings.setAnkiField(enabled) }
     }
 
     fun setRememberCropArea(enabled: Boolean) {
