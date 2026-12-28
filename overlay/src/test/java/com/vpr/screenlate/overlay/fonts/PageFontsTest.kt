@@ -1,7 +1,11 @@
 package com.vpr.screenlate.overlay.fonts
 
 import com.google.common.truth.Truth.assertThat
+import com.vpr.screenlate.core.common.Language
+import com.vpr.screenlate.core.common.language.ChineseSupport
 import com.vpr.screenlate.core.common.language.JapaneseSupport
+import com.vpr.screenlate.core.common.language.LanguageSupport
+import com.vpr.screenlate.core.common.language.support
 import com.vpr.screenlate.overlay.settings.DefinitionCopyMode
 import com.vpr.screenlate.overlay.settings.PopupAppearance
 import kotlinx.serialization.json.boolean
@@ -117,6 +121,14 @@ class PageFontsTest {
     }
 
     @Test
+    fun `only Chinese has the sites button, unless it is off`() {
+        fun sites(support: LanguageSupport, appearance: PopupAppearance = PopupAppearance()) =
+            PageAppearance.build(support, appearance, emptyList())["sites"]?.jsonPrimitive?.boolean
+        assertThat(Language.entries.filter { sites(it.support) == true }).containsExactly(Language.CHINESE)
+        assertThat(sites(ChineseSupport, PopupAppearance(sites = false))).isFalse()
+    }
+
+    @Test
     fun `a chosen font is limited to the script unless it is for all text`() {
         val limited = PageAppearance.build(JapaneseSupport, PopupAppearance(fontId = "klee-one"), listOf(klee))
         val faces = limited["fontFaces"]?.jsonPrimitive?.content.orEmpty()
@@ -186,24 +198,5 @@ class PageFontsTest {
         assertThat(DefinitionCopyMode.of("html")).isEqualTo(DefinitionCopyMode.HTML)
         assertThat(DefinitionCopyMode.of("unknown")).isEqualTo(DefinitionCopyMode.ALL)
         assertThat(DefinitionCopyMode.of(null)).isEqualTo(DefinitionCopyMode.ALL)
-    }
-
-    @Test
-    fun `external links are passed to appearance json`() {
-        val appearance = PopupAppearance(
-            externalGoogleImages = true,
-            externalJpdb = true,
-            externalNadeshiko = false,
-            externalImmersionKit = true,
-        )
-        val json = PageAppearance.build(JapaneseSupport, appearance, emptyList())
-        val links = json["externalLinks"] as? kotlinx.serialization.json.JsonObject
-        assertThat(links).isNotNull()
-        assertThat(links?.get("googleImages")?.jsonPrimitive?.boolean).isTrue()
-        assertThat(links?.get("jpdb")?.jsonPrimitive?.boolean).isTrue()
-        assertThat(links?.get("nadeshiko")?.jsonPrimitive?.boolean).isFalse()
-        assertThat(links?.get("immersionKit")?.jsonPrimitive?.boolean).isTrue()
-        assertThat(links?.get("googleDomain")?.jsonPrimitive?.content).isEqualTo("www.google.co.jp")
-        assertThat(links?.get("hasJapaneseLinks")?.jsonPrimitive?.boolean).isTrue()
     }
 }

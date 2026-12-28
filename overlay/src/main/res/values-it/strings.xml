@@ -102,7 +102,6 @@
     <string name="translation_no_sentence">Nessuna frase da tradurre.</string>
     <string name="crop_whole_photo">Foto intera</string>
     <string name="crop_remember_area">Ricorda area</string>
-    <string name="overlay_external_google_images">Google Immagini</string>
     <string name="overlay_error_no_device_ocr_offline">Questa lingua non ha un modello sul dispositivo. Disattiva la modalità offline forzata per scaricarne uno.</string>
     <string name="overlay_freq_harmonic">Arm.</string>
     <string name="overlay_freq_average">Media</string>
@@ -193,7 +192,6 @@
     <string name="overlay_attach_picture">Immagine</string>
     <string name="overlay_attach_audio">Audio</string>
     <string name="overlay_save_as_default">Salva come predefinito</string>
-    <string name="crop_find_image">Cerca immagine</string>
     <string name="crop_another_screen">Altra schermata</string>
     <string name="crop_gallery">Galleria</string>
     <string name="crop_clipboard">Appunti</string>
@@ -225,7 +223,6 @@
     <string name="flag_region_ru_ba">Baschiria</string>
     <string name="anki_image_picker_launch_failed">Impossibile aprire il selettore di immagini.</string>
     <string name="anki_image_unreadable">Impossibile aprire l’immagine.</string>
-    <string name="anki_image_search_failed">Impossibile aprire la ricerca di immagini.</string>
     <string name="anki_image_transfer_failed">Impossibile allegare l’immagine selezionata.</string>
     <string name="anki_sentence_audio_open_failed">Impossibile aprire la registrazione per questa scheda. Riprova.</string>
     <string name="anki_pronunciation_transfer_failed">Impossibile allegare l’audio della pronuncia.</string>

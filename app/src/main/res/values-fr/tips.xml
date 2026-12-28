@@ -28,8 +28,6 @@
     <string name="tips_popup_links_body">Touchez un mot de la langue étudiée dans une définition, un lien de dictionnaire ou un caractère du mot-vedette pour ouvrir son entrée. Utilisez Retour pour revenir.</string>
     <string name="tips_popup_selection_title">Sélectionner du texte et copier la phrase</string>
     <string name="tips_popup_selection_body">Maintenez le texte d’une entrée pour le sélectionner et le copier sans furigana (remplit aussi {popup-selection-text}). Le bouton copier de l’en-tête copie la phrase entière.</string>
-    <string name="tips_more_external_title">Boutons d’icône de liens externes</string>
-    <string name="tips_more_external_body">Désactivés par défaut. Ajoutent des boutons d’icône dans la fenêtre contextuelle pour chercher le mot sur Google Images et, en japonais, sur JPDB, Nadeshiko et Immersion Kit.</string>
     <string name="tips_more_popup_options_title">Options de la fenêtre contextuelle</string>
     <string name="tips_more_popup_options_body">Désactivé par défaut. Boutons de copie des définitions, masquage automatique (après ajout, hors du mot, appui à l’extérieur) et couleurs d’accent de hauteur ou de tons.</string>
     <string name="tips_more_other_apps_title">Depuis d’autres applis</string>

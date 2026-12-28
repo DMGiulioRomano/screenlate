@@ -19,6 +19,9 @@ import com.vpr.screenlate.overlay.settings.TextSource
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.buildJsonObject
 import org.junit.Test
 
 class BackupFormatTest {
@@ -45,6 +48,8 @@ class BackupFormatTest {
             // Settings of the removed online translators and AI services, which older backups still hold.
             "translation_button", "translation_anki", "translation_services", "translation_external_app",
             "ai_profiles", "ai_scenarios", "ai_anki_auto_translate",
+            // Likewise the switches of the popup's removed links.
+            "popup_external_google_images", "popup_external_jpdb", "popup_external_nadeshiko", "popup_external_immersion_kit",
         ).forEach { assertThat(BackupPreferences.sectionOf(it)).isNull() }
     }
 
@@ -289,6 +294,26 @@ class BackupFormatTest {
             val settings = OverlaySettingsRepository(StoredPreferences(current)).settings.first()
             assertThat(settings).isEqualTo(OverlaySettings(bubbleSizeDp = 56, textSource = TextSource.APP_TEXT))
         }
+    }
+
+    /** The popup had links to Google Images, JPDB, Nadeshiko and Immersion Kit. */
+    @Test
+    fun `an older backup with the removed links restores the rest of the popup page without them`() {
+        val size = intPreferencesKey("popup_font_size")
+        val current = mutablePreferencesOf(size to 15)
+        val older = buildJsonObject {
+            fun put(name: String, type: String, value: JsonPrimitive) =
+                put(name, JsonObject(mapOf("type" to JsonPrimitive(type), "value" to value)))
+            put("popup_font_size", "int", JsonPrimitive(18))
+            put("popup_external_google_images", "boolean", JsonPrimitive(true))
+            put("popup_external_jpdb", "boolean", JsonPrimitive(true))
+            put("popup_external_nadeshiko", "boolean", JsonPrimitive(false))
+            put("popup_external_immersion_kit", "boolean", JsonPrimitive(true))
+        }
+
+        BackupPreferences.restore(current, BackupPreferences.decode(older), setOf(BackupSection.POPUP))
+
+        assertThat(current.asMap()).containsExactly(size, 18)
     }
 
     @Test

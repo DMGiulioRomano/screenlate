@@ -102,7 +102,6 @@
     <string name="translation_no_sentence">번역할 문장이 없습니다.</string>
     <string name="crop_whole_photo">사진 전체</string>
     <string name="crop_remember_area">영역 기억</string>
-    <string name="overlay_external_google_images">Google 이미지</string>
     <string name="overlay_error_no_device_ocr_offline">이 언어에는 기기 내 모델이 없습니다. 모델을 다운로드하려면 강제 오프라인 모드를 끄세요.</string>
     <string name="overlay_freq_harmonic">조화</string>
     <string name="overlay_freq_average">평균</string>
@@ -193,7 +192,6 @@
     <string name="overlay_attach_picture">이미지</string>
     <string name="overlay_attach_audio">오디오</string>
     <string name="overlay_save_as_default">기본값으로 저장</string>
-    <string name="crop_find_image">이미지 검색</string>
     <string name="crop_another_screen">다른 화면</string>
     <string name="crop_gallery">갤러리</string>
     <string name="crop_clipboard">클립보드</string>
@@ -225,7 +223,6 @@
     <string name="flag_region_ru_ba">바시키르 공화국</string>
     <string name="anki_image_picker_launch_failed">이미지 선택 창을 열 수 없습니다.</string>
     <string name="anki_image_unreadable">이미지를 열 수 없습니다.</string>
-    <string name="anki_image_search_failed">이미지 검색을 열 수 없습니다.</string>
     <string name="anki_image_transfer_failed">선택한 이미지를 첨부할 수 없습니다.</string>
     <string name="anki_sentence_audio_open_failed">이 카드의 녹음을 열 수 없습니다. 다시 시도하세요.</string>
     <string name="anki_pronunciation_transfer_failed">발음 오디오를 첨부할 수 없습니다.</string>

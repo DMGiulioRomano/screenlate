@@ -28,8 +28,6 @@
     <string name="tips_popup_links_body">Tippe auf ein Wort der Zielsprache in einer Definition, einen Wörterbuch-Link oder ein Schriftzeichen im Stichwort, um dessen Eintrag zu öffnen. Mit Zurück kehrst du zurück.</string>
     <string name="tips_popup_selection_title">Text markieren &amp; Satz kopieren</string>
     <string name="tips_popup_selection_body">Halte Text in einem Eintrag gedrückt, um ihn ohne Furigana zu markieren und zu kopieren (füllt auch {popup-selection-text}). Das Kopiersymbol im Kopf kopiert den ganzen Satz.</string>
-    <string name="tips_more_external_title">Symbol-Schaltflächen für externe Links</string>
-    <string name="tips_more_external_body">Standardmäßig aus. Fügt Symbol-Schaltflächen im Popup hinzu, um das Wort in Google Bilder sowie bei Japanisch in JPDB, Nadeshiko und Immersion Kit zu suchen.</string>
     <string name="tips_more_popup_options_title">Popup-Optionen</string>
     <string name="tips_more_popup_options_body">Standardmäßig aus. Schaltflächen zum Kopieren von Definitionen, automatisches Ausblenden (nach Hinzufügen, außerhalb des Worts, Tippen außerhalb) sowie Tonhöhen- oder Tonfarben.</string>
     <string name="tips_more_other_apps_title">Aus anderen Apps</string>

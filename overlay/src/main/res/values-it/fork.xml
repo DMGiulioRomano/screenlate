@@ -1,0 +1,18 @@
+<resources>
+    <string name="overlay_sites">Siti</string>
+    <string name="overlay_site_dong_chinese">Origine dei caratteri, parole</string>
+    <string name="overlay_site_mdbg">Dizionario</string>
+    <string name="overlay_site_grammar">Grammatica spiegata in inglese</string>
+    <string name="overlay_site_tatoeba">Frasi con traduzione italiana</string>
+    <string name="overlay_composition">Composizione</string>
+    <string name="overlay_composition_radical">Radicale</string>
+    <string name="overlay_composition_parts">Componenti</string>
+    <string name="overlay_composition_parts_missing">Alcuni componenti mancano nei dati</string>
+    <string name="overlay_composition_type">Tipo</string>
+    <string name="overlay_composition_pictographic">Pittografico</string>
+    <string name="overlay_composition_ideographic">Ideografico</string>
+    <string name="overlay_composition_meaning_sound">Significato + suono</string>
+    <string name="overlay_composition_meaning">Significato</string>
+    <string name="overlay_composition_sound">Suono</string>
+    <string name="overlay_composition_explanation">Spiegazione</string>
+</resources>

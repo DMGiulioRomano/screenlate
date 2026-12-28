@@ -21,6 +21,8 @@ export const SCRIPTS = {
     readingAr: path.join(POPUP, 'reading-ar.js'),
     readingFa: path.join(POPUP, 'reading-fa.js'),
     audioEditor: path.join(POPUP, 'audio-editor.js'),
+    sites: path.join(POPUP, 'sites.js'),
+    composition: path.join(POPUP, 'composition.js'),
     popup: path.join(POPUP, 'popup.js'),
 };
 
@@ -71,5 +73,5 @@ export function popupPage() {
     const html = readFileSync(path.join(POPUP, 'popup.html'), 'utf8').replace(/<script[^>]*><\/script>\s*/g, '');
     return loadPage({ html, scripts: [SCRIPTS.render, SCRIPTS.anki, SCRIPTS.note, SCRIPTS.definition, SCRIPTS.definitionJa,
         SCRIPTS.reading, SCRIPTS.readingZh, SCRIPTS.readingYue, SCRIPTS.readingRu, SCRIPTS.readingAr, SCRIPTS.readingFa,
-        SCRIPTS.audioEditor, SCRIPTS.popup] });
+        SCRIPTS.audioEditor, SCRIPTS.sites, SCRIPTS.composition, SCRIPTS.popup] });
 }

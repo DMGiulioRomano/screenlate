@@ -3,6 +3,7 @@ package com.vpr.screenlate.settings
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.mutablePreferencesOf
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.google.common.truth.Truth.assertThat
@@ -42,6 +43,23 @@ class RemovedSettingsTest {
         assertThat(store.stored.value.asMap()).containsExactly(theme, "DARK")
         assertThat(folder.root.listFiles()).asList().containsExactly(other)
         assertThat(keystoreCalls).isEqualTo(1)
+    }
+
+    @Test
+    fun `an upgrade loses the switches of the removed popup links without opening the Keystore`() = runTest {
+        val size = intPreferencesKey("popup_font_size")
+        val store = MemoryStore(
+            mutablePreferencesOf(
+                size to 18,
+                booleanPreferencesKey("popup_external_google_images") to true,
+                booleanPreferencesKey("popup_external_jpdb") to true,
+                booleanPreferencesKey("popup_external_nadeshiko") to false,
+                booleanPreferencesKey("popup_external_immersion_kit") to true,
+            ),
+        )
+        clear(store)
+        assertThat(store.stored.value.asMap()).containsExactly(size, 18)
+        assertThat(keystoreCalls).isEqualTo(0)
     }
 
     @Test

@@ -34,6 +34,7 @@ import kotlinx.coroutines.flow.map
  * @property copyMode what that button copies.
  * @property pronunciationColors colors the word by its pronunciation where the language has such colors: Japanese by
  *   pitch accent type, Chinese pinyin by tone.
+ * @property sites whether Chinese entries have the "Sites" button.
  */
 data class PopupAppearance(
     val fontId: String? = null,
@@ -45,10 +46,7 @@ data class PopupAppearance(
     val copyDefinitions: Boolean = false,
     val copyMode: DefinitionCopyMode = DefinitionCopyMode.ALL,
     val pronunciationColors: Boolean = false,
-    val externalGoogleImages: Boolean = false,
-    val externalJpdb: Boolean = false,
-    val externalNadeshiko: Boolean = false,
-    val externalImmersionKit: Boolean = false,
+    val sites: Boolean = true,
     val collapsedDictionaries: Set<String> = emptySet(),
     val tapLookup: Boolean = true,
 ) {
@@ -106,10 +104,7 @@ class PopupAppearanceRepository @Inject constructor(
             copyDefinitions = prefs[COPY_DEFINITIONS] ?: false,
             copyMode = DefinitionCopyMode.of(prefs[COPY_MODE]),
             pronunciationColors = prefs[pronunciationColorsKey(language)] ?: false,
-            externalGoogleImages = prefs[EXTERNAL_GOOGLE_IMAGES] ?: false,
-            externalJpdb = prefs[EXTERNAL_JPDB] ?: false,
-            externalNadeshiko = prefs[EXTERNAL_NADESHIKO] ?: false,
-            externalImmersionKit = prefs[EXTERNAL_IMMERSION_KIT] ?: false,
+            sites = prefs[SITES] ?: true,
             collapsedDictionaries = prefs[COLLAPSED_DICTIONARIES].orEmpty(),
             tapLookup = prefs[TAP_LOOKUP] ?: true,
         )
@@ -157,20 +152,8 @@ class PopupAppearanceRepository @Inject constructor(
         dataStore.edit { it[pronunciationColorsKey(language)] = enabled }
     }
 
-    suspend fun setExternalGoogleImages(enabled: Boolean) {
-        dataStore.edit { it[EXTERNAL_GOOGLE_IMAGES] = enabled }
-    }
-
-    suspend fun setExternalJpdb(enabled: Boolean) {
-        dataStore.edit { it[EXTERNAL_JPDB] = enabled }
-    }
-
-    suspend fun setExternalNadeshiko(enabled: Boolean) {
-        dataStore.edit { it[EXTERNAL_NADESHIKO] = enabled }
-    }
-
-    suspend fun setExternalImmersionKit(enabled: Boolean) {
-        dataStore.edit { it[EXTERNAL_IMMERSION_KIT] = enabled }
+    suspend fun setSites(enabled: Boolean) {
+        dataStore.edit { it[SITES] = enabled }
     }
 
     suspend fun setTapLookup(enabled: Boolean) {
@@ -206,10 +189,7 @@ class PopupAppearanceRepository @Inject constructor(
         val LETTER_THICKNESS = intPreferencesKey("popup_letter_thickness")
         val COPY_DEFINITIONS = booleanPreferencesKey("popup_copy_definitions")
         val COPY_MODE = stringPreferencesKey("popup_copy_mode")
-        val EXTERNAL_GOOGLE_IMAGES = booleanPreferencesKey("popup_external_google_images")
-        val EXTERNAL_JPDB = booleanPreferencesKey("popup_external_jpdb")
-        val EXTERNAL_NADESHIKO = booleanPreferencesKey("popup_external_nadeshiko")
-        val EXTERNAL_IMMERSION_KIT = booleanPreferencesKey("popup_external_immersion_kit")
+        val SITES = booleanPreferencesKey("popup_sites")
         val COLLAPSED_DICTIONARIES = stringSetPreferencesKey("popup_collapsed_dictionaries")
         val TAP_LOOKUP = booleanPreferencesKey("popup_tap_lookup")
     }

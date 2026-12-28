@@ -12,6 +12,7 @@ import com.vpr.screenlate.dictionary.api.DictionaryLookup
 import com.vpr.screenlate.dictionary.api.DictionarySet
 import com.vpr.screenlate.dictionary.api.ImportedDictionary
 import com.vpr.screenlate.dictionary.api.LookupOptions
+import com.vpr.screenlate.dictionary.api.characters.CharacterCompositions
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImports
 import com.vpr.screenlate.dictionary.api.languages.DictionaryLanguageDetector
 import com.vpr.screenlate.dictionary.api.model.DictionaryStyle
@@ -60,7 +61,7 @@ class DictionariesRemoteCssTest {
             preferences = store,
             languageDetector = DictionaryLanguageDetector(ctx),
         )
-        val lookup = DictionaryLookup(repo, engine, LookupSettingsRepository(store), javax.inject.Provider { error("unused") })
+        val lookup = DictionaryLookup(repo, engine, LookupSettingsRepository(store), CharacterCompositions(ctx), javax.inject.Provider { error("unused") })
 
         val styles = lookup.styles(Language.JAPANESE)
         assertThat(styles.map { it.dictionary }).containsExactly("TestDict")

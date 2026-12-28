@@ -102,7 +102,6 @@
     <string name="translation_no_sentence">אין משפט לתרגום.</string>
     <string name="crop_whole_photo">כל התמונה</string>
     <string name="crop_remember_area">זכירת אזור</string>
-    <string name="overlay_external_google_images">תמונות Google</string>
     <string name="overlay_error_no_device_ocr_offline">לשפה הזו אין מודל במכשיר. יש לכבות את המצב הלא מקוון המאולץ כדי להוריד מודל.</string>
     <string name="overlay_freq_harmonic">הרמ.</string>
     <string name="overlay_freq_average">ממוצע</string>
@@ -193,7 +192,6 @@
     <string name="overlay_attach_picture">תמונה</string>
     <string name="overlay_attach_audio">שמע</string>
     <string name="overlay_save_as_default">שמירה כברירת מחדל</string>
-    <string name="crop_find_image">חיפוש תמונה</string>
     <string name="crop_another_screen">מסך אחר</string>
     <string name="crop_gallery">גלריה</string>
     <string name="crop_clipboard">לוח העתקה</string>
@@ -225,7 +223,6 @@
     <string name="flag_region_ru_ba">בשקורטוסטן</string>
     <string name="anki_image_picker_launch_failed">לא ניתן לפתוח את חלון בחירת התמונות.</string>
     <string name="anki_image_unreadable">לא ניתן לפתוח את התמונה.</string>
-    <string name="anki_image_search_failed">לא ניתן לפתוח את חיפוש התמונות.</string>
     <string name="anki_image_transfer_failed">לא ניתן לצרף את התמונה שנבחרה.</string>
     <string name="anki_sentence_audio_open_failed">לא ניתן לפתוח את ההקלטה לכרטיס הזה. יש לנסות שוב.</string>
     <string name="anki_pronunciation_transfer_failed">לא ניתן לצרף את שמע ההגייה.</string>

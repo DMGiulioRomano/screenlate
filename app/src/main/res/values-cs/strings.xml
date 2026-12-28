@@ -623,15 +623,6 @@
     <string name="reset_section_language">Globální nastavení a nastavení aktuálně vybraného jazyka budou obnovena na výchozí hodnoty. Ostatní jazyky zůstanou beze změny.</string>
     <string name="popup_settings_title">Vyskakovací okno</string>
     <string name="popup_content_title">Prvky okna</string>
-    <string name="popup_external_links_title">Externí odkazy</string>
-    <string name="popup_external_google_images">Obrázky Google</string>
-    <string name="popup_external_google_images_hint">Vyhledávání obrázků v prohlížeči.</string>
-    <string name="popup_external_jpdb">JPDB</string>
-    <string name="popup_external_jpdb_hint">Slovníkové heslo na jpdb.io.</string>
-    <string name="popup_external_nadeshiko">Nadeshiko</string>
-    <string name="popup_external_nadeshiko_hint">Vyhledávání vět na nadeshiko.co.</string>
-    <string name="popup_external_immersion_kit">Immersion Kit</string>
-    <string name="popup_external_immersion_kit_hint">Věty z anime na immersionkit.com.</string>
     <string name="popup_auto_hide_title">Automatické skrytí</string>
     <string name="popup_hide_after_add">Po přidání do Anki</string>
     <string name="popup_hide_after_add_hint">Zavře vyskakovací okno po přidání poznámky.</string>

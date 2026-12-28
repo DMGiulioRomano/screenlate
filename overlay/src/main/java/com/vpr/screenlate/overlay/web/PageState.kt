@@ -143,12 +143,13 @@ object PageState {
         "translating" to context.getString(R.string.overlay_translating),
         "installation" to context.getString(R.string.installation_open),
         "ocrModels" to context.getString(R.string.overlay_open_ocr_models),
-        "externalGoogleImages" to context.getString(R.string.overlay_external_google_images),
-        "externalJpdb" to context.getString(R.string.overlay_external_jpdb),
-        "externalNadeshiko" to context.getString(R.string.overlay_external_nadeshiko),
-        "externalImmersionKit" to context.getString(R.string.overlay_external_immersion_kit),
         "freqHarmonic" to context.getString(R.string.overlay_freq_harmonic),
         "freqAverage" to context.getString(R.string.overlay_freq_average),
+        "sites" to context.getString(R.string.overlay_sites),
+        "siteDongChinese" to context.getString(R.string.overlay_site_dong_chinese),
+        "siteMdbg" to context.getString(R.string.overlay_site_mdbg),
+        "siteGrammar" to context.getString(R.string.overlay_site_grammar),
+        "siteTatoeba" to context.getString(R.string.overlay_site_tatoeba),
     )
 
     /** The names of the languages whose dictionaries gave entries of [results] (`LookupResult.fallbackLanguage`). */
@@ -158,14 +159,14 @@ object PageState {
             .associate { code -> "language_$code" to (Language.of(code)?.displayName(locale) ?: languageName(code, locale)) }
     }
 
-    /** A kanji view; [kanji] without entries shows [message] instead. */
+    /** A kanji view; [kanji] without entries and without a composition shows [message] instead. */
     fun kanji(context: Context, theme: PageTheme, kanji: KanjiResult, message: String?, language: Language): String =
         json.encodeToString(
             StateDto(
                 theme = theme.css,
                 source = SourceDto(kanji.character, 1, kanji.lang),
-                kanji = kanji.takeIf { it.entries.isNotEmpty() },
-                message = message.takeIf { kanji.entries.isEmpty() },
+                kanji = kanji.takeIf { it.isKnown },
+                message = message.takeIf { !kanji.isKnown },
                 labels = labels(context) + kanjiLabels(context, language),
                 rightToLeft = language.support.rightToLeft,
             ),
@@ -176,6 +177,21 @@ object PageState {
         "stat_grade" to context.getString(R.string.overlay_kanji_grade),
         "stat_jlpt" to context.getString(R.string.overlay_kanji_jlpt),
         "stat_freq" to context.getString(R.string.overlay_kanji_frequency),
+    ) + compositionLabels(context)
+
+    /** The labels of composition.js; its types are named as `CompositionType` is serialized. */
+    private fun compositionLabels(context: Context): Map<String, String> = mapOf(
+        "composition" to context.getString(R.string.overlay_composition),
+        "compositionRadical" to context.getString(R.string.overlay_composition_radical),
+        "compositionParts" to context.getString(R.string.overlay_composition_parts),
+        "compositionPartsMissing" to context.getString(R.string.overlay_composition_parts_missing),
+        "compositionType" to context.getString(R.string.overlay_composition_type),
+        "compositionType_pictographic" to context.getString(R.string.overlay_composition_pictographic),
+        "compositionType_ideographic" to context.getString(R.string.overlay_composition_ideographic),
+        "compositionType_meaning_sound" to context.getString(R.string.overlay_composition_meaning_sound),
+        "compositionMeaning" to context.getString(R.string.overlay_composition_meaning),
+        "compositionSound" to context.getString(R.string.overlay_composition_sound),
+        "compositionHint" to context.getString(R.string.overlay_composition_explanation),
     )
 
     /**

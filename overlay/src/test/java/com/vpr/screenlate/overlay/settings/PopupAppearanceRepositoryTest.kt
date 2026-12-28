@@ -66,23 +66,13 @@ class PopupAppearanceRepositoryTest {
     }
 
     @Test
-    fun `external links are off by default and can be toggled`() = runTest {
-        val initial = repository.appearance(Language.JAPANESE).first()
-        assertThat(initial.externalGoogleImages).isFalse()
-        assertThat(initial.externalJpdb).isFalse()
-        assertThat(initial.externalNadeshiko).isFalse()
-        assertThat(initial.externalImmersionKit).isFalse()
+    fun `the sites button is on by default and can be hidden`() = runTest {
+        assertThat(repository.appearance(Language.CHINESE).first().sites).isTrue()
 
-        repository.setExternalGoogleImages(true)
-        repository.setExternalJpdb(true)
-        repository.setExternalNadeshiko(true)
-        repository.setExternalImmersionKit(true)
+        repository.setSites(false)
 
-        val updated = repository.appearance(Language.JAPANESE).first()
-        assertThat(updated.externalGoogleImages).isTrue()
-        assertThat(updated.externalJpdb).isTrue()
-        assertThat(updated.externalNadeshiko).isTrue()
-        assertThat(updated.externalImmersionKit).isTrue()
+        assertThat(repository.appearance(Language.CHINESE).first().sites).isFalse()
+        assertThat(store.state.value.asMap().keys.map { it.name }).containsExactly("popup_sites")
     }
 
     @Test

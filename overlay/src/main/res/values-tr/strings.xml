@@ -102,7 +102,6 @@
     <string name="translation_no_sentence">Çevrilecek cümle yok.</string>
     <string name="crop_whole_photo">Fotoğrafın tamamı</string>
     <string name="crop_remember_area">Alanı hatırla</string>
-    <string name="overlay_external_google_images">Google Görseller</string>
     <string name="overlay_error_no_device_ocr_offline">Bu dil için cihazda model yok. Model indirmek için zorunlu çevrimdışı modu kapatın.</string>
     <string name="overlay_freq_harmonic">Harm.</string>
     <string name="overlay_freq_average">Ort.</string>
@@ -193,7 +192,6 @@
     <string name="overlay_attach_picture">Görsel</string>
     <string name="overlay_attach_audio">Ses</string>
     <string name="overlay_save_as_default">Varsayılan olarak kaydet</string>
-    <string name="crop_find_image">Görsel ara</string>
     <string name="crop_another_screen">Başka ekran</string>
     <string name="crop_gallery">Galeri</string>
     <string name="crop_clipboard">Pano</string>
@@ -225,7 +223,6 @@
     <string name="flag_region_ru_ba">Başkurdistan</string>
     <string name="anki_image_picker_launch_failed">Görsel seçici açılamadı.</string>
     <string name="anki_image_unreadable">Görsel açılamadı.</string>
-    <string name="anki_image_search_failed">Görsel arama açılamadı.</string>
     <string name="anki_image_transfer_failed">Seçilen görsel eklenemedi.</string>
     <string name="anki_sentence_audio_open_failed">Bu kartın kaydı açılamadı. Tekrar deneyin.</string>
     <string name="anki_pronunciation_transfer_failed">Telaffuz sesi eklenemedi.</string>

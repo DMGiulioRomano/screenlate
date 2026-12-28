@@ -102,7 +102,6 @@
     <string name="translation_no_sentence">अनुवाद के लिए कोई वाक्य नहीं है।</string>
     <string name="crop_whole_photo">पूरा फ़ोटो</string>
     <string name="crop_remember_area">क्षेत्र याद रखें</string>
-    <string name="overlay_external_google_images">Google Images</string>
     <string name="overlay_error_no_device_ocr_offline">इस भाषा के लिए डिवाइस पर कोई मॉडल नहीं है। मॉडल डाउनलोड करने के लिए बाध्यकारी ऑफ़लाइन मोड बंद करें।</string>
     <string name="overlay_freq_harmonic">हरा.</string>
     <string name="overlay_freq_average">औसत</string>
@@ -193,7 +192,6 @@
     <string name="overlay_attach_picture">चित्र</string>
     <string name="overlay_attach_audio">ऑडियो</string>
     <string name="overlay_save_as_default">डिफ़ॉल्ट के रूप में सहेजें</string>
-    <string name="crop_find_image">चित्र खोजें</string>
     <string name="crop_another_screen">अन्य स्क्रीन</string>
     <string name="crop_gallery">गैलरी</string>
     <string name="crop_clipboard">क्लिपबोर्ड</string>
@@ -225,7 +223,6 @@
     <string name="flag_region_ru_ba">बश्कोर्तोस्तान</string>
     <string name="anki_image_picker_launch_failed">चित्र चुनने की विंडो नहीं खुल सकी।</string>
     <string name="anki_image_unreadable">चित्र खोला नहीं जा सका।</string>
-    <string name="anki_image_search_failed">चित्र खोज नहीं खुल सकी।</string>
     <string name="anki_image_transfer_failed">चुना गया चित्र संलग्न नहीं हो सका।</string>
     <string name="anki_sentence_audio_open_failed">इस कार्ड की रिकॉर्डिंग नहीं खुल सकी। फिर कोशिश करें।</string>
     <string name="anki_pronunciation_transfer_failed">उच्चारण का ऑडियो संलग्न नहीं हो सका।</string>

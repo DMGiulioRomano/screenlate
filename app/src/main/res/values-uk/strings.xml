@@ -623,15 +623,6 @@
     <string name="reset_section_language">Спільні налаштування й налаштування поточної обраної мови буде скинуто. Інші мови залишаться без змін.</string>
     <string name="popup_settings_title">Спливне вікно</string>
     <string name="popup_content_title">Елементи спливного вікна</string>
-    <string name="popup_external_links_title">Зовнішні посилання</string>
-    <string name="popup_external_google_images">Google Зображення</string>
-    <string name="popup_external_google_images_hint">Пошук зображень у браузері.</string>
-    <string name="popup_external_jpdb">JPDB</string>
-    <string name="popup_external_jpdb_hint">Словникова стаття на jpdb.io.</string>
-    <string name="popup_external_nadeshiko">Nadeshiko</string>
-    <string name="popup_external_nadeshiko_hint">Пошук речень на nadeshiko.co.</string>
-    <string name="popup_external_immersion_kit">Immersion Kit</string>
-    <string name="popup_external_immersion_kit_hint">Речення з аніме на immersionkit.com.</string>
     <string name="popup_auto_hide_title">Автоприховування</string>
     <string name="popup_hide_after_add">Після додавання до Anki</string>
     <string name="popup_hide_after_add_hint">Закриває спливне вікно після додавання нотатки.</string>

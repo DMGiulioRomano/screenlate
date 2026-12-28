@@ -28,8 +28,6 @@
     <string name="tips_popup_links_body">Toca una palabra en el idioma estudiado dentro de una definición, un enlace del diccionario o un carácter del lema para abrir su entrada. Usa Atrás para volver.</string>
     <string name="tips_popup_selection_title">Seleccionar texto y copiar frase</string>
     <string name="tips_popup_selection_body">Mantén pulsado el texto de una entrada para seleccionarlo y copiarlo sin furigana (también rellena {popup-selection-text}). El botón de copia de la cabecera copia la frase completa.</string>
-    <string name="tips_more_external_title">Botones de icono de enlaces externos</string>
-    <string name="tips_more_external_body">Desactivados por defecto. Añaden botones de icono en la ventana emergente para buscar la palabra en Google Imágenes y, en japonés, también en JPDB, Nadeshiko e Immersion Kit.</string>
     <string name="tips_more_popup_options_title">Opciones de la ventana emergente</string>
     <string name="tips_more_popup_options_body">Desactivado por defecto. Botones para copiar definiciones, ocultado automático (tras añadir, al salir de la palabra, al tocar fuera) y colores de acento tonal o tonos.</string>
     <string name="tips_more_other_apps_title">Desde otras aplicaciones</string>

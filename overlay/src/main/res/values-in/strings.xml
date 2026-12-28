@@ -102,7 +102,6 @@
     <string name="translation_no_sentence">Tidak ada kalimat untuk diterjemahkan.</string>
     <string name="crop_whole_photo">Seluruh foto</string>
     <string name="crop_remember_area">Ingat area</string>
-    <string name="overlay_external_google_images">Google Gambar</string>
     <string name="overlay_error_no_device_ocr_offline">Bahasa ini tidak memiliki model di perangkat. Matikan Mode Offline Paksa untuk mengunduh model.</string>
     <string name="overlay_freq_harmonic">Harm.</string>
     <string name="overlay_freq_average">Rata.</string>
@@ -193,7 +192,6 @@
     <string name="overlay_attach_picture">Gambar</string>
     <string name="overlay_attach_audio">Audio</string>
     <string name="overlay_save_as_default">Simpan sebagai default</string>
-    <string name="crop_find_image">Cari gambar</string>
     <string name="crop_another_screen">Layar lain</string>
     <string name="crop_gallery">Galeri</string>
     <string name="crop_clipboard">Papan klip</string>
@@ -225,7 +223,6 @@
     <string name="flag_region_ru_ba">Bashkortostan</string>
     <string name="anki_image_picker_launch_failed">Pemilih gambar tidak dapat dibuka.</string>
     <string name="anki_image_unreadable">Gambar tidak dapat dibuka.</string>
-    <string name="anki_image_search_failed">Pencarian gambar tidak dapat dibuka.</string>
     <string name="anki_image_transfer_failed">Gambar yang dipilih tidak dapat dilampirkan.</string>
     <string name="anki_sentence_audio_open_failed">Rekaman untuk kartu ini tidak dapat dibuka. Coba lagi.</string>
     <string name="anki_pronunciation_transfer_failed">Audio pelafalan tidak dapat dilampirkan.</string>

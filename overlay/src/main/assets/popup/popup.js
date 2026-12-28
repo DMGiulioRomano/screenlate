@@ -113,10 +113,7 @@ const Popup = (() => {
         audio: '<svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
         // Material Icons "translate" (Apache 2.0, see NOTICE).
         translate: '<svg viewBox="0 0 24 24" width="17" height="17"><path d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z" fill="currentColor"/></svg>',
-        googleImages: '<svg viewBox="0 0 24 24" width="18" height="18"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/><path d="M21 16l-5-5-5 5-2-2-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-        jpdb: '<svg viewBox="0 0 24 24" width="18" height="18"><rect x="2.5" y="3.5" width="19" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 8v5a2 2 0 0 1-2 2M13.5 8h3a2 2 0 0 1 0 4h-3v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-        nadeshiko: '<svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="2.5" fill="currentColor"/><circle cx="12" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.7" cy="10.1" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="15.5" cy="17" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8.5" cy="17" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="6.3" cy="10.1" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
-        immersionKit: '<svg viewBox="0 0 24 24" width="18" height="18"><path d="M11 6.5C6.5 6.5 3.5 10 3.5 14.5C3.5 18.5 7 21.5 11.5 21.5C16 21.5 19.5 18.5 19.5 14.5C19.5 10.5 16.5 6.5 11.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.5 6.5C11 4.5 11.5 3 13 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12.5 5C15.5 4 19 6 20 9.5C20.5 12 18.5 14 16.5 13.5C14.5 13 13 10 12.5 5Z" fill="currentColor"/><circle cx="8" cy="12" r="0.9" fill="currentColor"/><circle cx="7" cy="14" r="0.9" fill="currentColor"/><circle cx="9" cy="14.5" r="0.9" fill="currentColor"/></svg>',
+        sites: '<svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
         chevron: '<svg class="dictionary-chevron" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4.5 6l3.5 4 3.5-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
         picture: '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/><path d="M21 16l-5-5-5 5-2-2-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
         waveform: '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4 12h1.5M8 8v8M12 5v14M16 8v8M18.5 12H20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
@@ -153,13 +150,8 @@ const Popup = (() => {
     let drawnTranslation = null;
     /** Dynamic theme colors injected via setAppearance. */
     let appearanceColors = null;
-    let externalLinks = {
-        googleImages: false,
-        jpdb: false,
-        nadeshiko: false,
-        immersionKit: false,
-        googleDomain: 'www.google.com',
-    };
+    /** Whether Chinese entries have the button of ChineseSites. */
+    let sitesEnabled = false;
     let collapsedDictionaries = new Set();
     let tapLookupEnabled = true;
 
@@ -745,10 +737,9 @@ const Popup = (() => {
         if (result.fallbackLanguage) {
             head.append(element('span', 'tag fallback-language', labels[`language_${result.fallbackLanguage}`] || result.fallbackLanguage));
         }
-        const links = entryExternalLinks(result);
-        const details = entryInfo(result, labels, links.length > 1 ? links : null);
+        const details = entryInfo(result, labels);
         if (details) head.append(details);
-        const buttons = actionButtons(result, index, links.length === 1 ? links[0] : null);
+        const buttons = actionButtons(result, index);
         if (buttons) {
             head.append(buttons);
             if (index === 0) syncCompactEntryLayout(buttons);
@@ -789,72 +780,28 @@ const Popup = (() => {
         });
     }
 
-    function entryExternalLinks(result) {
-        const entryLang = result.fallbackLanguage || result.lang;
-        const hasJp = externalLinks.hasJapaneseLinks;
-        const isJapanese = entryLang
-            ? entryLang === 'ja'
-            : (hasJp !== undefined ? Boolean(hasJp) : (document.documentElement.lang || 'ja') === 'ja');
-        const expr = encodeURIComponent(result.term.expression);
-        const links = [];
-        if (externalLinks.googleImages) {
-            const dom = externalLinks.googleDomain || 'www.google.com';
-            const lang = result.lang || document.documentElement.lang || '';
-            const hl = (dom === 'www.google.com' && lang && lang !== 'en') ? `&hl=${encodeURIComponent(lang)}` : '';
-            links.push({
-                id: 'google-images',
-                icon: ICONS.googleImages,
-                label: labelOf('externalGoogleImages', 'Google Images'),
-                url: `https://${dom}/search?q=${expr}&tbm=isch${hl}`,
-            });
-        }
-        if (isJapanese) {
-            if (externalLinks.jpdb) {
-                links.push({
-                    id: 'jpdb',
-                    icon: ICONS.jpdb,
-                    label: labelOf('externalJpdb', 'JPDB'),
-                    url: `https://jpdb.io/search?q=${expr}`,
-                });
-            }
-            if (externalLinks.nadeshiko) {
-                links.push({
-                    id: 'nadeshiko',
-                    icon: ICONS.nadeshiko,
-                    label: labelOf('externalNadeshiko', 'Nadeshiko'),
-                    url: `https://nadeshiko.co/search/sentence?query=${expr}`,
-                });
-            }
-            if (externalLinks.immersionKit) {
-                links.push({
-                    id: 'immersion-kit',
-                    icon: ICONS.immersionKit,
-                    label: labelOf('externalImmersionKit', 'Immersion Kit'),
-                    url: `https://www.immersionkit.com/dictionary?keyword=${expr}`,
-                });
-            }
-        }
-        return links;
+    /** The button whose menu opens a Chinese word or character on a site; null for other languages and when off. */
+    function sitesButton(word, lang) {
+        if (!sitesEnabled || !lang.startsWith('zh')) return null;
+        const button = iconButton('sites', ICONS.sites, labelOf('sites'));
+        button.addEventListener('click', () => showMenu(button, ChineseSites.of(word).map(site => ({
+            label: site.name,
+            detail: labelOf(site.detail),
+            action: () => ScreenlateBridge.onOpenUrl(site.url),
+        }))));
+        return button;
     }
 
-    function makeExternalLinkButton(link) {
-        const ext = iconButton(link.id, link.icon, link.label);
-        ext.classList.add('action-external');
-        ext.dataset.external = link.id;
-        ext.addEventListener('click', () => ScreenlateBridge.onOpenUrl(link.url));
-        return ext;
-    }
-
-    function actionButtons(result, index, singleLink) {
+    function actionButtons(result, index) {
         const container = element('div', 'entry-actions');
         if (index === 0 && document.documentElement.dataset.compact === 'true') {
             const close = iconButton('close', ICONS.close, labelOf('close'));
             close.addEventListener('click', () => ScreenlateBridge.onClose());
             container.append(close);
         }
-        if (singleLink) {
-            container.append(makeExternalLinkButton(singleLink));
-        }
+        const sites = sitesButton(
+            result.term.expression, result.fallbackLanguage || result.lang || document.documentElement.lang);
+        if (sites) container.append(sites);
         const copy = iconButton('copy', ICONS.copy, labelOf('copy'));
         copy.addEventListener('click', () => ScreenlateBridge.onCopy(result.term.expression));
         container.append(copy);
@@ -1431,7 +1378,17 @@ const Popup = (() => {
     function kanjiView(kanji, labels) {
         const view = element('article', 'entry kanji-entry');
         setLang(view, kanji.lang);
+        const sites = sitesButton(kanji.character, kanji.lang || document.documentElement.lang);
+        if (sites) {
+            const buttons = element('div', 'character-actions');
+            buttons.append(sites);
+            view.append(buttons);
+        }
         view.append(element('div', 'kanji-character', kanji.character));
+        const composition = CompositionCard.view(kanji, {
+            element, readings: kanjiReadings, labelOf: key => labels[key] || key, open: character => ScreenlateBridge.onKanji(character),
+        });
+        if (composition) view.append(composition);
         for (const entry of kanji.entries || []) {
             const section = element('section', 'dictionary');
             section.append(element('div', 'dictionary-name', entry.dictionary));
@@ -1491,7 +1448,7 @@ const Popup = (() => {
      * chains, values, accents or transcriptions (up to [SHOWN_TRANSCRIPTIONS] of these, then "Show all"), "−" hides
      * them again.
      */
-    function entryInfo(result, labels, externalLinks) {
+    function entryInfo(result, labels) {
         const row = element('div', 'entry-info');
         const chains = [result.trace, ...(result.otherTraces || [])]
             .map(trace => (trace || []).filter(step => step.name))
@@ -1558,13 +1515,6 @@ const Popup = (() => {
         } else if (transcriptions.length) {
             const shown = transcriptions.length > SHOWN_ACCENTS ? 1 : transcriptions.length;
             row.append(collapsible(transcriptions.slice(0, shown), transcriptions, transcriptions.length - shown, 'pitch-more'));
-        }
-        if (externalLinks && externalLinks.length > 0) {
-            const extRow = element('span', 'entry-external-links');
-            for (const link of externalLinks) {
-                extRow.append(makeExternalLinkButton(link));
-            }
-            row.append(extRow);
         }
         return row.childNodes.length ? row : null;
     }
@@ -2292,10 +2242,9 @@ const Popup = (() => {
             const font = `1em "${appearance.preload.replace(/"/g, '\\"')}"`;
             document.fonts.load(font, appearance.preloadText || undefined).catch(() => {});
         }
-        if (appearance.externalLinks) {
-            const changed = JSON.stringify(appearance.externalLinks) !== JSON.stringify(externalLinks);
-            externalLinks = Object.assign(externalLinks, appearance.externalLinks);
-            if (changed && current) draw(current);
+        if (sitesEnabled !== Boolean(appearance.sites)) {
+            sitesEnabled = Boolean(appearance.sites);
+            if (current) draw(current);
         }
         if (Array.isArray(appearance.collapsedDictionaries)) {
             const next = new Set(appearance.collapsedDictionaries);

@@ -28,8 +28,6 @@
     <string name="tips_popup_links_body">اضغط على كلمة باللغة المستهدفة داخل التعريف أو رابط قاموس أو حرف في رأس المدخل لفتح مدخله. استخدم زر الرجوع للعودة.</string>
     <string name="tips_popup_selection_title">تحديد النص ونسخ الجملة</string>
     <string name="tips_popup_selection_body">اضغط مطولاً على النص في المدخل لتحديده ونسخه بدون فوريغانا (يملأ أيضاً {popup-selection-text}). زر النسخ في الرأس ينسخ الجملة كاملة.</string>
-    <string name="tips_more_external_title">أزرار أيقونات الروابط الخارجية</string>
-    <string name="tips_more_external_body">معطّلة افتراضياً. تضيف أزرار أيقونات في النافذة المنبثقة للبحث عن الكلمة في صور Google، ولليابانية أيضاً في JPDB وNadeshiko وImmersion Kit.</string>
     <string name="tips_more_popup_options_title">خيارات النافذة المنبثقة</string>
     <string name="tips_more_popup_options_body">معطّلة افتراضياً. أزرار نسخ التعريفات، والإخفاء التلقائي (بعد الإضافة، عند مغادرة الكلمة، بالضغط خارجها)، وألوان النبرة أو النغمات.</string>
     <string name="tips_more_other_apps_title">من تطبيقات أخرى</string>

@@ -1,0 +1,19 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- Texts of this fork, in English and Italian only; the other languages show the English ones. -->
+    <string name="overlay_sites">Sites</string>
+    <string name="overlay_site_dong_chinese">Origin of characters, words</string>
+    <string name="overlay_site_mdbg">Dictionary</string>
+    <string name="overlay_site_grammar">Grammar explained in English</string>
+    <string name="overlay_site_tatoeba">Sentences with Italian translation</string>
+    <string name="overlay_composition">Composition</string>
+    <string name="overlay_composition_radical">Radical</string>
+    <string name="overlay_composition_parts">Components</string>
+    <string name="overlay_composition_parts_missing">Some components are not in the data</string>
+    <string name="overlay_composition_type">Type</string>
+    <string name="overlay_composition_pictographic">Pictographic</string>
+    <string name="overlay_composition_ideographic">Ideographic</string>
+    <string name="overlay_composition_meaning_sound">Meaning + sound</string>
+    <string name="overlay_composition_meaning">Meaning</string>
+    <string name="overlay_composition_sound">Sound</string>
+    <string name="overlay_composition_explanation">Explanation</string>
+</resources>

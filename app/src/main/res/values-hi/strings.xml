@@ -615,15 +615,6 @@
     <string name="reset_section_language">वैश्विक सेटिंग्स और वर्तमान में चयनित भाषा की सेटिंग्स रीसेट हो जाएँगी। अन्य भाषाएँ अपरिवर्तित रहेंगी।</string>
     <string name="popup_settings_title">पॉप-अप</string>
     <string name="popup_content_title">पॉप-अप तत्व</string>
-    <string name="popup_external_links_title">बाहरी लिंक</string>
-    <string name="popup_external_google_images">Google Images</string>
-    <string name="popup_external_google_images_hint">ब्राउज़र में चित्र खोज।</string>
-    <string name="popup_external_jpdb">JPDB</string>
-    <string name="popup_external_jpdb_hint">jpdb.io पर शब्दकोश प्रविष्टि।</string>
-    <string name="popup_external_nadeshiko">Nadeshiko</string>
-    <string name="popup_external_nadeshiko_hint">nadeshiko.co पर वाक्य खोज।</string>
-    <string name="popup_external_immersion_kit">Immersion Kit</string>
-    <string name="popup_external_immersion_kit_hint">immersionkit.com पर एनीमे वाक्य।</string>
     <string name="popup_auto_hide_title">स्वतः छिपाएँ</string>
     <string name="popup_hide_after_add">Anki में जोड़ने के बाद</string>
     <string name="popup_hide_after_add_hint">नोट जोड़ने के बाद पॉप-अप बंद करता है।</string>

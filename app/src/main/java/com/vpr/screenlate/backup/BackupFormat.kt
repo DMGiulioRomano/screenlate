@@ -21,6 +21,7 @@ import com.vpr.screenlate.dictionary.api.registry.DictionaryEntity
 import com.vpr.screenlate.dictionary.api.registry.DictionaryKind
 import com.vpr.screenlate.dictionary.api.registry.dictionaryKey
 import com.vpr.screenlate.overlay.settings.OverlaySettingsRepository
+import com.vpr.screenlate.settings.RemovedSettings
 import com.vpr.screenlate.settings.SHOW_SOURCE_TEXT_KEY
 import com.vpr.screenlate.settings.SettingsKeys
 import kotlinx.serialization.Serializable
@@ -166,10 +167,12 @@ object BackupPreferences {
 
     /**
      * The section of a preference key; null for state the app keeps for itself (one-time hints, update checks,
-     * migrations), which a backup leaves out. The sort dictionaries are kept by title with the dictionary list. Each
-     * language's settings go with their page's section, those of the Languages screen with the turned-on languages.
+     * migrations) and for settings it no longer has, which a backup leaves out. The sort dictionaries are kept by title
+     * with the dictionary list. Each language's settings go with their page's section, those of the Languages screen
+     * with the turned-on languages.
      */
     fun sectionOf(key: String): BackupSection? = when {
+        RemovedSettings.contains(key) -> null
         key in general || SettingsKeys.onLanguagesScreen(key) -> BackupSection.GENERAL
         key == SHOW_SOURCE_TEXT_KEY -> BackupSection.POPUP
         key.startsWith("overlay_") || key.startsWith(OcrModelChoices.KEY) -> BackupSection.BUBBLE

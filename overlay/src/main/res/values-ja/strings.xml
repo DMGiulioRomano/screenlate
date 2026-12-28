@@ -102,7 +102,6 @@
     <string name="translation_no_sentence">翻訳対象の文がありません。</string>
     <string name="crop_whole_photo">写真全体</string>
     <string name="crop_remember_area">範囲を記憶</string>
-    <string name="overlay_external_google_images">Google 画像検索</string>
     <string name="overlay_error_no_device_ocr_offline">この言語には端末上のモデルがありません。モデルをダウンロードするには、強制オフラインモードをオフにしてください。</string>
     <string name="overlay_freq_harmonic">調和</string>
     <string name="overlay_freq_average">平均</string>
@@ -193,7 +192,6 @@
     <string name="overlay_attach_picture">画像</string>
     <string name="overlay_attach_audio">音声</string>
     <string name="overlay_save_as_default">初期値として保存</string>
-    <string name="crop_find_image">画像を検索</string>
     <string name="crop_another_screen">別の画面</string>
     <string name="crop_gallery">ギャラリー</string>
     <string name="crop_clipboard">クリップボード</string>
@@ -225,7 +223,6 @@
     <string name="flag_region_ru_ba">バシコルトスタン</string>
     <string name="anki_image_picker_launch_failed">画像選択画面を開けませんでした。</string>
     <string name="anki_image_unreadable">画像を開けませんでした。</string>
-    <string name="anki_image_search_failed">画像検索を開けませんでした。</string>
     <string name="anki_image_transfer_failed">選択した画像を添付できませんでした。</string>
     <string name="anki_sentence_audio_open_failed">このカードの録音を開けませんでした。もう一度お試しください。</string>
     <string name="anki_pronunciation_transfer_failed">発音音声を添付できませんでした。</string>

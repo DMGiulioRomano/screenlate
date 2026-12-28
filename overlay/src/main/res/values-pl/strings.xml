@@ -102,7 +102,6 @@
     <string name="translation_no_sentence">Brak zdania do przetłumaczenia.</string>
     <string name="crop_whole_photo">Całe zdjęcie</string>
     <string name="crop_remember_area">Zapamiętaj obszar</string>
-    <string name="overlay_external_google_images">Grafika Google</string>
     <string name="overlay_error_no_device_ocr_offline">Ten język nie ma modelu na urządzeniu. Wyłącz wymuszony tryb offline, aby pobrać model.</string>
     <string name="overlay_freq_harmonic">Harm.</string>
     <string name="overlay_freq_average">Śr.</string>
@@ -193,7 +192,6 @@
     <string name="overlay_attach_picture">Obraz</string>
     <string name="overlay_attach_audio">Dźwięk</string>
     <string name="overlay_save_as_default">Zapisz jako domyślne</string>
-    <string name="crop_find_image">Znajdź obraz</string>
     <string name="crop_another_screen">Inny ekran</string>
     <string name="crop_gallery">Galeria</string>
     <string name="crop_clipboard">Schowek</string>
@@ -225,7 +223,6 @@
     <string name="flag_region_ru_ba">Baszkortostan</string>
     <string name="anki_image_picker_launch_failed">Nie udało się otworzyć okna wyboru obrazu.</string>
     <string name="anki_image_unreadable">Nie udało się otworzyć obrazu.</string>
-    <string name="anki_image_search_failed">Nie udało się otworzyć wyszukiwania obrazów.</string>
     <string name="anki_image_transfer_failed">Nie udało się dołączyć wybranego obrazu.</string>
     <string name="anki_sentence_audio_open_failed">Nie udało się otworzyć nagrania dla tej karty. Spróbuj ponownie.</string>
     <string name="anki_pronunciation_transfer_failed">Nie udało się dołączyć nagrania wymowy.</string>

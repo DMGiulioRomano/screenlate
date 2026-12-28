@@ -102,7 +102,6 @@
     <string name="translation_no_sentence">Không có câu để dịch.</string>
     <string name="crop_whole_photo">Toàn bộ ảnh</string>
     <string name="crop_remember_area">Nhớ vùng</string>
-    <string name="overlay_external_google_images">Google Hình ảnh</string>
     <string name="overlay_error_no_device_ocr_offline">Ngôn ngữ này chưa có mô hình trên thiết bị. Hãy tắt chế độ ngoại tuyến bắt buộc để tải xuống mô hình.</string>
     <string name="overlay_freq_harmonic">Đ.hòa</string>
     <string name="overlay_freq_average">TB</string>
@@ -193,7 +192,6 @@
     <string name="overlay_attach_picture">Hình ảnh</string>
     <string name="overlay_attach_audio">Âm thanh</string>
     <string name="overlay_save_as_default">Lưu làm mặc định</string>
-    <string name="crop_find_image">Tìm ảnh</string>
     <string name="crop_another_screen">Màn hình khác</string>
     <string name="crop_gallery">Thư viện</string>
     <string name="crop_clipboard">Bộ nhớ tạm</string>
@@ -225,7 +223,6 @@
     <string name="flag_region_ru_ba">Bashkortostan</string>
     <string name="anki_image_picker_launch_failed">Không thể mở trình chọn ảnh.</string>
     <string name="anki_image_unreadable">Không thể mở ảnh.</string>
-    <string name="anki_image_search_failed">Không thể mở tìm kiếm hình ảnh.</string>
     <string name="anki_image_transfer_failed">Không thể đính kèm ảnh đã chọn.</string>
     <string name="anki_sentence_audio_open_failed">Không thể mở bản ghi cho thẻ này. Hãy thử lại.</string>
     <string name="anki_pronunciation_transfer_failed">Không thể đính kèm âm thanh phát âm.</string>

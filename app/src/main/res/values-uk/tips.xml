@@ -28,8 +28,6 @@
     <string name="tips_popup_links_body">Натискання на слово мови вивчення у тлумаченні, посилання словника або ієрогліф у заголовку відкриває його статтю. Кнопка «Назад» повертає назад.</string>
     <string name="tips_popup_selection_title">Виділення тексту та копіювання речення</string>
     <string name="tips_popup_selection_body">Утримання тексту у статті дозволяє виділити й скопіювати фрагмент без фуріґани (а також підставити його в {popup-selection-text}). Кнопка копіювання в шапці копіює все речення.</string>
-    <string name="tips_more_external_title">Кнопки-іконки зовнішніх посилань</string>
-    <string name="tips_more_external_body">Вимкнені за замовчуванням. Додають у спливне вікно компактні кнопки-іконки пошуку слова в Google Картинках, а для японської — ще в JPDB, Nadeshiko та Immersion Kit.</string>
     <string name="tips_more_popup_options_title">Опції спливного вікна</string>
     <string name="tips_more_popup_options_body">Вимкнені за замовчуванням. Кнопки копіювання визначень, автоприховування (після додавання, при виході зі слова, дотик поза вікном) та кольори наголосів чи тонів.</string>
     <string name="tips_more_other_apps_title">З інших додатків</string>

@@ -6,7 +6,10 @@ import javax.xml.parsers.DocumentBuilderFactory
 import org.junit.Test
 import org.w3c.dom.Element
 
-/** Every translation has every string of the English resources, with the same format arguments. */
+/**
+ * Every translation has every string of the English resources, with the same format arguments. The fork's own texts,
+ * all in [FORK_FILE], are the exception: they are translated into Italian only.
+ */
 class TranslationsTest {
     /**
      * English resource files with strings in every module (one or two levels below the root, like `app` and
@@ -93,7 +96,8 @@ class TranslationsTest {
         assertWithMessage("translated locales").that(locales).containsAtLeastElementsIn(pluralCategories.keys)
         for (englishFile in englishFiles) {
             val english = read(englishFile)
-            for (locale in pluralCategories.keys) {
+            val required = if (englishFile.name == FORK_FILE) setOf(FORK_LOCALE) else pluralCategories.keys
+            for (locale in required) {
                 val file = File(englishFile.parentFile.parentFile, "values-$locale/${englishFile.name}")
                 assertWithMessage("$file exists").that(file.exists()).isTrue()
                 val translated = read(file)
@@ -115,6 +119,21 @@ class TranslationsTest {
                 }
             }
         }
+    }
+
+    @Test
+    fun `the fork's strings are only in english and italian`() {
+        val folders = englishFiles.filter { it.name == FORK_FILE }.flatMap { file ->
+            file.parentFile.parentFile.listFiles().orEmpty().filter { File(it, FORK_FILE).exists() }.map { it.name }
+        }
+        assertWithMessage("folders with $FORK_FILE").that(folders.toSet()).containsExactly("values", "values-$FORK_LOCALE")
+    }
+
+    /** Lint reports a missing translation as an error; only the fork's file may turn that off. */
+    @Test
+    fun `only the fork's file excuses missing translations`() {
+        val excused = englishFiles.filter { "MissingTranslation" in it.readText() }
+        assertWithMessage("files without the translation check").that(excused.map { it.name }.toSet()).containsExactly(FORK_FILE)
     }
 
     @Test
@@ -171,5 +190,10 @@ class TranslationsTest {
                 }
             }
         }
+    }
+
+    private companion object {
+        const val FORK_FILE = "fork.xml"
+        const val FORK_LOCALE = "it"
     }
 }

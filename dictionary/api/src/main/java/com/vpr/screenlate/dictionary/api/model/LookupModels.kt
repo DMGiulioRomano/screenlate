@@ -142,13 +142,20 @@ data class DictionaryTagNotes(
     @Transient val sourceLanguage: String? = null,
 )
 
-/** @property lang as [LookupResult.lang]. */
+/**
+ * @property lang as [LookupResult.lang].
+ * @property composition what a Chinese character is made of; null when unknown and in other languages.
+ */
 @Serializable
 data class KanjiResult(
     val character: String,
     val entries: List<KanjiEntry> = emptyList(),
     val lang: String? = null,
-)
+    val composition: CharacterComposition? = null,
+) {
+    /** Whether there is anything to show about the character. */
+    val isKnown: Boolean get() = entries.isNotEmpty() || composition != null
+}
 
 @Serializable
 data class KanjiEntry(

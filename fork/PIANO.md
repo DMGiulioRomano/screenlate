@@ -1,13 +1,13 @@
 # Piano di Screenlate Offline
 
-Aggiornato il 27/12/2026. Ogni passo è una pull request, o più d'una dove indicato. Si passa al successivo solo dopo il
+Aggiornato il 28/12/2026. Ogni passo è una pull request, o più d'una dove indicato. Si passa al successivo solo dopo il
 merge e la prova sul telefono.
 
 | Passo | Cosa | Stato |
 |---|---|---|
 | 0 | Fork, compilazione firmata, controllo privacy | fatto |
 | 1 | Prova sul telefono dell'app ancora com'è | in corso: provate le immagini generate, vedi sotto cosa resta |
-| 2 | Togliere ML Kit, servizi online e `INTERNET` | in corso: 2a, 2b e 2c fatti |
+| 2 | Togliere ML Kit, servizi online e `INTERNET` | in corso: 2a, 2b, 2c e popup cinese fatti, resta 2d |
 | 3 | Schermata "frase intera" | da fare |
 | 4 | Traduzione della frase sul telefono | da fare |
 
@@ -53,7 +53,8 @@ Provato con le immagini generate. **Restano da provare:** video veri, manhua, gi
 
 ## Passo 2: niente rete e niente componenti proprietari
 
-Conviene dividerlo in quattro pull request, in quest'ordine. Ognuna accorcia `known` in `privacy-rules.json`.
+Conviene dividerlo in quattro pull request, in quest'ordine. Ognuna accorcia `known` in `privacy-rules.json`. Prima del 2d è
+entrata una quinta, sul popup cinese, che non tocca `known`.
 
 **2a. ML Kit (fatto).** Motore e dipendenze tolti. Senza una scelta dell'utente una lingua legge con il modello
 consigliato dal catalogo, poi con PaddleOCR, poi con il primo installato (`defaultModelRank` in `OcrModelChoices.kt`). Il
@@ -73,6 +74,19 @@ campo vuoto. I vecchi backup si aprono senza quelle sezioni. `RemovedSettings` c
 chiavi API rimaste: il passo 4 non deve riusare quei nomi (`translation_button` e gli altri), altrimenti si cancellano da
 soli.
 
+**Popup cinese (fatto).** Tre modifiche richieste dall'utente, solo per il cinese le prime due:
+
+- **Composizione.** Il tocco su un carattere mostra radicale, componenti, tipo e spiegazione, anche senza dizionario dei
+  caratteri. I dati vengono da `dictionary.txt` di makemeahanzi (LGPL-3.0 o successiva): la compilazione lo scarica da un
+  commit fissato, ne controlla lo SHA-256 e `fork/character_compositions.py` tiene i campi che servono. Indirizzo e
+  checksum stanno in `dictionary/api/build.gradle.kts`. Le spiegazioni sono in inglese. Alcuni caratteri hanno
+  componenti che i dati non conoscono: la scheda lo dice e non li inventa.
+- **Siti.** Un solo pulsante con Dong Chinese, MDBG, Chinese Grammar Wiki e Tatoeba, che si può nascondere. Tolti Google
+  Immagini, jpdb, Nadeshiko e Immersion Kit, compresa la ricerca di immagini per le note di Anki. `RemovedSettings`
+  cancella all'avvio le loro impostazioni: non riusare quei nomi.
+- **Voce del telefono.** `AndroidSpeechOutput` si ricollega se il motore vocale si chiude o non è più quello predefinito, e
+  in modalità offline accetta solo voci installate.
+
 **2d. Rete.** Aggiornamenti dell'app (`app/.../update`), audio online (`AudioFinder.kt`), catalogo e download
 (`DictionaryCatalog.kt`, `ResumableDownload.kt`, `DownloadRouting.kt`, `DictionaryUpdates.kt`), font del popup
 (`PopupFonts.kt`), modulo di rete (`core/common/.../network`), poi il permesso `INTERNET` e gli altri elencati in `known`.
@@ -82,7 +96,8 @@ Senza rete, dizionari e modelli devono arrivare in altro modo:
 
 - **Inclusi nell'APK**, scaricati durante la compilazione con checksum fissato: CC-CEDICT (7,7 MB), CC-CEDICT Hanzi
   (4,4 MB), le frequenze `wordfreq` (1,8 MB) e PaddleOCR v6 con il suo rilevatore (26 MB). Il primo avvio li installa e
-  l'app legge subito il cinese. `build-logic` ha già `DownloadAssetsTask` e `DownloadCache`. Indirizzi e checksum dei
+  l'app legge subito il cinese. `build-logic` ha già `DownloadAssetsTask` e `DownloadCache`. Il secondo sa
+  controllare uno SHA-256, il primo ancora non glielo passa. Indirizzi e checksum dei
   modelli sono in `dictionaries-v2.json`; quelli di CC-CEDICT puntano a `latest` e vanno fissati a una versione.
 - **Da file** per tutto il resto. L'importazione dei dizionari da file esiste già (`DictionaryImports.importFrom`). Per i
   modelli OCR esistono installazione e controllo (`OcrModelStore.install`), manca la scelta del file.
@@ -119,8 +134,8 @@ Da decidere bene, con test su frasi vere:
 - La frase deve comparire entro circa un secondo sul telefono di prova.
 
 Testi dell'interfaccia: `TranslationsTest` pretende ogni stringa in 27 lingue. Le stringhe del fork stanno in
-`res/values/fork.xml` e `res/values-it/fork.xml`; il test va adattato perché per i soli `fork.xml` basti l'italiano, senza
-allentarlo per il resto, e il lint per le traduzioni mancanti va escluso solo in quei file.
+`res/values/fork.xml` e `res/values-it/fork.xml`: per i soli `fork.xml` bastano inglese e italiano, e il lint per le
+traduzioni mancanti è escluso solo in quei file.
 
 **Fatto quando:** le frasi delle schermate di prova mostrano pinyin e parole corretti; almeno dieci espressioni idiomatiche
 comuni risultano come blocco unico; la schermata si usa sopra le altre app in verticale e in orizzontale.

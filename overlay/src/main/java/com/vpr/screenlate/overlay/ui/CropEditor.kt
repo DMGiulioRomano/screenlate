@@ -65,7 +65,7 @@ class CropEditor(private val context: Context, private val windowManager: Window
     sealed interface CropResult {
         data class Confirmed(val bitmap: Bitmap) : CropResult
         data object Cancelled : CropResult
-        data class SwitchToDeferred(val openImageSearch: Boolean) : CropResult
+        data object SwitchToDeferred : CropResult
         data object ImageReplaced : CropResult
         data object ImageUnavailable : CropResult
     }
@@ -73,7 +73,7 @@ class CropEditor(private val context: Context, private val windowManager: Window
     private sealed interface SelectOutcome {
         data class Confirmed(val box: Box, val remember: Boolean) : SelectOutcome
         data object Cancelled : SelectOutcome
-        data class SwitchToDeferred(val openImageSearch: Boolean) : SelectOutcome
+        data object SwitchToDeferred : SelectOutcome
         data object ImageReplaced : SelectOutcome
     }
 
@@ -90,7 +90,7 @@ class CropEditor(private val context: Context, private val windowManager: Window
      *
      * @param focus initial frame in [image]'s coordinates; the whole image when null.
      * @param remember optional synchronized "Remember area" control (used for original screen screenshots only).
-     * @param allowAlternativeSources whether to show Find image / Another screen / Gallery / Clipboard pills.
+     * @param allowAlternativeSources whether to show Another screen / Gallery / Clipboard pills.
      */
     suspend fun edit(
         image: NoteImage,
@@ -113,7 +113,7 @@ class CropEditor(private val context: Context, private val windowManager: Window
         if (request != generation) return CropResult.Cancelled
         return when (val outcome = select(image, preview, focus, remember, allowAlternativeSources, pasteImage, pickImage)) {
             SelectOutcome.Cancelled -> CropResult.Cancelled
-            is SelectOutcome.SwitchToDeferred -> CropResult.SwitchToDeferred(outcome.openImageSearch)
+            SelectOutcome.SwitchToDeferred -> CropResult.SwitchToDeferred
             SelectOutcome.ImageReplaced -> CropResult.ImageReplaced
             is SelectOutcome.Confirmed -> {
                 val cropped = try {
@@ -326,11 +326,8 @@ class CropEditor(private val context: Context, private val windowManager: Window
     private fun sourcesRow(sessionProvider: () -> Session, paste: (() -> Unit)?, pick: (() -> Unit)?): View {
         val density = context.resources.displayMetrics.density
         val items = buildList {
-            add(Triple(R.drawable.ic_image_search, R.string.crop_find_image) {
-                sessionProvider().finish(SelectOutcome.SwitchToDeferred(openImageSearch = true))
-            })
             add(Triple(R.drawable.ic_screenshot, R.string.crop_another_screen) {
-                sessionProvider().finish(SelectOutcome.SwitchToDeferred(openImageSearch = false))
+                sessionProvider().finish(SelectOutcome.SwitchToDeferred)
             })
             if (pick != null) add(Triple(R.drawable.ic_gallery, R.string.crop_gallery, pick))
             if (paste != null && NoteImageSources.isClipboardImageSupported) {

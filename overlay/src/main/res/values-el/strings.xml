@@ -102,7 +102,6 @@
     <string name="translation_no_sentence">Δεν υπάρχει πρόταση προς μετάφραση.</string>
     <string name="crop_whole_photo">Όλη η φωτογραφία</string>
     <string name="crop_remember_area">Απομνημόνευση περιοχής</string>
-    <string name="overlay_external_google_images">Google Images</string>
     <string name="overlay_error_no_device_ocr_offline">Αυτή η γλώσσα δεν διαθέτει μοντέλο στη συσκευή. Απενεργοποιήστε την επιβεβλημένη λειτουργία εκτός σύνδεσης για να κάνετε λήψη μοντέλου.</string>
     <string name="overlay_freq_harmonic">Αρμ.</string>
     <string name="overlay_freq_average">Μ.Ο.</string>
@@ -193,7 +192,6 @@
     <string name="overlay_attach_picture">Εικόνα</string>
     <string name="overlay_attach_audio">Ήχος</string>
     <string name="overlay_save_as_default">Αποθήκευση ως προεπιλογή</string>
-    <string name="crop_find_image">Εύρεση εικόνας</string>
     <string name="crop_another_screen">Άλλη οθόνη</string>
     <string name="crop_gallery">Συλλογή</string>
     <string name="crop_clipboard">Πρόχειρο</string>
@@ -225,7 +223,6 @@
     <string name="flag_region_ru_ba">Μπασκορτοστάν</string>
     <string name="anki_image_picker_launch_failed">Δεν ήταν δυνατό να ανοίξει το παράθυρο επιλογής εικόνας.</string>
     <string name="anki_image_unreadable">Δεν ήταν δυνατό να ανοίξει η εικόνα.</string>
-    <string name="anki_image_search_failed">Δεν ήταν δυνατό να ανοίξει η αναζήτηση εικόνων.</string>
     <string name="anki_image_transfer_failed">Δεν ήταν δυνατή η επισύναψη της επιλεγμένης εικόνας.</string>
     <string name="anki_sentence_audio_open_failed">Δεν ήταν δυνατό να ανοίξει η ηχογράφηση για αυτή την κάρτα. Δοκιμάστε ξανά.</string>
     <string name="anki_pronunciation_transfer_failed">Δεν ήταν δυνατή η επισύναψη του ήχου προφοράς.</string>

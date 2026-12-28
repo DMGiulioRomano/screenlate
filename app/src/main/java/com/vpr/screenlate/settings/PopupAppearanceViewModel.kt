@@ -168,13 +168,7 @@ class PopupAppearanceViewModel @Inject constructor(
 
     fun setCopyMode(mode: DefinitionCopyMode) = launch { repository.setCopyMode(mode) }
 
-    fun setExternalGoogleImages(enabled: Boolean) = launch { repository.setExternalGoogleImages(enabled) }
-
-    fun setExternalJpdb(enabled: Boolean) = launch { repository.setExternalJpdb(enabled) }
-
-    fun setExternalNadeshiko(enabled: Boolean) = launch { repository.setExternalNadeshiko(enabled) }
-
-    fun setExternalImmersionKit(enabled: Boolean) = launch { repository.setExternalImmersionKit(enabled) }
+    fun setSites(enabled: Boolean) = launch { repository.setSites(enabled) }
 
     fun setTapLookup(enabled: Boolean) = launch { repository.setTapLookup(enabled) }
 

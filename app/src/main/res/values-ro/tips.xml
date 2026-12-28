@@ -28,8 +28,6 @@
     <string name="tips_popup_links_body">Atinge un cuvânt în limba studiată dintr-o definiție, un link de dicționar sau un caracter din titlu pentru a-i deschide intrarea. Folosește Înapoi pentru a reveni.</string>
     <string name="tips_popup_selection_title">Selectare text și copiere propoziție</string>
     <string name="tips_popup_selection_body">Ține apăsat textul dintr-o intrare pentru a selecta și copia fără furigana (completează și {popup-selection-text}). Pictograma de copiere din antet copiază întreaga propoziție.</string>
-    <string name="tips_more_external_title">Butoane pictogramă pentru linkuri externe</string>
-    <string name="tips_more_external_body">Dezactivate implicit. Adaugă butoane pictogramă în fereastra pop-up pentru căutarea cuvântului în Google Imagini și, pentru japoneză, în JPDB, Nadeshiko și Immersion Kit.</string>
     <string name="tips_more_popup_options_title">Opțiuni pop-up</string>
     <string name="tips_more_popup_options_body">Dezactivate implicit. Butoane pentru copierea definițiilor, ascundere automată (după adăugare, în afara cuvântului, atingere în afară) și culori pentru accent sau tonuri.</string>
     <string name="tips_more_other_apps_title">Din alte aplicații</string>

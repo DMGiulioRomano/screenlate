@@ -102,7 +102,6 @@
     <string name="translation_no_sentence">Kein Satz zum Übersetzen.</string>
     <string name="crop_whole_photo">Ganzes Foto</string>
     <string name="crop_remember_area">Bereich merken</string>
-    <string name="overlay_external_google_images">Google Bilder</string>
     <string name="overlay_error_no_device_ocr_offline">Für diese Sprache gibt es kein Modell auf dem Gerät. Deaktiviere den erzwungenen Offline-Modus, um eines herunterzuladen.</string>
     <string name="overlay_freq_harmonic">Harm.</string>
     <string name="overlay_freq_average">Ø</string>
@@ -193,7 +192,6 @@
     <string name="overlay_attach_picture">Bild</string>
     <string name="overlay_attach_audio">Audio</string>
     <string name="overlay_save_as_default">Als Standard speichern</string>
-    <string name="crop_find_image">Bild suchen</string>
     <string name="crop_another_screen">Anderer Bildschirm</string>
     <string name="crop_gallery">Galerie</string>
     <string name="crop_clipboard">Zwischenablage</string>
@@ -225,7 +223,6 @@
     <string name="flag_region_ru_ba">Baschkortostan</string>
     <string name="anki_image_picker_launch_failed">Die Bildauswahl konnte nicht geöffnet werden.</string>
     <string name="anki_image_unreadable">Das Bild konnte nicht geöffnet werden.</string>
-    <string name="anki_image_search_failed">Die Bildersuche konnte nicht geöffnet werden.</string>
     <string name="anki_image_transfer_failed">Das ausgewählte Bild konnte nicht angehängt werden.</string>
     <string name="anki_sentence_audio_open_failed">Die Aufnahme für diese Karte konnte nicht geöffnet werden. Versuche es erneut.</string>
     <string name="anki_pronunciation_transfer_failed">Die Aussprache konnte nicht angehängt werden.</string>

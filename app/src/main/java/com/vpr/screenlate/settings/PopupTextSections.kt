@@ -106,8 +106,10 @@ fun PopupTextSections(viewModel: PopupAppearanceViewModel = hiltViewModel()) {
                 PronunciationColorsRow(it, current, viewModel)
                 HorizontalDivider()
             }
-            ExternalLinksRows(current, shown.support.hasJapaneseExternalLinks, viewModel)
-            HorizontalDivider()
+            if (shown.support.hasChineseTools) {
+                SitesRow(current, viewModel)
+                HorizontalDivider()
+            }
             Text(stringResource(R.string.popup_font_title), style = MaterialTheme.typography.labelLarge)
             FontChoice(current, installed, shown, viewModel)
             FontSources(installed, shown, viewModel)
@@ -117,9 +119,6 @@ fun PopupTextSections(viewModel: PopupAppearanceViewModel = hiltViewModel()) {
     } else {
         SectionCard(title = stringResource(R.string.popup_font_title)) {
             Hint(stringResource(R.string.popup_font_hint))
-            ExternalLinksRows(current, shown.support.hasJapaneseExternalLinks, viewModel)
-            HorizontalDivider()
-            Text(stringResource(R.string.popup_font_title), style = MaterialTheme.typography.labelLarge)
             FontChoice(current, installed, shown, viewModel)
             TextSizes(current, shown.fontStrings.weightInfo, viewModel)
             Preview(previewTypeface, current, shown)
@@ -132,41 +131,6 @@ fun PopupTextSections(viewModel: PopupAppearanceViewModel = hiltViewModel()) {
     }
 }
 
-@Composable
-private fun ExternalLinksRows(
-    appearance: PopupAppearance,
-    hasJapaneseLinks: Boolean,
-    viewModel: PopupAppearanceViewModel,
-) {
-    Text(stringResource(R.string.popup_external_links_title), style = MaterialTheme.typography.labelLarge)
-    SwitchRow(
-        label = stringResource(R.string.popup_external_google_images),
-        checked = appearance.externalGoogleImages,
-        onChange = viewModel::setExternalGoogleImages,
-        hint = stringResource(R.string.popup_external_google_images_hint),
-    )
-    if (hasJapaneseLinks) {
-        SwitchRow(
-            label = stringResource(R.string.popup_external_jpdb),
-            checked = appearance.externalJpdb,
-            onChange = viewModel::setExternalJpdb,
-            hint = stringResource(R.string.popup_external_jpdb_hint),
-        )
-        SwitchRow(
-            label = stringResource(R.string.popup_external_nadeshiko),
-            checked = appearance.externalNadeshiko,
-            onChange = viewModel::setExternalNadeshiko,
-            hint = stringResource(R.string.popup_external_nadeshiko_hint),
-        )
-        SwitchRow(
-            label = stringResource(R.string.popup_external_immersion_kit),
-            checked = appearance.externalImmersionKit,
-            onChange = viewModel::setExternalImmersionKit,
-            hint = stringResource(R.string.popup_external_immersion_kit_hint),
-        )
-    }
-}
-
 /** Colors the shown language's words by pronunciation, such as Japanese pitch accent types. */
 @Composable
 fun PronunciationColorsRow(strings: PronunciationColorStrings, appearance: PopupAppearance, viewModel: PopupAppearanceViewModel) {
@@ -175,6 +139,17 @@ fun PronunciationColorsRow(strings: PronunciationColorStrings, appearance: Popup
         checked = appearance.pronunciationColors,
         onChange = viewModel::setPronunciationColors,
         hint = stringResource(strings.hint),
+    )
+}
+
+/** The button of Chinese entries that opens the word on a site, in the browser. */
+@Composable
+fun SitesRow(appearance: PopupAppearance, viewModel: PopupAppearanceViewModel) {
+    SwitchRow(
+        label = stringResource(R.string.popup_sites),
+        checked = appearance.sites,
+        onChange = viewModel::setSites,
+        hint = stringResource(R.string.popup_sites_hint),
     )
 }
 

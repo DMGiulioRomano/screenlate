@@ -24,6 +24,7 @@ import com.vpr.screenlate.core.common.settings.LanguageProfiles
 import com.vpr.screenlate.core.ocr.model.OcrModelStore
 import com.vpr.screenlate.core.ocr.model.DeviceOcr
 import com.vpr.screenlate.core.ocr.model.OcrModelChoices
+import com.vpr.screenlate.dictionary.api.characters.CharacterCompositions
 import com.vpr.screenlate.overlay.install.LanguageInstallation
 import com.vpr.screenlate.overlay.settings.OverlaySettingsRepository
 import com.vpr.screenlate.dictionary.api.DictionaryEngine
@@ -101,7 +102,7 @@ internal class LanguageTestFixture : AutoCloseable {
         val appSettings = AppSettingsRepository(preferences)
         val collections = OfflineAudioCollections(context)
         val audioSettings = AudioSettingsRepository(preferences, collections)
-        val lookup = DictionaryLookup(repository, engine, LookupSettingsRepository(preferences)) { imports }
+        val lookup = DictionaryLookup(repository, engine, LookupSettingsRepository(preferences), CharacterCompositions(context)) { imports }
         return SearchViewModel(
             lookup, AnkiDroid(context), AnkiNotes(ReadOnlyAnki(), ankiSettings), AudioFinder(context, client, audioSettings, appSettings, collections),
             audioSettings, AudioPlayer(context, audioSettings, PlaybackCoordinator(), appSettings),

@@ -47,8 +47,8 @@ interface LanguageSupport {
     /** On-device recognizer to use. */
     val ocrScript: OcrScript
 
-    /** Whether the language supports Japanese-specific external search tools (JPDB, Nadeshiko, Immersion Kit). */
-    val hasJapaneseExternalLinks: Boolean get() = false
+    /** Whether the popup has what only Chinese in Mandarin offers, such as the "Sites" button. */
+    val hasChineseTools: Boolean get() = false
 
     /**
      * A word as OCR read it, with letters that engines take from another script written in the language's own; one

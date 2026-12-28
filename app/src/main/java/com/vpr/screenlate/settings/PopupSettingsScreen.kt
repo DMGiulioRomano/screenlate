@@ -54,9 +54,10 @@ fun PopupSettingsScreen(onBack: () -> Unit, viewModel: PopupAppearanceViewModel 
             val current = appearance
             val stored = overlay
             if (current != null && stored != null) {
-                // With several languages the pronunciation colors are in the language's card.
+                // With several languages the pronunciation colors and the sites are in the language's card.
                 val pronunciation = if (profiles.several) null else shown.pronunciationColorStrings
-                PopupContentCard(current, stored.showSourceText, pronunciation, viewModel)
+                val hasSites = !profiles.several && shown.support.hasChineseTools
+                PopupContentCard(current, stored.showSourceText, pronunciation, hasSites, viewModel)
                 AutoHideCard(stored, viewModel)
                 VideoAutoPauseCard(
                     settings = stored,
@@ -99,6 +100,7 @@ private fun PopupContentCard(
     appearance: PopupAppearance,
     showSourceText: Boolean,
     pronunciation: PronunciationColorStrings?,
+    hasSites: Boolean,
     viewModel: PopupAppearanceViewModel,
 ) {
     SectionCard(title = stringResource(R.string.popup_content_title)) {
@@ -109,6 +111,7 @@ private fun PopupContentCard(
             hint = stringResource(R.string.popup_show_source_hint),
         )
         if (pronunciation != null) PronunciationColorsRow(pronunciation, appearance, viewModel)
+        if (hasSites) SitesRow(appearance, viewModel)
         SwitchRow(
             label = stringResource(R.string.popup_tap_lookup),
             checked = appearance.tapLookup,

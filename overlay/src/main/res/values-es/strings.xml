@@ -102,7 +102,6 @@
     <string name="translation_no_sentence">No hay ninguna frase que traducir.</string>
     <string name="crop_whole_photo">Foto completa</string>
     <string name="crop_remember_area">Recordar área</string>
-    <string name="overlay_external_google_images">Google Imágenes</string>
     <string name="overlay_error_no_device_ocr_offline">Este idioma no tiene modelo en el dispositivo. Desactiva el modo sin conexión forzado para descargar uno.</string>
     <string name="overlay_freq_harmonic">Arm.</string>
     <string name="overlay_freq_average">Prom.</string>
@@ -193,7 +192,6 @@
     <string name="overlay_attach_picture">Imagen</string>
     <string name="overlay_attach_audio">Audio</string>
     <string name="overlay_save_as_default">Guardar como predeterminado</string>
-    <string name="crop_find_image">Buscar imagen</string>
     <string name="crop_another_screen">Otra pantalla</string>
     <string name="crop_gallery">Galería</string>
     <string name="crop_clipboard">Portapapeles</string>
@@ -225,7 +223,6 @@
     <string name="flag_region_ru_ba">Baskortostán</string>
     <string name="anki_image_picker_launch_failed">No se pudo abrir el selector de imágenes.</string>
     <string name="anki_image_unreadable">No se pudo abrir la imagen.</string>
-    <string name="anki_image_search_failed">No se pudo abrir la búsqueda de imágenes.</string>
     <string name="anki_image_transfer_failed">No se pudo adjuntar la imagen seleccionada.</string>
     <string name="anki_sentence_audio_open_failed">No se pudo abrir la grabación para esta tarjeta. Vuelve a intentarlo.</string>
     <string name="anki_pronunciation_transfer_failed">No se pudo adjuntar el audio de pronunciación.</string>

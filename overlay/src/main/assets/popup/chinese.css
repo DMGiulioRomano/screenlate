@@ -1,0 +1,66 @@
+/* Parts of the page that only Chinese has: the "Sites" button of an entry and of a character. */
+
+.entry-actions .action-sites,
+.character-actions .action-sites {
+    color: var(--muted);
+}
+
+.character-actions {
+    float: right;
+}
+
+/* What a character is made of: a label with one line for each part. */
+
+.composition-own {
+    margin: 4px 0;
+}
+
+.composition .kanji-row {
+    align-items: baseline;
+}
+
+.composition .kanji-label {
+    min-width: 6em;
+}
+
+.composition-values {
+    min-width: 0;
+}
+
+.composition-value > * {
+    margin-right: 6px;
+}
+
+.composition-character {
+    font-size: 1.5em;
+    line-height: 1.4;
+}
+
+button.composition-character {
+    margin-left: -6px;
+    margin-right: 0;
+    padding: 0 6px;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--accent);
+    font-family: inherit;
+    cursor: pointer;
+}
+
+button.composition-character:active {
+    background: var(--chip-bg);
+}
+
+.composition-count,
+.composition-missing {
+    color: var(--muted);
+}
+
+.composition-role {
+    display: inline-block;
+    padding: 0 5px;
+    border-radius: 4px;
+    background: var(--tag-bg);
+    font-size: 0.85em;
+}
