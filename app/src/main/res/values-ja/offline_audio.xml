@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="audio_pack_title">オフライン音声</string>
-    <string name="audio_pack_only">オフラインコレクションのみ</string>
-    <string name="audio_pack_only_hint">インストール済みの録音を使います。録音がない場合はシステム音声で読み上げます。</string>
     <string name="audio_pack_import">コレクションをインポート</string>
     <string name="audio_pack_replace">差し替えファイルをインポート</string>
     <string name="audio_pack_imported">ファイルからインポート済み · %1$s</string>

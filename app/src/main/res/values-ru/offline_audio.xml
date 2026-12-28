@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="audio_pack_title">Офлайн-аудио</string>
-    <string name="audio_pack_only">Только офлайн-коллекции</string>
-    <string name="audio_pack_only_hint">Использовать установленные записи; при их отсутствии — системный синтез речи.</string>
     <string name="audio_pack_import">Импортировать коллекцию</string>
     <string name="audio_pack_replace">Импортировать замену</string>
     <string name="audio_pack_imported">Из файла · %1$s</string>

@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="audio_pack_title">Audio offline</string>
-    <string name="audio_pack_only">Doar colecțiile offline</string>
-    <string name="audio_pack_only_hint">Folosește înregistrările instalate. Când nu există o înregistrare, folosește vocea sistemului.</string>
     <string name="audio_pack_import">Importă o colecție</string>
     <string name="audio_pack_replace">Importă un înlocuitor</string>
     <string name="audio_pack_imported">Importată din fișier · %1$s</string>

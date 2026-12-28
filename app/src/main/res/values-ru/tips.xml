@@ -48,7 +48,6 @@
     <string name="first_run_intro_bubble_title">Вытяните кнопку и наведите на слово</string>
     <string name="first_run_intro_bubble_body">Вытяните плавающую кнопку от края для сканирования экрана и наводите на слова. Нажмите на кнопку для повторного скана при смене текста.</string>
     <string name="first_run_intro_dicts_title">Языки и словари</string>
-    <string name="first_run_intro_dicts_body">Далее выберите изучаемый язык и скачайте словари из каталога или импортируйте свои в формате Yomitan.</string>
     <string name="first_run_intro_anki_title">Экспорт в Anki</string>
     <string name="first_run_intro_anki_body">При желании сохраняйте слова с определениями, предложением, озвучкой и скриншотом прямо в AnkiDroid.</string>
     <string name="tips_more_yomitan_title">Импорт из Yomitan</string>

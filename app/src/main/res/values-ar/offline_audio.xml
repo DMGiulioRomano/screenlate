@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="audio_pack_title">صوت بلا اتصال</string>
-    <string name="audio_pack_only">مجموعات الصوت بلا اتصال فقط</string>
-    <string name="audio_pack_only_hint">يستخدم التسجيلات المثبّتة. إذا لم يتوفر تسجيل، ينطق صوت النظام الكلمة.</string>
     <string name="audio_pack_import">استيراد مجموعة</string>
     <string name="audio_pack_replace">استيراد ملف بديل</string>
     <string name="audio_pack_imported">مستوردة من ملف · %1$s</string>

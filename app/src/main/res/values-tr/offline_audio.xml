@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="audio_pack_title">Çevrimdışı ses</string>
-    <string name="audio_pack_only">Yalnızca çevrimdışı koleksiyonlar</string>
-    <string name="audio_pack_only_hint">Yüklü kayıtları kullanır. Kayıt yoksa sistem sesi sözcüğü okur.</string>
     <string name="audio_pack_import">Koleksiyonu içe aktar</string>
     <string name="audio_pack_replace">Yerine yeni dosya aktar</string>
     <string name="audio_pack_imported">Dosyadan aktarıldı · %1$s</string>

@@ -64,7 +64,7 @@ fun OcrModelRows(
     }
     LabelWithInfo(
         stringResource(R.string.ocr_models_heading),
-        stringResource(R.string.ocr_models_info),
+        stringResource(R.string.ocr_models_local_info),
         style = MaterialTheme.typography.titleMedium,
     )
     lists.orEmpty().forEach { list ->

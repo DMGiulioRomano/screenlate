@@ -32,7 +32,6 @@
     <string name="crop_frame">Khung</string>
     <string name="crop_cancel">Hủy</string>
     <string name="crop_add">Thêm</string>
-    <string name="overlay_no_kanji">Không tìm thấy ký tự trong từ điển kanji nào. Tải từ điển kanji trong mục Từ điển.</string>
     <string name="overlay_kanji_onyomi">On</string>
     <string name="overlay_kanji_kunyomi">Kun</string>
     <string name="overlay_character_pinyin">Pinyin</string>

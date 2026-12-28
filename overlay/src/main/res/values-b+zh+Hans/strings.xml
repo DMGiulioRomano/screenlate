@@ -32,7 +32,6 @@
     <string name="crop_frame">选框</string>
     <string name="crop_cancel">取消</string>
     <string name="crop_add">添加</string>
-    <string name="overlay_no_kanji">汉字词典中未收录该字。可在“词典”中下载汉字词典。</string>
     <string name="overlay_kanji_onyomi">音读</string>
     <string name="overlay_kanji_kunyomi">训读</string>
     <string name="overlay_character_pinyin">拼音</string>

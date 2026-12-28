@@ -32,7 +32,6 @@
     <string name="crop_frame">قاب</string>
     <string name="crop_cancel">لغو</string>
     <string name="crop_add">افزودن</string>
-    <string name="overlay_no_kanji">نویسه در هیچ واژه‌نامه کانجی یافت نشد. واژه‌نامه‌های کانجی را در بخش «واژه‌نامه‌ها» بارگیری کنید.</string>
     <string name="overlay_kanji_onyomi">اون</string>
     <string name="overlay_kanji_kunyomi">کون</string>
     <string name="overlay_character_pinyin">پین‌یین</string>

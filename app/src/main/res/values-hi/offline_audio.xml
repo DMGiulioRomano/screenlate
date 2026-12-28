@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="audio_pack_title">ऑफ़लाइन ऑडियो</string>
-    <string name="audio_pack_only">सिर्फ़ ऑफ़लाइन संग्रह</string>
-    <string name="audio_pack_only_hint">इंस्टॉल की गई रिकॉर्डिंग चलाता है। रिकॉर्डिंग न मिलने पर सिस्टम की आवाज़ शब्द पढ़ती है।</string>
     <string name="audio_pack_import">संग्रह इंपोर्ट करें</string>
     <string name="audio_pack_replace">बदली हुई फ़ाइल इंपोर्ट करें</string>
     <string name="audio_pack_imported">फ़ाइल से इंपोर्ट किया गया · %1$s</string>

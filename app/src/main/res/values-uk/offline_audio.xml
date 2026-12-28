@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="audio_pack_title">Офлайн-аудіо</string>
-    <string name="audio_pack_only">Лише офлайн-колекції</string>
-    <string name="audio_pack_only_hint">Відтворює встановлені записи. Якщо запису немає, слово озвучує система.</string>
     <string name="audio_pack_import">Імпортувати колекцію</string>
     <string name="audio_pack_replace">Імпортувати заміну</string>
     <string name="audio_pack_imported">Імпортовано з файлу · %1$s</string>

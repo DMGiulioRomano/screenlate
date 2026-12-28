@@ -49,12 +49,10 @@
     <string name="dictionaries_import_failed">Import eșuat: %1$s</string>
     <string name="dictionaries_import_failed_named">%1$s: import eșuat — %2$s</string>
     <string name="dictionaries_last_term">Cel puțin un dicționar cu definiții trebuie să rămână activat.</string>
-    <string name="dictionaries_remote_css">⚠ Foaia de stil încarcă resurse de pe %1$s; momentul consultărilor este expus acestui server. Sunt permise doar fonturi și foi de stil; celelalte fișiere sunt blocate.</string>
     <string name="dictionaries_import_no_space">Spațiu insuficient pentru a importa %1$s: necesar ~%2$s, disponibil %3$s. Eliberați spațiu și încercați din nou.</string>
     <string name="dictionaries_installed">Instalate</string>
     <string name="dictionaries_none">Niciun dicționar instalat.</string>
     <string name="dictionaries_order_hint">Trageți mânerul pentru reordonare; dicționarele de sus apar primele. Atingeți un element pentru detalii.</string>
-    <string name="dictionaries_catalog">Disponibile pentru descărcare</string>
     <string name="dictionaries_delete_title">Ștergeți dicționarul?</string>
     <string name="dictionaries_delete_message">%1$s va fi eliminat de pe acest dispozitiv.</string>
     <string name="dictionaries_reorder">Reordonează</string>
@@ -176,7 +174,6 @@
     <string name="audio_title">Audio</string>
     <string name="audio_playback">Redare</string>
     <string name="audio_auto_play">Redare automată</string>
-    <string name="audio_sources_hint">Interogate de sus în jos; primul clip disponibil este redat și exportat în note. Atingeți pentru editare.</string>
     <string name="audio_add_source">Adaugă sursă audio</string>
     <string name="search_title">Căutare cuvinte</string>
     <string name="search_hint">Cuvânt sau text</string>
@@ -265,7 +262,6 @@
     <string name="settings_recognition_summary">Modele pe dispozitiv, text aplicație</string>
     <string name="settings_audio_summary">Redare, surse audio, înregistrarea propozițiilor</string>
     <string name="reset_audio_text">Setările de redare, sursele audio, ordinea regiunilor și setările de înregistrare a propozițiilor revin la valorile implicite.</string>
-    <string name="reset_recognition_text">Modelele selectate pe dispozitiv și setările de text aplicație vor fi resetate la valorile implicite. Modelele descărcate se păstrează.</string>
     <string name="recognition_app_text_title">Text aplicație</string>
     <string name="recognition_test_title">Test</string>
     <string name="recognition_test_hint">Rulează OCR pe o imagine selectată și afișează rezultatul și latența fiecărui motor.</string>
@@ -279,7 +275,6 @@
     </plurals>
     <string name="yomitan_import_title">Import din Yomitan</string>
     <string name="about_title">Despre</string>
-    <string name="settings_about_summary">Versiune, actualizări, licențe, jurnale</string>
     <string name="about_version">Versiunea %1$s</string>
     <string name="about_description">Dicționar pop-up pe ecran pentru învățarea limbilor.</string>
     <string name="about_author">Autor: vpr</string>
@@ -383,7 +378,6 @@
     <string name="audio_reset_sources">Restabilește sursele implicite</string>
     <string name="audio_reset_sources_title">Resetați sursele audio?</string>
     <string name="audio_regions">Regiuni</string>
-    <string name="audio_regions_hint">Prioritizează înregistrările și transcrierile Wiktionary după ordinea regiunilor.</string>
     <string name="audio_region_us">Statele Unite</string>
     <string name="audio_region_uk">Regatul Unit</string>
     <string name="audio_region_latin_america">America Latină</string>
@@ -460,7 +454,6 @@
     <string name="popup_font_system">Font japonez de sistem</string>
     <string name="popup_font_system_hint">Preinstalat</string>
     <string name="popup_font_script_only">Doar pentru text în japoneză</string>
-    <string name="popup_font_script_only_hint">Scrierea latină, chirilică și alte scrieri folosesc fontul de sistem. Se aplică fonturilor descărcate și locale.</string>
     <string name="popup_font_downloaded">Descărcat</string>
     <string name="popup_font_own_file">Fișier local</string>
     <string name="popup_font_delete">Șterge %1$s</string>
@@ -545,7 +538,6 @@
     <string name="popup_font_script_only_zh">Doar pentru text în chineză</string>
     <string name="popup_font_script_only_yue">Doar pentru text în cantoneză</string>
     <string name="popup_font_script_only_ko">Doar pentru text în coreeană</string>
-    <string name="popup_font_script_only_hint_any">Alte scrieri folosesc fontul de sistem. Se aplică fonturilor descărcate și locale.</string>
     <string name="popup_text_weight_info_languages">Crește lizibilitatea textului subțire. Se aplică doar scrierii limbii țintă când „Doar pentru text în …” este activat sau când se folosește fontul de sistem; altfel se aplică întregului text.\n\nFolosește grosimile native ale fontului. Fonturile cu o singură grosime trec direct de la normal la gros, deci mediu arată ca normal.\n\nConturul literelor adaugă o linie fină în jurul oricărui font, cumulându-se cu grosimea.</string>
     <string name="languages_settings_hint">Setările de mai jos sunt per limbă; celelalte setări de pe această pagină sunt globale.</string>
     <string name="anki_languages_hint">Pachetul, tipul de notă, șabloanele, etichetele și regulile pentru duplicate sunt per limbă.</string>
@@ -610,10 +602,8 @@
     <string name="about_dictionaries_show">Arată tot (%1$d)</string>
     <string name="about_dictionaries_hide">Ascunde</string>
     <string name="dictionaries_notifications_title">Notificări de progres</string>
-    <string name="dictionaries_notifications_text">Necesare pentru afișarea progresului de descărcare și import în fundal.</string>
     <string name="dictionaries_notifications_allow">Permite</string>
     <string name="notifications_explain_title">Notificări</string>
-    <string name="notifications_explain_text">Necesare pentru afișarea progresului de descărcare și import al dicționarelor, precum și pentru notificarea persistentă a serviciului (configurată în „%1$s”).</string>
     <string name="dictionaries_languages">Limbi</string>
     <string name="dictionaries_languages_edit">Modifică</string>
     <string name="dictionaries_languages_title">Limbi ale dicționarului</string>
@@ -763,13 +753,11 @@
     <string name="accessibility_disclosure_reads_title">Date accesate</string>
     <string name="accessibility_disclosure_reads">• Capturi de ecran la atingerea sau tragerea bulei (cu Doar textul aplicației: exclusiv pentru imaginile notelor Anki).\n• Textul de pe ecran al aplicațiilor la aceleași acțiuni când Citește textul aplicației sau Doar textul aplicației este activat.\n• Numele de pachet al aplicației active, limitele tastaturii și ale barelor de sistem pentru a respecta aplicațiile ascunse și a evita suprapunerea.</string>
     <string name="accessibility_disclosure_sends_title">Transmitere de date</string>
-    <string name="accessibility_disclosure_sends">• Textul este recunoscut pe acest dispozitiv: capturile de ecran nu sunt transmise.\n• Termenii și citirile sunt trimise surselor audio configurate pentru pronunție.\n• Notele sunt exportate local către AnkiDroid.</string>
     <string name="accessibility_disclosure_outro">Serviciul nu efectuează atingeri și nu introduce text automat. Datele capturate nu sunt stocate: capturile de ecran rămân în memorie doar până când bula revine la margine, notele Anki primesc doar decupajul selectat, iar jurnalele exclud textul de pe ecran.</string>
     <string name="accessibility_disclosure_agree">De acord</string>
     <string name="accessibility_disclosure_later">Nu acum</string>
     <string name="about_accessibility_disclosure">Utilizarea datelor de accesibilitate</string>
     <string name="ocr_models_heading">Model pe dispozitiv</string>
-    <string name="ocr_models_info">Recunoașterea pe dispozitiv folosește modele per limbă. Modelele necesită descărcare și selectare din lista de limbi.</string>
     <string name="ocr_models_none">Niciunul</string>
     <string name="ocr_models_dialog_title">%1$s: model pe dispozitiv</string>
     <string name="ocr_models_empty">Niciun model pe dispozitiv nu acceptă această limbă.</string>
@@ -781,7 +769,6 @@
     <string name="ocr_models_delete_text">Modelul „%1$s” (%2$s) va fi șters.</string>
     <string name="ocr_models_delete_shared">Eliminat și pentru: %1$s.</string>
     <string name="language_setup_main_model">Model principal</string>
-    <string name="language_setup_models_info">Modelul principal asigură recunoașterea pe dispozitiv. Celelalte modele bifate se descarcă pentru selectare ulterioară în setările de Recunoaștere text.</string>
     <string name="nav_home">Acasă</string>
     <string name="nav_search">Căutare</string>
     <string name="list_separator">,\u0020</string>
@@ -997,9 +984,6 @@
     <string name="tips_engine_device_detail">Textul afișat a fost recunoscut pe acest dispozitiv.</string>
     <string name="tips_engine_draft_detail">Ciornă pe dispozitiv: textul din apropierea punctului de vizare, afișat în timp ce restul ecranului este recunoscut; Anki așteaptă finalizarea recunoașterii.</string>
     <string name="tips_engine_app_text_detail">Text aplicație: citit direct din aplicație fără captură sau OCR; instantaneu și exact când este acceptat.</string>
-    <string name="backup_cancel_imports_title">Anulați descărcările active?</string>
-    <string name="backup_cancel_imports_message">Descărcările active de dicționare sau modele de recunoaștere vor fi anulate înainte de restaurarea copiei de rezervă.</string>
-    <string name="backup_cancel_imports_confirm">Anulează descărcările și restaurează</string>
     <string name="sentence_recording_audio_permission_blocked">Permisiunea de înregistrare audio este blocată. Activați-o în setările aplicației.</string>
     <string name="audio_pack_help_title">Cum să imporți audio</string>
     <string name="audio_pack_help_ja">Japoneză (Local Audio): alege arhiva local-yomichan-audio-collection (.tar.xz, .tar.gz, .tar.bz2, .tar sau .zip) ca un singur fișier, fără dezarhivare. Include Forvo, JapanesePod101, NHK 2016 și Shinmeikai 8. Păstrează aproximativ 1/3 spațiu liber suplimentar față de dimensiunea arhivei; conversia rulează în fundal.</string>

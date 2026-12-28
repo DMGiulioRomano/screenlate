@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="audio_pack_title">Audio sin conexión</string>
-    <string name="audio_pack_only">Solo colecciones sin conexión</string>
-    <string name="audio_pack_only_hint">Usa las grabaciones instaladas. Si falta una, recurre a la voz del sistema.</string>
     <string name="audio_pack_import">Importar colección</string>
     <string name="audio_pack_replace">Importar reemplazo</string>
     <string name="audio_pack_imported">Importada desde un archivo · %1$s</string>

@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="audio_pack_title">離線音訊</string>
-    <string name="audio_pack_only">只使用離線錄音庫</string>
-    <string name="audio_pack_only_hint">播放已安裝的錄音。沒有錄音時使用系統語音朗讀。</string>
     <string name="audio_pack_import">匯入錄音庫</string>
     <string name="audio_pack_replace">匯入替換檔案</string>
     <string name="audio_pack_imported">已從檔案匯入 · %1$s</string>

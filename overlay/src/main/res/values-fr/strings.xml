@@ -32,7 +32,6 @@
     <string name="crop_frame">Cadre</string>
     <string name="crop_cancel">Annuler</string>
     <string name="crop_add">Ajouter</string>
-    <string name="overlay_no_kanji">Caractère introuvable dans les dictionnaires de kanji. Téléchargez des dictionnaires de kanji dans Dictionnaires.</string>
     <string name="overlay_kanji_onyomi">On</string>
     <string name="overlay_kanji_kunyomi">Kun</string>
     <string name="overlay_character_pinyin">Pinyin</string>

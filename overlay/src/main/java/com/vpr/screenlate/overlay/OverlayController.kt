@@ -2724,7 +2724,7 @@ class OverlayController(
                 }
                 pushedViewDepth++
                 popupNotes.onResultsHidden()
-                popup.push(PageState.kanji(service, pageTheme(), result, service.getString(R.string.overlay_no_kanji), language))
+                popup.push(PageState.kanji(service, pageTheme(), result, service.getString(R.string.overlay_no_character), language))
             }
         }
 

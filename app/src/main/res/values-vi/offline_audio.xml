@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="audio_pack_title">Âm thanh ngoại tuyến</string>
-    <string name="audio_pack_only">Chỉ dùng bộ âm thanh ngoại tuyến</string>
-    <string name="audio_pack_only_hint">Dùng bản thu đã cài đặt. Khi thiếu bản thu, thiết bị dùng giọng hệ thống.</string>
     <string name="audio_pack_import">Nhập bộ âm thanh</string>
     <string name="audio_pack_replace">Nhập tệp thay thế</string>
     <string name="audio_pack_imported">Đã nhập từ tệp · %1$s</string>

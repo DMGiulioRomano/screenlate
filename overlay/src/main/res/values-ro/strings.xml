@@ -32,7 +32,6 @@
     <string name="crop_frame">Cadru</string>
     <string name="crop_cancel">Anulează</string>
     <string name="crop_add">Adaugă</string>
-    <string name="overlay_no_kanji">Caracterul nu a fost găsit în niciun dicționar de kanji. Descărcați dicționare de kanji din Dicționare.</string>
     <string name="overlay_kanji_onyomi">On</string>
     <string name="overlay_kanji_kunyomi">Kun</string>
     <string name="overlay_character_pinyin">Pinyin</string>

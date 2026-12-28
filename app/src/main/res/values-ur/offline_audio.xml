@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="audio_pack_title">آف لائن آڈیو</string>
-    <string name="audio_pack_only">صرف آف لائن مجموعے</string>
-    <string name="audio_pack_only_hint">انسٹال شدہ ریکارڈنگ استعمال ہوتی ہیں۔ ریکارڈنگ نہ ہو تو سسٹم لفظ پڑھتا ہے۔</string>
     <string name="audio_pack_import">مجموعہ درآمد کریں</string>
     <string name="audio_pack_replace">متبادل فائل درآمد کریں</string>
     <string name="audio_pack_imported">فائل سے درآمد کیا گیا · %1$s</string>

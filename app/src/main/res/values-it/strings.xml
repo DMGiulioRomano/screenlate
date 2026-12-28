@@ -54,12 +54,10 @@
     <string name="dictionaries_import_failed">Importazione non riuscita: %1$s</string>
     <string name="dictionaries_import_failed_named">%1$s: importazione non riuscita — %2$s</string>
     <string name="dictionaries_last_term">Almeno un dizionario di definizioni deve restare attivo.</string>
-    <string name="dictionaries_remote_css">⚠ Il foglio di stile carica risorse da %1$s; l’orario delle ricerche è esposto a questo server. Sono consentiti solo caratteri e fogli di stile; gli altri file sono bloccati.</string>
     <string name="dictionaries_import_no_space">Spazio di archiviazione insufficiente per importare %1$s: ~%2$s richiesti, %3$s disponibili. Libera spazio e riprova.</string>
     <string name="dictionaries_installed">Installati</string>
     <string name="dictionaries_none">Nessun dizionario installato.</string>
     <string name="dictionaries_order_hint">Trascina la maniglia per riordinare; i dizionari più in alto compaiono per primi. Tocca un elemento per i dettagli.</string>
-    <string name="dictionaries_catalog">Disponibili per il download</string>
     <string name="dictionaries_delete_title">Eliminare il dizionario?</string>
     <string name="dictionaries_delete_message">%1$s verrà rimosso da questo dispositivo.</string>
     <string name="dictionaries_reorder">Riordina</string>
@@ -184,7 +182,6 @@
     <string name="audio_title">Audio</string>
     <string name="audio_playback">Riproduzione</string>
     <string name="audio_auto_play">Riproduzione automatica dell’audio</string>
-    <string name="audio_sources_hint">Interrogate dall’alto in basso; la prima clip disponibile viene riprodotta ed esportata nelle note. Tocca per modificare.</string>
     <string name="audio_add_source">Aggiungi fonte audio</string>
     <string name="search_title">Cerca parole</string>
     <string name="search_hint">Parola o testo</string>
@@ -273,7 +270,6 @@
     <string name="settings_recognition_summary">Modelli sul dispositivo, testo delle app</string>
     <string name="settings_audio_summary">Riproduzione, sorgenti audio, registrazione di frasi</string>
     <string name="reset_audio_text">Le impostazioni di riproduzione, sorgenti audio, ordine delle regioni e registrazione di frasi verranno ripristinate ai valori predefiniti.</string>
-    <string name="reset_recognition_text">I modelli sul dispositivo selezionati e le impostazioni del testo delle app verranno ripristinati ai valori predefiniti. I modelli scaricati vengono mantenuti.</string>
         <string name="recognition_app_text_title">Testo delle app</string>
 <string name="recognition_test_title">Prova</string>
     <string name="recognition_test_hint">Esegue l’OCR su un’immagine selezionata e mostra output e latenza per motore.</string>
@@ -287,7 +283,6 @@
     </plurals>
     <string name="yomitan_import_title">Importa da Yomitan</string>
     <string name="about_title">Informazioni</string>
-    <string name="settings_about_summary">Versione, aggiornamenti, licenze, log</string>
     <string name="about_version">Versione %1$s</string>
     <string name="about_description">Dizionario popup su schermo per l’apprendimento delle lingue.</string>
     <string name="about_author">Autore: vpr</string>
@@ -391,7 +386,6 @@
     <string name="audio_reset_sources">Ripristina fonti predefinite</string>
     <string name="audio_reset_sources_title">Ripristinare le fonti audio?</string>
     <string name="audio_regions">Regioni</string>
-    <string name="audio_regions_hint">Ordina registrazioni e trascrizioni di Wiktionary in base all’ordine delle regioni.</string>
     <string name="audio_region_us">Stati Uniti</string>
     <string name="audio_region_uk">Regno Unito</string>
     <string name="audio_region_latin_america">America Latina</string>
@@ -468,7 +462,6 @@
     <string name="popup_font_system">Carattere giapponese di sistema</string>
     <string name="popup_font_system_hint">Preinstallato</string>
     <string name="popup_font_script_only">Solo per il testo giapponese</string>
-    <string name="popup_font_script_only_hint">Latino, cirillico e altre scritture usano il carattere di sistema. Valido per i caratteri scaricati e locali.</string>
     <string name="popup_font_downloaded">Scaricati</string>
     <string name="popup_font_own_file">File locale</string>
     <string name="popup_font_delete">Elimina %1$s</string>
@@ -553,7 +546,6 @@
     <string name="popup_font_script_only_zh">Solo per il testo cinese</string>
     <string name="popup_font_script_only_yue">Solo per il testo cantonese</string>
     <string name="popup_font_script_only_ko">Solo per il testo coreano</string>
-    <string name="popup_font_script_only_hint_any">Le altre scritture usano il carattere di sistema. Valido per caratteri scaricati e locali.</string>
     <string name="popup_text_weight_info_languages">Aumenta la leggibilità del testo sottile. Si applica solo alla scrittura della lingua di destinazione quando “Solo per il testo …” è attivo o con il carattere di sistema; altrimenti si applica a tutto il testo.\n\nUsa i pesi nativi del carattere. I caratteri a peso singolo passano direttamente da normale a grassetto, quindi medio appare uguale a normale.\n\nLo spessore delle lettere aggiunge un sottile contorno a qualsiasi carattere, sommandosi al peso.</string>
     <string name="languages_settings_hint">Le impostazioni qui sotto sono specifiche per lingua; le restanti impostazioni della pagina sono globali.</string>
     <string name="anki_languages_hint">Mazzo, tipo di nota, modelli, etichette e regole duplicati sono specifici per lingua.</string>
@@ -618,10 +610,8 @@
     <string name="about_dictionaries_show">Mostra tutti (%1$d)</string>
     <string name="about_dictionaries_hide">Nascondi</string>
     <string name="dictionaries_notifications_title">Notifiche di avanzamento</string>
-    <string name="dictionaries_notifications_text">Necessarie per mostrare l’avanzamento di download e importazioni in background.</string>
     <string name="dictionaries_notifications_allow">Consenti</string>
     <string name="notifications_explain_title">Notifiche</string>
-    <string name="notifications_explain_text">Necessarie per mostrare l’avanzamento di download e importazioni dei dizionari e per mantenere attiva la notifica persistente del servizio (configurata in “%1$s”).</string>
     <string name="dictionaries_languages">Lingue</string>
     <string name="dictionaries_languages_edit">Modifica</string>
     <string name="dictionaries_languages_title">Lingue del dizionario</string>
@@ -771,13 +761,11 @@
     <string name="accessibility_disclosure_reads_title">Dati consultati</string>
     <string name="accessibility_disclosure_reads">• Screenshot al tocco o al trascinamento della bolla (con “Solo testo delle app”: solo per le immagini nelle note di Anki).\n• Testo sullo schermo delle app negli stessi momenti quando “Leggi il testo delle app” o “Solo testo delle app” è attivo.\n• Pacchetto dell’app attiva, tastiera e limiti delle barre di sistema per rispettare le app nascoste ed evitare sovrapposizioni.</string>
     <string name="accessibility_disclosure_sends_title">Trasmissione dei dati</string>
-    <string name="accessibility_disclosure_sends">• Il testo viene riconosciuto su questo dispositivo: gli screenshot non vengono trasmessi.\n• Termini e letture vengono inviati alle fonti audio configurate per la pronuncia.\n• Le note vengono esportate localmente in AnkiDroid.</string>
     <string name="accessibility_disclosure_outro">Il servizio non esegue tocchi o inserimenti automatici. I dati acquisiti non vengono salvati: gli screenshot restano in memoria solo finché la bolla non viene agganciata, le note di Anki ricevono solo il ritaglio selezionato e i log escludono il testo sullo schermo.</string>
     <string name="accessibility_disclosure_agree">Accetto</string>
     <string name="accessibility_disclosure_later">Non ora</string>
     <string name="about_accessibility_disclosure">Uso dei dati di accessibilità</string>
     <string name="ocr_models_heading">Modello sul dispositivo</string>
-    <string name="ocr_models_info">Il riconoscimento sul dispositivo usa modelli per singola lingua. I modelli richiedono download e selezione nell’elenco lingue.</string>
     <string name="ocr_models_none">Nessuno</string>
     <string name="ocr_models_dialog_title">%1$s: modello sul dispositivo</string>
     <string name="ocr_models_empty">Nessun modello sul dispositivo supporta questa lingua.</string>
@@ -789,7 +777,6 @@
     <string name="ocr_models_delete_text">Il modello “%1$s” (%2$s) verrà eliminato.</string>
     <string name="ocr_models_delete_shared">Rimosso anche per: %1$s.</string>
     <string name="language_setup_main_model">Modello principale</string>
-    <string name="language_setup_models_info">Il modello principale gestisce il riconoscimento sul dispositivo. Gli altri modelli selezionati vengono scaricati per poterli scegliere in seguito nelle impostazioni di Riconoscimento del testo.</string>
     <string name="nav_home">Home</string>
     <string name="nav_search">Cerca</string>
     <string name="list_separator">,\u0020</string>
@@ -1005,9 +992,6 @@
     <string name="tips_engine_device_detail">Il testo visualizzato è stato riconosciuto su questo dispositivo.</string>
     <string name="tips_engine_draft_detail">Bozza sul dispositivo: testo vicino al punto di mira, mostrato mentre viene riconosciuto il resto dello schermo; Anki attende la fine del riconoscimento.</string>
     <string name="tips_engine_app_text_detail">Testo dell\'app: letto direttamente dall\'app senza screenshot né OCR; istantaneo ed esatto quando supportato.</string>
-    <string name="backup_cancel_imports_title">Annullare i download attivi?</string>
-    <string name="backup_cancel_imports_message">I download attivi di dizionari o modelli di riconoscimento verranno annullati prima del ripristino del backup.</string>
-    <string name="backup_cancel_imports_confirm">Annulla download e ripristina</string>
     <string name="sentence_recording_audio_permission_blocked">L’autorizzazione per registrare l’audio è bloccata. Attivala nelle impostazioni dell’app.</string>
     <string name="audio_pack_help_title">Come importare l’audio</string>
     <string name="audio_pack_help_ja">Giapponese (Local Audio): seleziona l’archivio local-yomichan-audio-collection (.tar.xz, .tar.gz, .tar.bz2, .tar o .zip) come singolo file senza estrarlo. Include Forvo, JapanesePod101, NHK 2016 e Shinmeikai 8. Lascia circa 1/3 di spazio libero in più rispetto all’archivio; la conversione avviene in background.</string>

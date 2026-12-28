@@ -57,12 +57,10 @@
     <string name="dictionaries_import_failed">Import failed: %1$s</string>
     <string name="dictionaries_import_failed_named">%1$s: import failed — %2$s</string>
     <string name="dictionaries_last_term">At least one definition dictionary must remain enabled.</string>
-    <string name="dictionaries_remote_css">⚠ Stylesheet loads resources from %1$s; lookup timing is exposed to this server. Only fonts and stylesheets are allowed; other files are blocked.</string>
     <string name="dictionaries_import_no_space">Insufficient storage to import %1$s: ~%2$s required, %3$s available. Free up space and try again.</string>
     <string name="dictionaries_installed">Installed</string>
     <string name="dictionaries_none">No dictionaries installed.</string>
     <string name="dictionaries_order_hint">Drag the handle to reorder; higher dictionaries appear first. Tap an item for details.</string>
-    <string name="dictionaries_catalog">Available for download</string>
     <string name="dictionaries_delete_title">Delete dictionary?</string>
     <string name="dictionaries_delete_message">%1$s will be removed from this device.</string>
     <string name="dictionaries_reorder">Reorder</string>
@@ -186,7 +184,6 @@
     <string name="audio_title">Audio</string>
     <string name="audio_playback">Playback</string>
     <string name="audio_auto_play">Autoplay audio</string>
-    <string name="audio_sources_hint">Queried top to bottom; the first available clip plays and is exported to notes. Tap to edit.</string>
     <string name="audio_add_source">Add audio source</string>
     <string name="search_title">Look up words</string>
     <string name="search_hint">Word or text</string>
@@ -280,7 +277,6 @@
     <string name="settings_recognition_summary">On-device models, app text</string>
     <string name="settings_audio_summary">Playback, audio sources, sentence recording</string>
     <string name="reset_audio_text">Playback, audio sources, region order, and sentence recording settings will be reset to defaults.</string>
-    <string name="reset_recognition_text">Selected on-device models and app text settings will be reset to defaults. Downloaded models are kept.</string>
         <string name="recognition_app_text_title">App text</string>
 <string name="recognition_test_title">Test</string>
     <string name="recognition_test_hint">Runs OCR on a selected image and shows output and latency per engine.</string>
@@ -293,7 +289,6 @@
     </plurals>
     <string name="yomitan_import_title">Import from Yomitan</string>
     <string name="about_title">About</string>
-    <string name="settings_about_summary">Version, updates, licenses, logs</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_description">On-screen pop-up dictionary for language learning.</string>
     <string name="about_author">Author: vpr</string>
@@ -396,7 +391,6 @@
     <string name="audio_reset_sources">Restore default sources</string>
     <string name="audio_reset_sources_title">Reset audio sources?</string>
     <string name="audio_regions">Regions</string>
-    <string name="audio_regions_hint">Prioritizes Wiktionary recordings and transcriptions by region order.</string>
     <string name="audio_region_us">United States</string>
     <string name="audio_region_uk">United Kingdom</string>
     <string name="audio_region_latin_america">Latin America</string>
@@ -473,7 +467,6 @@
     <string name="popup_font_system">System Japanese font</string>
     <string name="popup_font_system_hint">Preinstalled</string>
     <string name="popup_font_script_only">Only for Japanese text</string>
-    <string name="popup_font_script_only_hint">Latin, Cyrillic, and other scripts use the system font. Applies to downloaded and local fonts.</string>
     <string name="popup_font_downloaded">Downloaded</string>
     <string name="popup_font_own_file">Local file</string>
     <string name="popup_font_delete">Delete %1$s</string>
@@ -558,7 +551,6 @@
     <string name="popup_font_script_only_zh">Only for Chinese text</string>
     <string name="popup_font_script_only_yue">Only for Cantonese text</string>
     <string name="popup_font_script_only_ko">Only for Korean text</string>
-    <string name="popup_font_script_only_hint_any">Other scripts use the system font. Applies to downloaded and local fonts.</string>
     <string name="popup_text_weight_info_languages">Increases legibility of thin text. Applies only to the target language’s script when “Only for … text” is enabled or when using the system font; otherwise applies to all text.\n\nUses native font weights. Single-weight fonts jump directly from normal to bold, so medium looks like normal.\n\nLetter thickness adds a thin stroke outline to any font, stacking with weight.</string>
     <string name="languages_settings_hint">Settings below are per-language; remaining settings on this page are global.</string>
     <string name="anki_languages_hint">Deck, note type, templates, tags, and duplicate rules are per-language.</string>
@@ -623,10 +615,8 @@
     <string name="about_dictionaries_show">Show all (%1$d)</string>
     <string name="about_dictionaries_hide">Hide</string>
     <string name="dictionaries_notifications_title">Progress notifications</string>
-    <string name="dictionaries_notifications_text">Required to display download and import progress in the background.</string>
     <string name="dictionaries_notifications_allow">Allow</string>
     <string name="notifications_explain_title">Notifications</string>
-    <string name="notifications_explain_text">Required to display dictionary download and import progress, and to run the persistent service notification (configured under “%1$s”).</string>
     <string name="dictionaries_languages">Languages</string>
     <string name="dictionaries_languages_edit">Change</string>
     <string name="dictionaries_languages_title">Dictionary languages</string>
@@ -782,13 +772,11 @@
     <string name="accessibility_disclosure_reads_title">Accessed data</string>
     <string name="accessibility_disclosure_reads">• Screenshots on bubble tap or drag (with App text only: solely for Anki note images).\n• On-screen app text on the same triggers when Read app text or App text only is enabled.\n• Active app package, keyboard, and system bar bounds to respect hidden apps and avoid UI overlap.</string>
     <string name="accessibility_disclosure_sends_title">Data transmission</string>
-    <string name="accessibility_disclosure_sends">• Text is recognized on this device: screenshots are not transmitted.\n• Terms and readings are sent to configured audio sources for pronunciation.\n• Notes are exported locally to AnkiDroid.</string>
     <string name="accessibility_disclosure_outro">The service performs no automated taps or input. Captured data is not stored: screenshots remain in memory only until the bubble docks, Anki notes receive only the selected crop, and logs exclude screen text.</string>
     <string name="accessibility_disclosure_agree">Agree</string>
     <string name="accessibility_disclosure_later">Not now</string>
     <string name="about_accessibility_disclosure">Accessibility data usage</string>
     <string name="ocr_models_heading">On-device model</string>
-    <string name="ocr_models_info">On-device recognition uses per-language models. Models require download and selection in the language list.</string>
     <string name="ocr_models_none">None</string>
     <string name="ocr_models_dialog_title">%1$s: on-device model</string>
     <string name="ocr_models_empty">No on-device model supports this language.</string>
@@ -800,7 +788,6 @@
     <string name="ocr_models_delete_text">Model “%1$s” (%2$s) will be deleted.</string>
     <string name="ocr_models_delete_shared">Also removed for: %1$s.</string>
     <string name="language_setup_main_model">Main model</string>
-    <string name="language_setup_models_info">The main model handles on-device recognition. Other checked models are downloaded for later selection in Text recognition settings.</string>
     <string name="nav_home">Home</string>
     <string name="nav_search">Search</string>
     <string name="list_separator">,\u0020</string>
@@ -996,9 +983,6 @@
     <string name="tips_engine_device_detail">The displayed text was recognized on this device.</string>
     <string name="tips_engine_draft_detail">On-device draft: text near the aim point, shown while the rest of the screen is recognized; Anki waits until recognition finishes.</string>
     <string name="tips_engine_app_text_detail">App text: read directly from the app without a screenshot or OCR; instant and exact when supported.</string>
-    <string name="backup_cancel_imports_title">Cancel active downloads?</string>
-    <string name="backup_cancel_imports_message">Active dictionary or recognition model downloads will be cancelled before restoring the backup.</string>
-    <string name="backup_cancel_imports_confirm">Cancel downloads &amp; restore</string>
     <string name="sentence_recording_audio_permission_blocked">Audio recording permission is blocked. Enable it in App Settings.</string>
     <string name="audio_pack_help_title">Audio import guide</string>
     <string name="audio_pack_help_ja">Japanese (Local Audio): select the local-yomichan-audio-collection archive (.tar.xz, .tar.gz, .tar.bz2, .tar, or .zip) as a single file without unpacking. It includes Forvo, JapanesePod101, NHK 2016, and Shinmeikai 8. Allow about 1/3 extra free space beyond the archive size; conversion runs in the background.</string>

@@ -54,12 +54,10 @@
     <string name="dictionaries_import_failed">가져오기 실패: %1$s</string>
     <string name="dictionaries_import_failed_named">%1$s: 가져오기 실패 — %2$s</string>
     <string name="dictionaries_last_term">뜻풀이 사전이 하나 이상 활성화되어 있어야 합니다.</string>
-    <string name="dictionaries_remote_css">⚠ 스타일시트가 %1$s에서 리소스를 불러오며, 이 서버에 검색 시점이 노출됩니다. 글꼴과 스타일시트만 허용되며 다른 파일은 차단됩니다.</string>
     <string name="dictionaries_import_no_space">%1$s 가져오기에 저장 공간이 부족합니다(약 %2$s 필요, %3$s 사용 가능). 공간을 확보한 뒤 다시 시도하세요.</string>
     <string name="dictionaries_installed">설치됨</string>
     <string name="dictionaries_none">설치된 사전이 없습니다.</string>
     <string name="dictionaries_order_hint">손잡이를 끌어 순서를 변경합니다. 위쪽 사전의 항목이 먼저 표시됩니다. 항목을 탭하면 상세 정보를 볼 수 있습니다.</string>
-    <string name="dictionaries_catalog">다운로드 가능</string>
     <string name="dictionaries_delete_title">사전을 삭제할까요?</string>
     <string name="dictionaries_delete_message">이 기기에서 “%1$s” 사전이 삭제됩니다.</string>
     <string name="dictionaries_reorder">순서 변경</string>
@@ -180,7 +178,6 @@
     <string name="audio_title">오디오</string>
     <string name="audio_playback">재생</string>
     <string name="audio_auto_play">오디오 자동 재생</string>
-    <string name="audio_sources_hint">위에서부터 차례로 조회하며, 처음 찾은 오디오를 재생하고 노트로 내보냅니다. 탭하여 편집합니다.</string>
     <string name="audio_add_source">오디오 소스 추가</string>
     <string name="search_title">단어 찾기</string>
     <string name="search_hint">단어 또는 텍스트</string>
@@ -269,7 +266,6 @@
     <string name="settings_recognition_summary">기기 내 모델, 앱 텍스트</string>
     <string name="settings_audio_summary">재생, 오디오 소스, 문장 녹음</string>
     <string name="reset_audio_text">재생, 오디오 소스, 지역 순서, 문장 녹음 설정이 기본값으로 돌아갑니다.</string>
-    <string name="reset_recognition_text">선택된 기기 내 모델과 앱 텍스트 설정이 기본값으로 초기화됩니다. 다운로드한 모델은 유지됩니다.</string>
         <string name="recognition_app_text_title">앱 텍스트</string>
 <string name="recognition_test_title">테스트</string>
     <string name="recognition_test_hint">선택한 이미지에 OCR을 실행하고 엔진별 결과와 지연 시간을 표시합니다.</string>
@@ -281,7 +277,6 @@
     </plurals>
     <string name="yomitan_import_title">Yomitan에서 가져오기</string>
     <string name="about_title">정보</string>
-    <string name="settings_about_summary">버전, 업데이트, 라이선스, 로그</string>
     <string name="about_version">버전 %1$s</string>
     <string name="about_description">언어 학습용 화면 팝업 사전.</string>
     <string name="about_author">제작자: vpr</string>
@@ -383,7 +378,6 @@
     <string name="audio_reset_sources">기본 소스 복원</string>
     <string name="audio_reset_sources_title">오디오 소스를 초기화할까요?</string>
     <string name="audio_regions">지역</string>
-    <string name="audio_regions_hint">지역 순서에 따라 Wiktionary 녹음과 발음 기호를 우선 적용합니다.</string>
     <string name="audio_region_us">미국</string>
     <string name="audio_region_uk">영국</string>
     <string name="audio_region_latin_america">라틴아메리카</string>
@@ -460,7 +454,6 @@
     <string name="popup_font_system">시스템 일본어 글꼴</string>
     <string name="popup_font_system_hint">기본 설치됨</string>
     <string name="popup_font_script_only">일본어 텍스트에만 사용</string>
-    <string name="popup_font_script_only_hint">라틴 문자, 키릴 문자 등 다른 문자 체계에는 시스템 글꼴을 사용합니다. 다운로드 및 로컬 글꼴에 적용됩니다.</string>
     <string name="popup_font_downloaded">다운로드됨</string>
     <string name="popup_font_own_file">로컬 파일</string>
     <string name="popup_font_delete">%1$s 삭제</string>
@@ -545,7 +538,6 @@
     <string name="popup_font_script_only_zh">중국어 텍스트에만 사용</string>
     <string name="popup_font_script_only_yue">광둥어 텍스트에만 사용</string>
     <string name="popup_font_script_only_ko">한국어 텍스트에만 사용</string>
-    <string name="popup_font_script_only_hint_any">다른 문자 체계에는 시스템 글꼴을 사용합니다. 다운로드 및 로컬 글꼴에 적용됩니다.</string>
     <string name="popup_text_weight_info_languages">가는 글자의 가독성을 높입니다. ‘… 텍스트에만 사용’이 활성화되었거나 시스템 글꼴을 사용할 때는 대상 언어 문자에만 적용되며, 그 외에는 모든 텍스트에 적용됩니다.\n\n글꼴 자체의 굵기를 사용합니다. 단일 굵기 글꼴은 보통에서 바로 굵게로 전환되므로 ‘중간’은 ‘보통’과 같게 표시됩니다.\n\n글자 윤곽은 모든 글꼴에 얇은 외곽선을 추가하며 굵기와 중첩됩니다.</string>
     <string name="languages_settings_hint">아래 설정은 언어별로 적용되며, 이 페이지의 나머지 설정은 전체 공통입니다.</string>
     <string name="anki_languages_hint">덱, 노트 유형, 템플릿, 태그, 중복 규칙은 언어별 설정입니다.</string>
@@ -610,10 +602,8 @@
     <string name="about_dictionaries_show">모두 보기(%1$d)</string>
     <string name="about_dictionaries_hide">숨기기</string>
     <string name="dictionaries_notifications_title">진행 알림</string>
-    <string name="dictionaries_notifications_text">백그라운드에서 다운로드 및 가져오기 진행 상태를 표시하려면 권한이 필요합니다.</string>
     <string name="dictionaries_notifications_allow">허용</string>
     <string name="notifications_explain_title">알림</string>
-    <string name="notifications_explain_text">사전 다운로드 및 가져오기 진행 상태 표시와 상시 서비스 알림 실행(‘%1$s’에서 설정)에 필요합니다.</string>
     <string name="dictionaries_languages">언어</string>
     <string name="dictionaries_languages_edit">변경</string>
     <string name="dictionaries_languages_title">사전 언어</string>
@@ -755,13 +745,11 @@
     <string name="accessibility_disclosure_reads_title">접근 데이터</string>
     <string name="accessibility_disclosure_reads">• 버블 탭 또는 드래그 시 스크린샷(‘앱 텍스트만’에서는 Anki 노트 이미지용으로만 캡처).\n• ‘앱 텍스트 읽기’ 또는 ‘앱 텍스트만’ 활성화 시 동일 시점의 화면 앱 텍스트.\n• 숨길 앱 적용 및 UI 겹침 방지를 위한 활성 앱 패키지, 키보드 및 시스템 바 영역.</string>
     <string name="accessibility_disclosure_sends_title">데이터 전송</string>
-    <string name="accessibility_disclosure_sends">• 텍스트는 이 기기에서 인식되며 스크린샷은 전송되지 않습니다.\n• 발음 재생을 위해 설정된 오디오 소스로 단어와 읽기가 전송됩니다.\n• 노트는 기기 내 AnkiDroid로 직접 내보내집니다.</string>
     <string name="accessibility_disclosure_outro">이 서비스는 자동 탭이나 입력을 수행하지 않습니다. 수집된 데이터는 저장되지 않으며, 스크린샷은 버블이 고정될 때까지만 메모리에 유지되고 Anki 노트에는 선택한 영역만 포함되며 로그에는 화면 텍스트가 기록되지 않습니다.</string>
     <string name="accessibility_disclosure_agree">동의</string>
     <string name="accessibility_disclosure_later">나중에</string>
     <string name="about_accessibility_disclosure">접근성 데이터 사용</string>
     <string name="ocr_models_heading">기기 내 모델</string>
-    <string name="ocr_models_info">기기 내 인식은 언어별 모델을 사용합니다. 모델은 다운로드 후 언어 목록에서 선택해야 합니다.</string>
     <string name="ocr_models_none">없음</string>
     <string name="ocr_models_dialog_title">%1$s: 기기 내 모델</string>
     <string name="ocr_models_empty">이 언어를 지원하는 기기 내 모델이 없습니다.</string>
@@ -773,7 +761,6 @@
     <string name="ocr_models_delete_text">“%1$s” 모델(%2$s)이 삭제됩니다.</string>
     <string name="ocr_models_delete_shared">함께 제거되는 언어: %1$s.</string>
     <string name="language_setup_main_model">기본 모델</string>
-    <string name="language_setup_models_info">기본 모델이 기기 내 인식을 처리합니다. 선택한 다른 모델도 다운로드되어 추후 텍스트 인식 설정에서 선택할 수 있습니다.</string>
     <string name="nav_home">홈</string>
     <string name="nav_search">검색</string>
     <string name="list_separator">,\u0020</string>
@@ -979,9 +966,6 @@
     <string name="tips_engine_device_detail">표시된 텍스트는 이 기기에서 인식했습니다.</string>
     <string name="tips_engine_draft_detail">기기 임시 결과: 화면의 나머지를 인식하는 동안 조준점 근처의 텍스트를 먼저 표시합니다. Anki는 인식이 끝날 때까지 대기합니다.</string>
     <string name="tips_engine_app_text_detail">앱 텍스트: 스크린샷이나 OCR 없이 앱에서 직접 읽습니다. 지원되는 앱에서는 즉시 정확하게 인식합니다.</string>
-    <string name="backup_cancel_imports_title">진행 중인 다운로드를 취소할까요?</string>
-    <string name="backup_cancel_imports_message">백업을 복원하기 전에 진행 중인 사전 또는 인식 모델 다운로드가 취소됩니다.</string>
-    <string name="backup_cancel_imports_confirm">다운로드 취소 및 복원</string>
     <string name="sentence_recording_audio_permission_blocked">오디오 녹음 권한이 차단되었습니다. 앱 설정에서 허용해 주세요.</string>
     <string name="audio_pack_help_title">오디오 가져오기 방법</string>
     <string name="audio_pack_help_ja">일본어(Local Audio): 압축을 풀지 말고 local-yomichan-audio-collection 아카이브(.tar.xz, .tar.gz, .tar.bz2, .tar 또는 .zip)를 파일 하나로 선택하세요. Forvo, JapanesePod101, NHK 2016, Shinmeikai 8이 포함되어 있습니다. 아카이브 크기 외에 약 1/3의 여유 공간을 확보하세요. 변환은 백그라운드에서 진행됩니다.</string>

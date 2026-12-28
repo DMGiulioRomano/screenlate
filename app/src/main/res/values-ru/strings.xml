@@ -54,12 +54,10 @@
     <string name="dictionaries_import_failed">Не удалось импортировать: %1$s</string>
     <string name="dictionaries_import_failed_named">%1$s: не удалось импортировать — %2$s</string>
     <string name="dictionaries_last_term">Хотя бы один словарь с определениями должен оставаться включённым.</string>
-    <string name="dictionaries_remote_css">⚠ Таблица стилей загружает ресурсы с %1$s; время поиска слов доступно этому серверу. Разрешены только шрифты и таблицы стилей, остальные файлы блокируются.</string>
     <string name="dictionaries_import_no_space">Недостаточно места для импорта %1$s: требуется ~%2$s, доступно %3$s. Освободите место и повторите попытку.</string>
     <string name="dictionaries_installed">Установленные</string>
     <string name="dictionaries_none">Словари не установлены.</string>
     <string name="dictionaries_order_hint">Перетащите маркер, чтобы изменить порядок; словари выше отображаются первыми. Нажмите на элемент, чтобы посмотреть подробности.</string>
-    <string name="dictionaries_catalog">Доступны для загрузки</string>
     <string name="dictionaries_delete_title">Удалить словарь?</string>
     <string name="dictionaries_delete_message">%1$s будет удалён с устройства.</string>
     <string name="dictionaries_reorder">Изменить порядок</string>
@@ -187,7 +185,6 @@
     <string name="audio_title">Аудио</string>
     <string name="audio_playback">Воспроизведение</string>
     <string name="audio_auto_play">Автовоспроизведение аудио</string>
-    <string name="audio_sources_hint">Источники опрашиваются сверху вниз; первая найденная запись воспроизводится и экспортируется в карточку. Нажмите, чтобы изменить.</string>
     <string name="audio_add_source">Добавить источник аудио</string>
     <string name="search_title">Поиск слов</string>
     <string name="search_hint">Слово или текст</string>
@@ -281,7 +278,6 @@
     <string name="settings_recognition_summary">Модели на устройстве, текст приложения</string>
     <string name="settings_audio_summary">Воспроизведение, источники звука, запись предложений</string>
     <string name="reset_audio_text">Настройки воспроизведения, источников звука, порядка регионов и записи предложений будут сброшены к значениям по умолчанию.</string>
-    <string name="reset_recognition_text">Выбранные модели на устройстве и настройки текста приложения будут сброшены к значениям по умолчанию. Скачанные модели сохраняются.</string>
         <string name="recognition_app_text_title">Текст приложения</string>
 <string name="recognition_test_title">Проверка</string>
     <string name="recognition_test_hint">Запускает OCR на выбранном изображении и показывает результат и время каждого движка.</string>
@@ -296,7 +292,6 @@
     </plurals>
     <string name="yomitan_import_title">Импорт из Yomitan</string>
     <string name="about_title">О приложении</string>
-    <string name="settings_about_summary">Версия, обновления, лицензии, логи</string>
     <string name="about_version">Версия %1$s</string>
     <string name="about_description">Экранный всплывающий словарь для изучения языков.</string>
     <string name="about_author">Автор: vpr</string>
@@ -401,7 +396,6 @@
     <string name="audio_reset_sources">Восстановить стандартные источники</string>
     <string name="audio_reset_sources_title">Сбросить источники аудио?</string>
     <string name="audio_regions">Регионы</string>
-    <string name="audio_regions_hint">Задаёт приоритет записей и транскрипций Wiktionary по порядку регионов.</string>
     <string name="audio_region_us">США</string>
     <string name="audio_region_uk">Великобритания</string>
     <string name="audio_region_latin_america">Латинская Америка</string>
@@ -478,7 +472,6 @@
     <string name="popup_font_system">Системный японский шрифт</string>
     <string name="popup_font_system_hint">Предустановлен</string>
     <string name="popup_font_script_only">Только для японского текста</string>
-    <string name="popup_font_script_only_hint">Для латиницы, кириллицы и остальных письменностей используется системный шрифт. Применяется к скачанным и локальным шрифтам.</string>
     <string name="popup_font_downloaded">Скачан</string>
     <string name="popup_font_own_file">Локальный файл</string>
     <string name="popup_font_delete">Удалить %1$s</string>
@@ -563,7 +556,6 @@
     <string name="popup_font_script_only_zh">Только для китайского текста</string>
     <string name="popup_font_script_only_yue">Только для кантонского текста</string>
     <string name="popup_font_script_only_ko">Только для корейского текста</string>
-    <string name="popup_font_script_only_hint_any">Для остальных письменностей используется системный шрифт. Применяется к скачанным и локальным шрифтам.</string>
     <string name="popup_text_weight_info_languages">Повышает читаемость тонкого текста. Применяется только к письменности изучаемого языка при включённом параметре «Только для … текста» или выборе системного шрифта; в остальных случаях — ко всему тексту.\n\nИспользуются собственные начертания шрифта. Шрифты с одним начертанием переходят с обычного сразу на жирное, поэтому среднее выглядит как обычное.\n\nТолщина букв добавляет тонкую обводку к любому шрифту и суммируется с жирностью.</string>
     <string name="languages_settings_hint">Настройки ниже задаются для каждого языка; остальные параметры на странице — общие.</string>
     <string name="anki_languages_hint">Колода, тип записи, шаблоны, метки и правила дубликатов задаются для каждого языка.</string>
@@ -628,10 +620,8 @@
     <string name="about_dictionaries_show">Показать все (%1$d)</string>
     <string name="about_dictionaries_hide">Скрыть</string>
     <string name="dictionaries_notifications_title">Уведомления о прогрессе</string>
-    <string name="dictionaries_notifications_text">Требуется для отображения прогресса загрузки и импорта в фоне.</string>
     <string name="dictionaries_notifications_allow">Разрешить</string>
     <string name="notifications_explain_title">Уведомления</string>
-    <string name="notifications_explain_text">Требуется для отображения прогресса загрузки и импорта словарей, а также для работы постоянного уведомления службы (настраивается в разделе «%1$s»).</string>
     <string name="dictionaries_languages">Языки</string>
     <string name="dictionaries_languages_edit">Изменить</string>
     <string name="dictionaries_languages_title">Языки словаря</string>
@@ -795,13 +785,11 @@
     <string name="accessibility_disclosure_reads_title">Доступные данные</string>
     <string name="accessibility_disclosure_reads">• Скриншоты при нажатии или вытягивании кнопки (в режиме «Только текст приложения» — только для изображений в карточках Anki).\n• Текст приложений на экране в те же моменты, если включено «Читать текст приложения» или «Только текст приложения».\n• Активное приложение, положение клавиатуры и системных панелей для скрытия кнопки в выбранных приложениях и предотвращения перекрытия интерфейса.</string>
     <string name="accessibility_disclosure_sends_title">Передача данных</string>
-    <string name="accessibility_disclosure_sends">• Текст распознаётся на этом устройстве: скриншоты никуда не передаются.\n• Слова и чтения отправляются настроенным источникам аудио для произношения.\n• Карточки экспортируются локально в AnkiDroid.</string>
     <string name="accessibility_disclosure_outro">Служба не выполняет автоматических нажатий и ввода. Считанные данные не сохраняются: скриншоты хранятся в памяти только до возврата кнопки к краю, карточки Anki получают только выбранный фрагмент, а текст с экрана не попадает в логи.</string>
     <string name="accessibility_disclosure_agree">Согласиться</string>
     <string name="accessibility_disclosure_later">Не сейчас</string>
     <string name="about_accessibility_disclosure">Использование данных службой</string>
     <string name="ocr_models_heading">Модель на устройстве</string>
-    <string name="ocr_models_info">Распознавание на устройстве использует отдельные модели для каждого языка. Модели требуют загрузки и выбора в списке языка.</string>
     <string name="ocr_models_none">Нет</string>
     <string name="ocr_models_dialog_title">%1$s: модель на устройстве</string>
     <string name="ocr_models_empty">Ни одна модель на устройстве не поддерживает этот язык.</string>
@@ -813,7 +801,6 @@
     <string name="ocr_models_delete_text">Модель «%1$s» (%2$s) будет удалена.</string>
     <string name="ocr_models_delete_shared">Также будет удалена для языков: %1$s.</string>
     <string name="language_setup_main_model">Основная модель</string>
-    <string name="language_setup_models_info">Основная модель отвечает за распознавание на устройстве. Остальные отмеченные модели скачиваются для последующего выбора в настройках распознавания текста.</string>
     <string name="nav_home">Главная</string>
     <string name="nav_search">Поиск</string>
     <string name="list_separator">,\u0020</string>
@@ -1019,9 +1006,6 @@
     <string name="tips_engine_device_detail">Показанный текст распознан на этом устройстве.</string>
     <string name="tips_engine_draft_detail">Черновик с устройства: текст рядом с прицелом, который показывается, пока распознаётся остальной экран; Anki ждёт завершения распознавания.</string>
     <string name="tips_engine_app_text_detail">Текст приложения: считано напрямую из интерфейса без скриншота и OCR; мгновенно и без ошибок, если приложение отдаёт текст.</string>
-    <string name="backup_cancel_imports_title">Отменить активные загрузки?</string>
-    <string name="backup_cancel_imports_message">Активные загрузки словарей и моделей распознавания будут отменены перед восстановлением резервной копии.</string>
-    <string name="backup_cancel_imports_confirm">Отменить и восстановить</string>
     <string name="sentence_recording_audio_permission_blocked">Разрешение на запись звука заблокировано. Включите его в настройках приложения.</string>
     <string name="audio_pack_help_title">Справка по импорту аудио</string>
     <string name="audio_pack_help_ja">Японский (Local Audio): выберите архив local-yomichan-audio-collection (.tar.xz, .tar.gz, .tar.bz2, .tar или .zip) целиком без распаковки. В нём есть Forvo, JapanesePod101, NHK 2016 и Shinmeikai 8. Оставьте примерно на 1/3 больше свободного места, чем размер архива; конвертация идёт в фоне.</string>

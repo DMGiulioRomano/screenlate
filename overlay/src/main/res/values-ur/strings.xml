@@ -32,7 +32,6 @@
     <string name="crop_frame">فریم</string>
     <string name="crop_cancel">منسوخ</string>
     <string name="crop_add">شامل کریں</string>
-    <string name="overlay_no_kanji">یہ حرف کسی کانجی لغت میں نہیں ملا۔ “لغات” میں کانجی لغات ڈاؤن لوڈ کریں۔</string>
     <string name="overlay_kanji_onyomi">اون</string>
     <string name="overlay_kanji_kunyomi">کُن</string>
     <string name="overlay_character_pinyin">پِن یِن</string>

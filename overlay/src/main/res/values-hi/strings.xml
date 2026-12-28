@@ -32,7 +32,6 @@
     <string name="crop_frame">फ़्रेम</string>
     <string name="crop_cancel">रद्द करें</string>
     <string name="crop_add">जोड़ें</string>
-    <string name="overlay_no_kanji">यह अक्षर किसी भी कांजी शब्दकोश में नहीं मिला। “शब्दकोश” में जाकर कांजी शब्दकोश डाउनलोड करें।</string>
     <string name="overlay_kanji_onyomi">ओन</string>
     <string name="overlay_kanji_kunyomi">कुन</string>
     <string name="overlay_character_pinyin">पिनयिन</string>

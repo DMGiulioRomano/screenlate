@@ -32,7 +32,6 @@
     <string name="crop_frame">إطار</string>
     <string name="crop_cancel">إلغاء</string>
     <string name="crop_add">إضافة</string>
-    <string name="overlay_no_kanji">الرمز غير موجود في أي قاموس كانجي. نزّل قواميس الكانجي من «القواميس».</string>
     <string name="overlay_kanji_onyomi">أون</string>
     <string name="overlay_kanji_kunyomi">كون</string>
     <string name="overlay_character_pinyin">البينيين</string>

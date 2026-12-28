@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="audio_pack_title">Ήχος εκτός σύνδεσης</string>
-    <string name="audio_pack_only">Μόνο συλλογές εκτός σύνδεσης</string>
-    <string name="audio_pack_only_hint">Χρησιμοποιεί τις εγκατεστημένες ηχογραφήσεις. Όταν δεν υπάρχει ηχογράφηση, χρησιμοποιεί τη φωνή του συστήματος.</string>
     <string name="audio_pack_import">Εισαγωγή συλλογής</string>
     <string name="audio_pack_replace">Εισαγωγή αντικατάστασης</string>
     <string name="audio_pack_imported">Εισαγωγή από αρχείο · %1$s</string>

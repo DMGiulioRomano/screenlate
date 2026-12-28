@@ -54,12 +54,10 @@
     <string name="dictionaries_import_failed">הייבוא נכשל: %1$s</string>
     <string name="dictionaries_import_failed_named">%1$s: הייבוא נכשל — %2$s</string>
     <string name="dictionaries_last_term">מילון פירושים אחד לפחות חייב להישאר מופעל.</string>
-    <string name="dictionaries_remote_css">⚠ גיליון הסגנון טוען משאבים מ-%1$s; תזמון החיפושים חשוף לשרת זה. מותרים רק גופנים וגיליונות סגנון; קבצים אחרים נחסמים.</string>
     <string name="dictionaries_import_no_space">אין די שטח אחסון לייבוא %1$s: נדרשים כ-%2$s, פנויים %3$s. יש לפנות מקום ולנסות שוב.</string>
     <string name="dictionaries_installed">מותקנים</string>
     <string name="dictionaries_none">אין מילונים מותקנים.</string>
     <string name="dictionaries_order_hint">גרירת הידית משנה את הסדר; מילונים גבוהים יותר ברשימה מופיעים ראשונים. הקשה על פריט מציגה פרטים.</string>
-    <string name="dictionaries_catalog">זמינים להורדה</string>
     <string name="dictionaries_delete_title">למחוק את המילון?</string>
     <string name="dictionaries_delete_message">%1$s יוסר מהמכשיר הזה.</string>
     <string name="dictionaries_reorder">שינוי הסדר</string>
@@ -171,7 +169,6 @@
     <string name="audio_title">שמע</string>
     <string name="audio_playback">השמעה</string>
     <string name="audio_auto_play">השמעת שמע אוטומטית</string>
-    <string name="audio_sources_hint">נבדקים מלמעלה למטה; הקטע הזמין הראשון מושמע ומיוצא לרשומות. הקשה לעריכה.</string>
     <string name="audio_add_source">הוספת מקור שמע</string>
     <string name="search_title">חיפוש מילים</string>
     <string name="search_hint">מילה או טקסט</string>
@@ -254,7 +251,6 @@
     <string name="settings_recognition_summary">מודלים במכשיר, טקסט אפליקציות</string>
     <string name="settings_audio_summary">השמעה, מקורות שמע, הקלטת משפטים</string>
     <string name="reset_audio_text">הגדרות ההשמעה, מקורות השמע, סדר האזורים והקלטת המשפטים יחזרו לברירת המחדל.</string>
-    <string name="reset_recognition_text">מודלים נבחרים במכשיר והגדרות טקסט אפליקציות יאופסו לברירת המחדל. מודלים שהורדו יישמרו.</string>
     <string name="recognition_app_text_title">טקסט אפליקציות</string>
     <string name="recognition_test_title">בדיקה</string>
     <string name="recognition_test_hint">מריץ OCR על תמונה נבחרת ומציג פלט וזמן תגובה לכל מנוע.</string>
@@ -268,7 +264,6 @@
     </plurals>
     <string name="yomitan_import_title">ייבוא מ-Yomitan</string>
     <string name="about_title">אודות</string>
-    <string name="settings_about_summary">גרסה, עדכונים, רישיונות, יומנים</string>
     <string name="about_version">גרסה %1$s</string>
     <string name="about_description">מילון קופץ על המסך ללימוד שפות.</string>
     <string name="about_author">מפתח: vpr</string>
@@ -372,7 +367,6 @@
     <string name="audio_reset_sources">שחזור מקורות ברירת מחדל</string>
     <string name="audio_reset_sources_title">לאפס את מקורות השמע?</string>
     <string name="audio_regions">אזורים</string>
-    <string name="audio_regions_hint">מתעדף הקלטות ותעתיקים מ-Wiktionary לפי סדר האזורים.</string>
     <string name="audio_region_us">ארצות הברית</string>
     <string name="audio_region_uk">בריטניה</string>
     <string name="audio_region_latin_america">אמריקה הלטינית</string>
@@ -449,7 +443,6 @@
     <string name="popup_font_system">גופן מערכת יפני</string>
     <string name="popup_font_system_hint">מותקן מראש</string>
     <string name="popup_font_script_only">רק לטקסט ביפנית</string>
-    <string name="popup_font_script_only_hint">כתב לטיני, קירילי וכתבים אחרים משתמשים בגופן המערכת. חל על גופנים שהורדו וגופנים מקומיים.</string>
     <string name="popup_font_downloaded">הורד</string>
     <string name="popup_font_own_file">קובץ מקומי</string>
     <string name="popup_font_delete">מחיקת %1$s</string>
@@ -534,7 +527,6 @@
     <string name="popup_font_script_only_zh">רק לטקסט בסינית</string>
     <string name="popup_font_script_only_yue">רק לטקסט בקנטונזית</string>
     <string name="popup_font_script_only_ko">רק לטקסט בקוריאנית</string>
-    <string name="popup_font_script_only_hint_any">כתבים אחרים משתמשים בגופן המערכת. חל על גופנים שהורדו וגופנים מקומיים.</string>
     <string name="popup_text_weight_info_languages">משפר קריאות של טקסט דק. חל על כתב שפת היעד בלבד כאשר \"רק לטקסט ב…\" מופעל או בשימוש בגופן המערכת; אחרת חל על כל הטקסט.\n\nמשתמש במשקלי הגופן המובנים. גופנים בעלי משקל יחיד קופצים ישירות מרגיל למודגש, ולכן משקל בינוני נראה כמו רגיל.\n\nעובי אותיות מוסיף קו מתאר דק לכל גופן ומצטבר עם המשקל.</string>
     <string name="languages_settings_hint">ההגדרות למטה מוגדרות לפי שפה; שאר ההגדרות בדף זה גלובליות.</string>
     <string name="anki_languages_hint">חפיסה, סוג רשומה, תבניות, תגיות וכללי כפילויות מוגדרים לפי שפה.</string>
@@ -599,10 +591,8 @@
     <string name="about_dictionaries_show">הצגת הכול (%1$d)</string>
     <string name="about_dictionaries_hide">הסתרה</string>
     <string name="dictionaries_notifications_title">התראות התקדמות</string>
-    <string name="dictionaries_notifications_text">נדרש להצגת התקדמות הורדה וייבוא ברקע.</string>
     <string name="dictionaries_notifications_allow">מתן הרשאה</string>
     <string name="notifications_explain_title">התראות</string>
-    <string name="notifications_explain_text">נדרש להצגת התקדמות הורדה וייבוא של מילונים ולהפעלת ההתראה הקבועה של השירות (מוגדרת תחת \"%1$s\").</string>
     <string name="dictionaries_languages">שפות</string>
     <string name="dictionaries_languages_edit">שינוי</string>
     <string name="dictionaries_languages_title">שפות המילון</string>
@@ -752,13 +742,11 @@
     <string name="accessibility_disclosure_reads_title">נתונים נקראים</string>
     <string name="accessibility_disclosure_reads">• צילומי מסך בעת הקשה על הבועה או גרירתה (במצב \"טקסט אפליקציות בלבד\": לתמונות ברשומות Anki בלבד).\n• טקסט אפליקציות על המסך באותם אירועים כאשר \"קריאת טקסט אפליקציות\" או \"טקסט אפליקציות בלבד\" מופעלים.\n• מזהה האפליקציה הפעילה, גבולות המקלדת וסרגלי המערכת כדי להסתיר את הבועה באפליקציות מוסתרות ולמנוע חפיפה.</string>
     <string name="accessibility_disclosure_sends_title">העברת נתונים</string>
-    <string name="accessibility_disclosure_sends">• הטקסט מזוהה במכשיר הזה: צילומי מסך אינם נשלחים.\n• מילים וקריאות נשלחות למקורות השמע המוגדרים לצורך הגייה.\n• רשומות מיוצאות מקומית ל-AnkiDroid.</string>
     <string name="accessibility_disclosure_outro">השירות אינו מבצע הקשות או הזנת קלט אוטומטית. נתונים שנאספו אינם נשמרים: צילומי מסך נותרים בזיכרון רק עד להצמדת הבועה, רשומות Anki מקבלות רק את החיתוך שנבחר, ויומנים אינם כוללים טקסט מהמסך.</string>
     <string name="accessibility_disclosure_agree">הסכמה</string>
     <string name="accessibility_disclosure_later">לא עכשיו</string>
     <string name="about_accessibility_disclosure">שימוש בנתוני נגישות</string>
     <string name="ocr_models_heading">מודל במכשיר</string>
-    <string name="ocr_models_info">זיהוי במכשיר משתמש במודלים ייעודיים לכל שפה. המודלים דורשים הורדה ובחירה ברשימת השפות.</string>
     <string name="ocr_models_none">ללא</string>
     <string name="ocr_models_dialog_title">%1$s: מודל במכשיר</string>
     <string name="ocr_models_empty">אין מודל במכשיר התומך בשפה זו.</string>
@@ -770,7 +758,6 @@
     <string name="ocr_models_delete_text">המודל \"%1$s\" (%2$s) יימחק.</string>
     <string name="ocr_models_delete_shared">יוסר גם עבור: %1$s.</string>
     <string name="language_setup_main_model">מודל ראשי</string>
-    <string name="language_setup_models_info">המודל הראשי מטפל בזיהוי במכשיר. מודלים אחרים שסומנו יורדו לבחירה מאוחרת יותר בהגדרות זיהוי הטקסט.</string>
     <string name="nav_home">בית</string>
     <string name="nav_search">חיפוש</string>
     <string name="list_separator">,\u0020</string>
@@ -1006,9 +993,6 @@
     <string name="tips_engine_device_detail">הטקסט המוצג זוהה במכשיר הזה.</string>
     <string name="tips_engine_draft_detail">טיוטה במכשיר: טקסט ליד נקודת הכיוון, שמוצג בזמן ששאר המסך מזוהה; Anki ממתין לסיום הזיהוי.</string>
     <string name="tips_engine_app_text_detail">טקסט אפליקציה: נקרא ישירות מהאפליקציה ללא צילום מסך או OCR; מיידי ומדויק כשהאפליקציה תומכת בכך.</string>
-    <string name="backup_cancel_imports_title">לבטל הורדות פעילות?</string>
-    <string name="backup_cancel_imports_message">הורדות פעילות של מילונים או מודלי זיהוי יבוטלו לפני שחזור הגיבוי.</string>
-    <string name="backup_cancel_imports_confirm">ביטול הורדות ושחזור</string>
     <string name="sentence_recording_audio_permission_blocked">הרשאת הקלטת השמע חסומה. יש להפעיל אותה בהגדרות האפליקציה.</string>
     <string name="audio_pack_help_title">איך לייבא שמע</string>
     <string name="audio_pack_help_ja">יפנית (Local Audio): בחר את הארכיון local-yomichan-audio-collection (.tar.xz, .tar.gz, .tar.bz2, .tar או .zip) כקובץ יחיד ללא חילוץ. הוא כולל את Forvo, JapanesePod101, NHK 2016 ו-Shinmeikai 8. השאר כ-1/3 שטח פנוי נוסף מעבר לגודל הארכיון; ההמרה פועלת ברקע.</string>

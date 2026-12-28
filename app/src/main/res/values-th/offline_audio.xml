@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="audio_pack_title">เสียงออฟไลน์</string>
-    <string name="audio_pack_only">ใช้เฉพาะชุดเสียงออฟไลน์</string>
-    <string name="audio_pack_only_hint">ใช้เสียงที่ติดตั้งไว้ หากไม่มีเสียงบันทึก ระบบจะอ่านคำให้ฟัง</string>
     <string name="audio_pack_import">นำเข้าชุดเสียง</string>
     <string name="audio_pack_replace">นำเข้าไฟล์ทดแทน</string>
     <string name="audio_pack_imported">นำเข้าจากไฟล์ · %1$s</string>

@@ -48,7 +48,6 @@
     <string name="first_run_intro_bubble_title">משכו לסריקה, כוונו למילה</string>
     <string name="first_run_intro_bubble_body">משכו את הבועה הצפה מהקצה לסריקה חד-פעמית והזיזו אותה מעל מילים. הקישו עליה לסריקה מחדש כשהטקסט משתנה.</string>
     <string name="first_run_intro_dicts_title">שפות ומילונים</string>
-    <string name="first_run_intro_dicts_body">לאחר מכן בחרו שפה ללימוד והורידו מילונים מהקטלוג או ייבאו מילונים משלכם בפורמט Yomitan.</string>
     <string name="first_run_intro_anki_title">ייצוא ל-Anki</string>
     <string name="first_run_intro_anki_body">ניתן לשמור מילים עם הגדרות, משפטים, שמע וצילומי מסך ישירות אל AnkiDroid.</string>
     <string name="tips_more_yomitan_title">ייבוא מ-Yomitan</string>

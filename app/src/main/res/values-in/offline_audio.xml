@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="audio_pack_title">Audio luring</string>
-    <string name="audio_pack_only">Hanya koleksi luring</string>
-    <string name="audio_pack_only_hint">Menggunakan rekaman yang terpasang. Jika tidak ada rekaman, suara sistem akan membacakan kata.</string>
     <string name="audio_pack_import">Impor koleksi</string>
     <string name="audio_pack_replace">Impor berkas pengganti</string>
     <string name="audio_pack_imported">Diimpor dari berkas · %1$s</string>

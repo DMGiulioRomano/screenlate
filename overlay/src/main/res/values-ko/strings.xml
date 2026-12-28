@@ -32,7 +32,6 @@
     <string name="crop_frame">프레임</string>
     <string name="crop_cancel">취소</string>
     <string name="crop_add">추가</string>
-    <string name="overlay_no_kanji">한자 사전에서 해당 글자를 찾지 못했습니다. ‘사전’에서 한자 사전을 다운로드하세요.</string>
     <string name="overlay_kanji_onyomi">음독</string>
     <string name="overlay_kanji_kunyomi">훈독</string>
     <string name="overlay_character_pinyin">병음</string>

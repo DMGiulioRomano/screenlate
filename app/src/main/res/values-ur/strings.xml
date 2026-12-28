@@ -49,12 +49,10 @@
     <string name="dictionaries_import_failed">درآمد ناکام: %1$s</string>
     <string name="dictionaries_import_failed_named">%1$s: درآمد ناکام — %2$s</string>
     <string name="dictionaries_last_term">کم از کم ایک تعریفی لغت فعال رہنا ضروری ہے۔</string>
-    <string name="dictionaries_remote_css">⚠ اسٹائل شیٹ %1$s سے وسائل لوڈ کرتی ہے؛ تلاش کا وقت اس سرور کو ظاہر ہوتا ہے۔ صرف فونٹس اور اسٹائل شیٹس کی اجازت ہے؛ دیگر فائلیں مسدود ہیں۔</string>
     <string name="dictionaries_import_no_space">%1$s درآمد کرنے کے لیے جگہ ناکافی ہے: تقریباً %2$s درکار، %3$s دستیاب۔ جگہ خالی کر کے دوبارہ کوشش کریں۔</string>
     <string name="dictionaries_installed">انسٹال کردہ</string>
     <string name="dictionaries_none">کوئی لغت انسٹال نہیں ہے۔</string>
     <string name="dictionaries_order_hint">ترتیب بدلنے کے لیے ہینڈل گھسیٹیں؛ اوپری لغات پہلے دکھائی دیتی ہیں۔ تفصیلات کے لیے آئٹم پر ٹیپ کریں۔</string>
-    <string name="dictionaries_catalog">ڈاؤن لوڈ کے لیے دستیاب</string>
     <string name="dictionaries_delete_title">لغت حذف کریں؟</string>
     <string name="dictionaries_delete_message">%1$s اس ڈیوائس سے حذف کر دی جائے گی۔</string>
     <string name="dictionaries_reorder">ترتیب بدلیں</string>
@@ -174,7 +172,6 @@
     <string name="audio_title">آڈیو</string>
     <string name="audio_playback">پلے بیک</string>
     <string name="audio_auto_play">خودکار آڈیو پلے</string>
-    <string name="audio_sources_hint">اوپر سے نیچے ترتیب میں جانچے جاتے ہیں؛ پہلا دستیاب کلپ چلتا ہے اور نوٹس میں برآمد ہوتا ہے۔ ترمیم کے لیے ٹیپ کریں۔</string>
     <string name="audio_add_source">آڈیو ذریعہ شامل کریں</string>
     <string name="search_title">الفاظ تلاش کریں</string>
     <string name="search_hint">لفظ یا متن</string>
@@ -263,7 +260,6 @@
     <string name="settings_recognition_summary">ڈیوائس پر ماڈلز، ایپ کا متن</string>
     <string name="settings_audio_summary">پلے بیک، آڈیو ذرائع، جملوں کی ریکارڈنگ</string>
     <string name="reset_audio_text">پلے بیک، آڈیو ذرائع، علاقوں کی ترتیب اور جملوں کی ریکارڈنگ کی ترتیبات ڈیفالٹ پر واپس آ جائیں گی۔</string>
-    <string name="reset_recognition_text">منتخب ڈیوائس ماڈلز اور ایپ متن کی ترتیبات طے شدہ قدروں پر بحال ہو جائیں گی۔ ڈاؤن لوڈ کردہ ماڈلز محفوظ رہیں گے۔</string>
     <string name="recognition_app_text_title">ایپ کا متن</string>
     <string name="recognition_test_title">جانچ</string>
     <string name="recognition_test_hint">منتخب تصویر پر OCR چلاتا ہے اور ہر انجن کا نتیجہ اور وقت دکھاتا ہے۔</string>
@@ -276,7 +272,6 @@
     </plurals>
     <string name="yomitan_import_title">Yomitan سے درآمد</string>
     <string name="about_title">تعارف</string>
-    <string name="settings_about_summary">ورژن، اپ ڈیٹس، لائسنس، لاگز</string>
     <string name="about_version">ورژن %1$s</string>
     <string name="about_description">زبان سیکھنے کے لیے آن اسکرین پاپ اپ لغت۔</string>
     <string name="about_author">مصنف: vpr</string>
@@ -379,7 +374,6 @@
     <string name="audio_reset_sources">طے شدہ ذرائع بحال کریں</string>
     <string name="audio_reset_sources_title">آڈیو ذرائع ری سیٹ کریں؟</string>
     <string name="audio_regions">علاقے</string>
-    <string name="audio_regions_hint">علاقوں کی ترتیب کے مطابق Wiktionary کی ریکارڈنگز اور تلفظ نگاری کو ترجیح دیتا ہے۔</string>
     <string name="audio_region_us">ریاستہائے متحدہ</string>
     <string name="audio_region_uk">برطانیہ</string>
     <string name="audio_region_latin_america">لاطینی امریکہ</string>
@@ -456,7 +450,6 @@
     <string name="popup_font_system">سسٹم جاپانی فونٹ</string>
     <string name="popup_font_system_hint">پہلے سے انسٹال</string>
     <string name="popup_font_script_only">صرف جاپانی متن کے لیے</string>
-    <string name="popup_font_script_only_hint">لاطینی، سیریلک اور دیگر رسم الخط سسٹم فونٹ استعمال کرتے ہیں۔ ڈاؤن لوڈ اور مقامی فونٹس پر لاگو ہوتا ہے۔</string>
     <string name="popup_font_downloaded">ڈاؤن لوڈ کردہ</string>
     <string name="popup_font_own_file">مقامی فائل</string>
     <string name="popup_font_delete">%1$s حذف کریں</string>
@@ -541,7 +534,6 @@
     <string name="popup_font_script_only_zh">صرف چینی متن کے لیے</string>
     <string name="popup_font_script_only_yue">صرف کینٹونیز متن کے لیے</string>
     <string name="popup_font_script_only_ko">صرف کوریائی متن کے لیے</string>
-    <string name="popup_font_script_only_hint_any">دیگر رسم الخط سسٹم فونٹ استعمال کرتے ہیں۔ ڈاؤن لوڈ اور مقامی فونٹس پر لاگو ہوتا ہے۔</string>
     <string name="popup_text_weight_info_languages">باریک متن کو پڑھنے میں آسان بناتا ہے۔ “صرف … متن کے لیے” فعال ہونے یا سسٹم فونٹ استعمال کرنے پر صرف ہدف زبان کے رسم الخط پر لاگو ہوتا ہے؛ ورنہ تمام متن پر۔\n\nفونٹ کے اصل اوزان استعمال کرتا ہے۔ ایک وزن والے فونٹس عام سے براہِ راست جلی ہو جاتے ہیں، اس لیے درمیانہ عام جیسا دکھائی دیتا ہے۔\n\nحروف کی موٹائی کسی بھی فونٹ پر باریک بیرونی لکیر شامل کرتی ہے جو وزن کے ساتھ مل کر کام کرتی ہے۔</string>
     <string name="languages_settings_hint">ذیل کی ترتیبات فی زبان ہیں؛ اس صفحے کی باقی ترتیبات عمومی ہیں۔</string>
     <string name="anki_languages_hint">ڈیک، نوٹ کی قسم، ٹیمپلیٹس، ٹیگز اور نقول کے قواعد فی زبان ہیں۔</string>
@@ -606,10 +598,8 @@
     <string name="about_dictionaries_show">سب دکھائیں (%1$d)</string>
     <string name="about_dictionaries_hide">چھپائیں</string>
     <string name="dictionaries_notifications_title">پیش رفت کی اطلاعات</string>
-    <string name="dictionaries_notifications_text">پس منظر میں ڈاؤن لوڈ اور درآمد کی پیش رفت دکھانے کے لیے درکار ہے۔</string>
     <string name="dictionaries_notifications_allow">اجازت دیں</string>
     <string name="notifications_explain_title">اطلاعات</string>
-    <string name="notifications_explain_text">لغت ڈاؤن لوڈ اور درآمد کی پیش رفت دکھانے اور مستقل سروس اطلاع چلانے کے لیے درکار ہے (جو “%1$s” میں ترتیب دی جاتی ہے)۔</string>
     <string name="dictionaries_languages">زبانیں</string>
     <string name="dictionaries_languages_edit">تبدیل کریں</string>
     <string name="dictionaries_languages_title">لغت کی زبانیں</string>
@@ -755,13 +745,11 @@
     <string name="accessibility_disclosure_reads_title">حاصل کردہ ڈیٹا</string>
     <string name="accessibility_disclosure_reads">• ببل پر ٹیپ یا گھسیٹنے پر اسکرین شاٹس (“صرف ایپ کا متن” کے ساتھ: محض Anki نوٹ کی تصاویر کے لیے)۔\n• “ایپ کا متن پڑھیں” یا “صرف ایپ کا متن” فعال ہونے پر انہی اعمال پر ایپ کا متن۔\n• مخفی ایپس کا لحاظ رکھنے اور UI کے ٹکراؤ سے بچنے کے لیے فعال ایپ پیکیج، کی بورڈ اور سسٹم بار کی حدود۔</string>
     <string name="accessibility_disclosure_sends_title">ڈیٹا کی ترسیل</string>
-    <string name="accessibility_disclosure_sends">• متن اسی ڈیوائس پر پہچانا جاتا ہے: اسکرین شاٹس کہیں نہیں بھیجے جاتے۔\n• تلفظ کے لیے الفاظ اور قرات متعین آڈیو ذرائع کو بھیجی جاتی ہیں۔\n• نوٹس مقامی طور پر AnkiDroid میں برآمد ہوتے ہیں۔</string>
     <string name="accessibility_disclosure_outro">سروس کوئی خودکار ٹیپ یا ان پٹ نہیں کرتی۔ حاصل کردہ ڈیٹا محفوظ نہیں کیا جاتا: اسکرین شاٹس صرف ببل کنارے پر لوٹنے تک میموری میں رہتے ہیں، Anki نوٹس میں صرف منتخب حصہ جاتا ہے اور لاگز میں اسکرین کا متن شامل نہیں ہوتا۔</string>
     <string name="accessibility_disclosure_agree">متفق ہوں</string>
     <string name="accessibility_disclosure_later">ابھی نہیں</string>
     <string name="about_accessibility_disclosure">رسائی ڈیٹا کا استعمال</string>
     <string name="ocr_models_heading">ڈیوائس پر ماڈل</string>
-    <string name="ocr_models_info">ڈیوائس پر شناخت فی زبان ماڈلز استعمال کرتی ہے۔ ماڈلز کو ڈاؤن لوڈ کر کے زبانوں کی فہرست میں منتخب کرنا پڑتا ہے۔</string>
     <string name="ocr_models_none">کوئی نہیں</string>
     <string name="ocr_models_dialog_title">%1$s: ڈیوائس پر ماڈل</string>
     <string name="ocr_models_empty">کوئی ڈیوائس ماڈل اس زبان کی معاونت نہیں کرتا۔</string>
@@ -773,7 +761,6 @@
     <string name="ocr_models_delete_text">ماڈل “%1$s” (%2$s) حذف ہو جائے گا۔</string>
     <string name="ocr_models_delete_shared">ان کے لیے بھی ہٹا دیا جائے گا: %1$s۔</string>
     <string name="language_setup_main_model">بنیادی ماڈل</string>
-    <string name="language_setup_models_info">بنیادی ماڈل ڈیوائس پر شناخت انجام دیتا ہے۔ دیگر منتخب ماڈلز بعد میں “متن کی شناخت” ترتیبات میں انتخاب کے لیے ڈاؤن لوڈ ہوتے ہیں۔</string>
     <string name="nav_home">ہوم</string>
     <string name="nav_search">تلاش</string>
     <string name="list_separator">،\u0020</string>
@@ -984,9 +971,6 @@
     <string name="tips_engine_device_detail">دکھایا گیا متن اسی ڈیوائس پر پہچانا گیا۔</string>
     <string name="tips_engine_draft_detail">ڈیوائس ڈرافٹ: نشانے کے قریب کا متن، جو باقی اسکرین کی شناخت کے دوران دکھایا جاتا ہے؛ Anki شناخت مکمل ہونے تک انتظار کرتا ہے۔</string>
     <string name="tips_engine_app_text_detail">ایپ ٹیکسٹ: اسکرین شاٹ یا OCR کے بغیر براہ راست ایپ سے پڑھا گیا؛ سپورٹ ہونے پر فوری اور درست۔</string>
-    <string name="backup_cancel_imports_title">جاری ڈاؤن لوڈز منسوخ کریں؟</string>
-    <string name="backup_cancel_imports_message">بیک اپ بحال کرنے سے پہلے لغت یا شناختی ماڈل کے جاری ڈاؤن لوڈز منسوخ کر دیے جائیں گے۔</string>
-    <string name="backup_cancel_imports_confirm">ڈاؤن لوڈز منسوخ کریں اور بحال کریں</string>
     <string name="sentence_recording_audio_permission_blocked">آڈیو ریکارڈنگ کی اجازت مسدود ہے۔ اسے ایپ کی ترتیبات میں فعال کریں۔</string>
     <string name="audio_pack_help_title">آڈیو کیسے درآمد کریں</string>
     <string name="audio_pack_help_ja">جاپانی (Local Audio): بغیر ان پیک کیے پورا local-yomichan-audio-collection آرکائیو (.tar.xz, .tar.gz, .tar.bz2, .tar یا .zip) منتخب کریں۔ اس میں Forvo، JapanesePod101، NHK 2016 اور Shinmeikai 8 شامل ہیں۔ آرکائیو کے سائز سے تقریباً 1/3 اضافی خالی جگہ رکھیں؛ تبدیلی پس منظر میں چلتی ہے۔</string>

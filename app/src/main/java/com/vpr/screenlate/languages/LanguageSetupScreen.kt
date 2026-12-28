@@ -144,7 +144,7 @@ private fun CategoryCard(
             category.category == CatalogCategory.PRONUNCIATION && sample != null ->
                 stringResource(R.string.language_setup_pronunciation_info, sample)
             category.category == CatalogCategory.OCR_MODEL && state.mainCandidates.isNotEmpty() ->
-                stringResource(R.string.language_setup_models_info)
+                stringResource(R.string.language_setup_models_choice)
             else -> null
         },
     ) {

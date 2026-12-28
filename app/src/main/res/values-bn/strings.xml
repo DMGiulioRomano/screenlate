@@ -49,12 +49,10 @@
     <string name="dictionaries_import_failed">আমদানি ব্যর্থ: %1$s</string>
     <string name="dictionaries_import_failed_named">%1$s: আমদানি ব্যর্থ — %2$s</string>
     <string name="dictionaries_last_term">অন্তত একটি সংজ্ঞা অভিধান সক্রিয় থাকতে হবে।</string>
-    <string name="dictionaries_remote_css">⚠ স্টাইলশিট %1$s থেকে রিসোর্স লোড করে; অনুসন্ধানের সময় এই সার্ভারে প্রকাশিত হয়। কেবল ফন্ট ও স্টাইলশিট অনুমোদিত; অন্যান্য ফাইল অবরুদ্ধ।</string>
     <string name="dictionaries_import_no_space">%1$s আমদানি করার জন্য পর্যাপ্ত স্টোরেজ নেই: ~%2$s প্রয়োজন, %3$s উপলব্ধ। জায়গা খালি করে আবার চেষ্টা করুন।</string>
     <string name="dictionaries_installed">ইনস্টল করা</string>
     <string name="dictionaries_none">কোনো অভিধান ইনস্টল করা নেই।</string>
     <string name="dictionaries_order_hint">ক্রম বদলাতে হ্যান্ডেল টেনে সরান; ওপরের অভিধান আগে দেখায়। বিস্তারিত দেখতে আইটেমে ট্যাপ করুন।</string>
-    <string name="dictionaries_catalog">ডাউনলোডের জন্য উপলব্ধ</string>
     <string name="dictionaries_delete_title">অভিধান মুছবেন?</string>
     <string name="dictionaries_delete_message">%1$s এই ডিভাইস থেকে মুছে ফেলা হবে।</string>
     <string name="dictionaries_reorder">পুনর্বিন্যাস</string>
@@ -174,7 +172,6 @@
     <string name="audio_title">অডিও</string>
     <string name="audio_playback">প্লেব্যাক</string>
     <string name="audio_auto_play">স্বয়ংক্রিয় প্লেব্যাক</string>
-    <string name="audio_sources_hint">ওপর থেকে নিচে অনুসন্ধান করা হয়; প্রথম প্রাপ্ত ক্লিপ বাজে এবং নোটে রপ্তানি হয়। সম্পাদনা করতে ট্যাপ করুন।</string>
     <string name="audio_add_source">অডিও উৎস যোগ করুন</string>
     <string name="search_title">শব্দ খুঁজুন</string>
     <string name="search_hint">শব্দ বা লেখা</string>
@@ -263,7 +260,6 @@
     <string name="settings_recognition_summary">ডিভাইসে মডেল, অ্যাপের লেখা</string>
     <string name="settings_audio_summary">প্লেব্যাক, অডিও উৎস, বাক্য রেকর্ডিং</string>
     <string name="reset_audio_text">প্লেব্যাক, অডিও উৎস, অঞ্চলের ক্রম ও বাক্য রেকর্ডিংয়ের সেটিংস ডিফল্টে ফিরবে।</string>
-    <string name="reset_recognition_text">নির্বাচিত ডিভাইসে মডেল এবং অ্যাপের লেখা সেটিংস ডিফল্ট মানে রিসেট করা হবে। ডাউনলোড করা মডেল থেকে যাবে।</string>
     <string name="recognition_app_text_title">অ্যাপের লেখা</string>
     <string name="recognition_test_title">পরীক্ষা</string>
     <string name="recognition_test_hint">নির্বাচিত ছবিতে OCR চালায় এবং প্রতিটি ইঞ্জিনের ফলাফল ও বিলম্ব দেখায়।</string>
@@ -276,7 +272,6 @@
     </plurals>
     <string name="yomitan_import_title">Yomitan থেকে আমদানি</string>
     <string name="about_title">সম্পর্কে</string>
-    <string name="settings_about_summary">সংস্করণ, হালনাগাদ, লাইসেন্স, লগ</string>
     <string name="about_version">সংস্করণ %1$s</string>
     <string name="about_description">ভাষা শেখার জন্য অন-স্ক্রিন পপ-আপ অভিধান।</string>
     <string name="about_author">নির্মাতা: vpr</string>
@@ -379,7 +374,6 @@
     <string name="audio_reset_sources">ডিফল্ট উৎস পুনরুদ্ধার করুন</string>
     <string name="audio_reset_sources_title">অডিও উৎস রিসেট করবেন?</string>
     <string name="audio_regions">অঞ্চল</string>
-    <string name="audio_regions_hint">অঞ্চলের ক্রম অনুযায়ী Wiktionary রেকর্ডিং ও প্রতিলিপিকে অগ্রাধিকার দেয়।</string>
     <string name="audio_region_us">যুক্তরাষ্ট্র</string>
     <string name="audio_region_uk">যুক্তরাজ্য</string>
     <string name="audio_region_latin_america">লাতিন আমেরিকা</string>
@@ -456,7 +450,6 @@
     <string name="popup_font_system">সিস্টেম জাপানি ফন্ট</string>
     <string name="popup_font_system_hint">পূর্ব-ইনস্টল করা</string>
     <string name="popup_font_script_only">শুধু জাপানি লেখার জন্য</string>
-    <string name="popup_font_script_only_hint">লাতিন, সিরিলীয় ও অন্যান্য লিপিতে সিস্টেম ফন্ট ব্যবহৃত হয়। ডাউনলোড করা ও স্থানীয় ফন্টের ক্ষেত্রে প্রযোজ্য।</string>
     <string name="popup_font_downloaded">ডাউনলোড করা</string>
     <string name="popup_font_own_file">স্থানীয় ফাইল</string>
     <string name="popup_font_delete">%1$s মুছুন</string>
@@ -541,7 +534,6 @@
     <string name="popup_font_script_only_zh">শুধু চীনা লেখার জন্য</string>
     <string name="popup_font_script_only_yue">শুধু ক্যান্টনিজ লেখার জন্য</string>
     <string name="popup_font_script_only_ko">শুধু কোরীয় লেখার জন্য</string>
-    <string name="popup_font_script_only_hint_any">অন্যান্য লিপিতে সিস্টেম ফন্ট ব্যবহৃত হয়। ডাউনলোড করা ও স্থানীয় ফন্টের ক্ষেত্রে প্রযোজ্য।</string>
     <string name="popup_text_weight_info_languages">পাতলা লেখার পাঠযোগ্যতা বাড়ায়। “শুধু … লেখার জন্য” চালু থাকলে বা সিস্টেম ফন্ট ব্যবহার করলে কেবল লক্ষ্য ভাষার লিপিতে প্রযোজ্য; অন্যথায় সব লেখায় প্রযোজ্য।\n\nফন্টের নিজস্ব গাঢ়তা ব্যবহার করে। একক-গাঢ়তার ফন্ট স্বাভাবিক থেকে সরাসরি গাঢ় হয়, ফলে মাঝারি দেখতে স্বাভাবিকের মতোই লাগে।\n\nঅক্ষরের পুরুত্ব যেকোনো ফন্টে পাতলা সীমারেখা যোগ করে এবং গাঢ়তার সাথে যুক্ত হয়ে কাজ করে।</string>
     <string name="languages_settings_hint">নিচের সেটিংস ভাষাভেদে আলাদা; এই পৃষ্ঠার বাকি সেটিংস সামগ্রিক।</string>
     <string name="anki_languages_hint">ডেক, নোটের ধরন, টেমপ্লেট, ট্যাগ ও ডুপ্লিকেট নিয়ম ভাষাভেদে আলাদা।</string>
@@ -606,10 +598,8 @@
     <string name="about_dictionaries_show">সব দেখান (%1$d)</string>
     <string name="about_dictionaries_hide">লুকান</string>
     <string name="dictionaries_notifications_title">অগ্রগতি বিজ্ঞপ্তি</string>
-    <string name="dictionaries_notifications_text">ব্যাকগ্রাউন্ডে ডাউনলোড ও আমদানির অগ্রগতি দেখানোর জন্য প্রয়োজন।</string>
     <string name="dictionaries_notifications_allow">অনুমতি দিন</string>
     <string name="notifications_explain_title">বিজ্ঞপ্তি</string>
-    <string name="notifications_explain_text">অভিধান ডাউনলোড ও আমদানির অগ্রগতি দেখাতে এবং স্থায়ী পরিষেবা বিজ্ঞপ্তি চালাতে (“%1$s”-এ কনফিগার করা) প্রয়োজন।</string>
     <string name="dictionaries_languages">ভাষা</string>
     <string name="dictionaries_languages_edit">পরিবর্তন</string>
     <string name="dictionaries_languages_title">অভিধানের ভাষা</string>
@@ -755,13 +745,11 @@
     <string name="accessibility_disclosure_reads_title">অ্যাক্সেস করা ডেটা</string>
     <string name="accessibility_disclosure_reads">• বাবলে ট্যাপ বা টেনে আনলে স্ক্রিনশট (“শুধু অ্যাপের লেখা” চালু থাকলে: কেবল Anki নোটের ছবির জন্য)।\n• “অ্যাপের লেখা পড়ুন” বা “শুধু অ্যাপের লেখা” সক্রিয় থাকলে একই ক্রিয়ায় স্ক্রিনের অ্যাপ লেখা।\n• লুকানো অ্যাপ মেনে চলতে ও UI ঢেকে যাওয়া এড়াতে সক্রিয় অ্যাপের প্যাকেজ, কীবোর্ড ও সিস্টেম বারের সীমানা।</string>
     <string name="accessibility_disclosure_sends_title">ডেটা প্রেরণ</string>
-    <string name="accessibility_disclosure_sends">• লেখা এই ডিভাইসেই শনাক্ত করা হয়: স্ক্রিনশট কোথাও পাঠানো হয় না।\n• উচ্চারণের জন্য শব্দ ও পাঠ কনফিগার করা অডিও উৎসে পাঠানো হয়।\n• নোট স্থানীয়ভাবে AnkiDroid-এ রপ্তানি হয়।</string>
     <string name="accessibility_disclosure_outro">পরিষেবাটি কোনো স্বয়ংক্রিয় ট্যাপ বা ইনপুট চালায় না। সংগৃহীত ডেটা সংরক্ষণ করা হয় না: বাবল প্রান্তে না বসা পর্যন্ত স্ক্রিনশট কেবল মেমোরিতে থাকে, Anki নোটে শুধু নির্বাচিত অংশ যায় এবং লগে স্ক্রিনের লেখা থাকে না।</string>
     <string name="accessibility_disclosure_agree">সম্মত</string>
     <string name="accessibility_disclosure_later">এখন নয়</string>
     <string name="about_accessibility_disclosure">অ্যাক্সেসিবিলিটি ডেটা ব্যবহার</string>
     <string name="ocr_models_heading">ডিভাইসে মডেল</string>
-    <string name="ocr_models_info">ডিভাইসে শনাক্তকরণে ভাষাভিত্তিক মডেল ব্যবহৃত হয়। মডেল ডাউনলোড করে ভাষার তালিকা থেকে নির্বাচন করতে হয়।</string>
     <string name="ocr_models_none">কোনোটিই নয়</string>
     <string name="ocr_models_dialog_title">%1$s: ডিভাইসে মডেল</string>
     <string name="ocr_models_empty">ডিভাইসে শনাক্তকরণের কোনো মডেল এই ভাষা সমর্থন করে না।</string>
@@ -773,7 +761,6 @@
     <string name="ocr_models_delete_text">“%1$s” মডেল (%2$s) মুছে ফেলা হবে।</string>
     <string name="ocr_models_delete_shared">এগুলোর জন্যও মুছে যাবে: %1$s।</string>
     <string name="language_setup_main_model">প্রধান মডেল</string>
-    <string name="language_setup_models_info">প্রধান মডেল ডিভাইসে শনাক্তকরণ পরিচালনা করে। নির্বাচিত অন্যান্য মডেল পরে লেখা শনাক্তকরণ সেটিংস থেকে নির্বাচনের জন্য ডাউনলোড করা হয়।</string>
     <string name="nav_home">হোম</string>
     <string name="nav_search">খুঁজুন</string>
     <string name="list_separator">,\u0020</string>
@@ -984,9 +971,6 @@
     <string name="tips_engine_device_detail">দেখানো লেখাটি এই ডিভাইসেই শনাক্ত করা হয়েছে।</string>
     <string name="tips_engine_draft_detail">ডিভাইস খসড়া: স্ক্রিনের বাকি অংশ শনাক্ত হওয়ার সময় লক্ষ্যবিন্দুর কাছের লেখা দেখানো হয়; শনাক্তকরণ শেষ না হওয়া পর্যন্ত Anki অপেক্ষা করে।</string>
     <string name="tips_engine_app_text_detail">অ্যাপ টেক্সট: স্ক্রিনশট বা OCR ছাড়াই সরাসরি অ্যাপ থেকে পড়া; সমর্থিত হলে তাৎক্ষণিক ও নির্ভুল।</string>
-    <string name="backup_cancel_imports_title">সক্রিয় ডাউনলোড বাতিল করবেন?</string>
-    <string name="backup_cancel_imports_message">ব্যাকআপ পুনরুদ্ধার করার আগে সক্রিয় অভিধান বা রিকগনিশন মডেল ডাউনলোড বাতিল করা হবে।</string>
-    <string name="backup_cancel_imports_confirm">ডাউনলোড বাতিল ও পুনরুদ্ধার</string>
     <string name="sentence_recording_audio_permission_blocked">অডিও রেকর্ডিং অনুমতি ব্লক করা হয়েছে। অ্যাপ সেটিংস থেকে এটি চালু করুন।</string>
     <string name="audio_pack_help_title">অডিও আমদানি করার নিয়ম</string>
     <string name="audio_pack_help_ja">জাপানি (Local Audio): আনপ্যাক না করে পুরো local-yomichan-audio-collection আর্কাইভ (.tar.xz, .tar.gz, .tar.bz2, .tar, .zip) নির্বাচন করুন। এতে Forvo, JapanesePod101, NHK 2016 ও Shinmeikai 8 রয়েছে। আর্কাইভের আকারের প্রায় ১/৩ অংশ অতিরিক্ত ফাঁকা জায়গা রাখুন; রূপান্তর ব্যাকগ্রাউন্ডে চলে।</string>

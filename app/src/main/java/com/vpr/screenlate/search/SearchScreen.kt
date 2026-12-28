@@ -121,7 +121,7 @@ fun SearchScreen(
     }
     val focusManager = LocalFocusManager.current
     val currentTheme by rememberUpdatedState(theme)
-    val noKanji by rememberUpdatedState(stringResource(OverlayR.string.overlay_no_kanji))
+    val noKanji by rememberUpdatedState(stringResource(OverlayR.string.overlay_no_character))
     val openAnkiSettings by rememberUpdatedState(onOpenAnkiSettings)
 
     // The page and its buttons live as long as the screen; the view model only does lookups.

@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="audio_pack_title">שמע לא מקוון</string>
-    <string name="audio_pack_only">אוספים לא מקוונים בלבד</string>
-    <string name="audio_pack_only_hint">משתמש בהקלטות שהותקנו. כשאין הקלטה, קול המערכת מקריא את המילה.</string>
     <string name="audio_pack_import">ייבוא אוסף</string>
     <string name="audio_pack_replace">ייבוא קובץ חלופי</string>
     <string name="audio_pack_imported">יובא מקובץ · %1$s</string>

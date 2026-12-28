@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="audio_pack_title">离线音频</string>
-    <string name="audio_pack_only">仅使用离线录音库</string>
-    <string name="audio_pack_only_hint">播放已安装的录音。没有录音时使用系统语音朗读。</string>
     <string name="audio_pack_import">导入录音库</string>
     <string name="audio_pack_replace">导入替换文件</string>
     <string name="audio_pack_imported">从文件导入 · %1$s</string>

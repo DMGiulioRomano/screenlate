@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="audio_pack_title">অফলাইন অডিও</string>
-    <string name="audio_pack_only">শুধু অফলাইন সংগ্রহ</string>
-    <string name="audio_pack_only_hint">ইনস্টল করা রেকর্ডিং ব্যবহার করে। রেকর্ডিং না থাকলে সিস্টেম শব্দটি পড়ে শোনায়।</string>
     <string name="audio_pack_import">সংগ্রহ আমদানি করুন</string>
     <string name="audio_pack_replace">বিকল্প ফাইল আমদানি করুন</string>
     <string name="audio_pack_imported">ফাইল থেকে আমদানি করা হয়েছে · %1$s</string>

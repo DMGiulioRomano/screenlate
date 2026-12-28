@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="audio_pack_title">Zvuk offline</string>
-    <string name="audio_pack_only">Pouze offline sbírky</string>
-    <string name="audio_pack_only_hint">Použije nainstalované nahrávky. Pokud nahrávka chybí, použije systémový hlas.</string>
     <string name="audio_pack_import">Importovat sbírku</string>
     <string name="audio_pack_replace">Importovat náhradu</string>
     <string name="audio_pack_imported">Importováno ze souboru · %1$s</string>

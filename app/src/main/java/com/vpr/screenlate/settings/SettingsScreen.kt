@@ -259,7 +259,7 @@ fun SettingsScreen(
                     onOpen(SettingsPage.BACKUP)
                 }
                 HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
-                SettingsEntry(R.drawable.ic_info, stringResource(R.string.about_title), stringResource(R.string.settings_about_summary)) {
+                SettingsEntry(R.drawable.ic_info, stringResource(R.string.about_title), stringResource(R.string.settings_about_contents)) {
                     onOpen(SettingsPage.ABOUT)
                 }
             }

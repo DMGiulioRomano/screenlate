@@ -49,12 +49,10 @@
     <string name="dictionaries_import_failed">Sikertelen importálás: %1$s</string>
     <string name="dictionaries_import_failed_named">%1$s: sikertelen importálás — %2$s</string>
     <string name="dictionaries_last_term">Legalább egy meghatározásokat tartalmazó szótárnak engedélyezve kell maradnia.</string>
-    <string name="dictionaries_remote_css">⚠ A stíluslap erőforrásokat tölt be innen: %1$s; a szótárazás időpontja látható ezen a szerveren. Csak betűtípusok és stíluslapok engedélyezettek; az egyéb fájlok blokkolva vannak.</string>
     <string name="dictionaries_import_no_space">Nincs elég tárhely a következő importálásához: %1$s (~%2$s szükséges, %3$s szabad). Tárhely felszabadítása után az importálás megismételhető.</string>
     <string name="dictionaries_installed">Telepített</string>
     <string name="dictionaries_none">Nincs telepített szótár.</string>
     <string name="dictionaries_order_hint">Átrendezés a fogantyú húzásával; a feljebb lévő szótárak előbb jelennek meg. Részletek megtekintése koppintással.</string>
-    <string name="dictionaries_catalog">Letölthető</string>
     <string name="dictionaries_delete_title">Szótár törlése?</string>
     <string name="dictionaries_delete_message">A következő szótár törlődik az eszközről: %1$s.</string>
     <string name="dictionaries_reorder">Átrendezés</string>
@@ -174,7 +172,6 @@
     <string name="audio_title">Hang</string>
     <string name="audio_playback">Lejátszás</string>
     <string name="audio_auto_play">Automatikus lejátszás</string>
-    <string name="audio_sources_hint">Lekérdezés fentről lefelé; az első elérhető felvételt játssza le és exportálja a jegyzetekbe. Szerkesztés koppintással.</string>
     <string name="audio_add_source">Hangforrás hozzáadása</string>
     <string name="search_title">Szókeresés</string>
     <string name="search_hint">Szó vagy szöveg</string>
@@ -263,7 +260,6 @@
     <string name="settings_recognition_summary">Eszközön futó modellek, alkalmazásszöveg</string>
     <string name="settings_audio_summary">Lejátszás, hangforrások, mondatrögzítés</string>
     <string name="reset_audio_text">A lejátszás, a hangforrások, a régiók sorrendje és a mondatrögzítés beállításai visszaállnak az alapértékekre.</string>
-    <string name="reset_recognition_text">A kiválasztott eszközön futó modellek és az alkalmazásszöveg beállításai visszaállnak az alapértelmezettre. A letöltött modellek megmaradnak.</string>
     <string name="recognition_app_text_title">Alkalmazásszöveg</string>
     <string name="recognition_test_title">Teszt</string>
     <string name="recognition_test_hint">OCR futtatása a kiválasztott képen, eredmény és válaszidő megjelenítése motoronként.</string>
@@ -276,7 +272,6 @@
     </plurals>
     <string name="yomitan_import_title">Importálás Yomitanból</string>
     <string name="about_title">Névjegy</string>
-    <string name="settings_about_summary">Verzió, frissítések, licencek, naplók</string>
     <string name="about_version">Verzió: %1$s</string>
     <string name="about_description">Képernyőn megjelenő felugró szótár nyelvtanuláshoz.</string>
     <string name="about_author">Szerző: vpr</string>
@@ -379,7 +374,6 @@
     <string name="audio_reset_sources">Alapértelmezett források visszaállítása</string>
     <string name="audio_reset_sources_title">Hangforrások visszaállítása?</string>
     <string name="audio_regions">Régiók</string>
-    <string name="audio_regions_hint">A Wikiszótár felvételeit és átírásait a régiók sorrendje szerint rangsorolja.</string>
     <string name="audio_region_us">Egyesült Államok</string>
     <string name="audio_region_uk">Egyesült Királyság</string>
     <string name="audio_region_latin_america">Latin-Amerika</string>
@@ -456,7 +450,6 @@
     <string name="popup_font_system">Rendszer japán betűtípusa</string>
     <string name="popup_font_system_hint">Előre telepített</string>
     <string name="popup_font_script_only">Csak japán szöveghez</string>
-    <string name="popup_font_script_only_hint">A latin, cirill és más írásrendszerek a rendszer betűtípusát használják. A letöltött és helyi betűtípusokra érvényes.</string>
     <string name="popup_font_downloaded">Letöltött</string>
     <string name="popup_font_own_file">Helyi fájl</string>
     <string name="popup_font_delete">Törlés: %1$s</string>
@@ -541,7 +534,6 @@
     <string name="popup_font_script_only_zh">Csak kínai szöveghez</string>
     <string name="popup_font_script_only_yue">Csak kantoni szöveghez</string>
     <string name="popup_font_script_only_ko">Csak koreai szöveghez</string>
-    <string name="popup_font_script_only_hint_any">A többi írásrendszer a rendszer betűtípusát használja. A letöltött és helyi betűtípusokra érvényes.</string>
     <string name="popup_text_weight_info_languages">Növeli a vékony szöveg olvashatóságát. Csak a célnyelv írásrendszerére érvényes, ha a „Csak … szöveghez” be van kapcsolva vagy a rendszer betűtípusa aktív; egyébként minden szövegre.\n\nA betűtípus saját vastagságait használja. Az egyetlen vastagságú betűtípusok normálról közvetlenül kövérre ugranak, ezért a közepes megegyezik a normállal.\n\nA körvonalvastagság vékony körvonalat ad bármely betűtípushoz, és összeadódik a betűvastagsággal.</string>
     <string name="languages_settings_hint">Az alábbi beállítások nyelvenként különállók; az oldal többi beállítása globális.</string>
     <string name="anki_languages_hint">A pakli, a jegyzettípus, a sablonok, a címkék és az ismétlődési szabályok nyelvenként különállók.</string>
@@ -606,10 +598,8 @@
     <string name="about_dictionaries_show">Összes megjelenítése (%1$d)</string>
     <string name="about_dictionaries_hide">Elrejtés</string>
     <string name="dictionaries_notifications_title">Folyamatértesítések</string>
-    <string name="dictionaries_notifications_text">Szükséges a letöltés és az importálás folyamatának háttérbeli megjelenítéséhez.</string>
     <string name="dictionaries_notifications_allow">Engedélyezés</string>
     <string name="notifications_explain_title">Értesítések</string>
-    <string name="notifications_explain_text">Szükséges a szótárletöltés és -importálás folyamatának megjelenítéséhez, valamint a szolgáltatás állandó értesítéséhez („%1$s” alatt állítható be).</string>
     <string name="dictionaries_languages">Nyelvek</string>
     <string name="dictionaries_languages_edit">Módosítás</string>
     <string name="dictionaries_languages_title">Szótárnyelvek</string>
@@ -755,13 +745,11 @@
     <string name="accessibility_disclosure_reads_title">Elért adatok</string>
     <string name="accessibility_disclosure_reads">• Képernyőképek a buborék megérintésekor vagy húzásakor („Csak alkalmazásszöveg” módban kizárólag Anki-jegyzetképekhez).\n• Képernyőn lévő alkalmazásszöveg ugyanezen műveleteknél, ha az „Alkalmazásszöveg olvasása (kísérleti)” vagy a „Csak alkalmazásszöveg” engedélyezve van.\n• Az aktív alkalmazás csomagneve, a billentyűzet és a rendszersávok határai a kizárt alkalmazások figyelembevételéhez és az átfedések elkerüléséhez.</string>
     <string name="accessibility_disclosure_sends_title">Adattovábbítás</string>
-    <string name="accessibility_disclosure_sends">• A szöveget ez az eszköz ismeri fel: a képernyőképeket nem továbbítja.\n• A szavakat és olvasatokat a beállított hangforrásoknak küldi el kiejtéshez.\n• A jegyzeteket helyben exportálja az AnkiDroidba.</string>
     <string name="accessibility_disclosure_outro">A szolgáltatás nem végez automatizált érintéseket vagy szövegbevitelt. A rögzített adatokat nem tárolja: a képernyőképek csak a buborék visszatéréséig maradnak a memóriában, az Anki-jegyzetek csak a kijelölt kivágást kapják meg, a naplók pedig nem tartalmaznak képernyőszöveget.</string>
     <string name="accessibility_disclosure_agree">Elfogadás</string>
     <string name="accessibility_disclosure_later">Most nem</string>
     <string name="about_accessibility_disclosure">Kisegítő adathasználat</string>
     <string name="ocr_models_heading">Eszközön futó modell</string>
-    <string name="ocr_models_info">Az eszközön történő felismerés nyelvenkénti modelleket használ. A modelleket le kell tölteni és ki kell választani a nyelvlistában.</string>
     <string name="ocr_models_none">Nincs</string>
     <string name="ocr_models_dialog_title">%1$s: eszközön futó modell</string>
     <string name="ocr_models_empty">Egyetlen eszközön futó modell sem támogatja ezt a nyelvet.</string>
@@ -773,7 +761,6 @@
     <string name="ocr_models_delete_text">Törlődik a következő modell: „%1$s” (%2$s).</string>
     <string name="ocr_models_delete_shared">A következőktől is eltávolítva: %1$s.</string>
     <string name="language_setup_main_model">Fő modell</string>
-    <string name="language_setup_models_info">A fő modell végzi az eszközön történő felismerést. A többi bejelölt modell letöltődik későbbi kiválasztáshoz a Szövegfelismerés beállításaiban.</string>
     <string name="nav_home">Kezdőlap</string>
     <string name="nav_search">Keresés</string>
     <string name="list_separator">,\u0020</string>
@@ -984,9 +971,6 @@
     <string name="tips_engine_device_detail">A megjelenített szöveget ez az eszköz ismerte fel.</string>
     <string name="tips_engine_draft_detail">Eszközön készült vázlat: a célpont közelében lévő szöveg, amely a képernyő többi részének felismerése közben látható; az Anki megvárja a felismerés végét.</string>
     <string name="tips_engine_app_text_detail">Alkalmazás szövege: közvetlenül az alkalmazásból olvasva képernyőkép és OCR nélkül; azonnali és pontos, ha támogatott.</string>
-    <string name="backup_cancel_imports_title">Megszakítja az aktív letöltéseket?</string>
-    <string name="backup_cancel_imports_message">A biztonsági mentés visszaállítása előtt az aktív szótár- vagy felismerőmodell-letöltések megszakadnak.</string>
-    <string name="backup_cancel_imports_confirm">Letöltések megszakítása és visszaállítás</string>
     <string name="sentence_recording_audio_permission_blocked">A hangrögzítési engedély blokkolva van. Engedélyezze az alkalmazás beállításaiban.</string>
     <string name="audio_pack_help_title">Hang importálása</string>
     <string name="audio_pack_help_ja">Japán (Local Audio): válassza ki a local-yomichan-audio-collection archívumot (.tar.xz, .tar.gz, .tar.bz2, .tar vagy .zip) egyetlen fájlként, kicsomagolás nélkül. Tartalmazza a Forvo, JapanesePod101, NHK 2016 és Shinmeikai 8 forrásokat. Hagyjon az archívum méreténél kb. 1/3-dal több szabad helyet; az átalakítás a háttérben fut.</string>

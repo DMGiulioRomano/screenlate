@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="audio_pack_title">오프라인 오디오</string>
-    <string name="audio_pack_only">오프라인 컬렉션만 사용</string>
-    <string name="audio_pack_only_hint">설치된 녹음을 사용합니다. 녹음이 없으면 시스템 음성으로 읽습니다.</string>
     <string name="audio_pack_import">컬렉션 가져오기</string>
     <string name="audio_pack_replace">교체 파일 가져오기</string>
     <string name="audio_pack_imported">파일에서 가져옴 · %1$s</string>

@@ -159,7 +159,7 @@ private fun rememberNotificationsExplanation(): (() -> Unit) -> Unit {
             title = { Text(stringResource(R.string.notifications_explain_title)) },
             text = {
                 Text(
-                    stringResource(R.string.notifications_explain_text, stringResource(R.string.background_title)),
+                    stringResource(R.string.notifications_why, stringResource(R.string.background_title)),
                     modifier = Modifier.verticalScroll(rememberScrollState()),
                 )
             },
@@ -179,7 +179,7 @@ fun ImportNotificationsCard(viewModel: ImportNotificationsViewModel = hiltViewMo
         Column(modifier = Modifier.padding(start = 16.dp, top = 12.dp, end = 8.dp, bottom = 4.dp)) {
             Text(stringResource(R.string.dictionaries_notifications_title), style = MaterialTheme.typography.titleSmall)
             Text(
-                stringResource(R.string.dictionaries_notifications_text),
+                stringResource(R.string.dictionaries_notifications_why),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 4.dp, end = 8.dp),

@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="audio_pack_title">Dźwięk offline</string>
-    <string name="audio_pack_only">Tylko kolekcje offline</string>
-    <string name="audio_pack_only_hint">Odtwarza zainstalowane nagrania. Jeśli brakuje nagrania, używa głosu systemowego.</string>
     <string name="audio_pack_import">Importuj kolekcję</string>
     <string name="audio_pack_replace">Importuj plik zastępczy</string>
     <string name="audio_pack_imported">Zaimportowano z pliku · %1$s</string>

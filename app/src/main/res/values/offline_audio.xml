@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="audio_pack_title">Offline audio</string>
-    <string name="audio_pack_only">Offline collections only</string>
-    <string name="audio_pack_only_hint">Use installed recordings and fall back to system speech.</string>
     <string name="audio_pack_import">Import collection</string>
     <string name="audio_pack_replace">Import replacement</string>
     <string name="audio_pack_imported">Imported from file · %1$s</string>

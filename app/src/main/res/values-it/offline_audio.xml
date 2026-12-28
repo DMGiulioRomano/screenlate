@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="audio_pack_title">Audio offline</string>
-    <string name="audio_pack_only">Solo raccolte offline</string>
-    <string name="audio_pack_only_hint">Usa le registrazioni installate. Se ne manca una, ricorre alla voce di sistema.</string>
     <string name="audio_pack_import">Importa raccolta</string>
     <string name="audio_pack_replace">Importa sostituzione</string>
     <string name="audio_pack_imported">Importata da file · %1$s</string>

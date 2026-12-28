@@ -34,4 +34,18 @@
     <string name="ocr_models_choice_hint">A model reads once you select it. Switch to another model before deleting an active one.</string>
     <string name="dictionaries_older_than_included">Installed: %1$s. Included in the app: %2$s. Position, on/off state and settings stay the same.</string>
     <string name="dictionaries_use_included">Switch to the included version</string>
+    <string name="first_run_dictionaries">The dictionaries for Chinese are already in the app. Next, pick the language to study: any other language needs dictionaries in Yomitan format, imported from files.</string>
+    <string name="ocr_models_local_info">Text is recognised on the phone, with one model per language. The app carries PP-OCRv6, which reads Chinese, Japanese, English and other languages in Latin letters. It downloads nothing: any other model is imported from a file.</string>
+    <string name="language_setup_models_choice">The main model reads the screen. The others you tick are installed too, to choose from later in Text recognition settings.</string>
+    <string name="settings_about_contents">Version, licenses, logs</string>
+    <string name="reset_recognition_models_kept">Selected on-device models and app text settings will be reset to defaults. Installed models are kept.</string>
+    <string name="popup_font_scripts_hint">Latin, Cyrillic, and other scripts use the system font.</string>
+    <string name="popup_font_other_scripts_hint">Other scripts use the system font.</string>
+    <string name="dictionaries_notifications_why">Needed to show the progress of installs and imports in the background.</string>
+    <string name="notifications_why">Needed to show the progress of dictionary installs and imports, and for the persistent notification of the service (configured under “%1$s”).</string>
+    <string name="backup_stop_installs_title">Stop the installs under way?</string>
+    <string name="backup_stop_installs_message">Dictionaries and recognition models being installed or imported will be cancelled before the backup is restored.</string>
+    <string name="backup_stop_installs_confirm">Stop and restore</string>
+    <string name="dictionaries_blocked_css">The style sheet asks for files from %1$s. The app does not load them: some fonts or symbols may be missing.</string>
+    <string name="accessibility_local_data">• Text is recognised on this phone, and the app has no permission to use the Internet: screenshots, text and looked-up words are not transmitted.\n• A word or a sentence goes to another app only when you ask for it, with “Sites”, “Share” or a link.\n• The phone’s voice reads words aloud with a voice installed on the phone.\n• Notes go to AnkiDroid on this phone; if you use AnkiWeb, AnkiDroid is what synchronises them.</string>
 </resources>

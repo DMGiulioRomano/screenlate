@@ -562,9 +562,9 @@ private fun DictionaryCard(
                 )
                 if (remoteHosts.isNotEmpty()) {
                     Text(
-                        stringResource(R.string.dictionaries_remote_css, remoteHosts.joinToString(listSeparator())),
+                        stringResource(R.string.dictionaries_blocked_css, remoteHosts.joinToString(listSeparator())),
                         style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.error,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
                 if (damaged) {

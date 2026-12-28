@@ -54,12 +54,10 @@
     <string name="dictionaries_import_failed">وارد کردن انجام نشد: %1$s</string>
     <string name="dictionaries_import_failed_named">%1$s: وارد کردن انجام نشد — %2$s</string>
     <string name="dictionaries_last_term">دست‌کم یک واژه‌نامه دارای تعریف باید فعال بماند.</string>
-    <string name="dictionaries_remote_css">⚠ برگه سبک منابعی را از %1$s بارگذاری می‌کند؛ زمان‌بندی جستجو برای این سرور قابل مشاهده است. فقط قلم‌ها و برگه‌های سبک مجازند و سایر فایل‌ها مسدود می‌شوند.</string>
     <string name="dictionaries_import_no_space">فضای ذخیره‌سازی برای وارد کردن %1$s کافی نیست: حدود %2$s لازم و %3$s در دسترس است. فضا آزاد کنید و دوباره تلاش کنید.</string>
     <string name="dictionaries_installed">نصب‌شده</string>
     <string name="dictionaries_none">هیچ واژه‌نامه‌ای نصب نشده است.</string>
     <string name="dictionaries_order_hint">برای تغییر ترتیب، دستگیره را بکشید؛ واژه‌نامه‌های بالاتر اول نمایش داده می‌شوند. برای جزئیات، روی هر مورد ضربه بزنید.</string>
-    <string name="dictionaries_catalog">قابل بارگیری</string>
     <string name="dictionaries_delete_title">واژه‌نامه حذف شود؟</string>
     <string name="dictionaries_delete_message">%1$s از این دستگاه حذف می‌شود.</string>
     <string name="dictionaries_reorder">تغییر ترتیب</string>
@@ -169,7 +167,6 @@
     <string name="audio_title">صوت</string>
     <string name="audio_playback">پخش</string>
     <string name="audio_auto_play">پخش خودکار صوت</string>
-    <string name="audio_sources_hint">بررسی به ترتیب از بالا به پایین؛ نخستین فایل صوتی موجود پخش و به یادداشت‌ها ارسال می‌شود. برای ویرایش ضربه بزنید.</string>
     <string name="audio_add_source">افزودن منبع صوتی</string>
     <string name="search_title">جستجوی واژه‌ها</string>
     <string name="search_hint">واژه یا متن</string>
@@ -252,7 +249,6 @@
     <string name="settings_recognition_summary">مدل‌های روی دستگاه، متن برنامه</string>
     <string name="settings_audio_summary">پخش، منابع صوتی، ضبط جمله‌ها</string>
     <string name="reset_audio_text">تنظیمات پخش، منابع صوتی، ترتیب مناطق و ضبط جمله‌ها به حالت پیش‌فرض برمی‌گردد.</string>
-    <string name="reset_recognition_text">مدل‌های انتخاب‌شده روی دستگاه و تنظیمات متن برنامه به مقادیر پیش‌فرض بازنشانی می‌شوند. مدل‌های بارگیری‌شده حفظ می‌شوند.</string>
     <string name="recognition_app_text_title">متن برنامه</string>
     <string name="recognition_test_title">آزمایش</string>
     <string name="recognition_test_hint">OCR را روی تصویر انتخاب‌شده اجرا کرده و خروجی و زمان پاسخ هر موتور را نمایش می‌دهد.</string>
@@ -265,7 +261,6 @@
     </plurals>
     <string name="yomitan_import_title">وارد کردن از Yomitan</string>
     <string name="about_title">درباره</string>
-    <string name="settings_about_summary">نسخه، به‌روزرسانی‌ها، مجوزها، گزارش‌ها</string>
     <string name="about_version">نسخه %1$s</string>
     <string name="about_description">واژه‌نامه بازشو روی صفحه برای یادگیری زبان.</string>
     <string name="about_author">نویسنده: vpr</string>
@@ -368,7 +363,6 @@
     <string name="audio_reset_sources">بازگرداندن منابع پیش‌فرض</string>
     <string name="audio_reset_sources_title">منابع صوتی بازنشانی شوند؟</string>
     <string name="audio_regions">مناطق</string>
-    <string name="audio_regions_hint">ضبط‌ها و آوانویسی‌های Wiktionary را بر اساس ترتیب مناطق اولویت‌بندی می‌کند.</string>
     <string name="audio_region_us">ایالات متحده</string>
     <string name="audio_region_uk">بریتانیا</string>
     <string name="audio_region_latin_america">آمریکای لاتین</string>
@@ -445,7 +439,6 @@
     <string name="popup_font_system">قلم ژاپنی سیستم</string>
     <string name="popup_font_system_hint">از پیش نصب‌شده</string>
     <string name="popup_font_script_only">فقط برای متن ژاپنی</string>
-    <string name="popup_font_script_only_hint">خط‌های لاتین، سیریلیک و سایر خط‌ها از قلم سیستم استفاده می‌کنند. روی قلم‌های بارگیری‌شده و محلی اعمال می‌شود.</string>
     <string name="popup_font_downloaded">بارگیری‌شده</string>
     <string name="popup_font_own_file">فایل محلی</string>
     <string name="popup_font_delete">حذف %1$s</string>
@@ -530,7 +523,6 @@
     <string name="popup_font_script_only_zh">فقط برای متن چینی</string>
     <string name="popup_font_script_only_yue">فقط برای متن کانتونی</string>
     <string name="popup_font_script_only_ko">فقط برای متن کره‌ای</string>
-    <string name="popup_font_script_only_hint_any">سایر خط‌ها از قلم سیستم استفاده می‌کنند. روی قلم‌های بارگیری‌شده و محلی اعمال می‌شود.</string>
     <string name="popup_text_weight_info_languages">خوانایی متن نازک را افزایش می‌دهد. وقتی «فقط برای متن …» فعال است یا از قلم سیستم استفاده می‌شود، فقط روی خط زبان هدف اعمال می‌شود؛ در غیر این صورت روی همه متن اعمال می‌شود.\n\nاز وزن‌های اصلی قلم استفاده می‌کند. قلم‌های تک‌وزنه مستقیم از عادی به پررنگ می‌روند، بنابراین حالت متوسط مانند عادی نمایش داده می‌شود.\n\nضخامت حروف یک خط دور نازک به هر قلم می‌افزاید و با وزن ترکیب می‌شود.</string>
     <string name="languages_settings_hint">تنظیمات زیر برای هر زبان جداگانه هستند؛ سایر تنظیمات این صفحه سراسری‌اند.</string>
     <string name="anki_languages_hint">دسته، نوع یادداشت، الگوها، برچسب‌ها و قواعد موارد تکراری برای هر زبان جداگانه هستند.</string>
@@ -595,10 +587,8 @@
     <string name="about_dictionaries_show">نمایش همه (%1$d)</string>
     <string name="about_dictionaries_hide">پنهان کردن</string>
     <string name="dictionaries_notifications_title">اعلان‌های پیشرفت</string>
-    <string name="dictionaries_notifications_text">برای نمایش پیشرفت بارگیری و وارد کردن در پس‌زمینه لازم است.</string>
     <string name="dictionaries_notifications_allow">اجازه دادن</string>
     <string name="notifications_explain_title">اعلان‌ها</string>
-    <string name="notifications_explain_text">برای نمایش پیشرفت بارگیری و وارد کردن واژه‌نامه‌ها و اجرای اعلان دائمی سرویس (تنظیم‌پذیر در «%1$s») لازم است.</string>
     <string name="dictionaries_languages">زبان‌ها</string>
     <string name="dictionaries_languages_edit">تغییر</string>
     <string name="dictionaries_languages_title">زبان‌های واژه‌نامه</string>
@@ -744,13 +734,11 @@
     <string name="accessibility_disclosure_reads_title">داده‌های مورد دسترسی</string>
     <string name="accessibility_disclosure_reads">• نماگرفت هنگام ضربه یا کشیدن حباب (در حالت «فقط متن برنامه»: صرفاً برای تصویر یادداشت Anki).\n• متن روی صفحه برنامه‌ها در همان لحظه‌ها هنگام فعال بودن «خواندن متن برنامه» یا «فقط متن برنامه».\n• نام بسته برنامه فعال، صفحه‌کلید و محدوده نوارهای سیستم برای اعمال برنامه‌های پنهان‌شده و جلوگیری از هم‌پوشانی.</string>
     <string name="accessibility_disclosure_sends_title">انتقال داده‌ها</string>
-    <string name="accessibility_disclosure_sends">• متن روی همین دستگاه تشخیص داده می‌شود: نماگرفت‌ها ارسال نمی‌شوند.\n• واژه‌ها و خوانش آن‌ها برای تلفظ به منابع صوتی پیکربندی‌شده فرستاده می‌شوند.\n• یادداشت‌ها به‌صورت محلی به AnkiDroid ارسال می‌شوند.</string>
     <string name="accessibility_disclosure_outro">این سرویس هیچ ضربه یا ورودی خودکاری انجام نمی‌دهد. داده‌های گرفته‌شده ذخیره نمی‌شوند: نماگرفت‌ها فقط تا چسباندن مجدد حباب در حافظه می‌مانند، یادداشت‌های Anki فقط برش انتخاب‌شده را دریافت می‌کنند و گزارش‌ها شامل متن صفحه نیستند.</string>
     <string name="accessibility_disclosure_agree">پذیرفتن</string>
     <string name="accessibility_disclosure_later">اکنون نه</string>
     <string name="about_accessibility_disclosure">استفاده از داده‌های دسترس‌پذیری</string>
     <string name="ocr_models_heading">مدل روی دستگاه</string>
-    <string name="ocr_models_info">تشخیص روی دستگاه از مدل‌های جداگانه برای هر زبان استفاده می‌کند. مدل‌ها نیازمند بارگیری و انتخاب در فهرست زبان‌ها هستند.</string>
     <string name="ocr_models_none">هیچ‌کدام</string>
     <string name="ocr_models_dialog_title">%1$s: مدل روی دستگاه</string>
     <string name="ocr_models_empty">هیچ مدل روی دستگاهی از این زبان پشتیبانی نمی‌کند.</string>
@@ -762,7 +750,6 @@
     <string name="ocr_models_delete_text">مدل «%1$s» (%2$s) حذف می‌شود.</string>
     <string name="ocr_models_delete_shared">برای %1$s نیز حذف می‌شود.</string>
     <string name="language_setup_main_model">مدل اصلی</string>
-    <string name="language_setup_models_info">مدل اصلی تشخیص روی دستگاه را انجام می‌دهد. سایر مدل‌های انتخاب‌شده برای انتخاب بعدی در تنظیمات «تشخیص متن» بارگیری می‌شوند.</string>
     <string name="nav_home">صفحه اصلی</string>
     <string name="nav_search">جستجو</string>
     <string name="list_separator">،\u0020</string>
@@ -993,9 +980,6 @@
     <string name="tips_engine_device_detail">متن نمایش‌داده‌شده روی همین دستگاه تشخیص داده شد.</string>
     <string name="tips_engine_draft_detail">پیش‌نویس روی دستگاه: متن نزدیک نقطه هدف که هنگام تشخیص بقیه صفحه نمایش داده می‌شود؛ Anki تا پایان تشخیص منتظر می‌ماند.</string>
     <string name="tips_engine_app_text_detail">متن برنامه: خواندن مستقیم از برنامه بدون اسکرین‌شات یا OCR؛ در صورت پشتیبانی فوری و دقیق است.</string>
-    <string name="backup_cancel_imports_title">لغو دانلودهای فعال؟</string>
-    <string name="backup_cancel_imports_message">دانلودهای فعال فرهنگ‌لغت یا مدل‌های تشخیص پیش از بازیابی نسخه پشتیبان لغو می‌شوند.</string>
-    <string name="backup_cancel_imports_confirm">لغو دانلودها و بازیابی</string>
     <string name="sentence_recording_audio_permission_blocked">مجوز ضبط صدا مسدود شده است. آن را در تنظیمات برنامه فعال کنید.</string>
     <string name="audio_pack_help_title">نحوه درون‌ریزی صدا</string>
     <string name="audio_pack_help_ja">ژاپنی (Local Audio): آرشیو local-yomichan-audio-collection (.tar.xz, .tar.gz, .tar.bz2, .tar یا .zip) را به‌صورت یک فایل و بدون استخراج انتخاب کنید. شامل Forvo، JapanesePod101، NHK 2016 و Shinmeikai 8 است. حدود ۱/۳ فضای خالی بیشتر از حجم آرشیو در نظر بگیرید؛ تبدیل در پس‌زمینه انجام می‌شود.</string>

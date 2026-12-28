@@ -49,12 +49,10 @@
     <string name="dictionaries_import_failed">นำเข้าไม่สำเร็จ: %1$s</string>
     <string name="dictionaries_import_failed_named">%1$s: นำเข้าไม่สำเร็จ — %2$s</string>
     <string name="dictionaries_last_term">ต้องเปิดใช้งานพจนานุกรมคำนิยามไว้อย่างน้อยหนึ่งเล่ม</string>
-    <string name="dictionaries_remote_css">⚠ สไตล์ชีตโหลดทรัพยากรจาก %1$s ทำให้เซิร์ฟเวอร์นี้ทราบเวลาที่ค้นหาคำ อนุญาตเฉพาะฟอนต์และสไตล์ชีตเท่านั้น ไฟล์อื่นจะถูกบล็อก</string>
     <string name="dictionaries_import_no_space">พื้นที่จัดเก็บไม่พอสำหรับนำเข้า %1$s: ต้องใช้ ~%2$s มีพื้นที่ว่าง %3$s เพิ่มพื้นที่ว่างแล้วลองอีกครั้ง</string>
     <string name="dictionaries_installed">ติดตั้งแล้ว</string>
     <string name="dictionaries_none">ยังไม่มีพจนานุกรมที่ติดตั้ง</string>
     <string name="dictionaries_order_hint">ลากจุดจับเพื่อจัดลำดับ พจนานุกรมด้านบนจะแสดงก่อน แตะรายการเพื่อดูรายละเอียด</string>
-    <string name="dictionaries_catalog">พร้อมให้ดาวน์โหลด</string>
     <string name="dictionaries_delete_title">ลบพจนานุกรมหรือไม่?</string>
     <string name="dictionaries_delete_message">%1$s จะถูกลบออกจากอุปกรณ์นี้</string>
     <string name="dictionaries_reorder">จัดลำดับใหม่</string>
@@ -172,7 +170,6 @@
     <string name="audio_title">เสียง</string>
     <string name="audio_playback">การเล่นเสียง</string>
     <string name="audio_auto_play">เล่นเสียงอัตโนมัติ</string>
-    <string name="audio_sources_hint">ค้นหาจากบนลงล่าง ระบบจะเล่นคลิปแรกที่พบและส่งออกไปยังโน้ต แตะเพื่อแก้ไข</string>
     <string name="audio_add_source">เพิ่มแหล่งเสียง</string>
     <string name="search_title">ค้นหาคำ</string>
     <string name="search_hint">คำหรือข้อความ</string>
@@ -261,7 +258,6 @@
     <string name="settings_recognition_summary">โมเดลบนอุปกรณ์ ข้อความของแอป</string>
     <string name="settings_audio_summary">การเล่นเสียง แหล่งเสียง การบันทึกเสียงประโยค</string>
     <string name="reset_audio_text">การตั้งค่าการเล่นเสียง แหล่งเสียง ลำดับภูมิภาค และการบันทึกเสียงประโยคจะกลับเป็นค่าเริ่มต้น</string>
-    <string name="reset_recognition_text">โมเดลบนอุปกรณ์ที่เลือกและการตั้งค่าข้อความของแอปจะถูกรีเซ็ตเป็นค่าเริ่มต้น โมเดลที่ดาวน์โหลดไว้จะยังคงอยู่</string>
     <string name="recognition_app_text_title">ข้อความของแอป</string>
     <string name="recognition_test_title">ทดสอบ</string>
     <string name="recognition_test_hint">รัน OCR กับรูปภาพที่เลือก และแสดงผลลัพธ์พร้อมเวลาตอบสนองของแต่ละเอนจิน</string>
@@ -273,7 +269,6 @@
     </plurals>
     <string name="yomitan_import_title">นำเข้าจาก Yomitan</string>
     <string name="about_title">เกี่ยวกับ</string>
-    <string name="settings_about_summary">เวอร์ชัน อัปเดต สัญญาอนุญาต บันทึกการทำงาน</string>
     <string name="about_version">เวอร์ชัน %1$s</string>
     <string name="about_description">พจนานุกรมป๊อปอัปบนหน้าจอสำหรับการเรียนภาษา</string>
     <string name="about_author">ผู้พัฒนา: vpr</string>
@@ -375,7 +370,6 @@
     <string name="audio_reset_sources">คืนค่าแหล่งเสียงเริ่มต้น</string>
     <string name="audio_reset_sources_title">รีเซ็ตแหล่งเสียงหรือไม่?</string>
     <string name="audio_regions">ภูมิภาค</string>
-    <string name="audio_regions_hint">จัดลำดับความสำคัญของไฟล์เสียงและคำอ่านจาก Wiktionary ตามลำดับภูมิภาค</string>
     <string name="audio_region_us">สหรัฐอเมริกา</string>
     <string name="audio_region_uk">สหราชอาณาจักร</string>
     <string name="audio_region_latin_america">ลาตินอเมริกา</string>
@@ -452,7 +446,6 @@
     <string name="popup_font_system">ฟอนต์ภาษาญี่ปุ่นของระบบ</string>
     <string name="popup_font_system_hint">ติดตั้งมากับเครื่อง</string>
     <string name="popup_font_script_only">เฉพาะข้อความภาษาญี่ปุ่น</string>
-    <string name="popup_font_script_only_hint">อักษรละติน ซีริลลิก และอักษรอื่นใช้ฟอนต์ระบบ ใช้ได้กับฟอนต์ที่ดาวน์โหลดและไฟล์ในเครื่อง</string>
     <string name="popup_font_downloaded">ดาวน์โหลดแล้ว</string>
     <string name="popup_font_own_file">ไฟล์ในเครื่อง</string>
     <string name="popup_font_delete">ลบ %1$s</string>
@@ -537,7 +530,6 @@
     <string name="popup_font_script_only_zh">เฉพาะข้อความภาษาจีน</string>
     <string name="popup_font_script_only_yue">เฉพาะข้อความภาษากวางตุ้ง</string>
     <string name="popup_font_script_only_ko">เฉพาะข้อความภาษาเกาหลี</string>
-    <string name="popup_font_script_only_hint_any">อักษรอื่นใช้ฟอนต์ระบบ ใช้ได้กับฟอนต์ที่ดาวน์โหลดและไฟล์ในเครื่อง</string>
     <string name="popup_text_weight_info_languages">ช่วยให้อ่านข้อความเส้นบางได้ชัดขึ้น ใช้เฉพาะกับอักษรของภาษาเป้าหมายเมื่อเปิด “เฉพาะข้อความ…” หรือเมื่อใช้ฟอนต์ระบบ มิฉะนั้นจะใช้กับข้อความทั้งหมด\n\nใช้น้ำหนักฟอนต์จริง ฟอนต์ที่มีน้ำหนักเดียวจะข้ามจากปกติเป็นหนาทันที ทำให้ระดับปานกลางดูเหมือนปกติ\n\nความหนาเส้นตัวอักษรจะเพิ่มเส้นขอบบางให้ทุกฟอนต์ โดยทำงานร่วมกับความหนาข้อความ</string>
     <string name="languages_settings_hint">การตั้งค่าด้านล่างแยกตามภาษา ส่วนที่เหลือในหน้านี้ใช้ร่วมกันทุกภาษา</string>
     <string name="anki_languages_hint">สำรับ ประเภทโน้ต เทมเพลต แท็ก และกฎโน้ตซ้ำแยกตามภาษา</string>
@@ -602,10 +594,8 @@
     <string name="about_dictionaries_show">แสดงทั้งหมด (%1$d)</string>
     <string name="about_dictionaries_hide">ซ่อน</string>
     <string name="dictionaries_notifications_title">การแจ้งเตือนความคืบหน้า</string>
-    <string name="dictionaries_notifications_text">จำเป็นสำหรับแสดงความคืบหน้าการดาวน์โหลดและนำเข้าในพื้นหลัง</string>
     <string name="dictionaries_notifications_allow">อนุญาต</string>
     <string name="notifications_explain_title">การแจ้งเตือน</string>
-    <string name="notifications_explain_text">จำเป็นสำหรับแสดงความคืบหน้าการดาวน์โหลดและนำเข้าพจนานุกรม รวมถึงการแจ้งเตือนแบบคงอยู่ของบริการ (ตั้งค่าได้ใน “%1$s”)</string>
     <string name="dictionaries_languages">ภาษา</string>
     <string name="dictionaries_languages_edit">เปลี่ยน</string>
     <string name="dictionaries_languages_title">ภาษาของพจนานุกรม</string>
@@ -747,13 +737,11 @@
     <string name="accessibility_disclosure_reads_title">ข้อมูลที่เข้าถึง</string>
     <string name="accessibility_disclosure_reads">• ภาพหน้าจอเมื่อแตะหรือลากปุ่มลอย (เมื่อเปิด “ข้อความของแอปเท่านั้น”: ใช้สำหรับภาพประกอบโน้ต Anki เท่านั้น)\n• ข้อความของแอปบนหน้าจอเมื่อแตะหรือลากปุ่มลอย ขณะเปิด “อ่านข้อความของแอป” หรือ “ข้อความของแอปเท่านั้น”\n• ชื่อแพ็กเกจแอปที่เปิดอยู่ ขอบเขตแป้นพิมพ์ และแถบระบบ เพื่อทำงานตามรายการแอปที่ซ่อนและหลบไม่ให้บัง UI</string>
     <string name="accessibility_disclosure_sends_title">การส่งข้อมูล</string>
-    <string name="accessibility_disclosure_sends">• ข้อความได้รับการรู้จำบนอุปกรณ์นี้ และไม่มีการส่งภาพหน้าจอออกไป\n• คำศัพท์และคำอ่านถูกส่งไปยังแหล่งเสียงที่ตั้งค่าไว้เพื่อออกเสียง\n• โน้ตถูกส่งออกภายในเครื่องไปยัง AnkiDroid</string>
     <string name="accessibility_disclosure_outro">บริการไม่ทำการแตะหรือป้อนข้อมูลอัตโนมัติ ข้อมูลที่จับภาพไม่ถูกจัดเก็บถาวร: ภาพหน้าจออยู่ในหน่วยความจำจนกว่าปุ่มลอยจะกลับเข้าขอบเท่านั้น โน้ต Anki รับเฉพาะภาพส่วนที่เลือก และบันทึกการทำงานไม่เก็บข้อความบนหน้าจอ</string>
     <string name="accessibility_disclosure_agree">ยินยอม</string>
     <string name="accessibility_disclosure_later">ไว้ทีหลัง</string>
     <string name="about_accessibility_disclosure">การใช้ข้อมูลการช่วยการเข้าถึง</string>
     <string name="ocr_models_heading">โมเดลบนอุปกรณ์</string>
-    <string name="ocr_models_info">การรู้จำบนอุปกรณ์ใช้โมเดลแยกตามภาษา โมเดลต้องดาวน์โหลดและเลือกในรายการภาษา</string>
     <string name="ocr_models_none">ไม่มี</string>
     <string name="ocr_models_dialog_title">%1$s: โมเดลบนอุปกรณ์</string>
     <string name="ocr_models_empty">ไม่มีโมเดลบนอุปกรณ์ที่รองรับภาษานี้</string>
@@ -765,7 +753,6 @@
     <string name="ocr_models_delete_text">โมเดล “%1$s” (%2$s) จะถูกลบ</string>
     <string name="ocr_models_delete_shared">ลบออกสำหรับภาษาต่อไปนี้ด้วย: %1$s</string>
     <string name="language_setup_main_model">โมเดลหลัก</string>
-    <string name="language_setup_models_info">โมเดลหลักใช้สำหรับการรู้จำบนอุปกรณ์ โมเดลอื่นที่เลือกจะถูกดาวน์โหลดไว้ให้สลับใช้ภายหลังในการตั้งค่าการรู้จำข้อความ</string>
     <string name="nav_home">หน้าหลัก</string>
     <string name="nav_search">ค้นหา</string>
     <string name="list_separator">,\u0020</string>
@@ -971,9 +958,6 @@
     <string name="tips_engine_device_detail">ข้อความที่แสดงได้รับการรู้จำบนอุปกรณ์นี้</string>
     <string name="tips_engine_draft_detail">ฉบับร่างบนอุปกรณ์: ข้อความใกล้จุดเล็งที่แสดงระหว่างรู้จำส่วนที่เหลือของหน้าจอ Anki จะรอจนกว่าการรู้จำจะเสร็จ</string>
     <string name="tips_engine_app_text_detail">ข้อความแอป: อ่านตรงจากแอปโดยไม่ต้องจับภาพหน้าจอหรือ OCR รวดเร็วและแม่นยำเมื่อรองรับ</string>
-    <string name="backup_cancel_imports_title">ยกเลิกการดาวน์โหลดที่กำลังทำงานอยู่หรือไม่</string>
-    <string name="backup_cancel_imports_message">การดาวน์โหลดพจนานุกรมหรือโมเดลการรู้จำที่กำลังทำงานอยู่จะถูกยกเลิกก่อนกู้คืนข้อมูลสำรอง</string>
-    <string name="backup_cancel_imports_confirm">ยกเลิกการดาวน์โหลดและกู้คืน</string>
     <string name="sentence_recording_audio_permission_blocked">สิทธิ์การบันทึกเสียงถูกบล็อก โปรดเปิดในการตั้งค่าแอป</string>
     <string name="audio_pack_help_title">วิธีนำเข้าไฟล์เสียง</string>
     <string name="audio_pack_help_ja">ภาษาญี่ปุ่น (Local Audio): เลือกไฟล์บีบอัด local-yomichan-audio-collection (.tar.xz, .tar.gz, .tar.bz2, .tar หรือ .zip) ทั้งไฟล์โดยไม่ต้องแตกไฟล์ ประกอบด้วย Forvo, JapanesePod101, NHK 2016 และ Shinmeikai 8 ควรเหลือพื้นที่ว่างเพิ่มประมาณ 1/3 ของขนาดไฟล์ การแปลงทำงานในพื้นหลัง</string>

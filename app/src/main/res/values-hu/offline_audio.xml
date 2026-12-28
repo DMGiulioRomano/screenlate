@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="audio_pack_title">Offline hang</string>
-    <string name="audio_pack_only">Csak offline gyűjtemények</string>
-    <string name="audio_pack_only_hint">A telepített felvételeket használja. Ha nincs felvétel, a rendszerhang mondja ki a szót.</string>
     <string name="audio_pack_import">Gyűjtemény importálása</string>
     <string name="audio_pack_replace">Cserefájl importálása</string>
     <string name="audio_pack_imported">Fájlból importálva · %1$s</string>

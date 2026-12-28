@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="audio_pack_title">Offline-Audio</string>
-    <string name="audio_pack_only">Nur Offline-Sammlungen</string>
-    <string name="audio_pack_only_hint">Spielt installierte Aufnahmen ab. Fehlt eine Aufnahme, liest die Systemstimme vor.</string>
     <string name="audio_pack_import">Sammlung importieren</string>
     <string name="audio_pack_replace">Ersatz importieren</string>
     <string name="audio_pack_imported">Aus Datei importiert · %1$s</string>

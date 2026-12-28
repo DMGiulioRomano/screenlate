@@ -54,12 +54,10 @@
     <string name="dictionaries_import_failed">导入失败：%1$s</string>
     <string name="dictionaries_import_failed_named">%1$s：导入失败（%2$s）</string>
     <string name="dictionaries_last_term">至少需保持一个释义词典处于启用状态。</string>
-    <string name="dictionaries_remote_css">⚠ 样式表从 %1$s 加载资源，该服务器可获知查词时间。仅允许加载字体和样式表，其余文件会被阻止。</string>
     <string name="dictionaries_import_no_space">存储空间不足，无法导入 %1$s：约需 %2$s，可用 %3$s。释放空间后重试。</string>
     <string name="dictionaries_installed">已安装</string>
     <string name="dictionaries_none">未安装任何词典。</string>
     <string name="dictionaries_order_hint">拖动手柄调整顺序，靠上的词典优先显示。点按条目查看详情。</string>
-    <string name="dictionaries_catalog">可下载</string>
     <string name="dictionaries_delete_title">删除词典？</string>
     <string name="dictionaries_delete_message">将从此设备删除 %1$s。</string>
     <string name="dictionaries_reorder">调整顺序</string>
@@ -180,7 +178,6 @@
     <string name="audio_title">音频</string>
     <string name="audio_playback">播放</string>
     <string name="audio_auto_play">自动播放音频</string>
-    <string name="audio_sources_hint">按从上到下顺序查询，播放首个可用音频并写入笔记。点按编辑。</string>
     <string name="audio_add_source">添加音频来源</string>
     <string name="search_title">查词</string>
     <string name="search_hint">词语或文本</string>
@@ -269,7 +266,6 @@
     <string name="settings_recognition_summary">设备端模型、应用文本</string>
     <string name="settings_audio_summary">播放、音频来源、句子录音</string>
     <string name="reset_audio_text">播放、音频来源、地区顺序和句子录音设置将恢复默认值。</string>
-    <string name="reset_recognition_text">所选设备端模型及应用文本设置将重置为默认值。已下载的模型保留。</string>
         <string name="recognition_app_text_title">应用文本</string>
 <string name="recognition_test_title">测试</string>
     <string name="recognition_test_hint">对所选图片运行 OCR，显示各引擎的识别结果与耗时。</string>
@@ -281,7 +277,6 @@
     </plurals>
     <string name="yomitan_import_title">从 Yomitan 导入</string>
     <string name="about_title">关于</string>
-    <string name="settings_about_summary">版本、更新、许可证、日志</string>
     <string name="about_version">版本 %1$s</string>
     <string name="about_description">用于语言学习的屏幕弹窗词典。</string>
     <string name="about_author">作者：vpr</string>
@@ -383,7 +378,6 @@
     <string name="audio_reset_sources">恢复默认来源</string>
     <string name="audio_reset_sources_title">重置音频来源？</string>
     <string name="audio_regions">地区</string>
-    <string name="audio_regions_hint">按地区顺序优先使用 Wiktionary 录音和音标。</string>
     <string name="audio_region_us">美国</string>
     <string name="audio_region_uk">英国</string>
     <string name="audio_region_latin_america">拉丁美洲</string>
@@ -460,7 +454,6 @@
     <string name="popup_font_system">系统日文字体</string>
     <string name="popup_font_system_hint">系统预装</string>
     <string name="popup_font_script_only">仅用于日文文字</string>
-    <string name="popup_font_script_only_hint">拉丁文、西里尔文及其他文字使用系统字体。适用于已下载及本地字体。</string>
     <string name="popup_font_downloaded">已下载</string>
     <string name="popup_font_own_file">本地文件</string>
     <string name="popup_font_delete">删除 %1$s</string>
@@ -545,7 +538,6 @@
     <string name="popup_font_script_only_zh">仅用于中文文字</string>
     <string name="popup_font_script_only_yue">仅用于粤语文字</string>
     <string name="popup_font_script_only_ko">仅用于韩文文字</string>
-    <string name="popup_font_script_only_hint_any">其他文字使用系统字体。适用于已下载及本地字体。</string>
     <string name="popup_text_weight_info_languages">提升细体字可读性。开启“仅用于…文字”或使用系统字体时仅作用于目标语言字符，否则作用于全部文字。\n\n使用字体原生字重。单字重字体会从常规直接变为粗体，因此“中等”效果与“常规”相同。\n\n文字描边为任意字体添加细轮廓，与字重叠加生效。</string>
     <string name="languages_settings_hint">下方设置为按语言独立配置，本页其余设置为全局配置。</string>
     <string name="anki_languages_hint">牌组、笔记类型、字段模板、标签和重复项规则按语言独立配置。</string>
@@ -610,10 +602,8 @@
     <string name="about_dictionaries_show">显示全部（%1$d）</string>
     <string name="about_dictionaries_hide">隐藏</string>
     <string name="dictionaries_notifications_title">进度通知</string>
-    <string name="dictionaries_notifications_text">需授予通知权限以在后台显示下载和导入进度。</string>
     <string name="dictionaries_notifications_allow">允许</string>
     <string name="notifications_explain_title">通知</string>
-    <string name="notifications_explain_text">用于显示词典下载与导入进度，以及运行常驻服务通知（在“%1$s”中配置）。</string>
     <string name="dictionaries_languages">语言</string>
     <string name="dictionaries_languages_edit">更改</string>
     <string name="dictionaries_languages_title">词典语言</string>
@@ -755,13 +745,11 @@
     <string name="accessibility_disclosure_reads_title">访问的数据</string>
     <string name="accessibility_disclosure_reads">• 截屏：点按或拖动悬浮球时（开启“仅应用文本”时仅用于 Anki 笔记截图）。\n• 屏幕应用文本：同样时机下，开启“读取应用文本”或“仅应用文本”时读取。\n• 前台应用包名、键盘及系统栏边界：用于匹配隐藏悬浮球的应用并避免界面遮挡。</string>
     <string name="accessibility_disclosure_sends_title">数据传输</string>
-    <string name="accessibility_disclosure_sends">• 文字在本设备上识别：不发送截屏。\n• 词条与读音发送至已配置的音频来源以获取发音。\n• 笔记本地导出至 AnkiDroid。</string>
     <string name="accessibility_disclosure_outro">本服务不执行自动点击或输入。读取的数据不会被保存：截屏仅在悬浮球停靠前暂存于内存，Anki 笔记仅获取所选裁切区域，日志不含屏幕文本。</string>
     <string name="accessibility_disclosure_agree">同意</string>
     <string name="accessibility_disclosure_later">暂不</string>
     <string name="about_accessibility_disclosure">无障碍数据使用说明</string>
     <string name="ocr_models_heading">设备端模型</string>
-    <string name="ocr_models_info">设备端识别按语言使用独立模型。模型需下载并在语言列表中选中。</string>
     <string name="ocr_models_none">无</string>
     <string name="ocr_models_dialog_title">%1$s：设备端模型</string>
     <string name="ocr_models_empty">暂无支持该语言的设备端模型。</string>
@@ -773,7 +761,6 @@
     <string name="ocr_models_delete_text">将删除模型“%1$s”（%2$s）。</string>
     <string name="ocr_models_delete_shared">同时从以下语言移除：%1$s。</string>
     <string name="language_setup_main_model">主模型</string>
-    <string name="language_setup_models_info">主模型负责设备端识别。其他勾选模型将一并下载，后续可在文字识别设置中切换。</string>
     <string name="nav_home">首页</string>
     <string name="nav_search">搜索</string>
     <string name="list_separator">、</string>
@@ -979,9 +966,6 @@
     <string name="tips_engine_device_detail">显示的文本由本设备识别。</string>
     <string name="tips_engine_draft_detail">设备端草稿：识别屏幕其余部分期间，先显示瞄准点附近的文本；Anki 会等待识别完成。</string>
     <string name="tips_engine_app_text_detail">应用文本：直接从应用读取，无需截图或 OCR；支持时即刻且准确。</string>
-    <string name="backup_cancel_imports_title">取消正在进行的下载？</string>
-    <string name="backup_cancel_imports_message">恢复备份前将取消正在进行的词典或识别模型下载。</string>
-    <string name="backup_cancel_imports_confirm">取消下载并恢复</string>
     <string name="sentence_recording_audio_permission_blocked">录音权限已被阻止。请在应用设置中开启。</string>
     <string name="audio_pack_help_title">如何导入音频</string>
     <string name="audio_pack_help_ja">日语（Local Audio）：直接选择整个 local-yomichan-audio-collection 压缩包（.tar.xz、.tar.gz、.tar.bz2、.tar 或 .zip），无需解压。包含 Forvo、JapanesePod101、NHK 2016 和 Shinmeikai 8。请预留约为压缩包大小 1/3 的额外可用空间；转换在后台进行。</string>

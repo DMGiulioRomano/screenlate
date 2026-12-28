@@ -32,7 +32,6 @@
     <string name="crop_frame">Πλαίσιο</string>
     <string name="crop_cancel">Ακύρωση</string>
     <string name="crop_add">Προσθήκη</string>
-    <string name="overlay_no_kanji">Ο χαρακτήρας δεν βρέθηκε σε κανένα λεξικό κάντζι. Κατεβάστε λεξικά κάντζι στα «Λεξικά».</string>
     <string name="overlay_kanji_onyomi">On</string>
     <string name="overlay_kanji_kunyomi">Kun</string>
     <string name="overlay_character_pinyin">Pinyin</string>

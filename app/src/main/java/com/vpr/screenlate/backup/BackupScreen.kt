@@ -257,15 +257,15 @@ fun BackupScreen(
     if (confirmCancelImports) {
         AlertDialog(
             onDismissRequest = viewModel::dismissCancelImportsDialog,
-            title = { Text(stringResource(R.string.backup_cancel_imports_title)) },
+            title = { Text(stringResource(R.string.backup_stop_installs_title)) },
             text = {
                 Column(Modifier.verticalScroll(rememberScrollState())) {
-                    Text(stringResource(R.string.backup_cancel_imports_message))
+                    Text(stringResource(R.string.backup_stop_installs_message))
                 }
             },
             confirmButton = {
                 TextButton(onClick = viewModel::confirmRestoreAfterCancelImports) {
-                    Text(stringResource(R.string.backup_cancel_imports_confirm))
+                    Text(stringResource(R.string.backup_stop_installs_confirm))
                 }
             },
             dismissButton = {

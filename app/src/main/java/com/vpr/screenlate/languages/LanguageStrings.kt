@@ -137,434 +137,434 @@ val Language.fontStrings: FontStrings
         Language.JAPANESE -> FontStrings(
             system = R.string.popup_font_system,
             scriptOnly = R.string.popup_font_script_only,
-            scriptOnlyHint = R.string.popup_font_script_only_hint,
+            scriptOnlyHint = R.string.popup_font_scripts_hint,
             systemMissing = R.string.popup_font_japanese_missing,
             weightInfo = R.string.popup_text_weight_info,
         )
         Language.ENGLISH -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_en,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.CHINESE -> FontStrings(
             system = R.string.popup_font_system_zh,
             scriptOnly = R.string.popup_font_script_only_zh,
-            scriptOnlyHint = R.string.popup_font_script_only_hint,
+            scriptOnlyHint = R.string.popup_font_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.KOREAN -> FontStrings(
             system = R.string.popup_font_system_ko,
             scriptOnly = R.string.popup_font_script_only_ko,
-            scriptOnlyHint = R.string.popup_font_script_only_hint,
+            scriptOnlyHint = R.string.popup_font_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.SPANISH -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_es,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.FRENCH -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_fr,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.GERMAN -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_de,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.ITALIAN -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_it,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.PORTUGUESE -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_pt,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.POLISH -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_pl,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.TURKISH -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_tr,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.LATVIAN -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_lv,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.DUTCH -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_nl,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.CZECH -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_cs,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.INDONESIAN -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_id,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.MALAY -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_ms,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.FILIPINO -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_tl,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.VIETNAMESE -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_vi,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.RUSSIAN -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_ru,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.CROATIAN -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_hr,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.SERBIAN -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_sr,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.UKRAINIAN -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_uk,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.BELARUSIAN -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_be,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.GREEK -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_el,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.HINDI -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_hi,
-            scriptOnlyHint = R.string.popup_font_script_only_hint,
+            scriptOnlyHint = R.string.popup_font_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.BENGALI -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_bn,
-            scriptOnlyHint = R.string.popup_font_script_only_hint,
+            scriptOnlyHint = R.string.popup_font_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.GEORGIAN -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_ka,
-            scriptOnlyHint = R.string.popup_font_script_only_hint,
+            scriptOnlyHint = R.string.popup_font_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.ARMENIAN -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_hy,
-            scriptOnlyHint = R.string.popup_font_script_only_hint,
+            scriptOnlyHint = R.string.popup_font_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.THAI -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_th,
-            scriptOnlyHint = R.string.popup_font_script_only_hint,
+            scriptOnlyHint = R.string.popup_font_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.KHMER -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_km,
-            scriptOnlyHint = R.string.popup_font_script_only_hint,
+            scriptOnlyHint = R.string.popup_font_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.ARABIC -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_ar,
-            scriptOnlyHint = R.string.popup_font_script_only_hint,
+            scriptOnlyHint = R.string.popup_font_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.PERSIAN -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_fa,
-            scriptOnlyHint = R.string.popup_font_script_only_hint,
+            scriptOnlyHint = R.string.popup_font_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.HEBREW -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_he,
-            scriptOnlyHint = R.string.popup_font_script_only_hint,
+            scriptOnlyHint = R.string.popup_font_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.KAZAKH -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_kk,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.KYRGYZ -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_ky,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.SWEDISH -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_sv,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.NORWEGIAN -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_no,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.DANISH -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_da,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.ROMANIAN -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_ro,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.LATIN -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_la,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.LITHUANIAN -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_lt,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.SLOVAK -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_sk,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.SLOVENIAN -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_sl,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.ESPERANTO -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_eo,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.ALBANIAN -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_sq,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.SWAHILI -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_sw,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.WELSH -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_cy,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.IRISH -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_ga,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.SCOTTISH_GAELIC -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_gd,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.FINNISH -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_fi,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.HUNGARIAN -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_hu,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.ESTONIAN -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_et,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.AZERBAIJANI -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_az,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.UZBEK -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_uz,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.BULGARIAN -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_bg,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.MACEDONIAN -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_mk,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.MONGOLIAN -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_mn,
-            scriptOnlyHint = R.string.popup_font_script_only_hint_any,
+            scriptOnlyHint = R.string.popup_font_other_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.MARATHI -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_mr,
-            scriptOnlyHint = R.string.popup_font_script_only_hint,
+            scriptOnlyHint = R.string.popup_font_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.TAMIL -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_ta,
-            scriptOnlyHint = R.string.popup_font_script_only_hint,
+            scriptOnlyHint = R.string.popup_font_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.TELUGU -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_te,
-            scriptOnlyHint = R.string.popup_font_script_only_hint,
+            scriptOnlyHint = R.string.popup_font_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.KANNADA -> FontStrings(
             system = R.string.popup_font_system_default,
             scriptOnly = R.string.popup_font_script_only_kn,
-            scriptOnlyHint = R.string.popup_font_script_only_hint,
+            scriptOnlyHint = R.string.popup_font_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
         Language.CANTONESE -> FontStrings(
             system = R.string.popup_font_system_zh,
             scriptOnly = R.string.popup_font_script_only_yue,
-            scriptOnlyHint = R.string.popup_font_script_only_hint,
+            scriptOnlyHint = R.string.popup_font_scripts_hint,
             systemMissing = null,
             weightInfo = R.string.popup_text_weight_info_languages,
         )
@@ -574,13 +574,13 @@ val Language.fontStrings: FontStrings
         Language.AFRIKAANS -> defaultFontStrings(R.string.popup_font_script_only_af)
         Language.CATALAN -> defaultFontStrings(R.string.popup_font_script_only_ca)
         Language.GALICIAN -> defaultFontStrings(R.string.popup_font_script_only_gl)
-        Language.URDU -> defaultFontStrings(R.string.popup_font_script_only_ur, R.string.popup_font_script_only_hint)
-        Language.SANSKRIT -> defaultFontStrings(R.string.popup_font_script_only_sa, R.string.popup_font_script_only_hint)
+        Language.URDU -> defaultFontStrings(R.string.popup_font_script_only_ur, R.string.popup_font_scripts_hint)
+        Language.SANSKRIT -> defaultFontStrings(R.string.popup_font_script_only_sa, R.string.popup_font_scripts_hint)
     }
 
     private fun defaultFontStrings(
         @androidx.annotation.StringRes scriptOnly: Int,
-        @androidx.annotation.StringRes scriptOnlyHint: Int = R.string.popup_font_script_only_hint_any,
+        @androidx.annotation.StringRes scriptOnlyHint: Int = R.string.popup_font_other_scripts_hint,
     ) = FontStrings(
         system = R.string.popup_font_system_default,
         scriptOnly = scriptOnly,

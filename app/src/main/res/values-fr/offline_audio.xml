@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="audio_pack_title">Audio hors ligne</string>
-    <string name="audio_pack_only">Collections hors ligne uniquement</string>
-    <string name="audio_pack_only_hint">Utilise les enregistrements installés. Si un enregistrement manque, la voix du système prend le relais.</string>
     <string name="audio_pack_import">Importer une collection</string>
     <string name="audio_pack_replace">Importer un remplacement</string>
     <string name="audio_pack_imported">Importée depuis un fichier · %1$s</string>
