@@ -49,8 +49,11 @@ import kotlinx.coroutines.withContext
 sealed interface BackupState {
     data object Idle : BackupState
 
-    /** @property progress 0..1, or null while the size is unknown. */
-    data class Working(val restoring: Boolean, val progress: Float?) : BackupState
+    /**
+     * @property progress 0..1, or null while the size is unknown.
+     * @property checking whether a backup just written is being read again.
+     */
+    data class Working(val restoring: Boolean, val progress: Float?, val checking: Boolean = false) : BackupState
 
     data class Created(val bytes: Long, val dictionaries: Int) : BackupState
 
@@ -84,7 +87,17 @@ sealed interface BackupState {
     ) : BackupState
 }
 
-enum class BackupFailure { NOT_BACKUP, NEWER_VERSION, WRITE, READ }
+/** [DAMAGED]: a new backup was written, but did not read back whole. */
+enum class BackupFailure {
+    NOT_BACKUP,
+    NEWER_VERSION,
+    WRITE,
+    DAMAGED,
+    READ;
+
+    /** Whether it happened while creating a backup rather than restoring one. */
+    val creating: Boolean get() = this == WRITE || this == DAMAGED
+}
 
 /**
  * A font, dictionary or language a backup can hold.
@@ -242,7 +255,8 @@ class BackupManager internal constructor(
      * Writes a backup of [sections] into the document at [uri], with the fonts [fontIds] and the files of the
      * dictionaries titled [dictionaryTitles]. Only the shared settings and dictionaries and those of the [languages]
      * (codes) go in, with the languages' recognition models. Without the dictionary list, only the dictionaries whose
-     * files go in are listed.
+     * files go in are listed. The backup counts as created once the written file reads back whole; one that does not is
+     * deleted where the document provider allows it.
      */
     fun create(
         uri: Uri,
@@ -326,11 +340,12 @@ class BackupManager internal constructor(
                 hold.use {
                     val total = BackupArchive.size(contents)
                     if (total > 0) mutableState.value = BackupState.Working(restoring = false, progress = 0f)
-                    val output = context.contentResolver.openOutputStream(uri, "wt") ?: error("No output")
-                    output.use {
-                        BackupArchive.write(it, contents) { written ->
-                            if (total > 0) mutableState.value = BackupState.Working(false, written.toFloat() / total)
-                        }
+                    BackupArchive.writeChecked(
+                        contents,
+                        openOutput = { context.contentResolver.openOutputStream(uri, "wt") },
+                        openInput = { context.contentResolver.openInputStream(uri)?.let { checked(it, size(uri)) } },
+                    ) { written ->
+                        if (total > 0) mutableState.value = BackupState.Working(false, written.toFloat() / total)
                     }
                 }
                 BackupState.Created(bytes = size(uri) ?: 0, dictionaries = withFiles.size)
@@ -338,7 +353,17 @@ class BackupManager internal constructor(
             mutableState.value = result.getOrElse { error ->
                 Log.w(TAG, "Creating the backup failed", error.redacted())
                 runCatching { DocumentsContract.deleteDocument(context.contentResolver, uri) }
-                BackupState.Failed(BackupFailure.WRITE)
+                BackupState.Failed(if (error is DamagedBackupException) BackupFailure.DAMAGED else BackupFailure.WRITE)
+            }
+        }
+    }
+
+    /** [input], a backup just written of [size] bytes, reporting how much of it the check has read. */
+    private fun checked(input: InputStream, size: Long?): InputStream {
+        mutableState.value = BackupState.Working(restoring = false, progress = null, checking = true)
+        return Counting(input) { read ->
+            if (size != null && size > 0) {
+                mutableState.value = BackupState.Working(restoring = false, progress = read.toFloat() / size, checking = true)
             }
         }
     }
