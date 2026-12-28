@@ -23,7 +23,9 @@ object RemovedNetworkFiles {
         val leftovers = listOf(
             // Downloaded versions of the app.
             File(cache, "updates"),
-        )
+        ) +
+            // Downloaded pronunciations; the ones read from installed collections are in a directory of their own.
+            File(cache, "audio").listFiles { file -> file.isFile }.orEmpty()
         leftovers.filter { it.exists() }.forEach { if (!it.deleteRecursively()) Log.w(TAG, "Could not delete ${it.name}") }
     }
 }

@@ -8,10 +8,6 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import com.vpr.screenlate.core.anki.AnkiNotes
 import com.vpr.screenlate.core.anki.AnkiProblem
 import com.vpr.screenlate.core.anki.AnkiStatus
-import com.vpr.screenlate.core.anki.audio.AudioFinder
-import com.vpr.screenlate.core.anki.audio.AudioSettingsRepository
-import com.vpr.screenlate.core.anki.audio.AudioSource
-import com.vpr.screenlate.core.anki.audio.AudioSourceFailure
 import com.vpr.screenlate.core.anki.settings.AnkiSettings
 import com.vpr.screenlate.core.anki.settings.AnkiSettingsRepository
 import com.vpr.screenlate.core.common.Language
@@ -83,27 +79,6 @@ internal fun damagedModels(damaged: List<InstalledOcrModel>, entries: List<Catal
     }
 }
 
-/**
- * Failures of the configured [sources] in their order; those of sources edited or removed since, or only tested in
- * the source editor, are left out.
- */
-internal fun currentFailures(failures: List<AudioSourceFailure>, sources: List<AudioSource>): List<AudioSourceFailure> =
-    failures.filter { it.source in sources }.sortedBy { sources.indexOf(it.source) }
-
-/**
- * One card per language with the [currentFailures] of the lookups in it, [sources] in the order the cards come (the
- * active language first); a source several languages share is on the card of each language it failed in. The cards
- * name their language when [several] are turned on.
- */
-internal fun audioFailureCards(
-    failures: List<AudioSourceFailure>,
-    sources: List<Pair<Language, List<AudioSource>>>,
-    several: Boolean,
-): List<HomeProblem.AudioSources> = sources.mapNotNull { (language, its) ->
-    val own = currentFailures(failures.filter { it.language == language }, its)
-    own.takeIf { it.isNotEmpty() }?.let { HomeProblem.AudioSources(it, language.takeIf { several }) }
-}
-
 /** Whether an unfinished task of [tasks] installs dictionaries; a recognition model's download does not. */
 internal fun installsDictionaries(tasks: List<ImportTask>): Boolean = tasks.any { !it.finished && it.source != SOURCE_MODEL }
 
@@ -146,9 +121,6 @@ sealed interface HomeProblem {
         val several: Boolean,
     ) : HomeProblem
 
-    /** The audio sources of one language that failed recently; [language] names it while several are turned on. */
-    data class AudioSources(val failures: List<AudioSourceFailure>, val language: Language? = null) : HomeProblem
-
     /** An outdated system WebView (Chrome < 80); the popup dictionary needs modern web features. */
     data class OutdatedWebView(val version: String) : HomeProblem
 
@@ -169,8 +141,6 @@ class HomeViewModel @Inject constructor(
     private val bundled: BundledDictionaries,
     private val catalog: DictionaryCatalog,
     private val notes: AnkiNotes,
-    private val audio: AudioFinder,
-    private val audioSettings: AudioSettingsRepository,
     private val overlaySettings: OverlaySettingsRepository,
     private val dictionaryReset: DictionaryReset,
     ankiSettings: AnkiSettingsRepository,
@@ -278,7 +248,7 @@ class HomeViewModel @Inject constructor(
             } + listOfNotNull(broken, noTerms)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-    /** Checks AnkiDroid, dictionary files and audio sources again; call when the screen is shown. */
+    /** Checks AnkiDroid and dictionary files again; call when the screen is shown. */
     fun refresh() {
         // A check started earlier would otherwise finish last and bring back what a newer one found fixed.
         refreshJob?.cancel()
@@ -320,8 +290,6 @@ class HomeViewModel @Inject constructor(
                     missing.map { dictionary -> MissingDictionary(dictionary, entries.firstOrNull { it.matches(dictionary) }) },
                 )
             }
-            val order = listOf(languages.active) + (languages.turnedOn - languages.active)
-            found += audioFailureCards(audio.recentFailures(), order.map { it to audioSettings.current(it).wordSources() }, languages.several)
             checkWebViewVersion(context)?.let {
                 found += HomeProblem.OutdatedWebView(it)
             }
@@ -394,11 +362,6 @@ class HomeViewModel @Inject constructor(
             if (problem !is HomeProblem.MissingDictionaries) return@mapNotNull problem
             HomeProblem.MissingDictionaries(problem.dictionaries - missing).takeIf { it.dictionaries.isNotEmpty() }
         }
-    }
-
-    fun dismissAudioFailures() {
-        audio.clearFailures()
-        checked.value = checked.value.filterNot { it is HomeProblem.AudioSources }
     }
 
     private companion object {

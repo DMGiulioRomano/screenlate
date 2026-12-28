@@ -7,7 +7,6 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.test.core.app.ApplicationProvider
-import com.vpr.screenlate.core.common.settings.AppSettingsRepository
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.google.common.truth.Truth.assertThat
 import com.vpr.screenlate.core.anki.audio.AudioClip
@@ -45,8 +44,7 @@ class OwnPlaybackDeviceTest {
         val playback = PlaybackCoordinator()
         val recorder = SentenceRecorder(context, RecordingSettingsRepository(Store()), playback)
         val store = Store()
-        val pronunciation = AudioPlayer(context, AudioSettingsRepository(store, OfflineAudioCollections(context)), playback,
-            AppSettingsRepository(store))
+        val pronunciation = AudioPlayer(context, AudioSettingsRepository(store, OfflineAudioCollections(context)), playback)
         val clip = File(context.cacheDir, "playback-${UUID.randomUUID()}.wav")
         try {
             withContext(Dispatchers.IO) { writeSilence(clip) }
@@ -61,7 +59,7 @@ class OwnPlaybackDeviceTest {
             })
             withTimeout(5000) { while (recorder.previewPosition <= 0) delay(1) }
             assertThat(recorder.isPreviewPlaying).isTrue()
-            assertThat(pronunciation.play(Pronunciation.Clip(AudioClip(clip, "fixture", "wav")))).isTrue()
+            assertThat(pronunciation.play(Pronunciation.Clip(AudioClip(clip, "wav", "fixture")))).isTrue()
             assertThat(recorder.isPreviewPlaying).isFalse()
             assertThat(withTimeout(5000) { interruptedOnMain.await() }).isTrue()
             assertThat(recorder.isRecording).isTrue()

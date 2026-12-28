@@ -49,6 +49,7 @@ object RemovedSettings {
     )
 
     private val network = setOf(
+        "audio_sources_chosen",
         "update_announce",
         "update_announced_tag",
         "update_last_check",

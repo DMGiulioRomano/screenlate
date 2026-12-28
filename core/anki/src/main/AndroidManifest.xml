@@ -2,11 +2,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="com.ichi2.anki.permission.READ_WRITE_DATABASE" />
-    <uses-permission android:name="android.permission.INTERNET" />
 
     <queries>
         <package android:name="com.ichi2.anki" />
-        <!-- Text-to-speech engines, for the text-to-speech audio source. -->
+        <!-- Text-to-speech engines, for reading words aloud. -->
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE" />
         </intent>

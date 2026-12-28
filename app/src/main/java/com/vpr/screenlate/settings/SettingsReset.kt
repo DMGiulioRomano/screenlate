@@ -107,7 +107,6 @@ object SettingsKeys {
         "popup_pronunciation_colors",
         "anki_settings",
         "audio_settings",
-        "audio_sources_chosen",
         "sort_dictionary_id",
         OcrModelChoices.KEY,
     )

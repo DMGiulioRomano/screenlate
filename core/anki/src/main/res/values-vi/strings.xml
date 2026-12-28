@@ -1,7 +1,5 @@
 <resources>
     <string name="audio_source_tts">Đọc văn bản</string>
-    <string name="audio_source_url">URL tùy chỉnh</string>
-    <string name="audio_source_json">URL tùy chỉnh (JSON)</string>
 
     <string name="anki_problem_not_installed">AnkiDroid chưa được cài.</string>
     <string name="anki_problem_no_permission">Không có quyền truy cập AnkiDroid.</string>

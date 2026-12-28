@@ -40,9 +40,6 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.vpr.screenlate.R
-import com.vpr.screenlate.audio.LocalNetworkAllowButton
-import com.vpr.screenlate.audio.audioErrorText
-import com.vpr.screenlate.audio.localNetworkMissing
 import com.vpr.screenlate.core.anki.label
 import com.vpr.screenlate.core.anki.message
 import com.vpr.screenlate.core.common.Language
@@ -72,7 +69,6 @@ import com.vpr.screenlate.ui.theme.AccentDefaults
 fun HomeScreen(
     onOpenDictionaries: () -> Unit,
     onOpenAnki: (Language?) -> Unit,
-    onOpenAudio: (Language?) -> Unit,
     onOpenAppText: () -> Unit,
     onOpenLanguages: () -> Unit,
     onOpenOcrModels: (Language) -> Unit = {},
@@ -150,7 +146,6 @@ fun HomeScreen(
                     offlineMode = offlineMode,
                     onOpenDictionaries = onOpenDictionaries,
                     onOpenAnki = onOpenAnki,
-                    onOpenAudio = onOpenAudio,
                     onRequestNotifications = notificationsPermission.request,
                 )
             }
@@ -326,7 +321,6 @@ private fun ProblemsCard(
     offlineMode: Boolean,
     onOpenDictionaries: () -> Unit,
     onOpenAnki: (Language?) -> Unit,
-    onOpenAudio: (Language?) -> Unit,
     onRequestNotifications: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -425,28 +419,6 @@ private fun ProblemsCard(
                                 }
                             }
                             TextButton(onClick = onOpenDictionaries) { Text(stringResource(R.string.home_dictionaries_open)) }
-                        }
-                        is HomeProblem.AudioSources -> {
-                            problem.language?.let { Text(it.displayName(), style = MaterialTheme.typography.titleSmall) }
-                            Text(stringResource(R.string.problems_audio_sources))
-                            problem.failures.forEach { failure ->
-                                val name = stringResource(failure.source.type.label)
-                                Text(
-                                    stringResource(
-                                        R.string.problems_audio_source_line,
-                                        failure.source.address?.let { "$name ($it)" } ?: name,
-                                        audioErrorText(failure.error, failure.source),
-                                    ),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                )
-                            }
-                            if (problem.failures.any { localNetworkMissing(LocalContext.current, it.source.url) }) LocalNetworkAllowButton()
-                            Row {
-                                TextButton(onClick = { onOpenAudio(problem.language) }) { Text(stringResource(R.string.problems_open_audio)) }
-                                TextButton(onClick = viewModel::dismissAudioFailures) {
-                                    Text(stringResource(R.string.problems_dismiss))
-                                }
-                            }
                         }
                         is HomeProblem.OutdatedWebView -> {
                             Text(

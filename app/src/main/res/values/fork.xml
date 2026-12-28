@@ -17,4 +17,7 @@
     <string name="ocr_import_failed">Not installed: the file could not be read or saved. %1$s</string>
     <string name="backup_checking">Checking the backup…</string>
     <string name="backup_damaged">Backup not saved: the app read the file again and found it damaged or incomplete. Try again or select another destination. If the file is still there, delete it.</string>
+    <string name="audio_local_sources_hint">Tried from top to bottom: the first recording found plays and goes into notes. Without one, the phone’s voice reads the word.</string>
+    <string name="audio_local_reset_text">Restore the default order for this language: the installed collections first, then the phone’s voice?</string>
+    <string name="audio_local_regions_hint">The order in which the popup shows the transcriptions of each region.</string>
 </resources>

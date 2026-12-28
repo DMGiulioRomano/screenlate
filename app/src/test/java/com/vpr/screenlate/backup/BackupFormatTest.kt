@@ -154,7 +154,6 @@ class BackupFormatTest {
         val prefs = mutablePreferencesOf(
             stringPreferencesKey("audio_settings") to """{"sources":[{"type":"FORVO"}],"autoPlay":true,"volume":70}""",
             stringPreferencesKey("audio_settings_en") to """{"sources":[]}""",
-            booleanPreferencesKey("audio_sources_chosen") to true,
         )
         val encoded = BackupPreferences.decode(BackupPreferences.encode(prefs, setOf(BackupSection.AUDIO), setOf(Language.ENGLISH)))
         assertThat(encoded).containsExactly(

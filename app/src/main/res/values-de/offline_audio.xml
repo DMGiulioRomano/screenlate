@@ -35,7 +35,6 @@
     <string name="audio_source_disable">Quelle deaktivieren</string>
     <string name="audio_source_disabled">Deaktiviert</string>
     <string name="audio_source_unavailable">Nicht verfügbar</string>
-    <string name="audio_source_skipped_offline_only">Wird übersprungen, solange „Nur Offline-Sammlungen“ aktiv ist</string>
     <string name="audio_pack_error_title">Offline-Audio-Fehler</string>
     <string name="audio_pack_third_party">Offline-Audiosammlungen sind Aufnahmen Dritter, die von ihren jeweiligen Autoren und Gemeinschaften unter eigenen Lizenzen erstellt wurden.</string>
 </resources>

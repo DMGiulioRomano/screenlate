@@ -7,14 +7,7 @@ import com.vpr.screenlate.core.anki.audio.AudioSourceType
 @get:StringRes
 val AudioSourceType.label: Int
     get() = when (this) {
-        AudioSourceType.JAPANESE_POD_101 -> R.string.audio_source_jpod
-        AudioSourceType.LANGUAGE_POD_101 -> R.string.audio_source_languagepod
-        AudioSourceType.JISHO -> R.string.audio_source_jisho
-        AudioSourceType.LINGUA_LIBRE -> R.string.audio_source_lingualibre
-        AudioSourceType.WIKTIONARY -> R.string.audio_source_wiktionary
         AudioSourceType.TEXT_TO_SPEECH -> R.string.audio_source_tts
-        AudioSourceType.URL -> R.string.audio_source_url
-        AudioSourceType.CUSTOM_JSON -> R.string.audio_source_json
         AudioSourceType.OFFLINE_COLLECTION -> R.string.audio_source_offline_collection
     }
 

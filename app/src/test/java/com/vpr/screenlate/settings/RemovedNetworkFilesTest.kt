@@ -21,8 +21,16 @@ class RemovedNetworkFilesTest {
 
     @Test
     fun `an upgrade loses what was downloaded and nothing else`() {
-        val gone = listOf(cache.with("updates/screenlate.apk"))
-        val kept = listOf(files.with("dictionaries/1/index.json"), cache.with("staged/recording.m4a"))
+        val gone = listOf(
+            cache.with("updates/screenlate.apk"),
+            cache.with("audio/4b1f_9c2e.mp3"),
+            cache.with("audio/4b1f_9c2e.meta"),
+        )
+        val kept = listOf(
+            files.with("dictionaries/1/index.json"),
+            cache.with("staged/recording.m4a"),
+            cache.with("audio/local/collection-1.opus"),
+        )
 
         RemovedNetworkFiles.clear(files, noBackup, cache)
 

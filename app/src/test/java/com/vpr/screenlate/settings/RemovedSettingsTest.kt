@@ -72,6 +72,7 @@ class RemovedSettingsTest {
                 stringPreferencesKey("update_announced_tag") to "v1.2.0",
                 longPreferencesKey("update_last_check") to 5L,
                 stringPreferencesKey("update_pending") to "{}",
+                booleanPreferencesKey("audio_sources_chosen") to true,
             ),
         )
         clear(store)

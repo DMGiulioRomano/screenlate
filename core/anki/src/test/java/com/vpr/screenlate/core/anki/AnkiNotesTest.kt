@@ -256,7 +256,7 @@ class AnkiNotesTest {
         val target = notes.freezeTarget(Language.JAPANESE)
         val sentence = folder.newFile("retry.opus")
         val preparation = notes.preparation(target, request.copy(screenshot = folder.newFile("kept.webp"),
-            audio = AudioClip(folder.newFile("word.mp3"), "", "mp3")))
+            audio = AudioClip(folder.newFile("word.mp3"), "mp3", "collection")))
         anki.refuseMediaFile = sentence.name
         assertThat(preparation.prepare(SentenceAudioAttachment.Attached(sentence)))
             .isEqualTo(NotePreparationResult.MediaFailed(NoteMediaRole.SENTENCE))
@@ -565,7 +565,7 @@ class AnkiNotesTest {
     fun `media is copied only for used markers`() = runBlocking<Unit> {
         configure()
         val screenshot = folder.newFile("shot.png")
-        val audio = AudioClip(folder.newFile("clip.mp3"), "https://example.org/a.mp3", "mp3")
+        val audio = AudioClip(folder.newFile("clip.mp3"), "mp3", "collection")
         notes.add(Language.JAPANESE, request.copy(screenshot = screenshot, audio = audio))
         assertThat(anki.added.single().first[3]).isEqualTo("<img src=\"shot.png\">")
         assertThat(anki.media.map { it.second }).containsExactly(AnkiDroid.MediaKind.IMAGE)
@@ -736,7 +736,7 @@ class AnkiNotesTest {
         val oldAudio = "[sound:old.mp3]"
         anki.existing += ExistingNote(7, MODEL, listOf("猫", "old", "", oldAudio), setOf(DECK))
         anki.refuseMedia = true
-        val audio = AudioClip(folder.newFile("selected.mp3"), "", "mp3")
+        val audio = AudioClip(folder.newFile("selected.mp3"), "mp3", "collection")
         val target = notes.freezeTarget(Language.JAPANESE)
         val ready = notes.preparation(target, request.copy(audio = audio)).prepare() as NotePreparationResult.Ready
         assertThat(ready.note.pronunciationTransferFailed).isTrue()

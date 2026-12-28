@@ -35,10 +35,8 @@ class StoredNamesTest {
         assertStillKnown(OverwriteMode.entries, "COALESCE", "COALESCE_NEW", "OVERWRITE", "SKIP", "APPEND", "PREPEND")
         assertStillKnown(DuplicateScope.entries, "COLLECTION", "DECK", "DECK_ROOT")
         assertStillKnown(DuplicateBehavior.entries, "PREVENT", "OVERWRITE", "NEW")
-        assertStillKnown(
-            AudioSourceType.entries,
-            "JAPANESE_POD_101", "LANGUAGE_POD_101", "JISHO", "LINGUA_LIBRE", "WIKTIONARY", "TEXT_TO_SPEECH", "URL", "CUSTOM_JSON",
-        )
+        // The online sources are gone on purpose; AudioSettings.decode skips their names.
+        assertStillKnown(AudioSourceType.entries, "TEXT_TO_SPEECH")
         // The copy mode is stored by its page id.
         assertThat(DefinitionCopyMode.entries.map { it.id }).containsAtLeast("all", "meanings", "html")
     }

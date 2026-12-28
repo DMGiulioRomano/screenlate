@@ -19,7 +19,6 @@ import com.vpr.screenlate.core.common.Language
 import com.vpr.screenlate.languages.LanguageCard
 import com.vpr.screenlate.settings.SectionResetButton
 import com.vpr.screenlate.settings.SettingsSection
-import com.vpr.screenlate.ui.components.OfflineNoticeCard
 import com.vpr.screenlate.ui.components.SettingsScaffold
 import com.vpr.screenlate.ui.components.formContent
 
@@ -33,7 +32,6 @@ fun AudioSettingsScreen(
 ) {
     val profiles by viewModel.shown.profiles.collectAsStateWithLifecycle()
     val shown by viewModel.shown.language.collectAsStateWithLifecycle()
-    val offline by viewModel.offlineMode.collectAsStateWithLifecycle()
     val overlay by viewModel.overlay.collectAsStateWithLifecycle()
     val focusManager = LocalFocusManager.current
 
@@ -50,9 +48,6 @@ fun AudioSettingsScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            if (offline) {
-                OfflineNoticeCard(stringResource(R.string.audio_offline_notice))
-            }
             if (profiles.several) {
                 LanguageCard(profiles, shown, { language ->
                     focusManager.clearFocus()

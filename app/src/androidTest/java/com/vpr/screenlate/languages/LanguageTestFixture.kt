@@ -104,8 +104,8 @@ internal class LanguageTestFixture : AutoCloseable {
         val audioSettings = AudioSettingsRepository(preferences, collections)
         val lookup = DictionaryLookup(repository, engine, LookupSettingsRepository(preferences), CharacterCompositions(context)) { imports }
         return SearchViewModel(
-            lookup, AnkiDroid(context), AnkiNotes(ReadOnlyAnki(), ankiSettings), AudioFinder(context, client, audioSettings, appSettings, collections),
-            audioSettings, AudioPlayer(context, audioSettings, PlaybackCoordinator(), appSettings),
+            lookup, AnkiDroid(context), AnkiNotes(ReadOnlyAnki(), ankiSettings), AudioFinder(audioSettings, collections),
+            audioSettings, AudioPlayer(context, audioSettings, PlaybackCoordinator()),
             NoSentenceTranslation(), appSettings, PageAppearance(PopupAppearanceRepository(preferences), PopupFonts(context, client), appSettings, context), profiles,
             LanguageInstallation(repository, imports, catalog, bundled, models, DeviceOcr(emptySet(), models, CatalogLanguageModels(catalog), OcrModelChoices(preferences)), OverlaySettingsRepository(preferences), appSettings),
         ).also { viewModels.put("search", it) }

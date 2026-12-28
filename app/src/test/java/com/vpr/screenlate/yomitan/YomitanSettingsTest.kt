@@ -36,7 +36,8 @@ class YomitanSettingsTest {
                   "audio": {"enabled": true, "volume": 25, "autoPlay": true, "sources": [
                     {"type": "custom-json", "url": "http://127.0.0.1:5050/?term={term}&reading={reading}"},
                     {"type": "jpod101", "url": ""},
-                    {"type": "language-pod-101", "url": ""},
+                    {"type": "text-to-speech", "voice": ""},
+                    {"type": "text-to-speech-reading", "voice": ""},
                     {"type": "something-new", "url": ""}
                   ]},
                   "anki": {
@@ -87,36 +88,18 @@ class YomitanSettingsTest {
     }
 
     @Test
-    fun `reads audio sources and keeps unknown ones aside`() {
+    fun `reads text to speech and keeps the online audio sources aside`() {
         val audio = YomitanSettings.parse(export).profiles[1].audio!!
-        assertThat(audio.sources).containsExactly(
-            AudioSource(AudioSourceType.CUSTOM_JSON, "http://127.0.0.1:5050/?term={term}&reading={reading}"),
-            AudioSource(AudioSourceType.JAPANESE_POD_101),
-            AudioSource(AudioSourceType.LANGUAGE_POD_101),
-        ).inOrder()
-        assertThat(audio.unknown).containsExactly("something-new")
+        assertThat(audio.sources).containsExactly(AudioSource(AudioSourceType.TEXT_TO_SPEECH))
+        assertThat(audio.unknown).containsExactly("custom-json", "jpod101", "something-new").inOrder()
         assertThat(audio.volume).isEqualTo(25)
         assertThat(audio.autoPlay).isTrue()
-    }
-
-    @Test
-    fun `custom audio sources without a URL are skipped`() {
-        val blank = """{"options": {"profiles": [{"options": {"audio": {"sources": [{"type": "custom", "url": " "}, {"type": "custom-json"}, {"type": "jisho"}]}}}]}}"""
-        assertThat(YomitanSettings.parse(blank).profiles.single().audio!!.sources)
-            .containsExactly(AudioSource(AudioSourceType.JISHO))
     }
 
     @Test
     fun `reads the profile's language, absent in older exports`() {
         val profiles = """{"options": {"profiles": [{"options": {"general": {"language": "en"}}}, {"options": {"general": {}}}]}}"""
         assertThat(YomitanSettings.parse(profiles).profiles.map { it.language }).containsExactly("en", null).inOrder()
-    }
-
-    @Test
-    fun `the old name of the dictionary search source is read as that source`() {
-        val old = """{"options": {"profiles": [{"options": {"audio": {"sources": [{"type": "jpod101-alternate"}]}}}]}}"""
-        assertThat(YomitanSettings.parse(old).profiles.single().audio!!.sources)
-            .containsExactly(AudioSource(AudioSourceType.LANGUAGE_POD_101))
     }
 
     @Test

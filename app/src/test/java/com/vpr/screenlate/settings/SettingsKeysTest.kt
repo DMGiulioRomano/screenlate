@@ -28,7 +28,7 @@ class SettingsKeysTest {
             "anki_settings", "anki_settings_en", "anki_remember_crop_area", "anki_crop_portrait", "anki_crop_landscape",
         ),
         SettingsSection.AUDIO to listOf(
-            "audio_settings", "audio_sources_chosen", "audio_settings_en",
+            "audio_settings", "audio_settings_en",
             "sentence_recording_enabled", "sentence_audio_default_editor", "sentence_audio_normalize",
             "sentence_audio_history_millis", "sentence_audio_waiting_millis", "sentence_audio_editor_millis",
             "sentence_audio_min_silence_millis", "sentence_audio_silence_margin_millis",

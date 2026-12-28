@@ -1,7 +1,5 @@
 <resources>
     <string name="audio_source_tts">המרת טקסט לדיבור</string>
-    <string name="audio_source_url">URL מותאם אישית</string>
-    <string name="audio_source_json">URL מותאם אישית (JSON)</string>
 
     <string name="anki_problem_not_installed">AnkiDroid לא מותקנת.</string>
     <string name="anki_problem_no_permission">אין גישה ל-AnkiDroid.</string>

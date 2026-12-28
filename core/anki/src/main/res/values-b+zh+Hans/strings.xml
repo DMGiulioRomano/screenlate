@@ -1,7 +1,5 @@
 <resources>
     <string name="audio_source_tts">文字转语音</string>
-    <string name="audio_source_url">自定义 URL</string>
-    <string name="audio_source_json">自定义 URL（JSON）</string>
 
     <string name="anki_problem_not_installed">未安装 AnkiDroid。</string>
     <string name="anki_problem_no_permission">无 AnkiDroid 访问权限。</string>

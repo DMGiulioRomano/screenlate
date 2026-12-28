@@ -1,12 +1,5 @@
 <resources>
-    <string name="audio_source_jpod" translatable="false">JapanesePod101</string>
-    <string name="audio_source_languagepod" translatable="false">LanguagePod101</string>
-    <string name="audio_source_jisho" translatable="false">Jisho</string>
-    <string name="audio_source_lingualibre" translatable="false">Lingua Libre</string>
-    <string name="audio_source_wiktionary" translatable="false">Wiktionary</string>
     <string name="audio_source_tts">Text-to-speech</string>
-    <string name="audio_source_url">Custom URL</string>
-    <string name="audio_source_json">Custom URL (JSON)</string>
 
     <string name="anki_problem_not_installed">AnkiDroid is not installed.</string>
     <string name="anki_problem_no_permission">No access to AnkiDroid.</string>

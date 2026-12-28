@@ -358,7 +358,6 @@ class OfflineAudioCollections internal constructor(
                 id = "local:${collection.generation}:${match.rowId}",
                 sourceIndex = index,
                 source = source,
-                url = "",
                 name = listOfNotNull(
                     OfflineAudioOrdering.subSourceLabel(match.source),
                     match.label.takeIf(String::isNotBlank),
@@ -388,7 +387,7 @@ class OfflineAudioCollections internal constructor(
             }
         }
         file.setLastModified(System.currentTimeMillis())
-        AudioClip(file, "", extension, reference.generation)
+        AudioClip(file, extension, reference.generation)
     }
 
     private fun <T> read(collection: OfflineAudioCollection, read: (OfflineAudioDatabase) -> T): T? {

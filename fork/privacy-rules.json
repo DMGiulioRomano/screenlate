@@ -63,13 +63,9 @@
   },
   "known": {
     "code:Lokhttp3/": "step 2d: network access",
-    "permission:android.permission.ACCESS_LOCAL_NETWORK": "step 2d: network access",
     "permission:android.permission.ACCESS_NETWORK_STATE": "step 2d: network access",
     "permission:android.permission.INTERNET": "step 2d: network access",
-    "string:assets.languagepod101.com": "step 2d: network access",
-    "string:commons.wikimedia.org/w/api.php": "step 2d: network access",
     "string:huggingface.co/datasets/vprlol": "step 2d: network access",
-    "string:japanesepod101.com/learningcenter": "step 2d: network access",
     "string:raw.githubusercontent.com/v1p3rrr": "step 2d: network access"
   }
 }

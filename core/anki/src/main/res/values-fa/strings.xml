@@ -1,7 +1,5 @@
 <resources>
     <string name="audio_source_tts">تبدیل متن به گفتار</string>
-    <string name="audio_source_url">URL سفارشی</string>
-    <string name="audio_source_json">URL سفارشی (JSON)</string>
 
     <string name="anki_problem_not_installed">AnkiDroid نصب نیست.</string>
     <string name="anki_problem_no_permission">دسترسی به AnkiDroid وجود ندارد.</string>

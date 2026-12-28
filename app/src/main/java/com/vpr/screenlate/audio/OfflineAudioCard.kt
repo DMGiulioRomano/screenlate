@@ -34,12 +34,10 @@ import com.vpr.screenlate.settings.openUrl
 import com.vpr.screenlate.ui.components.ConfirmDelete
 import com.vpr.screenlate.ui.components.Hint
 import com.vpr.screenlate.ui.components.SectionCard
-import com.vpr.screenlate.ui.components.SwitchRow
 
 @Composable
 internal fun OfflineAudioCard(
     language: Language,
-    onlyCollections: Boolean,
     viewModel: AudioSettingsViewModel,
 ) {
     val context = LocalContext.current
@@ -47,7 +45,6 @@ internal fun OfflineAudioCard(
     val collections by viewModel.offlineAudio.installed.collectAsStateWithLifecycle()
     val catalog by viewModel.offlineAudio.catalog.packs.collectAsStateWithLifecycle()
     val check by viewModel.audioCatalogCheck.collectAsStateWithLifecycle()
-    val offline by viewModel.offlineMode.collectAsStateWithLifecycle()
     val queueError by viewModel.offlineAudio.queueError.collectAsStateWithLifecycle()
     val pendingConflict by viewModel.pendingImportConflict.collectAsStateWithLifecycle()
     val checkingImport by viewModel.checkingImport.collectAsStateWithLifecycle()
@@ -74,8 +71,6 @@ internal fun OfflineAudioCard(
     }
 
     SectionCard(title = stringResource(R.string.audio_pack_title)) {
-        SwitchRow(stringResource(R.string.audio_pack_only), onlyCollections, viewModel::setOfflineCollectionsOnly)
-        Hint(stringResource(R.string.audio_pack_only_hint))
         val languagePacks = collections.filter { it.collection.language == language }
         val catalogPacks = catalog.filter { it.language == language }
         languagePacks.forEach { installed ->
@@ -107,7 +102,7 @@ internal fun OfflineAudioCard(
                 } else if (entry != null) {
                     val revision = pack.revision ?: 0L
                     if (entry.revision > revision || (!installed.available && entry.revision == revision)) {
-                        TextButton(enabled = !busy && !offline, onClick = {
+                        TextButton(enabled = !busy, onClick = {
                             viewModel.downloadOfflineAudio(entry, pack.id)
                         }) {
                             Text(stringResource(if (installed.available) R.string.dictionaries_update else R.string.problems_download_again))
@@ -128,7 +123,7 @@ internal fun OfflineAudioCard(
             Text(entry.name, style = MaterialTheme.typography.bodyLarge)
             Hint(Formatter.formatFileSize(context, entry.bytes))
             FlowRow {
-                OutlinedButton(enabled = !busy && !offline, onClick = { viewModel.downloadOfflineAudio(entry, null) }) {
+                OutlinedButton(enabled = !busy, onClick = { viewModel.downloadOfflineAudio(entry, null) }) {
                     Text(stringResource(R.string.dictionaries_download))
                 }
                 TextButton(onClick = { openUrl(context, entry.creditsUrl) }) {
@@ -137,7 +132,7 @@ internal fun OfflineAudioCard(
             }
         }
         if (languagePacks.any { it.collection.catalogId != null }) {
-            TextButton(enabled = !busy && !offline && check != AudioCatalogCheck.CHECKING, onClick = viewModel::checkAudioCatalog) {
+            TextButton(enabled = !busy && check != AudioCatalogCheck.CHECKING, onClick = viewModel::checkAudioCatalog) {
                 Text(stringResource(R.string.dictionaries_check_updates))
             }
             val status = when (check) {

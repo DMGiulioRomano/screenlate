@@ -1,7 +1,5 @@
 <resources>
     <string name="audio_source_tts">Sprachausgabe</string>
-    <string name="audio_source_url">Eigene URL</string>
-    <string name="audio_source_json">Eigene URL (JSON)</string>
 
     <string name="anki_problem_not_installed">AnkiDroid ist nicht installiert.</string>
     <string name="anki_problem_no_permission">Kein Zugriff auf AnkiDroid.</string>
