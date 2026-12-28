@@ -175,14 +175,6 @@ object TipsCatalog {
             items = buildList {
                 add(
                     TipItem(
-                        titleRes = R.string.tips_more_external_title,
-                        bodyRes = R.string.tips_more_external_body,
-                        visual = TipVisual.Icon(R.drawable.ic_manage_search),
-                        target = TipTarget.POPUP,
-                    ),
-                )
-                add(
-                    TipItem(
                         titleRes = R.string.tips_more_popup_options_title,
                         bodyRes = R.string.tips_more_popup_options_body,
                         visual = TipVisual.Icon(R.drawable.ic_web_asset),
@@ -374,7 +366,6 @@ private fun PopupIconGuide() {
         PopupIconLine(R.drawable.ic_close, OverlayR.string.overlay_close)
         PopupIconLine(R.drawable.ic_popup_copy, OverlayR.string.overlay_copy_sentence)
         PopupIconLine(R.drawable.ic_popup_copy, OverlayR.string.overlay_copy_definition)
-        PopupIconLine(R.drawable.ic_search, R.string.tips_more_external_title)
     }
 }
 

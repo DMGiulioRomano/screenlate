@@ -28,8 +28,6 @@
     <string name="tips_popup_links_body">点击释义中的目标语言单词、词典链接或词头汉字即可打开对应词条，按返回键回到上一页。</string>
     <string name="tips_popup_selection_title">选择文本与复制句子</string>
     <string name="tips_popup_selection_body">长按词条中的文字可选中并复制（不含假名注音，同时填充 {popup-selection-text}）。点击顶部复制图标可复制整句。</string>
-    <string name="tips_more_external_title">外部链接图标按钮</string>
-    <string name="tips_more_external_body">默认关闭。在弹窗中添加图标按钮，用于在 Google 图片中搜索单词，日语还可添加到 JPDB、Nadeshiko 和 Immersion Kit。</string>
     <string name="tips_more_popup_options_title">弹窗选项</string>
     <string name="tips_more_popup_options_body">默认关闭。可开启释义复制按钮、自动隐藏（添加后、离开词条、点击外部）以及音调或声调着色。</string>
     <string name="tips_more_other_apps_title">从其他应用使用</string>

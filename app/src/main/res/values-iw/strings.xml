@@ -608,15 +608,6 @@
     <string name="reset_section_language">ההגדרות הגלובליות וההגדרות של השפה שנבחרה יאופסו. שפות אחרות יישארו ללא שינוי.</string>
     <string name="popup_settings_title">חלון קופץ</string>
     <string name="popup_content_title">רכיבי החלון הקופץ</string>
-    <string name="popup_external_links_title">קישורים חיצוניים</string>
-    <string name="popup_external_google_images">תמונות Google</string>
-    <string name="popup_external_google_images_hint">חיפוש תמונות בדפדפן.</string>
-    <string name="popup_external_jpdb">JPDB</string>
-    <string name="popup_external_jpdb_hint">ערך מילוני ב-jpdb.io.</string>
-    <string name="popup_external_nadeshiko">Nadeshiko</string>
-    <string name="popup_external_nadeshiko_hint">חיפוש משפטים ב-nadeshiko.co.</string>
-    <string name="popup_external_immersion_kit">Immersion Kit</string>
-    <string name="popup_external_immersion_kit_hint">משפטים מאנימה ב-immersionkit.com.</string>
     <string name="popup_auto_hide_title">הסתרה אוטומטית</string>
     <string name="popup_hide_after_add">אחרי הוספה ל-Anki</string>
     <string name="popup_hide_after_add_hint">סוגר את החלון הקופץ לאחר הוספת רשומה.</string>

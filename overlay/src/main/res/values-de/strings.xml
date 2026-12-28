@@ -102,7 +102,6 @@
     <string name="translation_no_sentence">Kein Satz zum Übersetzen.</string>
     <string name="crop_whole_photo">Ganzes Foto</string>
     <string name="crop_remember_area">Bereich merken</string>
-    <string name="overlay_external_google_images">Google Bilder</string>
     <string name="overlay_error_no_device_ocr_offline">Für diese Sprache gibt es kein Modell auf dem Gerät. Deaktiviere den erzwungenen Offline-Modus, um eines herunterzuladen.</string>
     <string name="overlay_freq_harmonic">Harm.</string>
     <string name="overlay_freq_average">Ø</string>

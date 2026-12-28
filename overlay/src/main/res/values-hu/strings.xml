@@ -102,7 +102,6 @@
     <string name="translation_no_sentence">Nincs fordítható mondat.</string>
     <string name="crop_whole_photo">Teljes fotó</string>
     <string name="crop_remember_area">Terület megjegyzése</string>
-    <string name="overlay_external_google_images">Google Képek</string>
     <string name="overlay_error_no_device_ocr_offline">Ehhez a nyelvhez nincs modell az eszközön. Modell letöltéséhez kapcsolja ki a kényszerített offline módot.</string>
     <string name="overlay_freq_harmonic">Harm.</string>
     <string name="overlay_freq_average">Átl.</string>

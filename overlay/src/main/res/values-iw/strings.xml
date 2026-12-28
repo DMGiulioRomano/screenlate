@@ -102,7 +102,6 @@
     <string name="translation_no_sentence">אין משפט לתרגום.</string>
     <string name="crop_whole_photo">כל התמונה</string>
     <string name="crop_remember_area">זכירת אזור</string>
-    <string name="overlay_external_google_images">תמונות Google</string>
     <string name="overlay_error_no_device_ocr_offline">לשפה הזו אין מודל במכשיר. יש לכבות את המצב הלא מקוון המאולץ כדי להוריד מודל.</string>
     <string name="overlay_freq_harmonic">הרמ.</string>
     <string name="overlay_freq_average">ממוצע</string>

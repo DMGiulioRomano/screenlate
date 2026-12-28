@@ -102,7 +102,6 @@
     <string name="translation_no_sentence">Không có câu để dịch.</string>
     <string name="crop_whole_photo">Toàn bộ ảnh</string>
     <string name="crop_remember_area">Nhớ vùng</string>
-    <string name="overlay_external_google_images">Google Hình ảnh</string>
     <string name="overlay_error_no_device_ocr_offline">Ngôn ngữ này chưa có mô hình trên thiết bị. Hãy tắt chế độ ngoại tuyến bắt buộc để tải xuống mô hình.</string>
     <string name="overlay_freq_harmonic">Đ.hòa</string>
     <string name="overlay_freq_average">TB</string>

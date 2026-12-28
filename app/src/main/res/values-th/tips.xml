@@ -28,8 +28,6 @@
     <string name="tips_popup_links_body">แตะคำในภาษาเป้าหมายภายในคำนิยาม ลิงก์พจนานุกรม หรือตัวอักษรในหัวข้อเพื่อเปิดรายการนั้น กดย้อนกลับเพื่อกลับมา</string>
     <string name="tips_popup_selection_title">เลือกข้อความและคัดลอกประโยค</string>
     <string name="tips_popup_selection_body">กดค้างข้อความในรายการเพื่อเลือกและคัดลอกโดยไม่มีฟุริกานะ (และใช้เติม {popup-selection-text}) ปุ่มคัดลอกบนส่วนหัวจะคัดลอกทั้งประโยค</string>
-    <string name="tips_more_external_title">ปุ่มไอคอนลิงก์ภายนอก</string>
-    <string name="tips_more_external_body">ปิดไว้โดยค่าเริ่มต้น เพิ่มปุ่มไอคอนในป๊อปอัปเพื่อค้นหาคำใน Google ค้นรูป และสำหรับภาษาญี่ปุ่นยังมี JPDB, Nadeshiko และ Immersion Kit</string>
     <string name="tips_more_popup_options_title">ตัวเลือกป๊อปอัป</string>
     <string name="tips_more_popup_options_body">ปิดไว้โดยค่าเริ่มต้น ปุ่มคัดลอกคำนิยาม การซ่อนอัตโนมัติ (หลังเพิ่ม ออกนอกคำ แตะด้านนอก) และสีระดับเสียงหรือวรรณยุกต์</string>
     <string name="tips_more_other_apps_title">จากแอปอื่น</string>

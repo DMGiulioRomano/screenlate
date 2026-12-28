@@ -28,8 +28,6 @@
     <string name="tips_popup_links_body">Girişini açmak için bir tanımdaki hedef dil kelimesine, sözlük bağlantısına veya madde başı karakterine dokunun. Geri dönmek için Geri tuşunu kullanın.</string>
     <string name="tips_popup_selection_title">Metin seçin ve cümleyi kopyalayın</string>
     <string name="tips_popup_selection_body">Furigana olmadan seçip kopyalamak için maddedeki metni basılı tutun ({popup-selection-text} alanını da doldurur). Başlıktaki kopyalama simgesi tüm cümleyi kopyalar.</string>
-    <string name="tips_more_external_title">Harici bağlantı simge düğmeleri</string>
-    <string name="tips_more_external_body">Varsayılan olarak kapalıdır. Açılır pencereye kelimeyi Google Görseller’de, Japonca için ayrıca JPDB, Nadeshiko ve Immersion Kit’te arayan simge düğmeleri ekler.</string>
     <string name="tips_more_popup_options_title">Açılır pencere seçenekleri</string>
     <string name="tips_more_popup_options_body">Varsayılan olarak kapalıdır. Tanım kopyalama düğmeleri, otomatik gizleme (ekleme sonrası, kelime dışı, dışarı dokunma) ve perde vurgusu veya ton renkleri.</string>
     <string name="tips_more_other_apps_title">Diğer uygulamalardan</string>

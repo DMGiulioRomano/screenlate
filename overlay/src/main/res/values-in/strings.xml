@@ -102,7 +102,6 @@
     <string name="translation_no_sentence">Tidak ada kalimat untuk diterjemahkan.</string>
     <string name="crop_whole_photo">Seluruh foto</string>
     <string name="crop_remember_area">Ingat area</string>
-    <string name="overlay_external_google_images">Google Gambar</string>
     <string name="overlay_error_no_device_ocr_offline">Bahasa ini tidak memiliki model di perangkat. Matikan Mode Offline Paksa untuk mengunduh model.</string>
     <string name="overlay_freq_harmonic">Harm.</string>
     <string name="overlay_freq_average">Rata.</string>

@@ -102,7 +102,6 @@
     <string name="translation_no_sentence">جمله‌ای برای ترجمه وجود ندارد.</string>
     <string name="crop_whole_photo">کل عکس</string>
     <string name="crop_remember_area">حفظ ناحیه</string>
-    <string name="overlay_external_google_images">تصاویر Google</string>
     <string name="overlay_error_no_device_ocr_offline">این زبان مدل روی دستگاه ندارد. برای بارگیری مدل، حالت آفلاین اجباری را خاموش کنید.</string>
     <string name="overlay_freq_harmonic">همساز</string>
     <string name="overlay_freq_average">میانگین</string>

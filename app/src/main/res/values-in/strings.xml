@@ -611,15 +611,6 @@
     <string name="reset_section_language">Pengaturan global dan pengaturan untuk bahasa yang dipilih saat ini akan direset. Bahasa lain tetap tidak berubah.</string>
     <string name="popup_settings_title">Pop-up</string>
     <string name="popup_content_title">Elemen pop-up</string>
-    <string name="popup_external_links_title">Tautan eksternal</string>
-    <string name="popup_external_google_images">Google Gambar</string>
-    <string name="popup_external_google_images_hint">Pencarian gambar di peramban.</string>
-    <string name="popup_external_jpdb">JPDB</string>
-    <string name="popup_external_jpdb_hint">Entri kamus di jpdb.io.</string>
-    <string name="popup_external_nadeshiko">Nadeshiko</string>
-    <string name="popup_external_nadeshiko_hint">Pencarian kalimat di nadeshiko.co.</string>
-    <string name="popup_external_immersion_kit">Immersion Kit</string>
-    <string name="popup_external_immersion_kit_hint">Kalimat anime di immersionkit.com.</string>
     <string name="popup_auto_hide_title">Sembunyi otomatis</string>
     <string name="popup_hide_after_add">Setelah menambah ke Anki</string>
     <string name="popup_hide_after_add_hint">Menutup pop-up setelah menambahkan catatan.</string>

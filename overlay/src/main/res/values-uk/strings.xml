@@ -102,7 +102,6 @@
     <string name="translation_no_sentence">Немає речення для перекладу.</string>
     <string name="crop_whole_photo">Усе фото</string>
     <string name="crop_remember_area">Запам’ятати ділянку</string>
-    <string name="overlay_external_google_images">Google Зображення</string>
     <string name="overlay_error_no_device_ocr_offline">Для цієї мови немає моделі на пристрої. Вимкніть примусовий офлайн-режим, щоб завантажити модель.</string>
     <string name="overlay_freq_harmonic">Гарм.</string>
     <string name="overlay_freq_average">Сер.</string>

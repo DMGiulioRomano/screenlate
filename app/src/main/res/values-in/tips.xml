@@ -28,8 +28,6 @@
     <string name="tips_popup_links_body">Ketuk kata bahasa target di dalam definisi, tautan kamus, atau karakter pada kata kepala untuk membuka entrinya. Gunakan Kembali untuk pulang.</string>
     <string name="tips_popup_selection_title">Pilih teks &amp; salin kalimat</string>
     <string name="tips_popup_selection_body">Tahan teks pada entri untuk memilih dan menyalin tanpa furigana (juga mengisi {popup-selection-text}). Ikon salin di header menyalin seluruh kalimat.</string>
-    <string name="tips_more_external_title">Tombol ikon tautan eksternal</string>
-    <string name="tips_more_external_body">Nonaktif secara default. Menambahkan tombol ikon di popup untuk mencari kata di Google Gambar, serta JPDB, Nadeshiko, dan Immersion Kit untuk bahasa Jepang.</string>
     <string name="tips_more_popup_options_title">Opsi popup</string>
     <string name="tips_more_popup_options_body">Nonaktif secara default. Tombol salin definisi, sembunyikan otomatis (setelah tambah, keluar kata, ketuk luar), serta warna aksen nada atau nada.</string>
     <string name="tips_more_other_apps_title">Dari aplikasi lain</string>

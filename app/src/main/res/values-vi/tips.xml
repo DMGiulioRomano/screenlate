@@ -28,8 +28,6 @@
     <string name="tips_popup_links_body">Chạm vào từ ngôn ngữ đích trong định nghĩa, liên kết từ điển hoặc ký tự ở tiêu đề để mở mục từ của nó. Dùng nút Quay lại để trở về.</string>
     <string name="tips_popup_selection_title">Chọn văn bản và sao chép câu</string>
     <string name="tips_popup_selection_body">Nhấn giữ văn bản trong mục từ để chọn và sao chép không kèm furigana (cũng điền vào {popup-selection-text}). Biểu tượng sao chép ở đầu trang sao chép cả câu.</string>
-    <string name="tips_more_external_title">Nút biểu tượng liên kết ngoài</string>
-    <string name="tips_more_external_body">Mặc định tắt. Thêm các nút biểu tượng trong cửa sổ bật lên để tìm từ trên Google Hình ảnh và với tiếng Nhật còn có JPDB, Nadeshiko và Immersion Kit.</string>
     <string name="tips_more_popup_options_title">Tùy chọn cửa sổ bật lên</string>
     <string name="tips_more_popup_options_body">Mặc định tắt. Nút sao chép định nghĩa, tự ẩn (sau khi thêm, rời khỏi từ, chạm ra ngoài) và màu trọng âm cao độ hoặc thanh điệu.</string>
     <string name="tips_more_other_apps_title">Từ ứng dụng khác</string>

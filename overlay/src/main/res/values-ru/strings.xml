@@ -105,7 +105,6 @@
     <string name="translation_no_sentence">Нет предложения для перевода.</string>
     <string name="crop_whole_photo">Всё фото</string>
     <string name="crop_remember_area">Запоминать область</string>
-    <string name="overlay_external_google_images">Google Картинки</string>
     <string name="overlay_error_no_device_ocr_offline">Для этого языка нет модели на устройстве. Отключите принудительный офлайн-режим, чтобы скачать модель.</string>
     <string name="overlay_freq_harmonic">Гарм.</string>
     <string name="overlay_freq_average">Сред.</string>

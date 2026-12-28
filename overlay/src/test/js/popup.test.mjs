@@ -34,10 +34,6 @@ const labels = {
     updateWithoutPicture: 'Update without picture',
     updateWithAudio: 'Update with audio',
     updateWithPictureAndAudio: 'Update with picture and audio',
-    externalGoogleImages: 'Google Images',
-    externalJpdb: 'JPDB',
-    externalNadeshiko: 'Nadeshiko',
-    externalImmersionKit: 'Immersion Kit',
 };
 
 function result(expression, reading, text = 'meaning') {
@@ -2020,125 +2016,6 @@ test('dynamic theme colors are injected via setAppearance and adapt to theme mod
     assert.equal(root.style.getPropertyValue('--border'), '');
     assert.equal(root.style.getPropertyValue('--dictionary-bg'), '');
     assert.equal(root.style.getPropertyValue('--dictionary-fg'), '');
-});
-
-test('a single external link is placed on the left of entry-actions and opens browser', () => {
-    Popup.setActions({ anki: true, audio: true });
-    Popup.setAppearance({
-        externalLinks: {
-            googleImages: true,
-            jpdb: false,
-            nadeshiko: false,
-            immersionKit: false,
-            googleDomain: 'www.google.co.jp',
-        },
-    });
-    Popup.render(state());
-    const firstEntry = content.querySelector('.entry');
-    const actions = firstEntry.querySelector('.entry-actions');
-    const extBtn = actions.querySelector('.action-external');
-    assert.ok(extBtn);
-    assert.equal(extBtn, actions.firstElementChild);
-    assert.equal(extBtn.nextElementSibling, actions.querySelector('.action-copy'));
-    assert.equal(extBtn.dataset.external, 'google-images');
-    assert.equal(extBtn.getAttribute('aria-label'), 'Google Images');
-    assert.equal(firstEntry.querySelector('.entry-external-links'), null);
-
-    extBtn.click();
-    const lastCall = lastBridgeCall();
-    assert.equal(lastCall[0], 'onOpenUrl');
-    assert.equal(lastCall[1], 'https://www.google.co.jp/search?q=%E7%8C%AB&tbm=isch');
-});
-
-test('multiple external links are placed inside entry-info and trigger URLs', () => {
-    Popup.setAppearance({
-        externalLinks: {
-            googleImages: true,
-            jpdb: true,
-            nadeshiko: true,
-            immersionKit: true,
-            googleDomain: 'www.google.co.jp',
-        },
-    });
-    Popup.render(state());
-    const firstEntry = content.querySelector('.entry');
-    const extRow = firstEntry.querySelector('.entry-external-links');
-    assert.ok(extRow);
-    assert.equal(extRow.parentElement.classList.contains('entry-info'), true);
-    const buttons = extRow.querySelectorAll('.action-external');
-    assert.equal(buttons.length, 4);
-    assert.equal(buttons[0].dataset.external, 'google-images');
-    assert.equal(buttons[0].getAttribute('aria-label'), 'Google Images');
-    assert.equal(buttons[1].dataset.external, 'jpdb');
-    assert.equal(buttons[1].getAttribute('aria-label'), 'JPDB');
-    assert.equal(buttons[2].dataset.external, 'nadeshiko');
-    assert.equal(buttons[2].getAttribute('aria-label'), 'Nadeshiko');
-    assert.equal(buttons[3].dataset.external, 'immersion-kit');
-    assert.equal(buttons[3].getAttribute('aria-label'), 'Immersion Kit');
-
-    // Click JPDB
-    buttons[1].click();
-    assert.deepEqual(lastBridgeCall(), ['onOpenUrl', 'https://jpdb.io/search?q=%E7%8C%AB']);
-
-    // Click Nadeshiko
-    buttons[2].click();
-    assert.deepEqual(lastBridgeCall(), ['onOpenUrl', 'https://nadeshiko.co/search/sentence?query=%E7%8C%AB']);
-
-    // Click Immersion Kit
-    buttons[3].click();
-    assert.deepEqual(lastBridgeCall(), ['onOpenUrl', 'https://www.immersionkit.com/dictionary?keyword=%E7%8C%AB']);
-});
-
-test('non-japanese entries only show Google Images with regional domain', () => {
-    Popup.setAppearance({
-        externalLinks: {
-            googleImages: true,
-            jpdb: true,
-            nadeshiko: true,
-            immersionKit: true,
-            googleDomain: 'www.google.ru',
-        },
-    });
-    Popup.render(state({
-        lang: 'ru',
-        results: [{
-            term: { expression: 'кот', reading: 'кот', glossaries: [] },
-            lang: 'ru',
-        }],
-    }));
-    const firstEntry = content.querySelector('.entry');
-    // Since only Google Images applies to Russian, it's 1 link -> inline in entry-actions
-    assert.equal(firstEntry.querySelector('.entry-external-links'), null);
-    const extBtn = firstEntry.querySelector('.entry-actions .action-external');
-    assert.ok(extBtn);
-    assert.equal(extBtn.dataset.external, 'google-images');
-
-    extBtn.click();
-    assert.deepEqual(lastBridgeCall(), ['onOpenUrl', 'https://www.google.ru/search?q=%D0%BA%D0%BE%D1%82&tbm=isch']);
-});
-
-test('fallback language entry in japanese lookup excludes japanese-specific links', () => {
-    Popup.setAppearance({
-        externalLinks: {
-            googleImages: true,
-            jpdb: true,
-            nadeshiko: true,
-            immersionKit: true,
-            googleDomain: 'www.google.co.jp',
-            hasJapaneseLinks: true,
-        },
-    });
-    Popup.render(state({
-        results: [{
-            term: { expression: 'cat', reading: '', glossaries: [] },
-            fallbackLanguage: 'en',
-        }],
-    }));
-    const firstEntry = content.querySelector('.entry');
-    assert.equal(firstEntry.querySelector('.entry-external-links'), null);
-    const extBtn = firstEntry.querySelector('.entry-actions .action-external');
-    assert.ok(extBtn);
-    assert.equal(extBtn.dataset.external, 'google-images');
 });
 
 test('tapping a dictionary chip collapses and expands all sections of that dictionary and persists', () => {

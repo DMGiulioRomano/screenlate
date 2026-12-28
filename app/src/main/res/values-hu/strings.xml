@@ -615,15 +615,6 @@
     <string name="reset_section_language">A globális beállítások és az aktuálisan kiválasztott nyelv beállításai visszaállnak az alapértelmezettre. A többi nyelv változatlan marad.</string>
     <string name="popup_settings_title">Felugró ablak</string>
     <string name="popup_content_title">Felugró ablak elemei</string>
-    <string name="popup_external_links_title">Külső hivatkozások</string>
-    <string name="popup_external_google_images">Google Képek</string>
-    <string name="popup_external_google_images_hint">Képkeresés a böngészőben.</string>
-    <string name="popup_external_jpdb">JPDB</string>
-    <string name="popup_external_jpdb_hint">Szótári szócikk a jpdb.io oldalon.</string>
-    <string name="popup_external_nadeshiko">Nadeshiko</string>
-    <string name="popup_external_nadeshiko_hint">Mondatkeresés a nadeshiko.co oldalon.</string>
-    <string name="popup_external_immersion_kit">Immersion Kit</string>
-    <string name="popup_external_immersion_kit_hint">Animemondatok az immersionkit.com oldalon.</string>
     <string name="popup_auto_hide_title">Automatikus elrejtés</string>
     <string name="popup_hide_after_add">Ankihoz adás után</string>
     <string name="popup_hide_after_add_hint">Bezárja a felugró ablakot jegyzet hozzáadása után.</string>

@@ -102,7 +102,6 @@
     <string name="translation_no_sentence">Nu există propoziție de tradus.</string>
     <string name="crop_whole_photo">Toată fotografia</string>
     <string name="crop_remember_area">Reține zona</string>
-    <string name="overlay_external_google_images">Google Images</string>
     <string name="overlay_error_no_device_ocr_offline">Această limbă nu are un model pe dispozitiv. Dezactivați modul offline forțat pentru a descărca unul.</string>
     <string name="overlay_freq_harmonic">Harm.</string>
     <string name="overlay_freq_average">Med.</string>

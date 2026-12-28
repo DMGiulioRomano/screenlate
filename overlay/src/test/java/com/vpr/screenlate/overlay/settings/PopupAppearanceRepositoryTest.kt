@@ -66,26 +66,6 @@ class PopupAppearanceRepositoryTest {
     }
 
     @Test
-    fun `external links are off by default and can be toggled`() = runTest {
-        val initial = repository.appearance(Language.JAPANESE).first()
-        assertThat(initial.externalGoogleImages).isFalse()
-        assertThat(initial.externalJpdb).isFalse()
-        assertThat(initial.externalNadeshiko).isFalse()
-        assertThat(initial.externalImmersionKit).isFalse()
-
-        repository.setExternalGoogleImages(true)
-        repository.setExternalJpdb(true)
-        repository.setExternalNadeshiko(true)
-        repository.setExternalImmersionKit(true)
-
-        val updated = repository.appearance(Language.JAPANESE).first()
-        assertThat(updated.externalGoogleImages).isTrue()
-        assertThat(updated.externalJpdb).isTrue()
-        assertThat(updated.externalNadeshiko).isTrue()
-        assertThat(updated.externalImmersionKit).isTrue()
-    }
-
-    @Test
     fun `tap lookup is on by default and can be toggled`() = runTest {
         val initial = repository.appearance(Language.JAPANESE).first()
         assertThat(initial.tapLookup).isTrue()

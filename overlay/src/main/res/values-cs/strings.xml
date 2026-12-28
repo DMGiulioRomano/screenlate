@@ -102,7 +102,6 @@
     <string name="translation_no_sentence">Žádná věta k překladu.</string>
     <string name="crop_whole_photo">Celá fotografie</string>
     <string name="crop_remember_area">Zapamatovat oblast</string>
-    <string name="overlay_external_google_images">Obrázky Google</string>
     <string name="overlay_error_no_device_ocr_offline">Tento jazyk nemá model v zařízení. Chcete-li jej stáhnout, vypněte vynucený offline režim.</string>
     <string name="overlay_freq_harmonic">Harm.</string>
     <string name="overlay_freq_average">Prům.</string>

@@ -28,8 +28,6 @@
     <string name="tips_popup_links_body">定義内の学習言語の単語、辞書リンク、見出しの漢字をタップするとその項目を開きます。戻るボタンで戻れます。</string>
     <string name="tips_popup_selection_title">テキスト選択と文のコピー</string>
     <string name="tips_popup_selection_body">項目内のテキストを長押しするとふりがななしで選択・コピーできます（{popup-selection-text} にも使用）。ヘッダーのコピーボタンで文全体をコピーします。</string>
-    <string name="tips_more_external_title">外部リンクのアイコンボタン</string>
-    <string name="tips_more_external_body">初期設定ではオフです。Google 画像検索、日本語では JPDB、Nadeshiko、Immersion Kit で単語を調べるアイコンボタンをポップアップに追加します。</string>
     <string name="tips_more_popup_options_title">ポップアップ設定</string>
     <string name="tips_more_popup_options_body">初期設定ではオフです。定義コピーボタン、自動非表示（追加後・単語外・外側タップ）、ピッチアクセントや声調の色分けを有効にできます。</string>
     <string name="tips_more_other_apps_title">他のアプリから</string>

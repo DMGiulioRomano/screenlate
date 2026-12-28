@@ -28,8 +28,6 @@
     <string name="tips_popup_links_body">Πατήστε μια λέξη της γλώσσας στόχου μέσα σε ορισμό, σύνδεσμο λεξικού ή χαρακτήρα κεφαλίδας για να ανοίξετε το λήμμα της. Πατήστε Πίσω για επιστροφή.</string>
     <string name="tips_popup_selection_title">Επιλογή κειμένου και αντιγραφή πρότασης</string>
     <string name="tips_popup_selection_body">Κρατήστε πατημένο κείμενο σε λήμμα για επιλογή και αντιγραφή χωρίς φουριγκάνα (συμπληρώνει και το {popup-selection-text}). Το εικονίδιο αντιγραφής στην κεφαλίδα αντιγράφει όλη την πρόταση.</string>
-    <string name="tips_more_external_title">Κουμπιά εικονιδίων εξωτερικών συνδέσμων</string>
-    <string name="tips_more_external_body">Ανενεργά από προεπιλογή. Προσθέτουν κουμπιά εικονιδίων στο αναδυόμενο παράθυρο για αναζήτηση στις Εικόνες Google και, για τα Ιαπωνικά, σε JPDB, Nadeshiko και Immersion Kit.</string>
     <string name="tips_more_popup_options_title">Επιλογές αναδυόμενου παραθύρου</string>
     <string name="tips_more_popup_options_body">Ανενεργές από προεπιλογή. Κουμπιά αντιγραφής ορισμών, αυτόματη απόκρυψη (μετά από προσθήκη, εκτός λέξης, πάτημα έξω) και χρώματα τόνων.</string>
     <string name="tips_more_other_apps_title">Από άλλες εφαρμογές</string>

@@ -28,8 +28,6 @@
     <string name="tips_popup_links_body">Tap a target-language word inside a definition, a dictionary link, or a headword character to open its entry. Use Back to return.</string>
     <string name="tips_popup_selection_title">Select text &amp; copy sentence</string>
     <string name="tips_popup_selection_body">Hold text in an entry to select and copy without furigana (also fills {popup-selection-text}). Tap the header copy icon to copy the full sentence.</string>
-    <string name="tips_more_external_title">External link icon buttons</string>
-    <string name="tips_more_external_body">Off by default. Adds icon buttons in the popup to look up the word in Google Images, and for Japanese also JPDB, Nadeshiko, and Immersion Kit.</string>
     <string name="tips_more_popup_options_title">Popup options</string>
     <string name="tips_more_popup_options_body">Off by default. Definition copy buttons, auto-hide triggers (after adding, off word, tap outside), and pitch accent or tone colors.</string>
     <string name="tips_more_other_apps_title">From other apps</string>

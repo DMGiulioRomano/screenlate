@@ -102,7 +102,6 @@
     <string name="translation_no_sentence">Brak zdania do przetłumaczenia.</string>
     <string name="crop_whole_photo">Całe zdjęcie</string>
     <string name="crop_remember_area">Zapamiętaj obszar</string>
-    <string name="overlay_external_google_images">Grafika Google</string>
     <string name="overlay_error_no_device_ocr_offline">Ten język nie ma modelu na urządzeniu. Wyłącz wymuszony tryb offline, aby pobrać model.</string>
     <string name="overlay_freq_harmonic">Harm.</string>
     <string name="overlay_freq_average">Śr.</string>

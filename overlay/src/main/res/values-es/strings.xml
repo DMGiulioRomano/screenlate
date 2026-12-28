@@ -102,7 +102,6 @@
     <string name="translation_no_sentence">No hay ninguna frase que traducir.</string>
     <string name="crop_whole_photo">Foto completa</string>
     <string name="crop_remember_area">Recordar área</string>
-    <string name="overlay_external_google_images">Google Imágenes</string>
     <string name="overlay_error_no_device_ocr_offline">Este idioma no tiene modelo en el dispositivo. Desactiva el modo sin conexión forzado para descargar uno.</string>
     <string name="overlay_freq_harmonic">Arm.</string>
     <string name="overlay_freq_average">Prom.</string>

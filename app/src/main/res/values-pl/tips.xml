@@ -28,8 +28,6 @@
     <string name="tips_popup_links_body">Stuknij słowo w języku docelowym w definicji, link słownika lub znak w haśle, aby otworzyć jego wpis. Wrócisz przyciskiem Wstecz.</string>
     <string name="tips_popup_selection_title">Zaznaczanie tekstu i kopiowanie zdania</string>
     <string name="tips_popup_selection_body">Przytrzymaj tekst we wpisie, aby zaznaczyć i skopiować bez furigany (wypełnia też {popup-selection-text}). Ikona kopiowania w nagłówku kopiuje całe zdanie.</string>
-    <string name="tips_more_external_title">Przyciski ikon linków zewnętrznych</string>
-    <string name="tips_more_external_body">Domyślnie wyłączone. Dodają w okienku przyciski ikon wyszukiwania słowa w Google Grafice, a dla japońskiego także w JPDB, Nadeshiko i Immersion Kit.</string>
     <string name="tips_more_popup_options_title">Opcje okienka</string>
     <string name="tips_more_popup_options_body">Domyślnie wyłączone. Przyciski kopiowania definicji, automatyczne ukrywanie (po dodaniu, poza słowem, stuknięcie poza) oraz kolory akcentów lub tonów.</string>
     <string name="tips_more_other_apps_title">Z innych aplikacji</string>

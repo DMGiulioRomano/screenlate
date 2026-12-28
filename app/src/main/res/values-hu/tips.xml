@@ -28,8 +28,6 @@
     <string name="tips_popup_links_body">Koppints egy célnyelvi szóra a meghatározásban, egy szótári hivatkozásra vagy a címszó egyik karakterére a szócikk megnyitásához. Vissza gombbal térhetsz vissza.</string>
     <string name="tips_popup_selection_title">Szöveg kijelölése és mondat másolása</string>
     <string name="tips_popup_selection_body">Tartsd nyomva a szócikk szövegét furigana nélküli kijelöléshez és másoláshoz (kitölti a {popup-selection-text} mezőt is). A fejléc másolás ikonja a teljes mondatot másolja.</string>
-    <string name="tips_more_external_title">Külső hivatkozás ikongombok</string>
-    <string name="tips_more_external_body">Alapértelmezés szerint ki van kapcsolva. Ikongombokat ad a felugró ablakhoz a szó kereséséhez a Google Képekben, japánnál pedig a JPDB, Nadeshiko és Immersion Kit oldalakon is.</string>
     <string name="tips_more_popup_options_title">Felugró ablak beállításai</string>
     <string name="tips_more_popup_options_body">Alapértelmezés szerint ki van kapcsolva. Meghatározás-másoló gombok, automatikus elrejtés (hozzáadás után, szón kívül, külső koppintásra) és hangsúly- vagy tónusszínek.</string>
     <string name="tips_more_other_apps_title">Más alkalmazásokból</string>

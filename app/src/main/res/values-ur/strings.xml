@@ -615,15 +615,6 @@
     <string name="reset_section_language">عمومی ترتیبات اور فی الوقت منتخب زبان کی ترتیبات ری سیٹ ہو جائیں گی۔ دیگر زبانیں غیر تبدیل شدہ رہیں گی۔</string>
     <string name="popup_settings_title">پاپ اپ</string>
     <string name="popup_content_title">پاپ اپ عناصر</string>
-    <string name="popup_external_links_title">بیرونی روابط</string>
-    <string name="popup_external_google_images">Google Images</string>
-    <string name="popup_external_google_images_hint">براؤزر میں تصویر کی تلاش۔</string>
-    <string name="popup_external_jpdb">JPDB</string>
-    <string name="popup_external_jpdb_hint">jpdb.io پر لغت کا اندراج۔</string>
-    <string name="popup_external_nadeshiko">Nadeshiko</string>
-    <string name="popup_external_nadeshiko_hint">nadeshiko.co پر جملوں کی تلاش۔</string>
-    <string name="popup_external_immersion_kit">Immersion Kit</string>
-    <string name="popup_external_immersion_kit_hint">immersionkit.com پر اینیمی جملے۔</string>
     <string name="popup_auto_hide_title">خودکار چھپانا</string>
     <string name="popup_hide_after_add">Anki میں شامل کرنے کے بعد</string>
     <string name="popup_hide_after_add_hint">نوٹ شامل کرنے کے بعد پاپ اپ بند کر دیتا ہے۔</string>

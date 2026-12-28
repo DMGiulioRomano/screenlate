@@ -28,8 +28,6 @@
     <string name="tips_popup_links_body">تعریف میں ہدف زبان کے لفظ، لغت کے لنک یا عنوانی حرف پر ٹیپ کر کے اس کا اندراج کھولیں۔ واپسی کے لیے بیک استعمال کریں۔</string>
     <string name="tips_popup_selection_title">متن منتخب کریں اور جملہ کاپی کریں</string>
     <string name="tips_popup_selection_body">فوریگانا کے بغیر منتخب کرنے اور کاپی کرنے کے لیے اندراج میں متن دبائے رکھیں ({popup-selection-text} بھی بھرتا ہے)۔ ہیڈر کا کاپی آئیکن پورا جملہ کاپی کرتا ہے۔</string>
-    <string name="tips_more_external_title">بیرونی روابط کے آئیکن بٹن</string>
-    <string name="tips_more_external_body">بطور ڈیفالٹ بند۔ Google تصاویر میں اور جاپانی کے لیے JPDB، Nadeshiko اور Immersion Kit میں لفظ تلاش کرنے کے آئیکن بٹن پاپ اپ میں شامل کرتا ہے۔</string>
     <string name="tips_more_popup_options_title">پاپ اپ اختیارات</string>
     <string name="tips_more_popup_options_body">بطور ڈیفالٹ بند۔ تعریف کاپی بٹن، خودکار چھپانا (شامل کرنے کے بعد، لفظ سے ہٹنے پر، باہر ٹیپ) اور پچ ایکسنٹ یا ٹون رنگ۔</string>
     <string name="tips_more_other_apps_title">دیگر ایپس سے</string>

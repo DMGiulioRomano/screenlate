@@ -102,7 +102,6 @@
     <string name="translation_no_sentence">没有可翻译的句子。</string>
     <string name="crop_whole_photo">整张照片</string>
     <string name="crop_remember_area">记住区域</string>
-    <string name="overlay_external_google_images">Google 图片</string>
     <string name="overlay_error_no_device_ocr_offline">此语言没有设备端模型。请关闭强制离线模式以下载模型。</string>
     <string name="overlay_freq_harmonic">调和</string>
     <string name="overlay_freq_average">平均</string>

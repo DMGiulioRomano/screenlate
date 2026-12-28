@@ -102,7 +102,6 @@
     <string name="translation_no_sentence">Δεν υπάρχει πρόταση προς μετάφραση.</string>
     <string name="crop_whole_photo">Όλη η φωτογραφία</string>
     <string name="crop_remember_area">Απομνημόνευση περιοχής</string>
-    <string name="overlay_external_google_images">Google Images</string>
     <string name="overlay_error_no_device_ocr_offline">Αυτή η γλώσσα δεν διαθέτει μοντέλο στη συσκευή. Απενεργοποιήστε την επιβεβλημένη λειτουργία εκτός σύνδεσης για να κάνετε λήψη μοντέλου.</string>
     <string name="overlay_freq_harmonic">Αρμ.</string>
     <string name="overlay_freq_average">Μ.Ο.</string>

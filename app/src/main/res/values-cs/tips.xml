@@ -28,8 +28,6 @@
     <string name="tips_popup_links_body">Klepnutím na slovo cílového jazyka v definici, odkaz slovníku nebo znak v záhlaví otevřete jeho heslo. Zpět se vrátíte tlačítkem Zpět.</string>
     <string name="tips_popup_selection_title">Výběr textu a kopírování věty</string>
     <string name="tips_popup_selection_body">Podržením textu v hesle vyberete a zkopírujete úsek bez furigany (vyplní i {popup-selection-text}). Ikona kopírování v záhlaví zkopíruje celou větu.</string>
-    <string name="tips_more_external_title">Ikony externích odkazů</string>
-    <string name="tips_more_external_body">Ve výchozím nastavení vypnuto. Přidají do vyskakovacího okna tlačítka s ikonami pro vyhledání slova v Obrázcích Google a pro japonštinu také v JPDB, Nadeshiko a Immersion Kit.</string>
     <string name="tips_more_popup_options_title">Možnosti vyskakovacího okna</string>
     <string name="tips_more_popup_options_body">Ve výchozím nastavení vypnuto. Tlačítka pro kopírování definic, automatické skrytí (po přidání, mimo slovo, klepnutí mimo) a barvy přízvuku či tónů.</string>
     <string name="tips_more_other_apps_title">Z jiných aplikací</string>

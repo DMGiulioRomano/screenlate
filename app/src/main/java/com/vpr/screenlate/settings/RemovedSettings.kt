@@ -12,8 +12,8 @@ import java.security.ProviderException
 import kotlinx.coroutines.flow.first
 
 /**
- * Deletes what the online translators and AI services stored before the app dropped them: their settings and the API
- * keys, a file encrypted with an Android Keystore key.
+ * Deletes what the online translators and AI services stored before the app dropped them, their settings and the API
+ * keys (a file encrypted with an Android Keystore key), and the switches of the popup's dropped links.
  */
 object RemovedSettings {
     private const val TAG = "RemovedSettings"
@@ -22,7 +22,7 @@ object RemovedSettings {
     private const val KEY_ALIAS = "screenlate_ai_secrets_v1"
 
     /** Full names, so that a later setting that starts the same way is never deleted. */
-    private val names = setOf(
+    private val services = setOf(
         "translation_button",
         "translation_anki",
         "translation_services",
@@ -40,6 +40,16 @@ object RemovedSettings {
         "ai_anki_timeout_sec",
     )
 
+    private val links = setOf(
+        "popup_external_google_images",
+        "popup_external_jpdb",
+        "popup_external_nadeshiko",
+        "popup_external_immersion_kit",
+    )
+
+    /** Whether a preference is one of the dropped ones, which older backups still hold. */
+    fun contains(name: String): Boolean = name in services || name in links
+
     /**
      * [directory] is the app's no-backup directory. The settings go last: while they are there, an interrupted run
      * starts again. An install without any of this is only read.
@@ -50,9 +60,16 @@ object RemovedSettings {
         deleteKey: () -> Unit = ::deleteKeystoreKey,
     ) {
         val files = listOf(File(directory, SECRETS_FILE), File(directory, "$SECRETS_FILE.tmp")).filter { it.exists() }
-        val stored = dataStore.data.first().asMap().keys.any { it.name in names }
-        if (files.isEmpty() && !stored) return
+        val stored = dataStore.data.first().asMap().keys.map { it.name }.filter(::contains)
+        if (files.isEmpty() && stored.isEmpty()) return
         files.forEach { if (!it.delete()) Log.w(TAG, "Could not delete ${it.name}") }
+        if (files.isNotEmpty() || stored.any { it in services }) tryDeleteKey(deleteKey)
+        if (stored.isNotEmpty()) {
+            dataStore.edit { prefs -> prefs.asMap().keys.filter { contains(it.name) }.forEach { prefs.remove(it) } }
+        }
+    }
+
+    private fun tryDeleteKey(deleteKey: () -> Unit) {
         try {
             deleteKey()
         } catch (e: GeneralSecurityException) {
@@ -61,9 +78,6 @@ object RemovedSettings {
             Log.w(TAG, "Deleting the Keystore key failed: ${e.javaClass.simpleName}")
         } catch (e: IOException) {
             Log.w(TAG, "Deleting the Keystore key failed: ${e.javaClass.simpleName}")
-        }
-        if (stored) {
-            dataStore.edit { prefs -> prefs.asMap().keys.filter { it.name in names }.forEach { prefs.remove(it) } }
         }
     }
 

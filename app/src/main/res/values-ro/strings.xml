@@ -619,15 +619,6 @@
     <string name="reset_section_language">Setările globale și cele pentru limba selectată curent vor fi resetate. Celelalte limbi rămân neschimbate.</string>
     <string name="popup_settings_title">Pop-up</string>
     <string name="popup_content_title">Elemente pop-up</string>
-    <string name="popup_external_links_title">Linkuri externe</string>
-    <string name="popup_external_google_images">Google Images</string>
-    <string name="popup_external_google_images_hint">Căutare de imagini în browser.</string>
-    <string name="popup_external_jpdb">JPDB</string>
-    <string name="popup_external_jpdb_hint">Intrare de dicționar pe jpdb.io.</string>
-    <string name="popup_external_nadeshiko">Nadeshiko</string>
-    <string name="popup_external_nadeshiko_hint">Căutare de propoziții pe nadeshiko.co.</string>
-    <string name="popup_external_immersion_kit">Immersion Kit</string>
-    <string name="popup_external_immersion_kit_hint">Propoziții din anime pe immersionkit.com.</string>
     <string name="popup_auto_hide_title">Ascundere automată</string>
     <string name="popup_hide_after_add">După adăugare în Anki</string>
     <string name="popup_hide_after_add_hint">Închide fereastra pop-up după adăugarea unei note.</string>

@@ -102,7 +102,6 @@
     <string name="translation_no_sentence">अनुवाद के लिए कोई वाक्य नहीं है।</string>
     <string name="crop_whole_photo">पूरा फ़ोटो</string>
     <string name="crop_remember_area">क्षेत्र याद रखें</string>
-    <string name="overlay_external_google_images">Google Images</string>
     <string name="overlay_error_no_device_ocr_offline">इस भाषा के लिए डिवाइस पर कोई मॉडल नहीं है। मॉडल डाउनलोड करने के लिए बाध्यकारी ऑफ़लाइन मोड बंद करें।</string>
     <string name="overlay_freq_harmonic">हरा.</string>
     <string name="overlay_freq_average">औसत</string>
