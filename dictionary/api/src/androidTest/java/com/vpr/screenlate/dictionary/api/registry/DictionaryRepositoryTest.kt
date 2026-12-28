@@ -1,5 +1,6 @@
 package com.vpr.screenlate.dictionary.api.registry
 
+import com.vpr.screenlate.dictionary.api.characters.CharacterCompositions
 import com.vpr.screenlate.dictionary.api.languages.DictionaryLanguageDetector
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
@@ -55,7 +56,7 @@ class DictionaryRepositoryTest {
         storage = DictionaryStorage(context)
         val preferences = PreferenceDataStoreFactory.create { File(root, "prefs.preferences_pb") }
         repository = DictionaryRepository(database.dictionaryDao(), engine, storage, preferences, DictionaryLanguageDetector(context))
-        lookup = DictionaryLookup(repository, engine, LookupSettingsRepository(preferences)) { DictionaryImports(context, storage, preferences) }
+        lookup = DictionaryLookup(repository, engine, LookupSettingsRepository(preferences), CharacterCompositions(context)) { DictionaryImports(context, storage, preferences) }
     }
 
     @After

@@ -8,6 +8,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.google.common.truth.Truth.assertThat
 import com.vpr.screenlate.core.common.Language
 import com.vpr.screenlate.dictionary.api.DictionaryLookup
+import com.vpr.screenlate.dictionary.api.characters.CharacterCompositions
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImports
 import com.vpr.screenlate.dictionary.api.languages.DictionaryLanguageDetector
 import com.vpr.screenlate.dictionary.api.registry.DictionaryDatabase
@@ -52,7 +53,7 @@ class ChineseLookupTest {
             DictionaryLanguageDetector(context),
         )
         settings = LookupSettingsRepository(PreferenceDataStoreFactory.create { File(root, "lookup.preferences_pb") })
-        lookup = DictionaryLookup(repository, engine, settings) {
+        lookup = DictionaryLookup(repository, engine, settings, CharacterCompositions(context)) {
             DictionaryImports(context, storage, PreferenceDataStoreFactory.create { File(root, "imports.preferences_pb") })
         }
         repository.import(termDictionary())
@@ -90,6 +91,16 @@ class ChineseLookupTest {
         val first = lookUp(text).first()
         assertThat(first.term.expression).isEqualTo("日本")
         assertThat(first.matched).isEqualTo(text)
+    }
+
+    @Test
+    fun aCharacterShowsWhatItIsMadeOfWithoutACharacterDictionary() = runTest {
+        for ((character, sound) in listOf("妈" to "马", "媽" to "馬")) {
+            val found = lookup.characterEntry(character, Language.CHINESE)!!
+            assertThat(found.entries).isEmpty()
+            assertThat(found.composition!!.parts.map { it.character }).containsExactly("女", sound).inOrder()
+            assertThat(found.composition!!.sound!!.pinyin).isEqualTo("mǎ")
+        }
     }
 
     @Test

@@ -1,5 +1,6 @@
 package com.vpr.screenlate.dictionary.engine.hoshidicts
 
+import com.vpr.screenlate.dictionary.api.characters.CharacterCompositions
 import com.vpr.screenlate.dictionary.api.languages.DictionaryLanguageDetector
 import android.content.Context
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
@@ -49,7 +50,7 @@ class LookupPipelineTest {
             DictionaryLanguageDetector(InstrumentationRegistry.getInstrumentation().targetContext),
         )
         settings = LookupSettingsRepository(PreferenceDataStoreFactory.create { File(root, "lookup.preferences_pb") })
-        lookup = DictionaryLookup(repository, engine, settings) {
+        lookup = DictionaryLookup(repository, engine, settings, CharacterCompositions(InstrumentationRegistry.getInstrumentation().targetContext)) {
             DictionaryImports(
                 InstrumentationRegistry.getInstrumentation().targetContext,
                 storage,

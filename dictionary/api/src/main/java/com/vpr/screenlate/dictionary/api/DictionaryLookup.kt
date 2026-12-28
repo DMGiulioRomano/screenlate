@@ -8,6 +8,7 @@ import com.vpr.screenlate.core.common.language.MappedText
 import com.vpr.screenlate.core.common.language.SearchResolution
 import com.vpr.screenlate.core.common.language.support
 import com.vpr.screenlate.core.common.log.Log
+import com.vpr.screenlate.dictionary.api.characters.CharacterCompositions
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImports
 import com.vpr.screenlate.dictionary.api.model.DictionaryStyle
 import com.vpr.screenlate.dictionary.api.model.DictionaryTagNotes
@@ -34,6 +35,7 @@ class DictionaryLookup @Inject constructor(
     private val repository: DictionaryRepository,
     private val engine: DictionaryEngine,
     private val lookupSettings: LookupSettingsRepository,
+    private val compositions: CharacterCompositions,
     private val imports: Provider<DictionaryImports>,
 ) {
     // Asked for every scan or shown word; kept until the dictionaries change.
@@ -326,20 +328,28 @@ class DictionaryLookup @Inject constructor(
         return notes.map { RegionChips.labelled(it, resources) }.also { labelledTagNotes = LabelledTagNotes(notes, locale, it) }
     }
 
-    /** Entries for one character from the enabled kanji dictionaries; empty when there are none. */
+    /**
+     * Entries for one character from the enabled kanji dictionaries, empty when there are none, and what a Chinese
+     * character is made of, which needs no dictionary.
+     */
     suspend fun kanji(character: String, language: Language): KanjiResult {
         val found = repository.withLookup(language) { engine.kanji(character) }
         if (language.support.scriptTags.isEmpty()) return found
-        return found.copy(lang = scriptTag(character, null, settings(language), language.support))
+        return found.copy(
+            lang = scriptTag(character, null, settings(language), language.support),
+            composition = if (language.support.hasChineseTools) compositions.of(character) else null,
+        )
     }
 
     /**
      * The kanji entry for the first character of [text], shown instead of results when no word is found there, as in
-     * Yomitan; null when the language gives that character no entry or no enabled kanji dictionary has it.
+     * Yomitan; null when the language gives that character no entry or nothing is known about it. What it is made of
+     * is not enough while no dictionary with definitions is on: the caller has to say that one is missing.
      */
     suspend fun characterEntry(text: String, language: Language): KanjiResult? {
         val character = language.support.characterEntry(text) ?: return null
-        return kanji(character, language).takeIf { it.entries.isNotEmpty() }
+        return kanji(character, language)
+            .takeIf { it.entries.isNotEmpty() || it.composition != null && hasTermDictionaries(language) }
     }
 
     /** `rank-based` or `occurrence-based` for each enabled frequency dictionary that declares it, by title. */

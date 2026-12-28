@@ -45,6 +45,7 @@ import com.vpr.screenlate.dictionary.api.DictionaryLookup
 import com.vpr.screenlate.dictionary.api.DictionarySet
 import com.vpr.screenlate.dictionary.api.ImportedDictionary
 import com.vpr.screenlate.dictionary.api.LookupOptions
+import com.vpr.screenlate.dictionary.api.characters.CharacterCompositions
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImports
 import com.vpr.screenlate.dictionary.api.languages.DictionaryLanguageDetector
 import com.vpr.screenlate.dictionary.api.model.DictionaryStyle
@@ -470,7 +471,7 @@ class OverlayAudioLifecycleDeviceTest {
             Store(),
             DictionaryLanguageDetector(context),
         )
-        val lookup = DictionaryLookup(dictRepo, EmptyEngine, LookupSettingsRepository(Store())) {
+        val lookup = DictionaryLookup(dictRepo, EmptyEngine, LookupSettingsRepository(Store()), CharacterCompositions(context)) {
             error("unused imports")
         }
         return PopupNotes(

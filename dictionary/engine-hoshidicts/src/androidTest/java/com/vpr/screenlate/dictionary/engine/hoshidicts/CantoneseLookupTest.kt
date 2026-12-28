@@ -8,6 +8,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.google.common.truth.Truth.assertThat
 import com.vpr.screenlate.core.common.Language
 import com.vpr.screenlate.dictionary.api.DictionaryLookup
+import com.vpr.screenlate.dictionary.api.characters.CharacterCompositions
 import com.vpr.screenlate.dictionary.api.imports.DictionaryImports
 import com.vpr.screenlate.dictionary.api.languages.DictionaryLanguageDetector
 import com.vpr.screenlate.dictionary.api.registry.DictionaryDatabase
@@ -52,7 +53,7 @@ class CantoneseLookupTest {
             DictionaryLanguageDetector(context),
         )
         settings = LookupSettingsRepository(PreferenceDataStoreFactory.create { File(root, "lookup.preferences_pb") })
-        lookup = DictionaryLookup(repository, engine, settings) {
+        lookup = DictionaryLookup(repository, engine, settings, CharacterCompositions(context)) {
             DictionaryImports(context, storage, PreferenceDataStoreFactory.create { File(root, "imports.preferences_pb") })
         }
         repository.import(termDictionary())
