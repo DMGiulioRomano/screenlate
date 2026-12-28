@@ -95,7 +95,7 @@ from source (git submodule core/ocr-mnn/src/main/cpp/MNN) with its CPU backend o
   models that read Chinese are part of the APK (see "Dictionaries and models in the APK" below); the others are
   downloaded separately and are not.
 
-Libraries from Maven repositories (AndroidX with CameraX, Kotlin, Hilt, OkHttp and others) are listed
+Libraries from Maven repositories (AndroidX with CameraX, Kotlin, Hilt and others) are listed
 with their licenses in the app under About → Open-source libraries; the list is generated at build time by
 AboutLibraries (https://github.com/mikepenz/AboutLibraries), Apache License 2.0.
 

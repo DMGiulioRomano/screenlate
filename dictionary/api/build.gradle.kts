@@ -48,7 +48,6 @@ dependencies {
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.androidx.hilt.work)
     ksp(libs.androidx.hilt.compiler)
-    testImplementation(libs.mockwebserver)
 }
 
 // CatalogFileTest reads the catalog files directly; a changed catalog reruns the tests.
