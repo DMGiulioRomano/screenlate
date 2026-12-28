@@ -268,6 +268,59 @@ class BackupManagerTest {
     }
 
     @Test
+    fun `a backup with one damaged file restores everything but its model or dictionary`() = runTest {
+        val theme = stringPreferencesKey("theme_mode")
+        val sections = setOf(BackupSection.GENERAL, BackupSection.DICTIONARY_LIST, BackupSection.DICTIONARY_FILES)
+        fun files(name: String, vararg files: String) = File(temp, name).apply {
+            mkdirs()
+            files.forEach { File(this, it).writeText("$name $it ".repeat(50)) }
+        }
+        fun entry(title: String, priority: Int) = BackupDictionary(
+            title = title, revision = "1", kind = DictionaryKind.TERM.name, sourceLanguage = "zh", enabled = true, priority = priority, files = true,
+        )
+        fun backup(models: List<String>): ByteArray = ByteArrayOutputStream().also {
+            BackupArchive.write(it, BackupArchive.Contents(
+                manifest = BackupManifest(
+                    appVersion = "1.2.0",
+                    createdAt = 1,
+                    sections = sections.toList(),
+                    languages = listOf("zh"),
+                    models = models.map { id -> BackupModel(id, "1", "paddle", listOf("zh")) },
+                ),
+                settings = BackupPreferences.encode(mutablePreferencesOf(theme to "light"), setOf(BackupSection.GENERAL), setOf(Language.CHINESE)),
+                dictionaries = BackupDictionaryList(listOf(entry("A", 0), entry("B", 1))),
+                models = models.associateWith { id -> files(id, "LICENSE", "model.mnn").let { it to it.listFiles()!!.sorted() } },
+                dictionaryFiles = mapOf(0 to files("a", "terms.bin"), 1 to files("b", "terms.bin")),
+            ))
+        }.toByteArray()
+
+        suspend fun restore(name: String, bytes: ByteArray): Triple<RestoreSummary, List<String>, List<String>> {
+            val store = MemoryStore(mutablePreferencesOf(theme to "dark"))
+            val context = TestContext(File(temp, name))
+            val storage = DictionaryStorage(context)
+            val repo = DictionaryRepository(FakeDao(), FakeEngine(), storage, store, DictionaryLanguageDetector(context))
+            val manager = createManager(context, store, repo, storage)
+            val summary = readAroundDamage({ ByteArrayInputStream(bytes) }) { input, damaged ->
+                manager.restoreFromStream(
+                    input, bytes.size.toLong(), sections, fontIds = emptySet(), dictionaryIndices = setOf(0, 1), languages = setOf("zh"), damaged = damaged,
+                )
+            }
+            assertThat(store.data.first()[theme]).isEqualTo("light")
+            return Triple(summary, repo.getAll().map { it.title }, OcrModelStore(context).models.value.map { it.id })
+        }
+
+        val (withModels, dictionaries, models) = restore("damaged-model", backup(listOf("detector", "reader")).damaged("models/detector/LICENSE"))
+        assertThat(withModels.failed).containsExactly("detector")
+        assertThat(models).containsExactly("reader")
+        assertThat(dictionaries).containsExactly("A", "B")
+
+        val (withoutModels, left, _) = restore("damaged-dictionary", backup(emptyList()).damaged("dictionary-files/0/terms.bin"))
+        assertThat(withoutModels.failed).containsExactly("A")
+        assertThat(withoutModels.dictionaryFiles).isEqualTo(1)
+        assertThat(left).containsExactly("B")
+    }
+
+    @Test
     fun `restoring only Slovak keeps Czech off and its settings untouched while allowing Czech fallback dictionary`() = runTest {
         val csLookupKey = stringPreferencesKey("lookup_scan_length_cs")
         val initialPrefs = mutablePreferencesOf(csLookupKey to "keep-czech")

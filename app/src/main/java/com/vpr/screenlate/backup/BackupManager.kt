@@ -459,10 +459,12 @@ class BackupManager internal constructor(
         sectionLanguages: Map<BackupSection, Set<String>> = emptyMap(),
     ): RestoreSummary {
         val total = size(uri)
-        val input = context.contentResolver.openInputStream(uri) ?: error("No input")
-        return input.use { restoreFromStream(it, total, sections, fontIds, dictionaryIndices, languages, sectionLanguages) }
+        return readAroundDamage(open = { context.contentResolver.openInputStream(uri) ?: error("No input") }) { input, damaged ->
+            restoreFromStream(input, total, sections, fontIds, dictionaryIndices, languages, sectionLanguages, damaged)
+        }
     }
 
+    /** [damaged] is the entry of a file that is empty in [input] ([readAroundDamage]): its model or dictionary stays out. */
     internal suspend fun restoreFromStream(
         input: InputStream,
         total: Long?,
@@ -471,7 +473,10 @@ class BackupManager internal constructor(
         dictionaryIndices: Set<Int>,
         languages: Set<String>,
         sectionLanguages: Map<BackupSection, Set<String>> = emptyMap(),
+        damaged: String? = null,
     ): RestoreSummary {
+        val damagedModel = damaged?.let(BackupLayout::modelFile)?.first
+        val damagedDictionary = damaged?.let(BackupLayout::dictionaryFile)?.first
         val chosen = Language.entries.filterTo(linkedSetOf()) { it.code in languages }
         val resolvedSectionLanguages = sectionLanguages.mapValues { (_, codes) ->
             Language.entries.filterTo(linkedSetOf()) { it.code in codes }
@@ -512,7 +517,7 @@ class BackupManager internal constructor(
                         }
 
                         override suspend fun dictionaryFile(index: Int, path: String, input: InputStream) {
-                            if (BackupSection.DICTIONARY_FILES !in sections || index !in dictionaryIndices) return
+                            if (BackupSection.DICTIONARY_FILES !in sections || index !in dictionaryIndices || index == damagedDictionary) return
                             val directory = staging.getOrPut(index) { storage.newStagingDirectory() }
                             val file = File(directory, path)
                             file.parentFile?.mkdirs()
@@ -533,6 +538,13 @@ class BackupManager internal constructor(
                         wantedModels = head.manifest.models
                             .filter { model -> model.languages.any { it in resourceCodes } && models.model(model.id)?.version != model.version }
                             .associateBy { it.id }
+                        if (damagedModel != null && damagedModel in wantedModels) {
+                            wantedModels = wantedModels - damagedModel
+                            failed += damagedModel
+                        }
+                        if (damagedDictionary != null && BackupSection.DICTIONARY_FILES in sections && damagedDictionary in dictionaryIndices) {
+                            list.dictionaries.getOrNull(damagedDictionary)?.let { failed += it.title }
+                        }
                     },
             )
             // Phase 2: commit staged assets, dictionary list and settings in order.
