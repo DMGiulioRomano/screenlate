@@ -104,6 +104,11 @@ Così l'app legge il cinese da sola prima di perdere i download.
 - **Modelli OCR da file:** dalle impostazioni di riconoscimento (`OcrModelImport`). Vale solo un file con uno SHA-256 del
   catalogo; per gli altri l'app dice perché li rifiuta.
 
+**Backup (fatto).** Su Android 11 i backup con modelli o dizionari si salvavano ma non si ripristinavano: il livello di
+compressione cambiava a metà archivio e la prima voce scritta dopo perdeva 512 byte. Ora il livello si imposta una volta
+sola, prima della prima voce: non cambiarlo più in là. L'app rilegge ogni backup prima di dire "Backup salvato"
+(`BackupCheck.kt`) e ripristina anche quelli già rovinati, senza il modello o il dizionario colpito (`BackupRepair.kt`).
+
 **2d-2. Via la rete.** Togliere tutto ciò che si collega, poi le 11 voci di `known`, a cominciare da `INTERNET`. Misurato sul
 codice: circa 66 file Kotlin dell'app e 50 di test da toccare; circa 3.300 righe stanno in file da cancellare interi.
 
