@@ -25,6 +25,7 @@ class ShownResultsTest {
         matched: String = expression,
         trace: List<Transform> = emptyList(),
         frequency: Int? = null,
+        meaning: String = "$dictionary $expression",
     ) = LookupResult(
         matched = matched,
         deinflected = expression,
@@ -32,7 +33,7 @@ class ShownResultsTest {
         term = TermEntry(
             expression,
             reading,
-            glossaries = listOf(Glossary(dictionary, "[\"$dictionary $expression\"]")),
+            glossaries = listOf(Glossary(dictionary, "[\"$meaning\"]")),
             frequencies = listOfNotNull(frequency?.let { FrequencyGroup("Frequency", listOf(FrequencyValue(it))) }),
         ),
     )
@@ -90,6 +91,29 @@ class ShownResultsTest {
         val results = listOf(result("行", "xíng", "CC-CEDICT"), result("行", "háng", "CC-CEDICT"))
 
         assertThat(results.mergeSameWords(order, chinese)).hasSize(2)
+    }
+
+    @Test
+    fun `a word that is a surname too is one entry with the reading and the definitions of the first`() {
+        // What the popup and notes ({reading}, {glossary}, {sentence-furigana}) get.
+        val results = listOf(
+            result("能", "Néng", "CC-CEDICT", meaning = "surname Neng", frequency = 48),
+            result("能", "néng", "CC-CEDICT", meaning = "can", frequency = 48),
+            result("能", "néng", "Wiktionary", meaning = "to be able to"),
+        )
+
+        val merged = results.mergeSameWords(order, chinese).single()
+
+        assertThat(merged.term.reading).isEqualTo("Néng")
+        assertThat(merged.term.glossaries.map { it.content }).containsExactly("""["surname Neng"]""", """["can"]""", """["to be able to"]""").inOrder()
+        assertThat(merged.term.frequencies).hasSize(1)
+    }
+
+    @Test
+    fun `a name another dictionary writes in lower case keeps the first dictionary's capital`() {
+        val results = listOf(result("大阪", "Dàbǎn", "CC-CEDICT"), result("大阪", "dàbǎn", "Wiktionary"), result("大阪", "dàbǎn", "Wiktionary"))
+
+        assertThat(results.mergeSameWords(order, chinese).single().term.reading).isEqualTo("Dàbǎn")
     }
 
     @Test
