@@ -90,7 +90,10 @@ internal class WordReadings(private val support: LanguageSupport) {
             "的" to "de", "着" to "zhe", "著" to "zhe", "啊" to "ā", "吗" to "ma", "嗎" to "ma", "长" to "cháng", "長" to "cháng",
             "为" to "wèi", "為" to "wèi", "没" to "méi", "沒" to "méi", "重" to "zhòng", "教" to "jiāo", "相" to "xiāng",
             "空" to "kōng", "倒" to "dào", "数" to "shù", "數" to "shù", "处" to "chù", "處" to "chù", "尽" to "jǐn",
-            "几" to "jǐ", "幾" to "jǐ", "雨" to "yǔ", "教授" to "jiàoshòu", "教学" to "jiàoxué", "教學" to "jiàoxué",
+            "几" to "jǐ", "幾" to "jǐ", "雨" to "yǔ", "喝" to "hē", "藏" to "cáng", "转" to "zhuǎn", "轉" to "zhuǎn",
+            "卡" to "kǎ", "供" to "gōng", "儿" to "ér", "兒" to "ér", "圣" to "shèng", "聖" to "shèng", "吓" to "xià", "嚇" to "xià",
+            "术" to "shù", "術" to "shù", "夫" to "fū", "么" to "me", "麼" to "me", "率" to "lǜ",
+            "教授" to "jiàoshòu", "教学" to "jiàoxué", "教學" to "jiàoxué",
             "女人" to "nǚrén", "人家" to "rénjia", "老公" to "lǎogōng", "看好" to "kànhǎo",
             "地方" to "dìfang", "生意" to "shēngyi", "大夫" to "dàifu",
         )

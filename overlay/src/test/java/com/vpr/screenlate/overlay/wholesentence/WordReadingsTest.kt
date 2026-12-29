@@ -72,6 +72,8 @@ class WordReadingsTest {
     fun `the usual reading, however a dictionary spells it`() {
         assertThat(word("教授", "jiāoshòu" to 1, "jiào shòu" to 1)(null, null)).isEqualTo("jiào shòu")
         assertThat(word("没", "mò" to 5, "méi" to 1)(null, null)).isEqualTo("méi")
+        assertThat(word("藏", "zàng" to 3, "cáng" to 2)(null, null)).isEqualTo("cáng")
+        assertThat(word("喝", "hē" to 1, "hè" to 2)(null, null)).isEqualTo("hē")
         // Not among the dictionary's readings.
         assertThat(word("没", "mò" to 5, "mú" to 1)(null, null)).isEqualTo("mò")
     }
