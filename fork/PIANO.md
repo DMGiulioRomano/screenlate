@@ -10,7 +10,8 @@ merge e la prova sul telefono.
 | 2 | Togliere ML Kit, servizi online e `INTERNET` | fatto, traffico misurato: 0 byte |
 | 2e | Aggiornamenti da un archivio F-Droid nostro | fatto: il telefono si aggiorna da lì |
 | 3 | Schermata "frase intera" | fatto: provata sul telefono, restano copia, condividi e note Anki |
-| 4 | Traduzione della frase sul telefono | scritta, da provare sul telefono |
+| 4 | Traduzione della frase sul telefono | fatto: provata sul telefono e pubblicata nell'archivio, vedi sotto cosa resta |
+| 4b | Correzioni nate dalla prova su video veri | scritte, da provare sul telefono |
 
 ## Cosa vuole l'utente
 
@@ -252,7 +253,8 @@ telefono. Screenlate Offline resta senza `INTERNET`. Senza quell'app tutto resta
 
 **Cosa scaricare in Offline Translator:** cinese semplificato e, per l'italiano, italiano. Per ogni lingua l'app scarica i due
 versi e il riconoscimento dei caratteri: cinese e italiano insieme sono circa 154 MB, più 46 MB dell'app. L'inglese è compreso.
-Il cinese tradizionale non serve. L'italiano passa dall'inglese, quindi è meno preciso e la prima traduzione è più lenta.
+Il cinese tradizionale non serve. Sul telefono sono bastate le voci "Traduzione" delle due lingue, 147 MB scaricati. L'italiano
+passa dall'inglese, quindi è meno preciso e la prima traduzione è più lenta.
 
 Com'è fatto (`overlay/.../translate`):
 
@@ -273,7 +275,8 @@ pacchetto `snownlp`), portate in tradizionale con OpenCC e riconvertite: tornano
 di Taiwan, il 96,9% con quella di Hong Kong. Meno di 2 caratteri su mille sono diversi. Quasi sempre non cambia nulla: 著名
 diventa 着名 e si traduce bene. Alcuni caratteri però il modello non li riconosce e la parola sparisce dalla traduzione: 噁心
 diventa 𫫇心 e "nausea" si perde, 反覆 resta 覆 e "ripetutamente" si perde. Lo stesso può succedere con 藉口, 回覆 e con le
-grafie di Hong Kong 衞 e 閲. Si può correggere con un piccolo elenco di caratteri, da decidere.
+grafie di Hong Kong 衞 e 閲. Dal passo 4b un piccolo elenco (`SimplifiedSpelling`) corregge queste parole, solo nella
+richiesta.
 
 **Provato in un emulatore il 29/12/2026** con l'APK arm64 0.9.0 di F-Droid e i modelli veri, su Android 15 e 16: app
 assente, la stessa app firmata con un'altra chiave, installata mentre Screenlate è aperto, lingue mancanti, processo
@@ -290,12 +293,35 @@ telefono vero.
 **Da sapere:** usata direttamente, cioè scrivendo o condividendo testo nella sua schermata, Offline Translator scrive quel testo
 nei log di sistema (`LanguageDetector.kt`). Con le richieste di Screenlate non succede, perché la lingua è già indicata.
 
-**Resta da provare sul telefono:** Android 11 vero, velocità e memoria, note Anki, log delle due app.
+**Provato sul telefono il 29/12/2026** (Android 11, versione 102001642, pull request 10 unita e pubblicata nell'archivio
+F-Droid). Prima traduzione in circa 1,3 secondi a freddo, 0 byte di traffico durante le traduzioni, nessuna frase nei log.
+Offline Translator occupa circa 435 MB di memoria mentre traduce. Su 7 frasi di video veri: 2 giuste, 1 a metà, 4 sbagliate.
+
+**Resta da provare:** note Anki, backup della scelta, uso lungo in un gioco, manhua veri.
 
 Dopo, se serve: includere il motore di traduzione nell'app, per non dipendere da un'altra app che ha accesso alla rete.
 
 **Fatto quando:** con entrambe le app installate la frase appare tradotta; senza Offline Translator tutto il resto
 funziona; nei log delle due app non compare testo della frase.
+
+## Passo 4b: correzioni dalla prova su video veri
+
+- **Sottotitoli bilingui.** La traduzione stampata sopra o sotto il cinese finiva nella frase: le due righe sono così vicine
+  che il riconoscimento ne fa un paragrafo. Ora il cinese le separa per scrittura (`BilingualLines`), quindi l'altra lingua
+  resta fuori anche da copia, ascolto, traduzione e note. Un nome latino o un numero su una riga sua fra due righe cinesi resta.
+- **Spazi al posto delle virgole.** Li perde il modello: su sottotitoli generati legge un terzo degli spazi larghi 0,3 caratteri
+  e tre quarti di quelli larghi quasi un carattere. `PrintedPauses` li rimette con la distanza fra i caratteri e con la
+  probabilità di uno spazio che il modello calcola comunque: 9 su 10, e nessuno di troppo su circa 17.000 coppie, lettere
+  distanziate comprese. Nella richiesta di traduzione lo spazio diventa una virgola. Resta fuori lo spazio così largo che il
+  testo viene letto come due righe separate.
+- **Parola che contiene il carattere puntato.** Su 牲 il popup mostra prima 牺牲 (`WordAround`, con la divisione di "Frase
+  intera"), poi quello che mostrava già. Le ricerche dei caratteri vicini si riusano. Con CC-CEDICT e wordfreq, su un computer:
+  0,6 millisecondi prima, 1,1 ora muovendosi lungo una riga e 2,9 puntando un punto nuovo. Sul telefono il tempo è nei log
+  ("Lookup found").
+- **得 letto děi** anche prima di un avverbio e del suo verbo (你得好好想想). Dopo un nome (妈妈得走了) resta "de".
+- **Parole tradizionali nella traduzione:** 噁心, 反覆, 回覆, 藉口, 衞, 閲.
+
+**Fatto quando:** le prove elencate nella pull request passano sul telefono.
 
 ## Idee per dopo
 
