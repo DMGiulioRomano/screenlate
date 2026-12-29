@@ -4,10 +4,14 @@ import com.google.common.truth.Truth.assertThat
 import com.vpr.screenlate.core.anki.audio.Pronunciation
 import com.vpr.screenlate.core.common.Language
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.yield
 import org.junit.Test
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -20,8 +24,8 @@ class SentenceListeningTest {
     private var showing = true
     private var prepared = CompletableDeferred(true)
 
-    private fun TestScope.listening() = SentenceListening(
-        scope = this,
+    private fun TestScope.listening(scope: CoroutineScope = this) = SentenceListening(
+        scope = scope,
         isShowing = { showing },
         play = { pronunciation, canStart, onEnded ->
             val started = prepared.await() && canStart()
@@ -31,7 +35,10 @@ class SentenceListeningTest {
             }
             started
         },
-        stop = { stops++ },
+        stop = {
+            yield()
+            stops++
+        },
         show = { request, on -> shown += request to on },
         onNoVoice = { noVoice++ },
     )
@@ -88,5 +95,17 @@ class SentenceListeningTest {
         listening.toggle(1, "你好。", Language.CHINESE)
         runCurrent()
         assertThat(spoken).isEmpty()
+    }
+
+    @Test
+    fun `the voice stops when the screen closes, even with its scope gone already`() = runTest {
+        val screen = CoroutineScope(coroutineContext + Job())
+        val listening = listening(screen)
+        listening.toggle(1, "你好。", Language.CHINESE)
+        runCurrent()
+        screen.cancel()
+        listening.cancel()
+        runCurrent()
+        assertThat(stops).isEqualTo(1)
     }
 }

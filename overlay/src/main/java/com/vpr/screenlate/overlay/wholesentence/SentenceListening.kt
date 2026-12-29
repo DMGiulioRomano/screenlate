@@ -3,9 +3,11 @@ package com.vpr.screenlate.overlay.wholesentence
 import com.vpr.screenlate.core.anki.audio.Pronunciation
 import com.vpr.screenlate.core.common.Language
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * Reads the sentence of a view aloud with a voice installed on the phone; the button that starts it stops it too.
@@ -47,8 +49,8 @@ internal class SentenceListening(
         val current = active ?: return
         ended(current)
         current.job?.cancel()
-        // The screen may be closing, and its scope with it.
-        scope.launch(NonCancellable) { stop() }
+        // The screen may be closing, and its scope with it: a cancelled scope would not start it otherwise.
+        scope.launch(start = CoroutineStart.UNDISPATCHED) { withContext(NonCancellable) { stop() } }
     }
 
     private fun ended(reading: Reading) {
