@@ -224,7 +224,8 @@ dizionari dell'APK in un emulatore, la schermata mostrava un'altra parola in 113
   tiene 穿着 letto chuānzhuó ("abbigliamento").
 - In altri casi la prima divisione è sbagliata ma quella giusta è sotto "Oppure": 他骑在马上 (马 + 上), 他将来北京工作
   (将 + 来), 两个人 (个 + 人).
-- I nomi di persona che non sono nel dizionario si dividono in caratteri.
+- I nomi di persona che non sono nel dizionario si dividono in caratteri. Un cognome da solo che è anche una parola prende
+  il significato di quella: 李 in 李先生 è "prugna", e il cognome si legge nella voce completa.
 - Qualche tono neutro (精神, 过去, 看见) e le letture dei caratteri rari usati da soli possono essere quelle meno comuni.
 
 **Fatto quando:** le frasi delle schermate di prova mostrano pinyin e parole corretti; almeno dieci espressioni idiomatiche
