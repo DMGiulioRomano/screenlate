@@ -140,6 +140,13 @@ fun SearchScreen(
 
     fun currentPage(): DisplayedSearch? = holder.displayed?.takeIf(::isCurrent)
 
+    // The search text is the sentence.
+    fun openWholeSentence(shown: SearchResults) {
+        viewModel.openSentence = shown.text
+        holder.notes.onResultsHidden()
+        holder.wholeSentence.open(shown.text, shown.language, shown.results.firstOrNull()?.lang, currentTheme, holder.page::push)
+    }
+
     var webViewAvailable by remember { mutableStateOf(true) }
     var rendererEpoch by remember { mutableIntStateOf(0) }
 
@@ -163,16 +170,14 @@ fun SearchScreen(
                     }
                 }
 
-                // The search text is the sentence.
                 override fun onWholeSentence() {
-                    val shown = currentPage()?.results ?: return
-                    holder.notes.onResultsHidden()
-                    holder.wholeSentence.open(
-                        shown.text, shown.language, shown.results.firstOrNull()?.lang, currentTheme, holder.page::push,
-                    )
+                    currentPage()?.let { openWholeSentence(it.results) }
                 }
 
-                override fun onWholeSentenceClosed() = holder.wholeSentence.close()
+                override fun onWholeSentenceClosed() {
+                    viewModel.openSentence = null
+                    holder.wholeSentence.close()
+                }
 
                 override fun onListenSentence(request: Int, text: String) {
                     val shown = currentPage() ?: return
@@ -305,6 +310,7 @@ fun SearchScreen(
             webViewAvailable = true
             page.render(rendered)
             holder.notes.onResultsShown(current.results)
+            if (viewModel.openSentence == current.text) openWholeSentence(current) else viewModel.openSentence = null
         } else {
             webViewAvailable = false
         }

@@ -87,6 +87,9 @@ class SearchViewModel @Inject constructor(
 
     val query = MutableStateFlow("")
 
+    /** The search text whose sentence view is open. Turning the phone creates the page anew, and it opens there again. */
+    var openSentence: String? = null
+
     val themeMode: StateFlow<ThemeMode> =
         appSettings.themeMode.stateIn(viewModelScope, SharingStarted.Eagerly, appSettings.cachedThemeMode ?: ThemeMode.SYSTEM)
 
