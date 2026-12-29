@@ -113,6 +113,36 @@ class SearchLanguageTest {
         }
     }
 
+    @Test
+    fun turningThePhoneKeepsTheSentenceOpenUntilItIsClosed() {
+        LanguageTestFixture().use { fixture ->
+            runBlocking {
+                fixture.profiles.turnOn(Language.CHINESE)
+                fixture.dictionary("Chinese Dictionary", language = "zh")
+            }
+            val model = fixture.search()
+            ActivityScenario.launch(ComponentActivity::class.java).use { activity ->
+                fun show() = activity.onActivity {
+                    it.setContent { ScreenlateTheme { SearchScreen({}, {}, {}, initialQuery = "他看书。", viewModel = model) } }
+                }
+                show()
+                waitForPage("document.querySelector('.entry .action-whole-sentence, button#whole-sentence:not([hidden])') !== null")
+                waitForPage("(document.querySelector('.entry .action-whole-sentence, button#whole-sentence:not([hidden])').click(), true)")
+                waitForPage("document.querySelector('article.whole-sentence') !== null")
+                activity.recreate()
+                show()
+                waitForPage("document.querySelector('article.whole-sentence') !== null")
+                waitForPage("(document.getElementById('back').click(), true)")
+                waitForPage("document.querySelector('.entry') !== null && document.querySelector('article.whole-sentence') === null")
+                activity.recreate()
+                show()
+                waitForPage("document.querySelector('.entry') !== null")
+                SystemClock.sleep(500)
+                waitForPage("document.querySelector('article.whole-sentence') === null")
+            }
+        }
+    }
+
     private fun waitForPage(condition: String) {
         val answer = AtomicReference("false")
         val deadline = SystemClock.elapsedRealtime() + 15_000
