@@ -181,6 +181,15 @@ Com'è fatto (`overlay/.../wholesentence`, `whole-sentence.js`):
 - **Letture** (`WordReadings`): un carattere con più letture prende quella della parola a cui appartiene. Quando è una parola da
   solo decidono le parole vicine (得, 地, 了, 过, 只, 长, 还), poi una tabella di letture abituali, poi la lettura con più
   significati nel dizionario.
+- **La parola del testo prima dei rimandi** (`Redirects.kt`): il Wikizionario cinese-inglese ha voci "non-lemma" che portano a
+  un'altra parola (在 → 再 "misspelling", 也 → 猶), e la ricerca restituisce anche quella. Valgono sempre le voci della parola
+  scritta, di qualunque dizionario attivo; quelle raggiunte con un rimando servono solo se la parola non ne ha di proprie
+  (部份 → 部分). Un rimando non presta nemmeno la frequenza, l'etichetta o il tipo di parola, e vale per più caratteri solo se
+  le due grafie si assomigliano e si leggono uguali: 河里 non diventa 合理. Un rimando fra semplificato e tradizionale è la
+  stessa parola.
+- **Cognomi** (`mergeSameWords`): CC-CEDICT ha circa 1.600 parole anche con la maiuscola del cognome (Néng e néng). Le due voci
+  erano unite con la lettura della prima, quasi sempre il cognome. Ora la voce unita ha la lettura e i significati della
+  parola per primi, anche nel popup e nelle note Anki; i nomi propri tengono la maiuscola.
 - **Righe spezzate** (`BrokenSentence`): le righe di un paragrafo e le colonne verticali erano già unite. Ora si uniscono anche
   le righe centrate di lunghezza diversa, tipiche di sottotitoli e fumetti, se sono vicine, alte uguali e nessuna chiude la
   frase. Le note Anki tengono la frase di prima.
@@ -198,29 +207,31 @@ stesso, senza etichette. Contato sul CC-CEDICT incluso nell'APK (versione del 28
 | `(saying)` | 69, per esempio 一分耕耘，一分收获 | Detto |
 | `(expr.)` | 4 | nessuna |
 
-Nel Wikizionario cinese-inglese i tag sono `prov` (843 voci), `fig` (1.448) e `phrase` (9.797). Solo `prov` dà un'etichetta:
-`phrase` comprende anche espressioni come 算了. Conteggi dell'utente, non ricontrollati: da questa sessione il file non si
-scaricava.
+Nel Wikizionario cinese-inglese i tag sono `prov` (843 voci), `fig` (1.448), `phrase` (9.797) e `idio` (9.150 righe),
+ricontrollati sul file incluso nell'APK. Solo `prov` dà un'etichetta: `phrase` comprende anche espressioni come 算了, e `idio`
+parole come 矛盾 e 百分之百.
 
 马马虎虎, 吃醋, 拍马屁, 穿小鞋, 炒鱿鱼 e 不好意思 sono in CC-CEDICT senza segno: restano un blocco unico senza etichetta.
 说曹操曹操到 non è una voce così com'è: le voci sono 说曹操曹操就到 e 说曹操，曹操到, che rimanda alla prima. La schermata prova
 quindi anche la forma con la virgola e segue il rimando.
 
+**Controllo con i dati veri.** Sulle 3.000 parole cinesi più frequenti di wordfreq, con il motore di ricerca vero e i cinque
+dizionari dell'APK in un emulatore, la schermata mostrava un'altra parola in 113 casi e ora in nessuno.
+
 **Cosa la divisione sbaglia ancora:**
 
-- Una parola comune vince anche dove la frase ne chiede due, e l'alternativa non si vede: 这本书写得好 diventa 书写 + 得,
-  他才能举起 tiene 才能, 他穿着大衣 tiene 穿着 letto chuānzhuó ("abbigliamento").
+- Una parola comune vince anche dove la frase ne chiede due, e l'alternativa non si vede: 他才能举起 tiene 才能, 他穿着大衣
+  tiene 穿着 letto chuānzhuó ("abbigliamento").
 - In altri casi la prima divisione è sbagliata ma quella giusta è sotto "Oppure": 他骑在马上 (马 + 上), 他将来北京工作
-  (将 + 来), 下雨天 (下雨 + 天), 中国人 e 一个人.
-- I nomi di persona che non sono nel dizionario si dividono in caratteri (王小明), e i numeri scritti in cinese in parti
-  (二十 + 五号).
-- Qualche tono neutro (精神, 起来, 过去) e le letture dei caratteri rari usati da soli possono essere quelle meno comuni. Su 219
-  parole frequenti la lettura differisce da quella attesa in 9, quasi sempre solo per il tono neutro.
+  (将 + 来), 两个人 (个 + 人).
+- I nomi di persona che non sono nel dizionario si dividono in caratteri.
+- Qualche tono neutro (精神, 过去, 看见) e le letture dei caratteri rari usati da soli possono essere quelle meno comuni.
 
 **Fatto quando:** le frasi delle schermate di prova mostrano pinyin e parole corretti; almeno dieci espressioni idiomatiche
 comuni risultano come blocco unico; la schermata si usa sopra le altre app in verticale e in orizzontale; la frase compare
-entro circa un secondo sul telefono di prova. Le dieci espressioni sono provate con i dati veri; **tutto il resto è da provare
-sul telefono**.
+entro circa un secondo sul telefono di prova. **Provati dall'utente il 29/12/2026** sul telefono (Android 11): apertura,
+ritorno, alternative, modi di dire, righe spezzate, testo verticale, ascolto, orizzontale e velocità vanno bene. Restano da
+provare le correzioni ai rimandi e alle maiuscole, e la rotazione in Cerca, che ora tiene aperta la frase.
 
 ## Passo 4: la traduzione sul telefono
 
