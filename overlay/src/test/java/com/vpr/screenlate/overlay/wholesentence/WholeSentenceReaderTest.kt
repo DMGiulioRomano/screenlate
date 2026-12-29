@@ -182,6 +182,19 @@ class WholeSentenceReaderTest {
     }
 
     @Test
+    fun `a word its dictionary gives no reading for is read by its characters`() = runTest {
+        dictionary.apply {
+            word("看", "kàn", "to see", 66)
+            word("着", "zháo", "to touch", 40)
+            word("着", "zhe", "(aspect particle)", 40)
+            only("Wikizionario", "看着", "看着", "guardando", rank = 900)
+            only("Wikizionario", "囧", "囧", "imbarazzato")
+        }
+        assertThat(words("他看着我").map { it.reading }).containsExactly("tā", "kànzhe", "wǒ").inOrder()
+        assertThat(words("囧").single()).isEqualTo(SentenceWord("囧", "囧", null, "imbarazzato"))
+    }
+
+    @Test
     fun `a redirect to a word that sounds or is written differently does not join two words`() = runTest {
         dictionary.apply {
             word("河", "hé", "river", 1500)
@@ -363,8 +376,8 @@ private class FakeDictionary {
     }
 
     /** A word that only [title] has. */
-    fun only(title: String, text: String, reading: String, meaning: String) {
-        words += Word(text, reading, mutableListOf(Glossary(title, "[\"$meaning\"]")), null)
+    fun only(title: String, text: String, reading: String, meaning: String, rank: Int? = null) {
+        words += Word(text, reading, mutableListOf(Glossary(title, "[\"$meaning\"]")), rank)
     }
 
     /** A meaning of the second dictionary for a word that is here already. */

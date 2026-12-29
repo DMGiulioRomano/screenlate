@@ -4,6 +4,7 @@ import com.vpr.screenlate.core.common.language.LanguageSupport
 import com.vpr.screenlate.dictionary.api.FrequencySort
 import com.vpr.screenlate.dictionary.api.YomitanSorter
 import com.vpr.screenlate.dictionary.api.model.LookupResult
+import com.vpr.screenlate.dictionary.api.model.TermEntry
 import com.vpr.screenlate.overlay.sentence.FoundWord
 import com.vpr.screenlate.overlay.sentence.walkSentence
 import kotlinx.coroutines.CancellationException
@@ -95,7 +96,7 @@ internal class WholeSentenceReader(
     /** [words] without those that only redirect to a word which is not another spelling of the text ([OtherSpelling]). */
     private fun withoutFalseRedirects(text: String, words: List<Found>): List<Found> {
         fun Found.isCharacter() = text.codePointCount(start, end) == 1
-        val characters = words.filter { it.isCharacter() && !it.isRedirect }.associate { word -> word.start to word.entries.map { it.term.reading } }
+        val characters = words.filter { it.isCharacter() && !it.isRedirect }.associate { word -> word.start to word.entries.mapNotNull { it.term.writtenReading } }
         return words.mapNotNull { word ->
             if (!word.isRedirect || word.isCharacter()) return@mapNotNull word
             val written = text.substring(word.start, word.end)
@@ -199,11 +200,18 @@ internal class WholeSentenceReader(
             return SentenceWord(
                 text = text,
                 expression = term.expression,
-                reading = term.reading,
+                reading = term.writtenReading ?: readingByCharacters(found),
                 meaning = meaning(chosen.definitions),
                 label = label,
                 words = if (label == null) emptyList() else inside(found),
             )
+        }
+
+        /** The reading of a word that its dictionary gives none for: 看着 as 看 and 着. */
+        private suspend fun readingByCharacters(found: Found): String? {
+            if (sentence.codePointCount(found.start, found.end) == 1) return null
+            val readings = inside(found).map { it.reading ?: return null }
+            return readings.reduce { reading, next -> if (next.first() in "āáǎàēéěèōóǒòaeo") "$reading'$next" else reading + next }
         }
 
         private suspend fun inside(found: Found): List<SentenceWord> {
@@ -231,6 +239,9 @@ internal class WholeSentenceReader(
         }
         return definitions.first
     }
+
+    /** Entries without a reading have none, or their headword in its place. */
+    private val TermEntry.writtenReading: String? get() = reading.takeIf { it.isNotEmpty() && it != expression }
 
     /** The readings of a word in the first of the user's dictionaries that has it. */
     private class WordInDictionary(val readings: List<WordReading>) {
