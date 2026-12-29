@@ -4,6 +4,9 @@ import com.vpr.screenlate.core.common.language.LanguageSupport
 import com.vpr.screenlate.dictionary.api.model.LookupResult
 import java.text.Normalizer
 
+/** The marks of the four tones, apart from their letter. */
+internal const val TONE_MARKS = "\u0304\u0301\u030C\u0300"
+
 /** One reading of a word, with what the word's first dictionary says about it. */
 internal class WordReading(val result: LookupResult, val definitions: Definitions) {
     val reading: String get() = result.term.reading
@@ -64,8 +67,6 @@ internal class WordReadings(private val support: LanguageSupport) {
     private fun String.decomposed(): String = Normalizer.normalize(this, Normalizer.Form.NFD)
 
     private companion object {
-        const val TONE_MARKS = "\u0304\u0301\u030C\u0300"
-
         /** 得 after these is a verb of its own (我得走了): persons and adverbs. */
         const val BEFORE_MUST = "我你您他她它咱们們谁誰人还還就也都又总總只可非必"
 

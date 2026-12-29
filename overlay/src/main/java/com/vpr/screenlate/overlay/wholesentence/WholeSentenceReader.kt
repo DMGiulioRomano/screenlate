@@ -22,6 +22,7 @@ internal class WholeSentenceReader(
     private val lookup: suspend (String) -> List<LookupResult>,
 ) {
     private val readings = WordReadings(support)
+    private val otherSpelling = OtherSpelling(support)
 
     /**
      * Long sentences take a while, so each part of [sentence] goes to [onProgress] with those before it as soon as it
@@ -51,9 +52,14 @@ internal class WholeSentenceReader(
         return result
     }
 
-    /** A word found at [start], with every entry the dictionaries have for it. */
-    private class Found(val start: Int, val end: Int, val entries: List<LookupResult>) {
-        fun placed(offset: Int, frequency: String) = PlacedWord(start - offset, end - offset, rank(frequency))
+    /** A word found at [start], with every entry the dictionaries have for it, or those they redirect it to. */
+    private class Found(val start: Int, val end: Int, entries: List<LookupResult>) {
+        val entries = entries.ownFirst()
+        val isRedirect = this.entries.first().isRedirect
+
+        /** The frequency of an entry reached by a redirect is that of another spelling. */
+        fun placed(offset: Int, frequency: String) =
+            PlacedWord(start - offset, end - offset, if (isRedirect) OTHER_SPELLING_RANK else rank(frequency))
 
         private fun rank(frequency: String): Int? = entries
             .flatMap { it.term.frequencies }
@@ -83,7 +89,19 @@ internal class WholeSentenceReader(
             reach = maxOf(reach, found.maxOfOrNull { it.end } ?: offset)
             offset += Character.charCount(text.codePointAt(offset))
         }
-        return Part(start, offset, words)
+        return Part(start, offset, withoutFalseRedirects(text, words))
+    }
+
+    /** [words] without those that only redirect to a word which is not another spelling of the text ([OtherSpelling]). */
+    private fun withoutFalseRedirects(text: String, words: List<Found>): List<Found> {
+        fun Found.isCharacter() = text.codePointCount(start, end) == 1
+        val characters = words.filter { it.isCharacter() && !it.isRedirect }.associate { word -> word.start to word.entries.map { it.term.reading } }
+        return words.mapNotNull { word ->
+            if (!word.isRedirect || word.isCharacter()) return@mapNotNull word
+            val written = text.substring(word.start, word.end)
+            val same = word.entries.filter { entry -> otherSpelling.isOf(written, entry.term) { characters[word.start + it].orEmpty() } }
+            if (same.isEmpty()) null else Found(word.start, word.end, same)
+        }
     }
 
     private suspend fun wordsAt(text: String, offset: Int): List<Found> {
@@ -94,8 +112,9 @@ internal class WholeSentenceReader(
             .groupBy { it.matched.length }
             .map { (length, entries) -> Found(offset, offset + length, entries) }
         val clause = ChineseText.clauseEnd(text, offset)
-        val whole = clause != null && found.none { it.end >= clause }
-        return if (whole) found + listOfNotNull(expressionWithComma(text, offset, clause)) else found
+        if (clause == null || found.any { it.end >= clause && !it.isRedirect }) return found
+        val expression = expressionWithComma(text, offset, clause) ?: return found
+        return found.filterNot { it.end == clause } + expression
     }
 
     /** A whole clause that dictionaries write with a comma: 说曹操曹操到 as 说曹操，曹操到. */
@@ -206,7 +225,7 @@ internal class WholeSentenceReader(
     /** The first meaning; for a word that only points to another (variant of …), the other's as well. */
     private suspend fun meaning(definitions: Definitions): String {
         for (word in definitions.reference) {
-            val entry = WordInDictionary.of(entries(word).filter { it.matched == word }, dictionaries) ?: continue
+            val entry = WordInDictionary.of(entries(word).filter { it.matched == word }.ownFirst(), dictionaries) ?: continue
             val meaning = readings.choose(word, entry.readings, null, null).definitions
             if (meaning.first.isNotEmpty() && meaning.reference.isEmpty()) return "${definitions.first}: ${meaning.first}"
         }
@@ -239,5 +258,8 @@ internal class WholeSentenceReader(
         private const val MAX_PART_LENGTH = 120
 
         private val EXPRESSION_LENGTHS = 6..16
+
+        /** Rarer than the words no list has, so two common characters (真 + 像) come before a spelling of 真相. */
+        private const val OTHER_SPELLING_RANK = 1_000_000
     }
 }
