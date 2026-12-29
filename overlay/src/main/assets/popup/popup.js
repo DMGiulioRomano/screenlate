@@ -27,6 +27,10 @@ if (!Element.prototype.replaceChildren) {
  *   ocrModels: boolean,            opens the language's on-device models from the message
  *   hideSource: boolean,           no header on the first view: it starts with the first entry, whose buttons get ✕
  *   sentence: string,              full sentence around the looked-up word, empty when unavailable
+ *   hasWholeSentence: boolean,     the button that opens the whole sentence (onWholeSentence); like ➕ it waits for the
+ *                                  final text
+ *   wholeSentence: { request, text }, the view of a whole sentence instead of results (whole-sentence.js);
+ *                                  showWholeSentence and setSentenceListening bring the rest
  *   compound: string,              a line above the entries of a word found only as its parts, empty otherwise
  *   rightToLeft: boolean,          the language is written right to left: the lookup text, headwords and readings run
  *                                  that way, the glossaries' blocks by their own first letters (an Arabic example
@@ -68,6 +72,7 @@ const Popup = (() => {
     const backButton = document.getElementById('back');
     const source = document.getElementById('source');
     const engine = document.getElementById('engine');
+    const wholeSentenceButton = document.getElementById('whole-sentence');
     const translateButton = document.getElementById('translate');
     const copySentenceButton = document.getElementById('copy-sentence');
     const translationBox = document.getElementById('translation');
@@ -185,6 +190,8 @@ const Popup = (() => {
         }
         showIconHint(engine, 'engine');
     });
+    wholeSentenceButton.innerHTML = WholeSentenceView.icon;
+    wholeSentenceButton.addEventListener('click', openWholeSentence);
     translateButton.innerHTML = ICONS.translate;
     onTapOrHold(translateButton, held => {
         if (held) showIconHint(translateButton);
@@ -204,7 +211,7 @@ const Popup = (() => {
             openSentenceEditor();
         }
     });
-    for (const button of [copySentenceButton, backButton,
+    for (const button of [wholeSentenceButton, copySentenceButton, backButton,
         document.getElementById('close'), document.getElementById('info-close')]) {
         addIconHint(button);
     }
@@ -299,6 +306,7 @@ const Popup = (() => {
             engine.title = '';
             engine.replaceChildren();
         }
+        drawWholeSentenceButton(state);
         drawTranslation(state);
         drawCopySentence(state);
 
@@ -350,6 +358,7 @@ const Popup = (() => {
             state.ocrModels,
             state.source,
             (state.kanji && state.kanji.character),
+            (state.wholeSentence && state.wholeSentence.request),
             state.compound,
             (state.results || []).map(r => [r.term.expression, r.term.reading, r.term.alternativeExpressions || []]),
         ]);
@@ -381,6 +390,10 @@ const Popup = (() => {
             content.replaceChildren(kanjiView(state.kanji, state.labels || {}));
             return;
         }
+        if (state.wholeSentence) {
+            drawWholeSentence(state);
+            return;
+        }
         const results = state.results || [];
         if (state.message || results.length === 0) {
             content.replaceChildren(element('div', 'message', state.message || (state.labels && state.labels.noResults) || ''));
@@ -400,6 +413,7 @@ const Popup = (() => {
         updateNoteWrite();
         // Layout is known only once the entries are in the document.
         placeDictionaryNames();
+        drawWholeSentenceButton(state);
         drawTranslation(state);
     }
 
@@ -553,7 +567,7 @@ const Popup = (() => {
 
     /** The translation button on the first view while it has something to translate. */
     function translatable(state) {
-        return translationEnabled && history.length === 0 && Boolean(state) && !state.message;
+        return translationEnabled && history.length === 0 && Boolean(state) && !state.message && !state.wholeSentence;
     }
 
     function drawCopySentence(state) {
@@ -677,6 +691,87 @@ const Popup = (() => {
                 sentence: (result && result.sentence) || '',
             };
         if (history.length === 0) drawTranslation(current);
+    }
+
+    // endregion
+
+    // region Whole sentence
+
+    /** The button of the first view; without the header it is among the first entry's. */
+    function drawWholeSentenceButton(state) {
+        const shown = history.length === 0 && Boolean(state.hasWholeSentence);
+        const label = (state.labels && state.labels.wholeSentence) || 'Whole sentence';
+        const actions = content.querySelector('.entry .entry-actions');
+        let inline = content.querySelector('.entry-actions > .action-whole-sentence');
+        if (inline && !(shown && compact(state))) {
+            inline.remove();
+            inline = null;
+            syncCompactEntryLayout(actions);
+        } else if (!inline && shown && compact(state) && actions) {
+            inline = iconButton('whole-sentence', WholeSentenceView.icon, label);
+            inline.addEventListener('click', openWholeSentence);
+            actions.prepend(inline);
+            syncCompactEntryLayout(actions);
+        }
+        wholeSentenceButton.hidden = !shown || compact(state);
+        wholeSentenceButton.setAttribute('aria-label', label);
+        for (const button of [wholeSentenceButton, inline]) {
+            if (button) button.setAttribute('aria-disabled', String(Boolean(state.noteWait)));
+        }
+    }
+
+    /** The app answers with a view pushed on this one; like ➕ it waits for the final text. */
+    function openWholeSentence() {
+        if (current && current.noteWait) ScreenlateBridge.onNoteWaiting();
+        else ScreenlateBridge.onWholeSentence();
+    }
+
+    function drawWholeSentence(state) {
+        content.replaceChildren(WholeSentenceView.view(state.wholeSentence, wholeSentencePage(state)));
+    }
+
+    function wholeSentencePage(state) {
+        return {
+            lang: (state.source && state.source.lang) || document.documentElement.lang,
+            element,
+            iconButton,
+            icons: ICONS,
+            syllableNodes,
+            labelOf,
+            open: word => ScreenlateBridge.onLookup(word.expression, word.reading || ''),
+            copy: text => ScreenlateBridge.onCopy(text),
+            share: text => ScreenlateBridge.onShareSentence(text),
+            listen: (request, text) => ScreenlateBridge.onListenSentence(request, text),
+            redraw: () => redrawWholeSentence(state.wholeSentence),
+        };
+    }
+
+    /** The state of the view the app's answers to [request] are for, open or under others; undefined when it is gone. */
+    function wholeSentenceOf(request) {
+        return [current, ...history.map(view => view.state)]
+            .map(state => state && state.wholeSentence)
+            .find(sentence => sentence && sentence.request === request);
+    }
+
+    function redrawWholeSentence(sentence) {
+        if (!current || current.wholeSentence !== sentence) return;
+        const scroll = content.scrollTop;
+        drawWholeSentence(current);
+        content.scrollTop = scroll;
+    }
+
+    /** What the app has read of the sentence so far: { sections, byLength, message, done } (see whole-sentence.js). */
+    function showWholeSentence(request, read) {
+        const sentence = wholeSentenceOf(request);
+        if (sentence) redrawWholeSentence(Object.assign(sentence, read));
+    }
+
+    /** Whether the phone is reading the sentence of the view aloud. */
+    function setSentenceListening(request, listening) {
+        const sentence = wholeSentenceOf(request);
+        if (!sentence) return;
+        sentence.listening = listening;
+        if (current.wholeSentence === sentence) WholeSentenceView.drawListening(content, sentence, wholeSentencePage(current));
     }
 
     // endregion
@@ -2038,6 +2133,7 @@ const Popup = (() => {
     function back() {
         const previous = history.pop();
         if (!previous) return;
+        if (current.wholeSentence) ScreenlateBridge.onWholeSentenceClosed();
         audioView++;
         current = previous.state;
         draw(previous.state);
@@ -2374,6 +2470,8 @@ const Popup = (() => {
         setNoteConfig,
         setTranslation,
         showTranslation,
+        showWholeSentence,
+        setSentenceListening,
         focusSourceHeader,
         allNoteData,
         terms,

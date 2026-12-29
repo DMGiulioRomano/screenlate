@@ -113,6 +113,50 @@ class SearchLanguageTest {
         }
     }
 
+    @Test
+    fun turningThePhoneKeepsTheSentenceOpenUntilItIsClosed() {
+        LanguageTestFixture().use { fixture ->
+            runBlocking {
+                fixture.profiles.turnOn(Language.CHINESE)
+                fixture.dictionary("Chinese Dictionary", language = "zh")
+            }
+            val model = fixture.search()
+            ActivityScenario.launch(ComponentActivity::class.java).use { activity ->
+                fun show() = activity.onActivity {
+                    it.setContent { ScreenlateTheme { SearchScreen({}, {}, {}, initialQuery = "他看书。", viewModel = model) } }
+                }
+                show()
+                clickOnce(".entry .action-whole-sentence, button#whole-sentence:not([hidden])")
+                waitForPage("document.querySelector('article.whole-sentence') !== null")
+                activity.recreate()
+                show()
+                waitForPage("document.querySelector('article.whole-sentence') !== null")
+                clickOnce("button#back:not([hidden])")
+                waitForPage("document.querySelector('.entry') !== null && document.querySelector('article.whole-sentence') === null")
+                activity.recreate()
+                show()
+                waitForPage("document.querySelector('.entry') !== null")
+                SystemClock.sleep(500)
+                waitForPage("document.querySelector('article.whole-sentence') === null")
+            }
+        }
+    }
+
+    /** Clicks the button when it is there. The page may be asked again before its answer arrives, with the button gone. */
+    private fun clickOnce(selector: String) = waitForPage(
+        """
+            (function () {
+                const clicked = window.searchTestClicked || (window.searchTestClicked = {});
+                const button = document.querySelector('$selector');
+                if (!clicked['$selector'] && button) {
+                    clicked['$selector'] = true;
+                    button.click();
+                }
+                return Boolean(clicked['$selector']);
+            }())
+        """.trimIndent(),
+    )
+
     private fun waitForPage(condition: String) {
         val answer = AtomicReference("false")
         val deadline = SystemClock.elapsedRealtime() + 15_000

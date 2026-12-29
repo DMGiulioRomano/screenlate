@@ -122,34 +122,53 @@ class ChineseLookupTest {
     }
 
     @Test
+    fun aWordComesBeforeItsSurnameAndKeepsNoStepsUnlikeAnotherWordItPointsTo() = runTest {
+        repository.import(redirects())
+
+        val found = lookUp("能").associateBy { it.term.expression }
+        assertThat(found.keys).containsExactly("能", "台")
+        assertThat(found.getValue("能").term.reading).isEqualTo("néng")
+        assertThat(found.getValue("能").term.glossaries.map { it.content }).containsExactly("""["can"]""", """["surname Neng"]""").inOrder()
+        assertThat(found.getValue("能").trace).isEmpty()
+        assertThat(found.getValue("台").trace.map { it.name }).containsExactly("alternative")
+
+        val books = lookUp("图书").filter { it.matched == "图书" }
+        assertThat(books.map { it.term.expression }.distinct()).containsExactly("图书")
+        assertThat(books.flatMap { it.trace }).isEmpty()
+        assertThat(lookUp("北京").first().term.reading).isEqualTo("Běi jīng")
+    }
+
+    @Test
     fun tonesTypedInTheQueryComeFirst() = runTest {
         assertThat(search("shu").map { it.term.expression }).containsAtLeast("书", "树")
         assertThat(search("shù").first().term.expression).isEqualTo("树")
         assertThat(search("shu1").first().term.expression).isEqualTo("书")
     }
 
-    private fun termDictionary(): File {
-        val file = File(root, "zh.zip")
-        val entries = listOf(
-            "index.json" to """{"title":"Chinese Terms","revision":"1","format":3,"sourceLanguage":"zh","targetLanguage":"en"}""",
-            "term_bank_1.json" to """
-                [
-                  ["图书馆","tú shū guǎn","","",0,["library"],1,""],
-                  ["圖書館","tú shū guǎn","","",0,["library"],2,""],
-                  ["图书","tú shū","","",0,["books"],3,""],
-                  ["圖書","tú shū","","",0,["books"],4,""],
-                  ["看书","kàn shū","","",0,["to read"],5,""],
-                  ["看書","kàn shū","","",0,["to read"],6,""],
-                  ["书","shū","","",0,["book"],7,""],
-                  ["書","shū","","",0,["book"],8,""],
-                  ["树","shù","","",0,["tree"],9,""],
-                  ["樹","shù","","",0,["tree"],10,""],
-                  ["日本","Rì běn","","",0,["Japan"],11,""]
-                ]
-            """.trimIndent(),
-        )
+    private fun termDictionary(): File = archive(
+        "zh.zip",
+        """{"title":"Chinese Terms","revision":"1","format":3,"sourceLanguage":"zh","targetLanguage":"en"}""",
+        """
+            [
+              ["图书馆","tú shū guǎn","","",0,["library"],1,""],
+              ["圖書館","tú shū guǎn","","",0,["library"],2,""],
+              ["图书","tú shū","","",0,["books"],3,""],
+              ["圖書","tú shū","","",0,["books"],4,""],
+              ["看书","kàn shū","","",0,["to read"],5,""],
+              ["看書","kàn shū","","",0,["to read"],6,""],
+              ["书","shū","","",0,["book"],7,""],
+              ["書","shū","","",0,["book"],8,""],
+              ["树","shù","","",0,["tree"],9,""],
+              ["樹","shù","","",0,["tree"],10,""],
+              ["日本","Rì běn","","",0,["Japan"],11,""]
+            ]
+        """.trimIndent(),
+    )
+
+    private fun archive(name: String, index: String, terms: String): File {
+        val file = File(root, name)
         ZipOutputStream(file.outputStream()).use { out ->
-            for ((path, text) in entries) {
+            for ((path, text) in listOf("index.json" to index, "term_bank_1.json" to terms)) {
                 out.putNextEntry(ZipEntry(path))
                 out.write(text.toByteArray())
                 out.closeEntry()
@@ -157,6 +176,22 @@ class ChineseLookupTest {
         }
         return file
     }
+
+    /** Rows as CC-CEDICT and Wiktionary have them: 能 is a surname, a word and an old spelling of 台. */
+    private fun redirects(): File = archive(
+        "redirects.zip",
+        """{"title":"Redirects","revision":"1","format":3,"sourceLanguage":"zh","targetLanguage":"en"}""",
+        """
+            [
+              ["能","Néng","","",0,["surname Neng"],1,""],
+              ["能","néng","","",0,["can"],2,""],
+              ["台","tái","","",0,["platform"],3,""],
+              ["能","","non-lemma","",0,[["台",["alternative"]]],0,""],
+              ["图书","","non-lemma","",0,[["圖書",["Simplified-Chinese"]]],0,""],
+              ["北京","Běi jīng","","",0,["Beijing"],4,""]
+            ]
+        """.trimIndent(),
+    )
 
     private companion object {
         /** The script tags of Chinese (`LanguageSupport.scriptTags`). */

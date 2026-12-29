@@ -137,6 +137,7 @@ import com.vpr.screenlate.overlay.translate.forPopup
 import com.vpr.screenlate.overlay.web.PageState
 import com.vpr.screenlate.overlay.web.PageTheme
 import com.vpr.screenlate.overlay.web.noResultsText
+import com.vpr.screenlate.overlay.wholesentence.WholeSentenceController
 import com.vpr.screenlate.overlay.install.LanguageInstallation
 import java.io.IOException
 import java.util.Locale
@@ -327,6 +328,7 @@ class OverlayController(
                 floatingCaptureBar.dismiss()
                 if (!popup.isAudioEditorActive) {
                     cancelTranslateJob()
+                    wholeSentence.close()
                     popup.hide()
                 }
                 popup.setConcealedForDeferred(false)
@@ -461,6 +463,15 @@ class OverlayController(
             OverlayIntents.openAnkiSettings(service, language)
             dock(resumeVideo = false)
         },
+    )
+
+    private val wholeSentence = WholeSentenceController(
+        context = service,
+        scope = scope,
+        page = popup.page,
+        lookup = lookup,
+        player = anki.player,
+        isShowing = { popup.isShowing && !popup.isAudioEditorActive },
     )
 
     private val diagnosticsHud = DiagnosticsHud(
@@ -632,6 +643,7 @@ class OverlayController(
         popupRefreshJob?.cancel()
         pageStylesJob?.cancel()
         cancelTranslateJob()
+        wholeSentence.close()
         popupNotes.release()
         sentenceEditorReturnJob?.cancel()
         sentenceEditorReturnJob = null
@@ -870,6 +882,7 @@ class OverlayController(
             pendingSentenceReturnReveal = null
             runCatching { dismissSentenceEditorForced(restoreBubble = false, startReturnWindow = false) }
             pushedViewDepth = 0
+            wholeSentence.close()
             // A finger on the bubble gets no up or cancel once its window is gone.
             touching = false
             dockOnRelease = false
@@ -1187,6 +1200,7 @@ class OverlayController(
         lookupJob?.cancel()
         lookupJob = null
         cancelTranslateJob()
+        wholeSentence.close()
         popup.hide()
         popupNotes.onResultsHidden()
         popupNotes.translationSession.clear()
@@ -1359,9 +1373,10 @@ class OverlayController(
         val photo = scanSource as? LookupSource.Photo
         val storedPhotoText = photoLayout?.takeIf { photo != null && it.first == (photo.documentId to photo.revision) }?.second
         val layout = (layout ?: storedPhotoText).takeUnless { state == State.DOCKED }
+        var aimed: TextPosition? = null
         val paragraph = if (layout == null) "" else {
             val (x, y) = aim ?: aimPoint()
-            val aimed = layout.hitTest(frame, x, y, HIT_TOLERANCE_DP * density)
+            aimed = layout.hitTest(frame, x, y, HIT_TOLERANCE_DP * density)
             val shown = shownLookup?.takeIf { popup.isShowing }?.let { view ->
                 val start = view.start ?: return@let null
                 (view.layout ?: return@let null) to start
@@ -1372,6 +1387,9 @@ class OverlayController(
         val items = buildList {
             if (state == State.FLOATING) {
                 add(BubbleMenu.Item(service.getString(R.string.overlay_menu_scan)) { startScan(flashLines = true) })
+            }
+            if (layout != null && !wholeSentence.isOpen && WholeSentenceController.canRead(paragraph, language)) {
+                add(BubbleMenu.Item(service.getString(R.string.overlay_whole_sentence)) { openWholeSentence(layout, aimed) })
             }
             if (paragraph.isNotEmpty()) add(BubbleMenu.Item(service.getString(R.string.overlay_copy_paragraph)) { copyText(paragraph) })
             if (layout != null && layout.paragraphs.any { it.isNotEmpty() }) {
@@ -1660,6 +1678,7 @@ class OverlayController(
         lookupJob?.cancel()
         lookupJob = null
         cancelTranslateJob()
+        wholeSentence.close()
         setShownLookup(null)
         hapticWord = null
         // A note still using the screenshot keeps it until it is done.
@@ -2157,6 +2176,7 @@ class OverlayController(
             if (results.isEmpty() && kanji == null && lookup.hasTermDictionaries(language)) {
                 if (!popup.hideLookup()) return@launch
                 cancelTranslateJob()
+                wholeSentence.close()
                 layerView.setWordBoxes(emptyList())
                 setShownLookup(null)
                 hapticWord = null
@@ -2197,7 +2217,10 @@ class OverlayController(
                     prev.results.map { it.term.expression to it.term.reading } ==
                     view.results.map { it.term.expression to it.term.reading }
             } == true
-            if (!sameShownTerms) pushedViewDepth = 0
+            if (!sameShownTerms) {
+                pushedViewDepth = 0
+                wholeSentence.close()
+            }
             setShownLookup(view)
             if (popup.show(state, anchor, bubbleBox(), usableBounds(), MAX_POPUP_DP * density)) {
                 popupNotes.onResultsShown(results, position)
@@ -2274,8 +2297,66 @@ class OverlayController(
                 return@launch
             }
             pushedViewDepth++
+            wholeSentence.stopListening()
             popup.push(state)
             popupNotes.onResultsShown(results)
+        }
+    }
+
+    /** The sentence around [view]'s word for its whole-sentence view: as the user edited it, else joined over lines. */
+    private fun wholeSentenceOf(view: LookupView): String {
+        val effective = effectiveSentence(view)
+        val layout = view.layout
+        val position = view.start
+        if (effective == null || layout == null || position == null) return ""
+        if (effective.isModified) return effective.sentence.text
+        return WholeSentenceController.sentenceAt(layout, position, view.matched.coerceAtLeast(1), language)
+    }
+
+    /** Shows the whole sentence on top of the word's popup. */
+    private fun openWholeSentence() {
+        val view = shownLookup ?: return
+        if (!popup.isShowing || popup.isAudioEditorActive || sentenceEditor.isShowing) return
+        val sentence = wholeSentenceOf(view)
+        if (!WholeSentenceController.canRead(sentence, language)) return
+        pushedViewDepth++
+        popupNotes.onResultsHidden()
+        wholeSentence.open(sentence, language, view.results.firstOrNull()?.lang, pageTheme(), popup::push)
+    }
+
+    /**
+     * The same from the bubble's menu. Without a popup, that of the word [aimed] at opens first, so the back button has
+     * somewhere to go; over a comma or a number it says that there is no word.
+     */
+    private fun openWholeSentence(layout: TextLayout, aimed: TextPosition?) {
+        if (noteWaitsForText(scanJob?.isActive == true && !ocrFinal, aimedEngine())) {
+            popupNotes.onNoteWaiting()
+            return
+        }
+        if (popup.isShowing && shownLookup?.layout != null) {
+            openWholeSentence()
+            return
+        }
+        if (aimed == null || layout !== this.layout) return
+        popupDismissed = false
+        hit = aimed
+        showLookup(layout, aimed)
+        val running = lookupJob
+        scope.launch {
+            running?.join()
+            if (lookupJob !== running || layout !== this@OverlayController.layout) return@launch
+            if (shownLookup == null) {
+                val anchor = Box.unionOf(layout.boxesFor(aimed, 1).mapNotNull(frame::toScreen)) ?: return@launch
+                val view = LookupView(
+                    layout.textFrom(aimed, 1), 0, emptyList(), noResultsMessage(), start = aimed, layout = layout,
+                    layoutId = currentLayoutId, anchor = anchor, noteSourceId = (++noteSourceSequence).toString(),
+                )
+                val state = popupStateOffMain(view)
+                if (lookupJob !== running || popup.isAudioEditorActive || sentenceEditor.isShowing) return@launch
+                setShownLookup(view)
+                if (!popup.show(state, anchor, bubbleBox(), usableBounds(), MAX_POPUP_DP * density)) notifyWebViewUnavailableIfNeeded()
+            }
+            openWholeSentence()
         }
     }
 
@@ -2293,6 +2374,7 @@ class OverlayController(
         lookupJob?.cancel()
         lookupJob = null
         cancelTranslateJob()
+        wholeSentence.close()
         pushedViewDepth = 0
         val (x, y) = aim ?: aimPoint()
         val anchor = Box.fromCenter(x, y, 1f, 1f)
@@ -2590,6 +2672,7 @@ class OverlayController(
                 noteWait, view.kanji, sentence, sentenceEditable, sentenceModified, sentenceRevision,
                 language = currentLanguage, wordPosition = view.start,
                 noteSourceId = view.noteSourceId,
+                hasWholeSentence = WholeSentenceController.canRead(sentence, currentLanguage),
             )
         }
     }
@@ -2649,6 +2732,7 @@ class OverlayController(
             language = language,
             wordPosition = view.start,
             noteSourceId = view.noteSourceId,
+            hasWholeSentence = WholeSentenceController.canRead(effective?.sentence?.text.orEmpty(), language),
         )
     }
 
@@ -2760,6 +2844,18 @@ class OverlayController(
         override fun onCancelTranslation() {
             cancelTranslateJob()
             translateRequestId++
+        }
+
+        override fun onWholeSentence() = openWholeSentence()
+
+        override fun onWholeSentenceClosed() = wholeSentence.close()
+
+        override fun onListenSentence(request: Int, text: String) = wholeSentence.toggleListening(request, text, language)
+
+        override fun onShareSentence(text: String) {
+            WholeSentenceController.share(service, text)
+            // The share sheet would open under the popup.
+            dock(resumeVideo = false)
         }
 
         override fun onToggleDictionary(dictionary: String, collapsed: Boolean) {

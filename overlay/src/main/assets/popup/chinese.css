@@ -1,4 +1,7 @@
-/* Parts of the page that only Chinese has: the "Sites" button of an entry and of a character. */
+/*
+ * Parts of the page that only Chinese has: the "Sites" button of an entry and of a character, what a character is made
+ * of, and the view of a whole sentence.
+ */
 
 .entry-actions .action-sites,
 .character-actions .action-sites {
@@ -63,4 +66,106 @@ button.composition-character:active {
     border-radius: 4px;
     background: var(--tag-bg);
     font-size: 0.85em;
+}
+
+/* The whole sentence: its text with readings, then a row for each word (whole-sentence.js). */
+
+.sentence-text {
+    padding-top: 8px;
+    font-size: 1.55em;
+    line-height: 2.1;
+    white-space: pre-wrap;
+}
+
+.sentence-text rt {
+    font-size: 0.5em;
+    line-height: 1.2;
+    /* Room between the readings of neighbouring characters. */
+    padding: 0 0.15em;
+    color: var(--muted);
+}
+
+.sentence-tools {
+    display: flex;
+    gap: 4px;
+    margin: 2px 0 6px -7px;
+}
+
+.sentence-loading {
+    padding: 8px 0;
+}
+
+.sentence-hint {
+    margin-bottom: 6px;
+    color: var(--muted);
+    font-size: 0.85em;
+}
+
+.sentence-row {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 9px 0;
+    border: none;
+    border-top: 1px solid var(--divider);
+    background: transparent;
+    color: var(--fg);
+    font: inherit;
+    line-height: 1.4;
+    text-align: start;
+}
+
+button.sentence-row {
+    cursor: pointer;
+}
+
+button.sentence-row:active {
+    background: var(--tag-bg);
+}
+
+.sentence-row > * {
+    margin-inline-end: 8px;
+}
+
+.sentence-row-word {
+    font-size: 1.25em;
+}
+
+.sentence-row-reading {
+    color: var(--muted);
+}
+
+.sentence-label {
+    display: inline-block;
+    padding: 0 6px;
+    border-radius: 4px;
+    background: var(--dictionary-bg);
+    color: var(--dictionary-fg);
+    font-size: 0.85em;
+}
+
+.sentence-expression-words {
+    margin-inline-start: 6px;
+    padding-inline-start: 12px;
+    border-inline-start: 2px solid var(--border);
+}
+
+.sentence-divisions {
+    padding: 2px 0 8px;
+    color: var(--muted);
+    font-size: 0.9em;
+}
+
+.sentence-division {
+    margin-inline-start: 6px;
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: transparent;
+    color: var(--accent);
+    font: inherit;
+}
+
+:root[data-theme="eink"] .sentence-label {
+    border: 1px solid var(--fg);
 }

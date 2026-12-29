@@ -17,4 +17,15 @@
     <string name="overlay_composition_explanation">Spiegazione</string>
     <string name="overlay_no_model_import">Nessun modello di riconoscimento installato per questa lingua. Installane o importane uno in Impostazioni → Riconoscimento del testo.</string>
     <string name="overlay_no_character">Carattere non trovato nei dizionari di caratteri. Installane o importane uno in Dizionari.</string>
+    <string name="overlay_whole_sentence">Frase intera</string>
+    <string name="overlay_whole_sentence_listen">Ascolta la frase</string>
+    <string name="overlay_whole_sentence_stop">Ferma l\'ascolto</string>
+    <string name="overlay_whole_sentence_share">Condividi la frase</string>
+    <string name="overlay_whole_sentence_open">Apri la voce</string>
+    <string name="overlay_whole_sentence_or">Oppure:</string>
+    <string name="overlay_whole_sentence_unknown">Non è nei dizionari</string>
+    <string name="overlay_whole_sentence_by_length">Nessun dizionario di frequenza attivo: la frase è divisa nelle parole più lunghe, che non sono sempre quelle giuste.</string>
+    <string name="overlay_whole_sentence_idiom">Modo di dire</string>
+    <string name="overlay_whole_sentence_proverb">Proverbio</string>
+    <string name="overlay_whole_sentence_saying">Detto</string>
 </resources>

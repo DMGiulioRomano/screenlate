@@ -87,6 +87,17 @@ class LookupPage internal constructor(
         /** The user toggled off an in-flight sentence translation request. */
         fun onCancelTranslation() {}
 
+        /** The sentence around the shown word should open on top of it; its view is `WholeSentenceController`'s. */
+        fun onWholeSentence() {}
+
+        /** The back button closed the view of the whole sentence. */
+        fun onWholeSentenceClosed() {}
+
+        /** The view's button to read [text] aloud, or to stop; [request] is the view's. */
+        fun onListenSentence(request: Int, text: String) {}
+
+        fun onShareSentence(text: String) {}
+
         /** A dictionary header was tapped to collapse or expand its definitions. */
         fun onToggleDictionary(dictionary: String, collapsed: Boolean) {}
 
@@ -275,6 +286,12 @@ class LookupPage internal constructor(
 
     /** The answer to [Callbacks.onTranslate]: `{text, service, sentence}` or `{error}`. */
     fun showTranslation(request: Int, result: JsonElement) = run("Popup.showTranslation($request, $result)")
+
+    /** What was read so far of the sentence of the view [request] (see `Popup.showWholeSentence`). */
+    fun showWholeSentence(request: Int, read: JsonElement) = run("Popup.showWholeSentence($request, $read)")
+
+    /** Whether the sentence of the view [request] is being read aloud. */
+    fun setSentenceListening(request: Int, listening: Boolean) = run("Popup.setSentenceListening($request, $listening)")
 
     /** Markers used by the note fields and frequency dictionary modes (see `Popup.setNoteConfig`). */
     fun setNoteConfig(config: JsonElement) = setPersistent("noteConfig", "Popup.setNoteConfig($config)")
@@ -557,6 +574,18 @@ class LookupPage internal constructor(
         @JavascriptInterface
         fun onCancelTranslation() =
             post { callbacks.onCancelTranslation() }
+
+        @JavascriptInterface
+        fun onWholeSentence() = post { callbacks.onWholeSentence() }
+
+        @JavascriptInterface
+        fun onWholeSentenceClosed() = post { callbacks.onWholeSentenceClosed() }
+
+        @JavascriptInterface
+        fun onListenSentence(request: Int, text: String) = post { callbacks.onListenSentence(request, text) }
+
+        @JavascriptInterface
+        fun onShareSentence(text: String) = post { callbacks.onShareSentence(text) }
 
         @JavascriptInterface
         fun onCopy(text: String) = post { callbacks.onCopy(text) }

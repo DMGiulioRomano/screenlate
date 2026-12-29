@@ -60,6 +60,7 @@ class DictionaryLookup @Inject constructor(
      *   the aimed word, the lookup starts at the aimed part too; see [withHyphenatedParts].
      * @param fromOcr [text] was recognized in a screenshot ([LookupOptions.fromOcr]); a word that finds nothing is also
      *   tried in the spellings of letters engines misread ([misreadMatches]).
+     * @param allResults every word found, whatever the number of results in the settings.
      */
     suspend fun lookup(
         text: String,
@@ -70,6 +71,7 @@ class DictionaryLookup @Inject constructor(
         aimedAt: Int = 0,
         aimedCharAt: Int = aimedAt,
         fromOcr: Boolean = false,
+        allResults: Boolean = false,
     ): List<LookupResult> {
         if (text.isBlank()) return emptyList()
         val settings = lookupSettings.current(language)
@@ -83,7 +85,7 @@ class DictionaryLookup @Inject constructor(
             aimedReplacement?.let { support.lookupStart(it.text, latinAsNative = settings.romaji) != null } == true
         if (!hasStart) return emptyList()
         return repository.withLookup(language) { prepared ->
-            val limit = settings.maxResults.takeIf { it > 0 } ?: Int.MAX_VALUE
+            val limit = settings.maxResults.takeIf { it > 0 && !allResults } ?: Int.MAX_VALUE
             val options = prepared.options.copy(
                 scanLength = scanLength ?: settings.scanLength,
                 primaryReading = primaryReading,
@@ -359,6 +361,9 @@ class DictionaryLookup @Inject constructor(
             .mapNotNull { entity -> entity.frequencyMode?.let { entity.title to it } }
             .toMap()
     }
+
+    /** Titles of the dictionaries lookups in [language] take definitions from, the first in the user's order first. */
+    suspend fun termDictionaries(language: Language): List<String> = repository.withLookup(language) { it.termDictionaries }
 
     /** Active aggregate frequency sort mode (`"harmonic"` or `"average"`) for [language], or null. */
     suspend fun sortFrequencyMode(language: Language): String? = repository.sortFrequencyMode(language)

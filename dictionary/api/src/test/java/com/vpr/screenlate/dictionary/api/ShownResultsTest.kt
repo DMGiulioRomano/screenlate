@@ -25,6 +25,7 @@ class ShownResultsTest {
         matched: String = expression,
         trace: List<Transform> = emptyList(),
         frequency: Int? = null,
+        meaning: String = "$dictionary $expression",
     ) = LookupResult(
         matched = matched,
         deinflected = expression,
@@ -32,7 +33,7 @@ class ShownResultsTest {
         term = TermEntry(
             expression,
             reading,
-            glossaries = listOf(Glossary(dictionary, "[\"$dictionary $expression\"]")),
+            glossaries = listOf(Glossary(dictionary, "[\"$meaning\"]")),
             frequencies = listOfNotNull(frequency?.let { FrequencyGroup("Frequency", listOf(FrequencyValue(it))) }),
         ),
     )
@@ -90,6 +91,59 @@ class ShownResultsTest {
         val results = listOf(result("行", "xíng", "CC-CEDICT"), result("行", "háng", "CC-CEDICT"))
 
         assertThat(results.mergeSameWords(order, chinese)).hasSize(2)
+    }
+
+    @Test
+    fun `a word without a reading has none under its other spelling either`() {
+        // Entries without a reading come with their headword in its place.
+        val shown = result("看著", "看著", "Wiktionary", matched = "看着", trace = listOf(Transform("Simplified-Chinese", form = true))).asShown(chinese)
+
+        assertThat(shown.term.expression).isEqualTo("看着")
+        assertThat(shown.isReadingless()).isTrue()
+    }
+
+    @Test
+    fun `a word that is a surname too has its own reading, and its own definitions come first`() {
+        // What the popup and notes ({reading}, {glossary}, {sentence-furigana}) get.
+        val results = listOf(
+            result("能", "Néng", "CC-CEDICT", meaning = "surname Neng", frequency = 48),
+            result("能", "néng", "CC-CEDICT", meaning = "can", frequency = 48),
+            result("能", "néng", "Wiktionary", meaning = "to be able to"),
+        )
+
+        for (found in listOf(results, listOf(results[0], results[2], results[1]), listOf(results[1], results[0], results[2]))) {
+            val merged = found.mergeSameWords(order, chinese).single()
+            assertThat(merged.term.reading).isEqualTo("néng")
+            assertThat(merged.term.glossaries.map { it.content })
+                .containsExactly("""["can"]""", """["surname Neng"]""", """["to be able to"]""").inOrder()
+            assertThat(merged.term.frequencies).hasSize(1)
+        }
+    }
+
+    @Test
+    fun `a word that is a surname too keeps its place among the results`() {
+        val results = listOf(
+            result("还", "Huán", "CC-CEDICT", meaning = "surname Huan"),
+            result("还", "hái", "CC-CEDICT", meaning = "still"),
+            result("还", "huán", "CC-CEDICT", meaning = "to pay back"),
+        )
+
+        assertThat(results.mergeSameWords(order, chinese).map { it.term.reading }).containsExactly("huán", "hái").inOrder()
+    }
+
+    @Test
+    fun `a name another dictionary writes in lower case keeps the first dictionary's capital`() {
+        val results = listOf(result("大阪", "Dàbǎn", "CC-CEDICT"), result("大阪", "dàbǎn", "Wiktionary"), result("大阪", "dàbǎn", "Wiktionary"))
+
+        assertThat(results.mergeSameWords(order, chinese).single().term.reading).isEqualTo("Dàbǎn")
+        assertThat(listOf(result("北京", "Běijīng", "CC-CEDICT")).mergeSameWords(order, chinese).single().term.reading).isEqualTo("Běijīng")
+    }
+
+    @Test
+    fun `readings that differ in capitals stay apart outside Chinese`() {
+        val results = listOf(result("Essen", "Essen", "Wiktionary"), result("Essen", "essen", "Wiktionary"))
+
+        assertThat(results.mergeSameWords(order, Language.GERMAN.support)).isEqualTo(results)
     }
 
     @Test
