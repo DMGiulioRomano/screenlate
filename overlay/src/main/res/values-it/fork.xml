@@ -28,4 +28,12 @@
     <string name="overlay_whole_sentence_idiom">Modo di dire</string>
     <string name="overlay_whole_sentence_proverb">Proverbio</string>
     <string name="overlay_whole_sentence_saying">Detto</string>
+    <string name="overlay_translation_automatic">Traduzione automatica</string>
+    <string name="overlay_translation_source">Traduzione automatica · Offline Translator</string>
+    <string name="overlay_translation_copy">Copia la traduzione</string>
+    <string name="overlay_translation_app_missing">Offline Translator non è installato.</string>
+    <string name="overlay_translation_app_untrusted">L’app Offline Translator installata non ha la firma che Screenlate conosce, quindi non riceve la frase.</string>
+    <string name="overlay_translation_chinese_missing">In Offline Translator manca il cinese. Aprilo e scarica il cinese semplificato.</string>
+    <string name="overlay_translation_italian_missing">In Offline Translator manca l’italiano. Aprilo e scarica l’italiano.</string>
+    <string name="overlay_translation_no_answer">Offline Translator non ha risposto. Riprova; se succede spesso, aprilo una volta e poi torna qui.</string>
 </resources>

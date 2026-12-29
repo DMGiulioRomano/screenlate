@@ -1,6 +1,7 @@
 package com.vpr.screenlate.overlay.translate
 
 import android.content.Context
+import androidx.annotation.StringRes
 import com.vpr.screenlate.core.common.Language
 import com.vpr.screenlate.core.common.log.Log
 import com.vpr.screenlate.core.common.redacted
@@ -15,35 +16,40 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.put
 
 /**
  * Translates the sentence around a word, for the popup's translate button and for `{sentence-translation}` in Anki
  * notes.
  *
- * The app has no translator yet: with [NoSentenceTranslation] the button is hidden and the marker stays empty. One that
- * works on the phone is to take its place (fork/PIANO.md, step 4); none may send the sentence off the phone or log it.
+ * [OfflineSentenceTranslation] asks another app on the phone. Whatever does it, the sentence may not leave the phone
+ * from here nor be logged, and what is shown always says that the translation is automatic.
  */
 interface SentenceTranslation {
-    /** Whether there is a translator to ask: the popup shows its translate button only then. */
-    val available: Flow<Boolean>
+    /** Whether there is a translator to ask for sentences in [language]: the translate button is shown only then. */
+    fun available(language: Language): Flow<Boolean>
 
     /** Translates [sentence], which is written in [language]. */
     suspend fun translate(sentence: String, language: Language): TranslationResult
 }
 
 sealed interface TranslationResult {
-    /** @param source what translated the sentence, shown under the translation. */
-    data class Success(val text: String, val source: String) : TranslationResult
+    /**
+     * @param source what translated the sentence, shown with the translation.
+     * @param lang the language tag of [text], which picks its fonts.
+     */
+    data class Success(val text: String, @param:StringRes val source: Int, val lang: String? = null) : TranslationResult
 
-    /** @param message why there is no translation, in the app's language; null when there is nothing to add. */
-    data class Failure(val message: String? = null) : TranslationResult
+    /** @param message why there is no translation; null when there is nothing to add. */
+    data class Failure(@param:StringRes val message: Int? = null) : TranslationResult
 }
 
-/** Stands in while the app has no translator. */
+/** Stands in where there is no translator, as in tests. */
 class NoSentenceTranslation @Inject constructor() : SentenceTranslation {
-    override val available: Flow<Boolean> = flowOf(false)
+    override fun available(language: Language): Flow<Boolean> = flowOf(false)
 
     override suspend fun translate(sentence: String, language: Language): TranslationResult = TranslationResult.Failure()
 }
@@ -51,7 +57,9 @@ class NoSentenceTranslation @Inject constructor() : SentenceTranslation {
 @Module
 @InstallIn(SingletonComponent::class)
 internal abstract class SentenceTranslationModule {
-    @Binds abstract fun bindTranslation(none: NoSentenceTranslation): SentenceTranslation
+    @Binds abstract fun bindTranslation(offline: OfflineSentenceTranslation): SentenceTranslation
+
+    @Binds abstract fun bindTranslatorApp(installed: InstalledTranslatorApp): TranslatorApp
 }
 
 /** How long a note, once ready (after the crop editor), waits for its translation before going in without one. */
@@ -65,7 +73,7 @@ suspend fun SentenceTranslation.forNote(sentence: String, language: Language, se
     when {
         sentence.isBlank() -> null
         else -> session.getTranslation(sentence)?.takeIf { it.isNotBlank() }
-            ?: if (available.first()) (translate(sentence, language) as? TranslationResult.Success)?.text else null
+            ?: if (available(language).first()) (translate(sentence, language) as? TranslationResult.Success)?.text else null
     }
 } catch (e: CancellationException) {
     throw e
@@ -74,9 +82,16 @@ suspend fun SentenceTranslation.forNote(sentence: String, language: Language, se
     null
 }
 
-/** What the popup's translation block shows: `{text, service, sentence}` or `{error}`. */
-suspend fun SentenceTranslation.forPopup(context: Context, sentence: String?, language: Language): JsonObject {
-    if (sentence.isNullOrBlank()) return errorAnswer(context.getString(R.string.translation_no_sentence))
+/** What the popup's translation block shows: `{text, service, sentence, lang}` or `{error}`. */
+suspend fun SentenceTranslation.forPopup(context: Context, sentence: String?, language: Language): JsonObject =
+    forPopup(context::getString, sentence, language)
+
+internal suspend fun SentenceTranslation.forPopup(
+    string: (Int) -> String,
+    sentence: String?,
+    language: Language,
+): JsonObject {
+    if (sentence.isNullOrBlank()) return errorAnswer(string(R.string.translation_no_sentence))
     val result = try {
         translate(sentence, language)
     } catch (e: CancellationException) {
@@ -88,11 +103,29 @@ suspend fun SentenceTranslation.forPopup(context: Context, sentence: String?, la
     return when (result) {
         is TranslationResult.Success -> buildJsonObject {
             put("text", result.text)
-            put("service", result.source)
+            put("service", string(result.source))
             put("sentence", sentence)
+            result.lang?.let { put("lang", it) }
         }
-        is TranslationResult.Failure -> errorAnswer(result.message ?: context.getString(R.string.translation_failed_other))
+        is TranslationResult.Failure -> errorAnswer(string(result.message ?: R.string.translation_failed_other))
     }
+}
+
+/**
+ * Fills the translation block of a whole sentence through [show]: `{loading}` at once, then as [forPopup]. Without a
+ * translator nothing is shown. Returns the translation, if there is one.
+ */
+internal suspend fun SentenceTranslation.forWholeSentence(
+    string: (Int) -> String,
+    sentence: String,
+    language: Language,
+    show: (JsonObject) -> Unit,
+): String? {
+    if (!available(language).first()) return null
+    show(buildJsonObject { put("loading", true) })
+    val answer = forPopup(string, sentence, language)
+    show(answer)
+    return (answer["text"] as? JsonPrimitive)?.contentOrNull
 }
 
 private fun errorAnswer(text: String): JsonObject = buildJsonObject { put("error", text) }

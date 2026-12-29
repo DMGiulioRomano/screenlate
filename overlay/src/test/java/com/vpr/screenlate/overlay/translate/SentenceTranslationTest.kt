@@ -2,6 +2,7 @@ package com.vpr.screenlate.overlay.translate
 
 import com.google.common.truth.Truth.assertThat
 import com.vpr.screenlate.core.common.Language
+import com.vpr.screenlate.overlay.R
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
@@ -11,11 +12,11 @@ import org.junit.Test
 class SentenceTranslationTest {
 
     private class FakeTranslation(
-        available: Boolean = true,
-        private val answer: () -> TranslationResult = { TranslationResult.Success("The cat sleeps.", "Fake") },
+        private val available: Boolean = true,
+        private val answer: () -> TranslationResult = { TranslationResult.Success("The cat sleeps.", R.string.overlay_translation_source) },
     ) : SentenceTranslation {
         var asked = 0
-        override val available = flowOf(available)
+        override fun available(language: Language) = flowOf(available)
         override suspend fun translate(sentence: String, language: Language): TranslationResult {
             asked++
             return answer()
@@ -29,7 +30,7 @@ class SentenceTranslationTest {
     fun `without a translator the button is hidden and a note gets no translation`() = runBlocking {
         val none = NoSentenceTranslation()
 
-        assertThat(none.available.first()).isFalse()
+        assertThat(none.available(Language.CHINESE).first()).isFalse()
         assertThat(none.translate(SENTENCE, Language.CHINESE)).isEqualTo(TranslationResult.Failure())
         assertThat(none.note()).isNull()
     }
@@ -54,7 +55,7 @@ class SentenceTranslationTest {
 
     @Test
     fun `a translator that fails leaves the field of a note empty`() = runBlocking {
-        assertThat(FakeTranslation { TranslationResult.Failure("No model") }.note()).isNull()
+        assertThat(FakeTranslation { TranslationResult.Failure(R.string.translation_failed_other) }.note()).isNull()
         assertThat(FakeTranslation { error("broken") }.note()).isNull()
     }
 

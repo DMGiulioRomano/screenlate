@@ -426,7 +426,7 @@ class PopupNotes(
         }
         // Nothing is translated just for the duplicate badges when the first field uses {sentence-translation}.
         val translationCheck = cachedTranslationForDuplicateCheck(
-            markers, currentSentence, translation.available.first(), translationSession::getTranslation,
+            markers, currentSentence, translation.available(language()).first(), translationSession::getTranslation,
         )
         if (translationCheck.skipDuplicateCheck) {
             val cleared = terms.indices.filter { it !in known }.associateWith { "" }

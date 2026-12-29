@@ -29,4 +29,12 @@
     <string name="overlay_whole_sentence_idiom">Idiom</string>
     <string name="overlay_whole_sentence_proverb">Proverb</string>
     <string name="overlay_whole_sentence_saying">Saying</string>
+    <string name="overlay_translation_automatic">Automatic translation</string>
+    <string name="overlay_translation_source">Automatic translation · Offline Translator</string>
+    <string name="overlay_translation_copy">Copy the translation</string>
+    <string name="overlay_translation_app_missing">Offline Translator is not installed.</string>
+    <string name="overlay_translation_app_untrusted">The installed Offline Translator does not have the signature Screenlate knows, so it does not get the sentence.</string>
+    <string name="overlay_translation_chinese_missing">Offline Translator does not have Chinese yet. Open it and download Simplified Chinese.</string>
+    <string name="overlay_translation_italian_missing">Offline Translator does not have Italian yet. Open it and download Italian.</string>
+    <string name="overlay_translation_no_answer">Offline Translator did not answer. Try again; if it happens often, open it once and then come back.</string>
 </resources>
