@@ -167,6 +167,28 @@ class OfflineSentenceTranslationTest {
     }
 
     @Test
+    fun `words the table of characters leaves traditional are asked for in simplified ones`() = runTest {
+        val translation = translation()
+        val asked = mapOf(
+            "這讓我覺得噁心" to "这让我觉得恶心",
+            "他反覆說了三次" to "他反复说了三次",
+            "請盡快回覆我" to "请尽快回复我",
+            "這只是藉口" to "这只是借口",
+            "他是衞生署的人，正在閲讀" to "他是卫生署的人，正在阅读",
+            // Nothing in it is Traditional alone.
+            "他反覆看了三次" to "他反复看了三次",
+            // The same characters in other words.
+            "大雪覆蓋了大地，顛覆了一切" to "大雪覆盖了大地，颠覆了一切",
+            "現場一片狼藉，她需要慰藉" to "现场一片狼藉，她需要慰藉",
+            "雪反覆蓋了路" to "雪反覆盖了路",
+        )
+        for (sentence in asked.keys) {
+            assertThat(translation.forPopup(string, sentence, Language.CHINESE).text("sentence")).isEqualTo(sentence)
+        }
+        assertThat(service.requests.map { it.html }).containsExactlyElementsIn(asked.values).inOrder()
+    }
+
+    @Test
     fun `each problem has its own message`() = runTest {
         val translation = translation()
         suspend fun messageFor(sentence: String) = (translation.chinese(sentence) as TranslationResult.Failure).message

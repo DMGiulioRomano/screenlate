@@ -73,7 +73,7 @@ class OfflineSentenceTranslation @Inject internal constructor(
     }
 
     private suspend fun ask(sentence: String, target: TranslationTarget): TranslatorAnswer {
-        val request = ChineseText.withPausesWritten(simplified(sentence))
+        val request = ChineseText.withPausesWritten(SimplifiedSpelling.of(simplified(sentence)))
         val answer = client.translateHtml(HtmlText.encode(request), CHINESE, target.code)
         // English is part of the app, so only the way from Chinese can be missing.
         val englishMissing = answer == TranslatorAnswer.TargetMissing && target == TranslationTarget.ENGLISH
