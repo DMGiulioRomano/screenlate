@@ -16,6 +16,11 @@
  *   sentenceSegments(lang, text, expression, reading)
  *                                           the language's segments of a word in a sentence, or null when the
  *                                           language has no such rules.
+ *   inSentence(lang, text, expression, reading)
+ *                                           a word of a sentence as sentences show it: sentenceSegments, or the
+ *                                           segments of the text, which may spell the word in another script; a
+ *                                           reading that cannot be split is one part over the whole word. Null for a
+ *                                           language without rules.
  *   syllables(lang, reading)                the language's syllables, or null.
  *   after(lang, expression, reading)        the language's text after the word, or null.
  */
@@ -47,10 +52,18 @@ const HeadwordReading = (() => {
         return rules && rules.sentenceSegments ? rules.sentenceSegments(text || '', expression || '', reading || '') || null : null;
     }
 
+    function inSentence(lang, text, expression, reading) {
+        const own = sentenceSegments(lang, text, expression, reading);
+        if (own) return own;
+        const found = segments(lang, text, reading);
+        const unsplit = found && found.length === 1 && !found[0][1] && found[0][0] === text;
+        return unsplit && reading && reading !== text ? [[text, [{ text: reading, tone: null }]]] : found;
+    }
+
     function after(lang, expression, reading) {
         const rules = rulesOf(lang);
         return rules && rules.after ? rules.after(expression || '', reading || '') || null : null;
     }
 
-    return { addLanguage, after, segments, sentenceSegments, syllables };
+    return { addLanguage, after, inSentence, segments, sentenceSegments, syllables };
 })();

@@ -177,13 +177,11 @@ const NoteData = (() => {
             let pieces = [[part.text, '']];
             let coloredRuby = null;
             if (part.expression && syllables) {
-                const own = HeadwordReading.sentenceSegments(lang, part.text, part.expression, part.reading || '');
-                // The text may spell the word in the other script; its characters take the word's syllables.
-                pieces = own ? rubyPieces(own) : segments(part.text, part.reading || '', lang);
+                const own = HeadwordReading.inSentence(lang, part.text, part.expression, part.reading || '');
+                pieces = rubyPieces(own);
                 if (toneColors) {
-                    coloredRuby = own ? pieces.map(([text, ruby], i) =>
-                        rubyHtml(text, ruby, own[i][1] ? syllableHtml(own[i][1], lang) : '')).join('')
-                        : furiganaHtml(part.text, part.reading || '', lang, true);
+                    coloredRuby = pieces.map(([text, ruby], i) =>
+                        rubyHtml(text, ruby, own[i][1] ? syllableHtml(own[i][1], lang) : '')).join('');
                 }
             } else if (part.expression && anki) {
                 pieces = anki.distributeFuriganaInflected(part.expression, part.reading || part.expression, part.text);
