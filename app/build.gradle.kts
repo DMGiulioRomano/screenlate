@@ -67,7 +67,8 @@ android {
             manifestPlaceholders["appLabel"] = "Screenlate Offline Dev"
         }
         release {
-            versionNameSuffix = version.commit?.let { "-offline-$it" }
+            // The commit count tells which of two builds is newer, also to a person.
+            versionNameSuffix = version.commit?.let { "-offline-${version.commits}-$it" }
             manifestPlaceholders["appLabel"] = "Screenlate Offline"
             // Without keystore.properties, CI signs test builds of releases with the debug key and does not publish them.
             signingConfig = signingConfigs.findByName("release")

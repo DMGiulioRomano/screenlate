@@ -1,0 +1,15 @@
+# Settings of the fork's F-Droid archive, read by fdroidserver. fork/fdroid_repo.py publishes it.
+repo_url: https://dmgiulioromano.github.io/screenlate/fdroid/repo
+repo_name: Screenlate Offline
+repo_description: >-
+  The latest build of Screenlate Offline, signed by its author. Every publication replaces the one before it.
+repo_icon: icon.png
+
+# Only the latest version stays online.
+archive_older: 0
+
+# The key that signs the index, not the one of the APK. fork/fdroid_repo.py gives its file and the names of these.
+keystore: {env: FDROID_KEYSTORE}
+keystorepass: {env: FDROID_KEYSTORE_PASSWORD}
+keypass: {env: FDROID_KEYSTORE_PASSWORD}
+repo_keyalias: {env: FDROID_KEY_ALIAS}

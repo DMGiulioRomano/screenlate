@@ -50,6 +50,7 @@ Compila GitHub Actions, non serve farlo in locale o nella sessione cloud:
 |---|---|---|
 | `offline-apk.yml` | a ogni push su un branch di lavoro | APK arm64 di release, controllo privacy, firma |
 | `ci.yml` | sulle pull request | build di debug, test unitari, lint, test delle pagine web |
+| `fdroid-repo.yml` | solo a mano, da `main`: lo avvia l'utente | pubblica l'APK firmato nell'archivio F-Droid (`fork/ARCHIVIO-FDROID.md`) |
 
 - Prima di ogni commit esegui ciò che gira senza Android SDK: `python3 -m unittest discover -s fork` e, se hai toccato
   le pagine del popup, `npm --prefix scripts/page-tests ci && npm --prefix scripts/page-tests test`.

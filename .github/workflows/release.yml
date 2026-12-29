@@ -35,7 +35,7 @@ jobs:
           fi
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           # The build and the source archive take the version from here, not from the nearest tag of the commit.
-          echo "${tag#v}" | cut -d- -f1 > version.txt
+          echo "$(echo "${tag#v}" | cut -d- -f1) $(git rev-list --count HEAD)" > version.txt
 
       # Made before building, so it holds sources only.
       - name: Source archive

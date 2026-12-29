@@ -7,8 +7,8 @@ merge e la prova sul telefono.
 |---|---|---|
 | 0 | Fork, compilazione firmata, controllo privacy | fatto |
 | 1 | Prova sul telefono dell'app ancora com'è | in corso: provate le immagini generate, vedi sotto cosa resta |
-| 2 | Togliere ML Kit, servizi online e `INTERNET` | fatto, resta da misurare il traffico sul telefono |
-| 2e | Aggiornamenti da un archivio F-Droid nostro | da fare |
+| 2 | Togliere ML Kit, servizi online e `INTERNET` | fatto, traffico misurato: 0 byte |
+| 2e | Aggiornamenti da un archivio F-Droid nostro | scritto, da pubblicare e provare sul telefono |
 | 3 | Schermata "frase intera" | da fare |
 | 4 | Traduzione della frase sul telefono | da fare |
 
@@ -41,12 +41,15 @@ Una seconda causa si è vista dopo: all'avvio di una WebView, **Google Play Serv
 come traffico di Screenlate**. Togliere `INTERNET` da solo potrebbe quindi non bastare: il permesso ferma le connessioni
 dell'app, ma qui a collegarsi è Play Services, su richiesta di una libreria. Perciò il manifest spegne Safe Browsing e le
 statistiche di WebView e toglie l'avvio automatico di EmojiCompat, che chiede un font a Play Services;
-`fork/check_privacy.py` fallisce se una di queste impostazioni sparisce. Che basti va misurato sul telefono, ora che il
-passo 2d-2 è fatto.
+`fork/check_privacy.py` fallisce se una di queste impostazioni sparisce. Misurato sul telefono dopo il passo 2d-2: basta,
+vedi sotto.
 
 Una terza osservazione: dopo una reinstallazione, con il servizio di accessibilità spento, Android ha contato circa 230 KB
 ricevuti. Causa non accertata. Quella compatibile con i numeri: il catalogo dei dizionari (circa 104 KB compressi) veniva
 riscaricato da ogni schermata che lo mostrava, e dopo una reinstallazione la modalità offline era spenta.
+
+**Dopo il passo 2d-2 (28/12/2026):** Android conta **0 byte** a nome dell'app, sia dopo un aggiornamento sia dopo
+un'installazione da zero. È il valore da ritrovare dopo ogni passo.
 
 ## Passo 1: l'app com'è
 
@@ -139,12 +142,18 @@ telefono.
 
 ## Passo 2e: gli aggiornamenti
 
-L'app non cerca più versioni nuove da sola. Serve un archivio F-Droid nostro, pubblicato su GitHub, che il client F-Droid
-controlla al posto dell'app.
+L'app non cerca più versioni nuove da sola. Al suo posto il client F-Droid controlla un archivio nostro su GitHub Pages.
+Come si pubblica e come si aggiunge al telefono: [`ARCHIVIO-FDROID.md`](ARCHIVIO-FDROID.md).
 
-- Il numero di versione deve crescere a ogni build. Oggi `versionCode` è sempre 10200, quindi nessun aggiornamento verrebbe
-  riconosciuto.
-- L'indice dell'archivio va firmato con una chiave sua, diversa da quella dell'APK.
+- **Numero di versione:** codice del tag × 10000 + numero di commit (`ScreenlateVersion`), quindi 102001600 circa, sotto il
+  limite di Android fino alla versione 20.99.99. Il nome diventa `1.2.0-offline-1601-30816b7`: numero di commit e commit.
+  Una build di `main` supera quella del branch unito solo con un **merge commit**: con squash o rebase no. `version.txt`,
+  negli archivi dei sorgenti, contiene versione e numero di commit.
+- **Pubblicazione:** `fdroid-repo.yml`, solo a mano e solo da `main`. Prende l'APK già firmato da "Offline APK", ne controlla
+  certificato, commit, privacy e numero di versione, poi crea l'indice. La logica e i suoi test sono in
+  `fork/fdroid_repo.py`; scheda dell'app, impronta del certificato e versione di fdroidserver sono in `fork/fdroid/`.
+- **Chiave dell'indice:** diversa da quella dell'APK, nei segreti `FDROID_*`. La vede solo il job che firma l'indice.
+- **Anti-feature:** nessuna. Se un passo futuro ne introduce una, va dichiarata in `fork/fdroid/metadata/`.
 
 **Fatto quando:** un client F-Droid con il nostro archivio propone e installa una build più nuova sopra la precedente,
 senza perdere dizionari e impostazioni.

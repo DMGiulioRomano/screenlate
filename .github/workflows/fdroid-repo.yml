@@ -1,0 +1,154 @@
+name: F-Droid archive
+
+# Puts the signed APK of main in the fork's F-Droid archive, on GitHub Pages. fork/ARCHIVIO-FDROID.md tells how to use it.
+#
+# It starts by hand only: every publication is a download of about 89 MB for a phone that follows the archive. Nothing is
+# built or signed again: the APK is the one that Offline APK made for the current commit of main. The logic, with its
+# tests, is in fork/fdroid_repo.py.
+#
+# The key of the index is not the one of the APK, and only the job that signs the index sees it. It is in the repository
+# secrets FDROID_KEYSTORE_BASE64 (a PKCS12 file), FDROID_KEYSTORE_PASSWORD and FDROID_KEY_ALIAS.
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: fdroid-repo
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      # For the runs of Offline APK and their artifacts.
+      actions: read
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+      code: ${{ steps.check.outputs.code }}
+      address: ${{ steps.check.outputs.address }}
+    steps:
+      - name: Only from main
+        if: github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::Start this workflow from main, not from $GITHUB_REF_NAME."
+          exit 1
+
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Find the signed APK of main
+        id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 fork/fdroid_repo.py find --repository "$GITHUB_REPOSITORY" --commit "$GITHUB_SHA"
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ steps.find.outputs.name }}
+          run-id: ${{ steps.find.outputs.run }}
+          github-token: ${{ github.token }}
+          path: apk
+
+      - name: Check the certificate and the version
+        id: check
+        env:
+          NAME: ${{ steps.find.outputs.name }}
+        run: |
+          mv "apk/$NAME.apk" apk/app.apk
+          python3 fork/fdroid_repo.py check apk/app.apk --commit "$GITHUB_SHA"
+
+      - name: Privacy check
+        run: python3 fork/check_privacy.py apk/app.apk --summary "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: checked-apk
+          path: apk/app.apk
+          retention-days: 1
+          compression-level: 0
+
+  index:
+    needs: apk
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      fingerprint: ${{ steps.build.outputs.fingerprint }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      # Before the key is there, and every file pinned by its hash.
+      - name: Install fdroidserver
+        run: |
+          pip install --require-hashes -r fork/fdroid/requirements-build.txt
+          pip install --require-hashes --no-build-isolation -r fork/fdroid/requirements.txt
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: checked-apk
+          path: apk
+
+      - name: Make and sign the index
+        id: build
+        env:
+          FDROID_KEYSTORE_BASE64: ${{ secrets.FDROID_KEYSTORE_BASE64 }}
+          FDROID_KEYSTORE_PASSWORD: ${{ secrets.FDROID_KEYSTORE_PASSWORD }}
+          FDROID_KEY_ALIAS: ${{ secrets.FDROID_KEY_ALIAS }}
+        # The script deletes the key; the trap does it also when the job is cancelled.
+        run: |
+          work="$RUNNER_TEMP/fdroid"
+          mkdir "$work"
+          trap 'rm -rf "$work"' EXIT
+          python3 fork/fdroid_repo.py build apk/app.apk --site site --temporary "$work"
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    needs: [apk, index]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ needs.apk.outputs.address }}
+    steps:
+      - uses: actions/deploy-pages@v5
+
+      - name: Address and fingerprint
+        env:
+          VERSION: ${{ needs.apk.outputs.version }}
+          CODE: ${{ needs.apk.outputs.code }}
+          ADDRESS: ${{ needs.apk.outputs.address }}
+          FINGERPRINT: ${{ needs.index.outputs.fingerprint }}
+        run: |
+          {
+            echo "## Published: $VERSION ($CODE)"
+            echo
+            echo "Address to add to the F-Droid client:"
+            echo
+            echo '```'
+            echo "$ADDRESS?fingerprint=$FINGERPRINT"
+            echo '```'
+            echo
+            echo "SHA-256 fingerprint of the index key, to compare with the one the client shows:"
+            echo
+            echo '```'
+            echo "$FINGERPRINT" | fold -w 2 | paste -sd ' '
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
