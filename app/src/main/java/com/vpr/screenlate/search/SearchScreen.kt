@@ -78,6 +78,7 @@ import com.vpr.screenlate.overlay.web.LookupPage
 import com.vpr.screenlate.overlay.web.PageState
 import com.vpr.screenlate.overlay.web.PageTheme
 import com.vpr.screenlate.overlay.web.noResultsText
+import com.vpr.screenlate.overlay.wholesentence.WholeSentenceController
 import com.vpr.screenlate.ui.components.BackButton
 import com.vpr.screenlate.ui.components.Hint
 import com.vpr.screenlate.ui.components.TooltipIconButton
@@ -129,6 +130,7 @@ fun SearchScreen(
         object {
             lateinit var page: LookupPage
             lateinit var notes: PopupNotes
+            lateinit var wholeSentence: WholeSentenceController
             var displayed by mutableStateOf<DisplayedSearch?>(null)
             var nextSourceId = 0L
         }
@@ -155,9 +157,30 @@ fun SearchScreen(
                         val state = state(context, currentTheme, found, shown.sourceId)
                         // A new search text replaced the page meanwhile; this lookup belonged to the old one.
                         if (currentPage() !== shown) return@launch
+                        holder.wholeSentence.stopListening()
                         holder.page.push(state)
                         holder.notes.onResultsShown(found.results)
                     }
+                }
+
+                // The search text is the sentence.
+                override fun onWholeSentence() {
+                    val shown = currentPage()?.results ?: return
+                    holder.notes.onResultsHidden()
+                    holder.wholeSentence.open(
+                        shown.text, shown.language, shown.results.firstOrNull()?.lang, currentTheme, holder.page::push,
+                    )
+                }
+
+                override fun onWholeSentenceClosed() = holder.wholeSentence.close()
+
+                override fun onListenSentence(request: Int, text: String) {
+                    val shown = currentPage() ?: return
+                    holder.wholeSentence.toggleListening(request, text, shown.results.language)
+                }
+
+                override fun onShareSentence(text: String) {
+                    guardSearchCallback(currentPage() != null) { WholeSentenceController.share(context, text) }
                 }
 
                 override fun onOpenUrl(url: String) {
@@ -196,6 +219,7 @@ fun SearchScreen(
                 override fun onRendererReset(available: Boolean) {
                     holder.displayed = null
                     holder.notes.onClosed()
+                    holder.wholeSentence.close()
                     webViewAvailable = available
                     if (available) rendererEpoch++
                 }
@@ -233,8 +257,19 @@ fun SearchScreen(
             onOpenAnkiSettings = { currentPage()?.let { openAnkiSettings(it.results.language) } },
         ).also { holder.notes = it }
     }
+    remember {
+        WholeSentenceController(
+            context = context,
+            scope = scope,
+            page = page,
+            lookup = viewModel.dictionaryLookup,
+            player = viewModel.audioPlayer,
+            isShowing = { page.container.isShown && currentPage() != null },
+        ).also { holder.wholeSentence = it }
+    }
     DisposableEffect(Unit) {
         onDispose {
+            holder.wholeSentence.close()
             holder.notes.release()
             page.destroy()
         }
@@ -252,6 +287,7 @@ fun SearchScreen(
         if (holder.displayed?.results?.language?.let { it != language } == true) {
             holder.displayed = null
             holder.notes.onClosed()
+            holder.wholeSentence.close()
         }
         if (query.isNotBlank() && !webViewAvailable) {
             webViewAvailable = page.prepare()
@@ -264,6 +300,7 @@ fun SearchScreen(
         holder.notes.refreshActions()
         if (!isCurrent(next)) return@LaunchedEffect
         holder.displayed = next
+        holder.wholeSentence.close()
         if (page.prepare()) {
             webViewAvailable = true
             page.render(rendered)
@@ -467,6 +504,7 @@ private suspend fun state(context: android.content.Context, theme: PageTheme, re
             kanji = results.kanji,
             language = results.language,
             noteSourceId = noteSourceId,
+            hasWholeSentence = WholeSentenceController.canRead(results.text, results.language),
         )
     }
 

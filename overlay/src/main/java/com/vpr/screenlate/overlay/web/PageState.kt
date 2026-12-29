@@ -32,6 +32,7 @@ object PageState {
      * @param engine OCR engine label, empty to hide.
      * @param kanji shown instead of [results] and [message]: the first character's kanji entry when no word was found.
      * @param language the language of the lookup, for the labels of [kanji]'s readings.
+     * @param hasWholeSentence the view has the button that opens the whole sentence.
      */
     fun build(
         context: Context,
@@ -55,6 +56,7 @@ object PageState {
         language: Language,
         wordPosition: TextPosition? = null,
         noteSourceId: String? = null,
+        hasWholeSentence: Boolean = false,
     ): String = json.encodeToString(
         StateDto(
             theme = theme.css,
@@ -82,6 +84,21 @@ object PageState {
             ocrModels = ocrModels,
             compound = compoundLine(context, results),
             rightToLeft = language.support.rightToLeft,
+            hasWholeSentence = hasWholeSentence,
+        ),
+    )
+
+    /**
+     * The view of a whole sentence, which `Popup.showWholeSentence` fills.
+     *
+     * @param lang the script of [text], as the results' `lang`.
+     */
+    internal fun wholeSentence(context: Context, theme: PageTheme, text: String, lang: String?, request: Int): String = json.encodeToString(
+        StateDto(
+            theme = theme.css,
+            source = SourceDto(context.getString(R.string.overlay_whole_sentence), 0, lang),
+            wholeSentence = WholeSentenceDto(request, text),
+            labels = labels(context) + wholeSentenceLabels(context),
         ),
     )
 
@@ -150,6 +167,21 @@ object PageState {
         "siteMdbg" to context.getString(R.string.overlay_site_mdbg),
         "siteGrammar" to context.getString(R.string.overlay_site_grammar),
         "siteTatoeba" to context.getString(R.string.overlay_site_tatoeba),
+        "wholeSentence" to context.getString(R.string.overlay_whole_sentence),
+    )
+
+    /** The labels of whole-sentence.js; its expressions are named as `ExpressionLabel` is serialized. */
+    private fun wholeSentenceLabels(context: Context): Map<String, String> = mapOf(
+        "wholeSentenceListen" to context.getString(R.string.overlay_whole_sentence_listen),
+        "wholeSentenceStop" to context.getString(R.string.overlay_whole_sentence_stop),
+        "wholeSentenceShare" to context.getString(R.string.overlay_whole_sentence_share),
+        "wholeSentenceOpen" to context.getString(R.string.overlay_whole_sentence_open),
+        "wholeSentenceOr" to context.getString(R.string.overlay_whole_sentence_or),
+        "wholeSentenceUnknown" to context.getString(R.string.overlay_whole_sentence_unknown),
+        "wholeSentenceByLength" to context.getString(R.string.overlay_whole_sentence_by_length),
+        "wholeSentence_idiom" to context.getString(R.string.overlay_whole_sentence_idiom),
+        "wholeSentence_proverb" to context.getString(R.string.overlay_whole_sentence_proverb),
+        "wholeSentence_saying" to context.getString(R.string.overlay_whole_sentence_saying),
     )
 
     /** The names of the languages whose dictionaries gave entries of [results] (`LookupResult.fallbackLanguage`). */
@@ -258,7 +290,13 @@ object PageState {
         val compound: String = "",
         /** The language is written right to left: the text, headwords and readings run that way in their places. */
         val rightToLeft: Boolean = false,
+        val hasWholeSentence: Boolean = false,
+        /** Shown instead of results, a kanji and a message. */
+        val wholeSentence: WholeSentenceDto? = null,
     )
+
+    @Serializable
+    private data class WholeSentenceDto(val request: Int, val text: String)
 
     /** @property lang the script of [text] where the language has several, as the results' `lang`. */
     @Serializable

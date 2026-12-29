@@ -18,4 +18,15 @@
     <string name="overlay_composition_explanation">Explanation</string>
     <string name="overlay_no_model_import">No recognition model for this language is installed. Install or import one in Settings → Text recognition.</string>
     <string name="overlay_no_character">Character not found in any character dictionary. Install or import one in Dictionaries.</string>
+    <string name="overlay_whole_sentence">Whole sentence</string>
+    <string name="overlay_whole_sentence_listen">Listen to the sentence</string>
+    <string name="overlay_whole_sentence_stop">Stop listening</string>
+    <string name="overlay_whole_sentence_share">Share sentence</string>
+    <string name="overlay_whole_sentence_open">Open entry</string>
+    <string name="overlay_whole_sentence_or">Or:</string>
+    <string name="overlay_whole_sentence_unknown">Not in the dictionaries</string>
+    <string name="overlay_whole_sentence_by_length">No frequency dictionary is on: the sentence is divided into the longest words, which are not always the right ones.</string>
+    <string name="overlay_whole_sentence_idiom">Idiom</string>
+    <string name="overlay_whole_sentence_proverb">Proverb</string>
+    <string name="overlay_whole_sentence_saying">Saying</string>
 </resources>
