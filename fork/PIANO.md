@@ -315,9 +315,9 @@ funziona; nei log delle due app non compare testo della frase.
   distanziate comprese. Nella richiesta di traduzione lo spazio diventa una virgola. Resta fuori lo spazio così largo che il
   testo viene letto come due righe separate.
 - **Parola che contiene il carattere puntato.** Su 牲 il popup mostra prima 牺牲 (`WordAround`, con la divisione di "Frase
-  intera"), poi quello che mostrava già. Le ricerche dei caratteri vicini si riusano. Con CC-CEDICT e wordfreq, su un computer:
-  0,6 millisecondi prima, 1,1 ora muovendosi lungo una riga e 2,9 puntando un punto nuovo. Sul telefono il tempo è nei log
-  ("Lookup found").
+  intera"), poi quello che mostrava già. Le ricerche dei caratteri vicini si riusano. Con i dizionari compresi nell'app, su un
+  computer: 1,3 millisecondi prima, circa 2,2 ora muovendosi lungo una riga e circa 6 puntando un punto nuovo. Sul telefono
+  il tempo non è ancora misurato: è nei log ("Lookup found").
 - **得 letto děi** anche prima di un avverbio e del suo verbo (你得好好想想). Dopo un nome (妈妈得走了) resta "de".
 - **Parole tradizionali nella traduzione:** 噁心, 反覆, 回覆, 藉口, 衞, 閲.
 
