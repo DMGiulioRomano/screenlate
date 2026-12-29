@@ -471,6 +471,9 @@ class OverlayController(
         page = popup.page,
         lookup = lookup,
         player = anki.player,
+        translation = translation,
+        // As with the translate button: a note of the same sentence takes the translation shown here.
+        onTranslated = popupNotes.translationSession::setTranslation,
         isShowing = { popup.isShowing && !popup.isAudioEditorActive },
     )
 

@@ -13,7 +13,9 @@
  *   done: boolean,         nothing more will come
  *   byLength: boolean,     the words are only the longest ones
  *   message: string,       shown instead of the words
- *   listening: boolean     the phone is reading the sentence
+ *   listening: boolean,    the phone is reading the sentence
+ *   translation: { loading } | { text, lang } | { error }
+ *                          the automatic translation; missing when there is no translator
  * }
  * The view keeps in it what the user chose: `chosen` (division by section) and `opened` (expressions).
  */
@@ -40,7 +42,8 @@ const WholeSentenceView = (() => {
         }));
         const article = element('article', 'whole-sentence');
         if (page.lang) article.lang = page.lang;
-        article.append(text(sentence, sections, page), tools(sentence, page));
+        article.append(text(sentence, sections, page), tools(sentence, page), element('div', 'sentence-translation'));
+        drawTranslation(article, sentence, page);
         if (!sentence.done) {
             const loading = element('div', 'sentence-loading');
             loading.append(element('div', 'spinner'));
@@ -126,6 +129,39 @@ const WholeSentenceView = (() => {
         button.setAttribute('aria-pressed', String(listening));
     }
 
+    /**
+     * Shows the translation in its block in [parent]. Only this block changes, so a translation that comes late moves
+     * nothing the user is doing with the words. It always says that it is automatic.
+     */
+    function drawTranslation(parent, sentence, page) {
+        const { element } = page;
+        const box = parent.querySelector('.sentence-translation');
+        const translation = sentence.translation;
+        box.hidden = !translation;
+        if (!translation) {
+            box.replaceChildren();
+            return;
+        }
+        const head = element('div', 'sentence-translation-head');
+        head.append(element('span', 'chip', page.labelOf('wholeSentenceTranslation')));
+        if (translation.loading) {
+            const loading = element('div', 'translation-loading');
+            loading.append(element('div', 'spinner'), element('span', null, page.labelOf('translating')));
+            box.replaceChildren(head, loading);
+            return;
+        }
+        if (translation.error) {
+            box.replaceChildren(head, element('div', 'translation-error', translation.error));
+            return;
+        }
+        const copy = page.iconButton('copy-translation', page.icons.copy, page.labelOf('wholeSentenceCopyTranslation'));
+        copy.addEventListener('click', () => page.copy(translation.text));
+        head.append(copy);
+        const text = element('div', 'sentence-translation-text', translation.text);
+        if (translation.lang) text.lang = translation.lang;
+        box.replaceChildren(head, text);
+    }
+
     /** A word with its reading and first meaning; a tap opens its entry, or calls [action]. */
     function row(word, page, action = () => page.open(word)) {
         const { element } = page;
@@ -181,5 +217,5 @@ const WholeSentenceView = (() => {
         return line;
     }
 
-    return { view, drawListening, icon: ICONS.open };
+    return { view, drawListening, drawTranslation, icon: ICONS.open };
 })();

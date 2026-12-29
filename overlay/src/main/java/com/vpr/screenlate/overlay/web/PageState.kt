@@ -175,6 +175,8 @@ object PageState {
         "wholeSentenceListen" to context.getString(R.string.overlay_whole_sentence_listen),
         "wholeSentenceStop" to context.getString(R.string.overlay_whole_sentence_stop),
         "wholeSentenceShare" to context.getString(R.string.overlay_whole_sentence_share),
+        "wholeSentenceTranslation" to context.getString(R.string.overlay_translation_automatic),
+        "wholeSentenceCopyTranslation" to context.getString(R.string.overlay_translation_copy),
         "wholeSentenceOpen" to context.getString(R.string.overlay_whole_sentence_open),
         "wholeSentenceOr" to context.getString(R.string.overlay_whole_sentence_or),
         "wholeSentenceUnknown" to context.getString(R.string.overlay_whole_sentence_unknown),

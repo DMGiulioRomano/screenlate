@@ -95,6 +95,36 @@ button.composition-character:active {
     padding: 8px 0;
 }
 
+/* The automatic translation, between the sentence and its words. */
+.sentence-translation {
+    margin-bottom: 10px;
+    padding: 6px 10px 8px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    line-height: 1.45;
+}
+
+.sentence-translation[hidden] {
+    display: none;
+}
+
+.sentence-translation-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 28px;
+}
+
+.sentence-translation-head .icon-button {
+    width: 32px;
+    height: 28px;
+    margin-inline-end: -4px;
+}
+
+.sentence-translation-text {
+    white-space: pre-wrap;
+}
+
 .sentence-hint {
     margin-bottom: 6px;
     color: var(--muted);

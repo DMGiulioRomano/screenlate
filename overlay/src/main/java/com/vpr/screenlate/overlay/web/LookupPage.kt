@@ -290,6 +290,10 @@ class LookupPage internal constructor(
     /** What was read so far of the sentence of the view [request] (see `Popup.showWholeSentence`). */
     fun showWholeSentence(request: Int, read: JsonElement) = run("Popup.showWholeSentence($request, $read)")
 
+    /** The automatic translation in the view [request] (see `Popup.showSentenceTranslation`). */
+    fun showSentenceTranslation(request: Int, translation: JsonElement) =
+        run("Popup.showSentenceTranslation($request, $translation)")
+
     /** Whether the sentence of the view [request] is being read aloud. */
     fun setSentenceListening(request: Int, listening: Boolean) = run("Popup.setSentenceListening($request, $listening)")
 

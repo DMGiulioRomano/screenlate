@@ -14,6 +14,9 @@ const labels = {
     wholeSentenceOr: 'Or:',
     wholeSentenceUnknown: 'Not in the dictionaries',
     wholeSentenceByLength: 'Longest words',
+    wholeSentenceTranslation: 'Automatic translation',
+    wholeSentenceCopyTranslation: 'Copy the translation',
+    translating: 'Translating…',
 };
 
 // As the app sends them: what has its default value is missing.
@@ -329,4 +332,94 @@ test('a refined scan of the same word keeps the sentence open', () => {
     Popup.update(wordState({ theme: 'dark' }));
     assert.equal(rows().length, 4);
     assert.equal(page.document.documentElement.dataset.theme, 'dark');
+});
+
+const translation = () => find('.sentence-translation');
+
+test('without a translator the view has no translation block', () => {
+    open('我在研究生命。', [life]);
+    assert.equal(translation().hidden, true);
+    assert.equal(translation().textContent, '');
+    assert.equal(rows().length, 4);
+});
+
+test('the translation is between the sentence and its words and says that it is automatic', () => {
+    open('我在研究生命。', [life]);
+    Popup.showSentenceTranslation(1, { loading: true });
+    assert.equal(translation().hidden, false);
+    assert.equal(translation().textContent, 'Automatic translationTranslating…');
+    Popup.showSentenceTranslation(1, { text: 'Studio la vita.', service: 'Offline Translator', lang: 'it' });
+    assert.equal(find('.sentence-translation .chip').textContent, 'Automatic translation');
+    assert.equal(find('.sentence-translation-text').textContent, 'Studio la vita.');
+    assert.equal(find('.sentence-translation-text').lang, 'it');
+    const order = [...find('.whole-sentence').children].map(node => node.className);
+    assert.deepEqual(order.slice(0, 4), ['sentence-text', 'sentence-tools', 'sentence-translation', 'sentence-row']);
+});
+
+test('the words do not wait for the translation, nor the translation for the words', () => {
+    Popup.render(wordState());
+    Popup.push(sentenceState('我在研究生命。'));
+    Popup.showSentenceTranslation(1, { loading: true });
+    Popup.showWholeSentence(1, { sections: [life], done: true });
+    assert.equal(rows().length, 4);
+    assert.match(translation().textContent, /Translating…/);
+
+    Popup.push({ ...sentenceState('明天见。'), wholeSentence: { request: 2, text: '明天见。' } });
+    Popup.showSentenceTranslation(2, { text: 'A domani.' });
+    assert.equal(find('.sentence-translation-text').textContent, 'A domani.');
+    assert.notEqual(find('.sentence-loading'), null);
+    Popup.showWholeSentence(2, { sections: [one(word('明天', 'míngtiān', 'tomorrow'), word('见', 'jiàn', 'to see'), { text: '。' })], done: true });
+    assert.equal(find('.sentence-translation-text').textContent, 'A domani.');
+});
+
+test('a translation that comes late leaves the words as they are', () => {
+    open('别画蛇添足。', [one(word('别', 'bié', "don't"), snake, { text: '。' })]);
+    const row = content.querySelectorAll('.sentence-row')[1];
+    row.click();
+    Popup.showSentenceTranslation(1, { text: 'Non esagerare.' });
+    assert.equal(content.querySelectorAll('.sentence-row')[1], row);
+    assert.equal(rows().length, 6);
+    // The dictionary still explains the expression.
+    assert.equal(rows()[1], '画蛇添足 huàshétiānzú Idiom to ruin the effect by adding sth superfluous');
+});
+
+test('the translation is copied alone', () => {
+    open('我在研究生命。', [life]);
+    Popup.showSentenceTranslation(1, { text: 'Studio la vita.', sentence: '我在研究生命。' });
+    const copy = find('.sentence-translation .action-copy-translation');
+    assert.equal(copy.getAttribute('aria-label'), 'Copy the translation');
+    copy.click();
+    assert.deepEqual(calls('onCopy'), [['onCopy', 'Studio la vita.']]);
+});
+
+test('a failed translation says why and has nothing to copy', () => {
+    open('我在研究生命。', [life]);
+    Popup.showSentenceTranslation(1, { error: 'Chinese is missing.' });
+    assert.equal(find('.sentence-translation .translation-error').textContent, 'Chinese is missing.');
+    assert.equal(find('.sentence-translation .action-copy-translation'), null);
+    assert.equal(rows().length, 4);
+});
+
+test('a translation is text, never markup', () => {
+    open('我在研究生命。', [life]);
+    Popup.showSentenceTranslation(1, { text: '<b>a</b> & "b" < c' });
+    assert.equal(find('.sentence-translation-text').textContent, '<b>a</b> & "b" < c');
+    assert.equal(find('.sentence-translation-text').children.length, 0);
+});
+
+test('a translation goes only to the view it is for', () => {
+    Popup.render(wordState());
+    Popup.push(sentenceState('我在研究生命。'));
+    Popup.showSentenceTranslation(1, { loading: true });
+    // An entry covers the sentence: the translation is there on the way back.
+    Popup.push(wordState({ hasWholeSentence: false }));
+    Popup.showSentenceTranslation(1, { text: 'Studio la vita.' });
+    assert.equal(translation(), null);
+    page.document.getElementById('back').click();
+    assert.equal(find('.sentence-translation-text').textContent, 'Studio la vita.');
+    // The view of the first sentence is gone.
+    page.document.getElementById('back').click();
+    Popup.push({ ...sentenceState('明天见。'), wholeSentence: { request: 2, text: '明天见。' } });
+    Popup.showSentenceTranslation(1, { text: 'Studio la vita.' });
+    assert.equal(translation().hidden, true);
 });
