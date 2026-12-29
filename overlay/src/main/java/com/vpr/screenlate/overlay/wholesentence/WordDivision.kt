@@ -133,7 +133,9 @@ internal object WordDivision {
         }
 
         private fun cost(step: PlacedWord): Double = when {
-            step in alone -> if (ChineseText.isHan(text.codePointAt(step.start))) UNKNOWN_CHARACTER_COST else 0.0
+            step in alone -> text.codePointAt(step.start).let { character ->
+                if (ChineseText.isHan(character)) UNKNOWN_CHARACTER_COST else if (ChineseText.isWordCharacter(character)) LETTER_COST else 0.0
+            }
             else -> WORD_COST + ln((step.rank ?: UNLISTED_RANK).toDouble())
         }
     }
@@ -147,8 +149,11 @@ internal object WordDivision {
     /** More than any word costs, so a character is left alone only where no word has it. */
     private const val UNKNOWN_CHARACTER_COST = 20.0
 
-    /** A division that is this much less likely (a factor of e^4.5, about 90) is still worth showing. */
-    private const val MAX_EXTRA_COST = 4.5
+    /** Enough for a letter to go with the word that has it: T恤, not T and 恤. */
+    private const val LETTER_COST = 5.0
+
+    /** A division that is this much less likely (a factor of e^5, about 150) is still worth showing. */
+    private const val MAX_EXTRA_COST = 5.0
 
     /** Other divisions of one stretch that are kept, the likelier first. */
     private const val MAX_OTHERS = 3

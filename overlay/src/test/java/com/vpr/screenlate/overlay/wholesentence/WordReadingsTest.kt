@@ -27,10 +27,11 @@ class WordReadingsTest {
         assertThat(word("啊", "à" to 5, "ā" to 3, "a" to 1)(null, null)).isEqualTo("ā")
         assertThat(word("了", "le" to 3, "liǎo" to 5)(verb("来"), null)).isEqualTo("le")
         assertThat(word("了", "le" to 3, "liǎo" to 5)(other("不"), null)).isEqualTo("liǎo")
+        assertThat(word("了", "le" to 3, "liǎo" to 5)(verb("得"), null)).isEqualTo("le")
     }
 
     @Test
-    fun `the words around decide 过, 地, 只 and 长`() {
+    fun `the words around decide 过, 地, 只, 长 and 还`() {
         val guo = word("过", "Guō" to 0, "guò" to 8, "guo" to 1)
         assertThat(guo(verb("吃"), other("饭"))).isEqualTo("guo")
         assertThat(guo(other("他"), other("马路"))).isEqualTo("guò")
@@ -43,12 +44,16 @@ class WordReadingsTest {
         val chang = word("长", "cháng" to 6, "zhǎng" to 9)
         assertThat(chang(other("很"), null)).isEqualTo("cháng")
         assertThat(chang(other("草"), other("得"))).isEqualTo("zhǎng")
+        val hai = word("还", "Huán" to 0, "hái" to 5, "huán" to 5)
+        assertThat(hai(other("我"), verb("想"))).isEqualTo("hái")
+        assertThat(hai(other("我"), other("钱"))).isEqualTo("huán")
     }
 
     @Test
     fun `a name is the last choice, the reading with more meanings the first`() {
         assertThat(word("行", "háng" to 1, "xíng" to 5)(null, null)).isEqualTo("xíng")
         assertThat(word("和", "Hé" to 3, "hé" to 2)(null, null)).isEqualTo("hé")
+        assertThat(word("相", "Xiāng" to 1, "xiāng" to 1, "xiàng" to 4)(null, null)).isEqualTo("xiāng")
         assertThat(word("李", "Lǐ" to 0)(null, null)).isEqualTo("Lǐ")
     }
 
@@ -58,8 +63,7 @@ class WordReadingsTest {
         assertThat(word("故事", "gùshì" to 1, "gùshi" to 1)(null, null)).isEqualTo("gùshi")
         assertThat(word("精神", "jīngshén" to 9, "jīngshen" to 3)(null, null)).isEqualTo("jīngshén")
         // Another reading, not the same one said lightly.
-        assertThat(word("结果", "jiēguǒ" to 1, "jiéguo" to 1)(null, null)).isEqualTo("jiéguo")
-        assertThat(word("大夫", "dàfū" to 1, "dàifu" to 1)(null, null)).isEqualTo("dàfū")
+        assertThat(word("片子", "piānzǐ" to 1, "piànzi" to 1)(null, null)).isEqualTo("piānzǐ")
     }
 
     @Test

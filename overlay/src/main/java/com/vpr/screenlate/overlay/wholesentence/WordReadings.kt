@@ -2,6 +2,7 @@ package com.vpr.screenlate.overlay.wholesentence
 
 import com.vpr.screenlate.core.common.language.LanguageSupport
 import com.vpr.screenlate.dictionary.api.model.LookupResult
+import java.text.Normalizer
 
 /** One reading of a word, with what the word's first dictionary says about it. */
 internal class WordReading(val result: LookupResult, val definitions: Definitions) {
@@ -23,13 +24,14 @@ internal class WordReadings(private val support: LanguageSupport) {
     fun choose(text: String, readings: List<WordReading>, before: NextWord?, after: NextWord?): WordReading {
         val first = readings.first()
         if (readings.all { it.reading == first.reading }) return first
-        val wanted = byGrammar(text, before, after) ?: USUAL[text]
-        wanted?.let { reading -> readings.firstOrNull { same(it.reading, reading) } }?.let { return it }
         // A capital letter starts the reading of a name.
         val common = readings.filterNot { it.reading.firstOrNull()?.isUpperCase() == true }.ifEmpty { readings }
+        val wanted = byGrammar(text, before, after) ?: USUAL[text]
+        wanted?.let { reading -> common.firstOrNull { same(it.reading, reading) } }?.let { return it }
         val best = common.maxBy { it.definitions.own }
         // 东西 is dōngxi, not dōngxī: speech drops the tone of the last syllable where the dictionary has both.
-        return common.filter { it.definitions.own >= best.definitions.own && sameLetters(it, best) }.minBy { tones(it.reading) }
+        return common.filter { it.definitions.own >= best.definitions.own && isLighter(it.reading, best.reading) }
+            .minBy { it.reading.decomposed().length }
     }
 
     private fun byGrammar(text: String, before: NextWord?, after: NextWord?): String? = when (text) {
@@ -40,19 +42,26 @@ internal class WordReadings(private val support: LanguageSupport) {
         }
         "地" -> if (before != null && after?.isVerb == true) "de" else "dì"
         "过", "過" -> if (before?.isVerb == true) "guo" else "guò"
-        "了" -> if (before != null && before.text.last() in "不得") "liǎo" else "le"
+        "了" -> if (before != null && (before.text.last() == '不' || before.text.length > 1 && before.text.last() == '得')) "liǎo" else "le"
         "只" -> if (before != null && before.text.last() in BEFORE_COUNTED) "zhī" else "zhǐ"
         "长", "長" -> if (after != null && after.text.first() in "出得成") "zhǎng" else null
+        "还", "還" -> if (after != null && after.text.first() in "钱錢书書债債了给給") "huán" else "hái"
         else -> if (before != null) PARTICLES[text] else null
     }
 
     private fun same(a: String, b: String) = support.normalizeReading(a) == support.normalizeReading(b)
 
-    private fun sameLetters(a: WordReading, b: WordReading) = support.readingKey(a.reading) == support.readingKey(b.reading)
+    /** Whether [reading] is [full], or that without the tones of some syllables. */
+    private fun isLighter(reading: String, full: String): Boolean {
+        val light = reading.decomposed()
+        var index = 0
+        for (c in full.decomposed()) {
+            if (light.getOrNull(index) == c) index++ else if (c !in TONE_MARKS) return false
+        }
+        return index == light.length
+    }
 
-    /** The syllables of [reading] with a tone mark. */
-    private fun tones(reading: String): Int =
-        java.text.Normalizer.normalize(reading, java.text.Normalizer.Form.NFD).count { it in TONE_MARKS }
+    private fun String.decomposed(): String = Normalizer.normalize(this, Normalizer.Form.NFD)
 
     private companion object {
         const val TONE_MARKS = "\u0304\u0301\u030C\u0300"
@@ -69,7 +78,6 @@ internal class WordReadings(private val support: LanguageSupport) {
             "的" to "de", "着" to "zhe", "著" to "zhe", "吗" to "ma", "嗎" to "ma", "吧" to "ba", "呢" to "ne", "啊" to "a",
             "啦" to "la", "嘛" to "ma", "呀" to "ya", "哦" to "o", "喔" to "o", "哇" to "wa", "耶" to "ye", "哟" to "yo",
             "喲" to "yo", "咯" to "lo", "呗" to "bei", "唄" to "bei", "啰" to "luo", "囉" to "luo", "喽" to "lou", "嘍" to "lou",
-            "哪" to "nǎ",
         )
 
         /**
@@ -82,6 +90,7 @@ internal class WordReadings(private val support: LanguageSupport) {
             "空" to "kōng", "倒" to "dào", "数" to "shù", "數" to "shù", "处" to "chù", "處" to "chù", "尽" to "jǐn",
             "几" to "jǐ", "幾" to "jǐ", "雨" to "yǔ", "教授" to "jiàoshòu", "教学" to "jiàoxué", "教學" to "jiàoxué",
             "女人" to "nǚrén", "人家" to "rénjia", "老公" to "lǎogōng", "看好" to "kànhǎo",
+            "地方" to "dìfang", "生意" to "shēngyi", "大夫" to "dàifu",
         )
     }
 }

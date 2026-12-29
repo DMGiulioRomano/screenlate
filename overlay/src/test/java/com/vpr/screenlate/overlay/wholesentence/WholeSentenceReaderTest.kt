@@ -46,7 +46,8 @@ class WholeSentenceReaderTest {
         word("说", "shuō", "to speak", 23)
         word("曹操", "CáoCāo", "Cao Cao", 8063)
         word("到", "dào", "to arrive", 27)
-        word("T恤", "Txù", "T-shirt", 20_000)
+        word("T恤", "Txù", "T-shirt", null)
+        word("恤", "xù", "sympathy", 9000)
         word("个", "gè", "(measure word)", 30)
     }
 
