@@ -30,7 +30,7 @@ internal class WordReadings(private val support: LanguageSupport) {
         // A capital letter starts the reading of a name.
         val common = readings.filterNot { it.reading.firstOrNull()?.isUpperCase() == true }.ifEmpty { readings }
         val wanted = byGrammar(text, before, after) ?: USUAL[text]
-        wanted?.let { reading -> common.firstOrNull { same(it.reading, reading) } }?.let { return it }
+        wanted?.let { reading -> (common + readings).firstOrNull { same(it.reading, reading) } }?.let { return it }
         val best = common.maxBy { it.definitions.own }
         // 东西 is dōngxi, not dōngxī: speech drops the tone of the last syllable where the dictionary has both.
         return common.filter { it.definitions.own >= best.definitions.own && isLighter(it.reading, best.reading) }
@@ -93,6 +93,10 @@ internal class WordReadings(private val support: LanguageSupport) {
             "几" to "jǐ", "幾" to "jǐ", "雨" to "yǔ", "喝" to "hē", "藏" to "cáng", "转" to "zhuǎn", "轉" to "zhuǎn",
             "卡" to "kǎ", "供" to "gōng", "儿" to "ér", "兒" to "ér", "圣" to "shèng", "聖" to "shèng", "吓" to "xià", "嚇" to "xià",
             "术" to "shù", "術" to "shù", "夫" to "fū", "么" to "me", "麼" to "me", "率" to "lǜ",
+            "衣" to "yī", "妻" to "qī", "担" to "dān", "擔" to "dān", "挑" to "tiāo", "涨" to "zhǎng", "漲" to "zhǎng", "炮" to "pào",
+            "喷" to "pēn", "噴" to "pēn", "趟" to "tàng", "扛" to "káng", "咳" to "ké", "唉" to "āi", "哄" to "hǒng", "溜" to "liū",
+            "淋" to "lín", "衰" to "shuāi", "哑" to "yǎ", "啞" to "yǎ", "菌" to "jūn", "症" to "zhèng", "校" to "xiào",
+            "冯" to "féng", "馮" to "féng", "贾" to "jiǎ", "賈" to "jiǎ", "陆" to "lù", "陸" to "lù",
             "教授" to "jiàoshòu", "教学" to "jiàoxué", "教學" to "jiàoxué",
             "女人" to "nǚrén", "人家" to "rénjia", "老公" to "lǎogōng", "看好" to "kànhǎo",
             "地方" to "dìfang", "生意" to "shēngyi", "大夫" to "dàifu",

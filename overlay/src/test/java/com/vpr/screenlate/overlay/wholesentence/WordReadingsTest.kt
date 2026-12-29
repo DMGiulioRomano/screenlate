@@ -74,6 +74,8 @@ class WordReadingsTest {
         assertThat(word("没", "mò" to 5, "méi" to 1)(null, null)).isEqualTo("méi")
         assertThat(word("藏", "zàng" to 3, "cáng" to 2)(null, null)).isEqualTo("cáng")
         assertThat(word("喝", "hē" to 1, "hè" to 2)(null, null)).isEqualTo("hē")
+        // A name far more often than a word.
+        assertThat(word("冯", "Féng" to 1, "píng" to 2)(null, null)).isEqualTo("Féng")
         // Not among the dictionary's readings.
         assertThat(word("没", "mò" to 5, "mú" to 1)(null, null)).isEqualTo("mò")
     }
