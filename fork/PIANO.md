@@ -11,7 +11,7 @@ merge e la prova sul telefono.
 | 2e | Aggiornamenti da un archivio F-Droid nostro | fatto: il telefono si aggiorna da lì |
 | 3 | Schermata "frase intera" | fatto: provata sul telefono, restano copia, condividi e note Anki |
 | 4 | Traduzione della frase sul telefono | fatto: provata sul telefono e pubblicata nell'archivio, vedi sotto cosa resta |
-| 4b | Correzioni nate dalla prova su video veri | scritte, da provare sul telefono |
+| 4b | Correzioni nate dalla prova su video veri | provate sul telefono, da riprovare gli spazi dei sottotitoli |
 
 ## Cosa vuole l'utente
 
@@ -309,17 +309,24 @@ funziona; nei log delle due app non compare testo della frase.
 - **Sottotitoli bilingui.** La traduzione stampata sopra o sotto il cinese finiva nella frase: le due righe sono così vicine
   che il riconoscimento ne fa un paragrafo. Ora il cinese le separa per scrittura (`BilingualLines`), quindi l'altra lingua
   resta fuori anche da copia, ascolto, traduzione e note. Un nome latino o un numero su una riga sua fra due righe cinesi resta.
-- **Spazi al posto delle virgole.** Li perde il modello: su sottotitoli generati legge un terzo degli spazi larghi 0,3 caratteri
-  e tre quarti di quelli larghi quasi un carattere. `PrintedPauses` li rimette con la distanza fra i caratteri e con la
-  probabilità di uno spazio che il modello calcola comunque: 9 su 10, e nessuno di troppo su circa 17.000 coppie, lettere
-  distanziate comprese. Nella richiesta di traduzione lo spazio diventa una virgola. Resta fuori lo spazio così largo che il
-  testo viene letto come due righe separate.
+- **Spazi al posto delle virgole.** Li perde il modello: li legge di rado, soprattutto quelli stretti. `PrintedPauses` li
+  rimette con la distanza fra i caratteri e con la probabilità di uno spazio che il modello calcola comunque. La prima
+  regola trovava 88 spazi su 100 su sottotitoli generati e puliti, ma **2 su 7 su un video vero** (telefono, 29/12/2026).
+  Rifatta la misura con le stesse frasi in grassetto con bordo nero su fotogrammi compressi in H.264, spazi di 0,22-0,30
+  caratteri: 38 su 100. Li scartava la soglia sulla probabilità, ora 0,02 invece di 0,1, con lo spazio che deve spiccare sul
+  resto della riga: 68 su 100, e nessuno di troppo su circa 63.000 coppie senza spazio nelle righe lette bene, comprese
+  lettere distanziate e colonne verticali. Più in basso cominciano gli spazi inventati. Sul video vero è da riprovare. Nella
+  richiesta di traduzione lo spazio diventa una virgola. Resta fuori lo spazio così largo che il testo viene letto come due
+  righe separate.
 - **Parola che contiene il carattere puntato.** Su 牲 il popup mostra prima 牺牲 (`WordAround`, con la divisione di "Frase
   intera"), poi quello che mostrava già. Le ricerche dei caratteri vicini si riusano. Con i dizionari compresi nell'app, su un
-  computer: 1,3 millisecondi prima, circa 2,2 ora muovendosi lungo una riga e circa 6 puntando un punto nuovo. Sul telefono
-  il tempo non è ancora misurato: è nei log ("Lookup found").
+  computer: 1,3 millisecondi prima, circa 2,2 ora muovendosi lungo una riga e circa 6 puntando un punto nuovo. Sul telefono:
+  mediana 16 millisecondi, massimo 78.
 - **得 letto děi** anche prima di un avverbio e del suo verbo (你得好好想想). Dopo un nome (妈妈得走了) resta "de".
 - **Parole tradizionali nella traduzione:** 噁心, 反覆, 回覆, 藉口, 衞, 閲.
+
+**Provato sul telefono il 29/12/2026** (APK `09637ba`): vanno bene sottotitoli bilingui, parola puntata, 得, parole
+tradizionali e velocità. Restano da riprovare gli spazi, con la regola nuova.
 
 **Fatto quando:** le prove elencate nella pull request passano sul telefono.
 
