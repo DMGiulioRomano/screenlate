@@ -270,11 +270,22 @@ Com'è fatto (`overlay/.../translate`):
 
 **Quanto è affidabile la conversione.** Misurata il 29/12/2026 su circa 66.000 frasi semplificate (recensioni e giornali del
 pacchetto `snownlp`), portate in tradizionale con OpenCC e riconvertite: tornano identiche il 98,5% con la grafia standard e
-di Taiwan, il 96,9% con quella di Hong Kong. Meno di 2 caratteri su mille sono diversi, e quasi sempre sono varianti che il
-modello può non conoscere: 反覆 resta 覆, 藉口 resta 藉, 噁心 diventa 𫫇心, 衞 e 閲 di Hong Kong restano così. 著 diventa sempre
-着, quindi 著名 si chiede come 着名.
+di Taiwan, il 96,9% con quella di Hong Kong. Meno di 2 caratteri su mille sono diversi. Quasi sempre non cambia nulla: 著名
+diventa 着名 e si traduce bene. Alcuni caratteri però il modello non li riconosce e la parola sparisce dalla traduzione: 噁心
+diventa 𫫇心 e "nausea" si perde, 反覆 resta 覆 e "ripetutamente" si perde. Lo stesso può succedere con 藉口, 回覆 e con le
+grafie di Hong Kong 衞 e 閲. Si può correggere con un piccolo elenco di caratteri, da decidere.
 
-**Resta da fare:** provarlo sul telefono, con le frasi vere e guardando i log delle due app.
+**Provato in un emulatore il 29/12/2026** con l'APK arm64 0.9.0 di F-Droid e i modelli veri, su Android 15 e 16: app assente, la stessa app firmata con
+un'altra chiave, installata mentre Screenlate è aperto, lingue mancanti, processo ucciso a metà, scollegamento, app tolta. 26
+frasi tradotte in italiano e in inglese; la prima ha richiesto 4,6 secondi, le altre da 0,3 a 3. Nei log di sistema di
+entrambe le app non c'era testo delle frasi o delle traduzioni. Negli emulatori di Android 11 e 14 il motore si chiude con un
+errore, quasi certamente perché lì il processore ARM è simulato: Android 11 va quindi provato sul telefono vero.
+
+**Com'è la traduzione:** buona sulle frasi semplici, sbagliata su molti modi di dire, come previsto. 他吃醋了 "Era geloso", ma
+你这样做是画蛇添足 "Lo fai dipingendo i serpenti", 昨天老板炒了他的鱿鱼 "Il capo ha sparato ieri i suoi calamari", 他骑在马上
+"Stava cavalcando subito". Tutti i risultati sono nella pull request del passo 4.
+
+**Resta da provare sul telefono:** Android 11 vero, velocità e memoria, popup sopra le altre app, note Anki, log delle due app.
 
 Dopo, se serve: includere il motore di traduzione nell'app, per non dipendere da un'altra app che ha accesso alla rete.
 
