@@ -87,6 +87,18 @@ class BrokenSentenceTest {
         }
     }
 
+    /** Subtitles have a space for a comma; recognition gives the parts as words. */
+    @Test
+    fun `a space inside a line stays in the sentence and in the note`() {
+        val box = Box(0f, 0f, 400f, 40f)
+        fun line(vararg parts: String) = OcrLine(
+            parts.mapIndexed { index, part -> OcrWord(part, if (index < parts.lastIndex) " " else "", box) }, box, vertical = false,
+        )
+        val layout = TextLayout(page(listOf(OcrParagraph(listOf(line("够了", "今晚的事", "不许传出去"))))))
+        assertThat(BrokenSentence.around(layout, layout.at("今晚"), 2, Language.CHINESE)).isEqualTo("够了 今晚的事 不许传出去")
+        assertThat(noteSentence(layout, layout.at("今晚"))).isEqualTo("够了 今晚的事 不许传出去")
+    }
+
     private fun noteSentence(layout: TextLayout, position: TextPosition): String {
         val (text, start) = layout.paragraphText(position)
         return Sentence.extract(text, start, 1, Language.CHINESE).text

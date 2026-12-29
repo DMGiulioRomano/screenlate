@@ -10,6 +10,7 @@ object ChineseSupport : LanguageSupport {
     override val glyph = "中"
     override val wordSeparator = ""
     override val ocrScript = OcrScript.CHINESE
+    override val spacesArePauses = true
     override val flagCountries = listOf("cn", "tw", "hk", "sg")
     override val searchResolution = SearchResolution.LETTER
     override val hasCharacterEntries = true

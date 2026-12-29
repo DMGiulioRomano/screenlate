@@ -3,6 +3,7 @@ package com.vpr.screenlate.core.ocr.paddle
 import android.graphics.Bitmap
 import android.os.SystemClock
 import com.vpr.screenlate.core.common.Language
+import com.vpr.screenlate.core.common.language.support
 import com.vpr.screenlate.core.common.log.Log
 import com.vpr.screenlate.core.ocr.OcrPage
 import com.vpr.screenlate.core.ocr.mnn.MnnNetwork
@@ -76,6 +77,7 @@ class PaddleOcrEngine @Inject constructor() : ModelOcrEngine {
                         recognizer = Mnn(recognizer.network),
                         dictionary = recognizer.dictionary,
                         thresholds = detector.thresholds,
+                        spacesArePauses = language.support.spacesArePauses,
                     ).recognize(image)
                     if (recognizer.rightToLeft) readingOrder(page) else page
                 }

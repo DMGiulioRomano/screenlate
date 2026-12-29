@@ -44,6 +44,12 @@ interface LanguageSupport {
      */
     val ocrSpaceGap: Float? get() = null
 
+    /**
+     * Whether a space between two characters of the script stands for a pause (Chinese subtitles, which have one for a
+     * comma), so that on-device recognition looks for those its model leaves out.
+     */
+    val spacesArePauses: Boolean get() = false
+
     /** On-device recognizer to use. */
     val ocrScript: OcrScript
 

@@ -93,6 +93,13 @@ class WholeSentenceReaderTest {
             .containsExactly("银行" to "yínháng", "行长" to "hángzhǎng", "很" to "hěn", "行" to "xíng", "了" to "le").inOrder()
     }
 
+    @Test
+    fun `no word goes over a space`() = runTest {
+        dictionary.word("生的", "shēngde", "raw", 100)
+        assertThat(words("他在研究 生命").map { it.text }).containsExactly("他", "在", "研究", " ", "生命").inOrder()
+        assertThat(words("我在研究生 的行长").map { it.text }).containsExactly("我", "在", "研究生", " ", "的", "行长").inOrder()
+    }
+
     /** Rows of Wiktionary's: a lookup of 在 gives the entry of 再 too, which CC-CEDICT says more about. */
     private fun commonWordsWithRedirects() = dictionary.apply {
         word("能", "néng", "can", 48)

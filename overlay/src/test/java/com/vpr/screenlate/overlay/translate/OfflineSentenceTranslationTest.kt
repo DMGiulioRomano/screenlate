@@ -147,6 +147,26 @@ class OfflineSentenceTranslationTest {
     }
 
     @Test
+    fun `a space between two chinese characters is asked for as a comma and shown as a space`() = runTest {
+        val translation = translation()
+        val asked = mapOf(
+            "大伯 不能就这样完了" to "大伯，不能就这样完了",
+            "够了 今晚的事\u3000不许传出去" to "够了，今晚的事，不许传出去",
+            "大伯 不能這樣說" to "大伯，不能这样说",
+            // No pause: Latin text, a number, punctuation that is there already, and letters set apart.
+            "我用 iPhone 拍了 3 张" to "我用 iPhone 拍了 3 张",
+            "够了！ 今晚的事" to "够了！ 今晚的事",
+            "每 个 字 都 分 开" to "每个字都分开",
+            // A word said again and again is no title.
+            "不 不 不 我不去" to "不，不，不，我不去",
+        )
+        for (sentence in asked.keys) {
+            assertThat(translation.forPopup(string, sentence, Language.CHINESE).text("sentence")).isEqualTo(sentence)
+        }
+        assertThat(service.requests.map { it.html }).containsExactlyElementsIn(asked.values).inOrder()
+    }
+
+    @Test
     fun `each problem has its own message`() = runTest {
         val translation = translation()
         suspend fun messageFor(sentence: String) = (translation.chinese(sentence) as TranslationResult.Failure).message
