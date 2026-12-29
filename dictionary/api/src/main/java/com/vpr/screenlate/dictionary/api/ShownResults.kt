@@ -77,7 +77,8 @@ internal fun LookupResult.isReadingless(): Boolean = term.isReadingless()
  * Results of the same word (expression and reading, see [LanguageSupport.normalizeReading]) as one entry in the place
  * of the first: a respelled word ([asShown]) meets the dictionaries that list its spelling itself, spellings of the
  * text may find a word twice, and dictionaries space readings differently. Definitions, frequencies and
- * pronunciations of the later ones join it unless it has them already.
+ * pronunciations of the later ones join it unless it has them already. A word comes before the name it is as well
+ * ([wordsBeforeNames]).
  */
 internal fun List<LookupResult>.mergeSameWords(dictionaryOrder: List<String>, support: LanguageSupport): List<LookupResult> {
     val unambiguousReadings = groupBy { it.term.expression }
@@ -90,7 +91,7 @@ internal fun List<LookupResult>.mergeSameWords(dictionaryOrder: List<String>, su
         .mapValues { it.value.first() }
 
     val merged = LinkedHashMap<Pair<String, String>, LookupResult>()
-    for (result in this) {
+    for (result in wordsBeforeNames(support)) {
         val reading = if (!result.isReadingless()) {
             support.normalizeReading(result.term.reading)
         } else {
@@ -111,6 +112,31 @@ internal fun List<LookupResult>.mergeSameWords(dictionaryOrder: List<String>, su
         }
     }
     return merged.values.toList()
+}
+
+/**
+ * The results with a word in the place of a name before it that is the same but for its capital letters: CC-CEDICT has
+ * 能 as Néng, a surname, and as néng, "can". Only where one dictionary has both, as another one may write names in lower
+ * case (Wiktionary's dàbǎn for 大阪).
+ */
+private fun List<LookupResult>.wordsBeforeNames(support: LanguageSupport): List<LookupResult> {
+    fun LookupResult.capitals() = term.reading.count { it.isUpperCase() }
+    fun LookupResult.isAlso(name: LookupResult) = term.expression == name.term.expression && matched == name.matched &&
+        support.normalizeReading(term.reading) == support.normalizeReading(name.term.reading) &&
+        term.glossaries.any { own -> name.term.glossaries.any { it.dictionary == own.dictionary } }
+
+    val ordered = toMutableList()
+    for (index in indices) {
+        val name = ordered[index]
+        val capitals = name.capitals()
+        if (capitals == 0) continue
+        val word = (index + 1..lastIndex)
+            .filter { ordered[it].capitals() < capitals && ordered[it].isAlso(name) }
+            .minByOrNull { ordered[it].capitals() } ?: continue
+        ordered[index] = ordered[word]
+        ordered[word] = name
+    }
+    return ordered
 }
 
 /**

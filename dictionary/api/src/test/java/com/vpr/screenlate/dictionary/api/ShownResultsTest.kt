@@ -94,7 +94,7 @@ class ShownResultsTest {
     }
 
     @Test
-    fun `a word that is a surname too is one entry with the reading and the definitions of the first`() {
+    fun `a word that is a surname too has its own reading, and its own definitions come first`() {
         // What the popup and notes ({reading}, {glossary}, {sentence-furigana}) get.
         val results = listOf(
             result("能", "Néng", "CC-CEDICT", meaning = "surname Neng", frequency = 48),
@@ -102,11 +102,24 @@ class ShownResultsTest {
             result("能", "néng", "Wiktionary", meaning = "to be able to"),
         )
 
-        val merged = results.mergeSameWords(order, chinese).single()
+        for (found in listOf(results, listOf(results[0], results[2], results[1]), listOf(results[1], results[0], results[2]))) {
+            val merged = found.mergeSameWords(order, chinese).single()
+            assertThat(merged.term.reading).isEqualTo("néng")
+            assertThat(merged.term.glossaries.map { it.content })
+                .containsExactly("""["can"]""", """["surname Neng"]""", """["to be able to"]""").inOrder()
+            assertThat(merged.term.frequencies).hasSize(1)
+        }
+    }
 
-        assertThat(merged.term.reading).isEqualTo("Néng")
-        assertThat(merged.term.glossaries.map { it.content }).containsExactly("""["surname Neng"]""", """["can"]""", """["to be able to"]""").inOrder()
-        assertThat(merged.term.frequencies).hasSize(1)
+    @Test
+    fun `a word that is a surname too keeps its place among the results`() {
+        val results = listOf(
+            result("还", "Huán", "CC-CEDICT", meaning = "surname Huan"),
+            result("还", "hái", "CC-CEDICT", meaning = "still"),
+            result("还", "huán", "CC-CEDICT", meaning = "to pay back"),
+        )
+
+        assertThat(results.mergeSameWords(order, chinese).map { it.term.reading }).containsExactly("huán", "hái").inOrder()
     }
 
     @Test
@@ -114,6 +127,14 @@ class ShownResultsTest {
         val results = listOf(result("大阪", "Dàbǎn", "CC-CEDICT"), result("大阪", "dàbǎn", "Wiktionary"), result("大阪", "dàbǎn", "Wiktionary"))
 
         assertThat(results.mergeSameWords(order, chinese).single().term.reading).isEqualTo("Dàbǎn")
+        assertThat(listOf(result("北京", "Běijīng", "CC-CEDICT")).mergeSameWords(order, chinese).single().term.reading).isEqualTo("Běijīng")
+    }
+
+    @Test
+    fun `readings that differ in capitals stay apart outside Chinese`() {
+        val results = listOf(result("Essen", "Essen", "Wiktionary"), result("Essen", "essen", "Wiktionary"))
+
+        assertThat(results.mergeSameWords(order, Language.GERMAN.support)).isEqualTo(results)
     }
 
     @Test
