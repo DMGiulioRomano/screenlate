@@ -47,6 +47,8 @@ class WordReadingsTest {
         val hai = word("还", "Huán" to 0, "hái" to 5, "huán" to 5)
         assertThat(hai(other("我"), verb("想"))).isEqualTo("hái")
         assertThat(hai(other("我"), other("钱"))).isEqualTo("huán")
+        assertThat(hai(other("行长"), other("了"))).isEqualTo("huán")
+        assertThat(hai(other("我"), verb("了解"))).isEqualTo("hái")
     }
 
     @Test

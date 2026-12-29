@@ -48,7 +48,8 @@ internal class WordReadings(private val support: LanguageSupport) {
         "了" -> if (before != null && (before.text.last() == '不' || before.text.length > 1 && before.text.last() == '得')) "liǎo" else "le"
         "只" -> if (before != null && before.text.last() in BEFORE_COUNTED) "zhī" else "zhǐ"
         "长", "長" -> if (after != null && after.text.first() in "出得成") "zhǎng" else null
-        "还", "還" -> if (after != null && after.text.first() in "钱錢书書债債了给給") "huán" else "hái"
+        // 还了 is "paid back", but 还了解 "also understands".
+        "还", "還" -> if (after != null && (after.text == "了" || after.text.first() in "钱錢书書债債给給")) "huán" else "hái"
         else -> if (before != null) PARTICLES[text] else null
     }
 
