@@ -19,7 +19,8 @@ internal fun LookupResult.asShown(support: LanguageSupport): LookupResult {
         deinflected = matched,
         trace = emptyList(),
         otherTraces = emptyList(),
-        term = term.copy(expression = matched, reading = reading),
+        // An entry without a reading has its headword there.
+        term = term.copy(expression = matched, reading = if (term.reading == term.expression) matched else reading),
     )
 }
 

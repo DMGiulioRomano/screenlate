@@ -94,6 +94,15 @@ class ShownResultsTest {
     }
 
     @Test
+    fun `a word without a reading has none under its other spelling either`() {
+        // Entries without a reading come with their headword in its place.
+        val shown = result("看著", "看著", "Wiktionary", matched = "看着", trace = listOf(Transform("Simplified-Chinese", form = true))).asShown(chinese)
+
+        assertThat(shown.term.expression).isEqualTo("看着")
+        assertThat(shown.isReadingless()).isTrue()
+    }
+
+    @Test
     fun `a word that is a surname too has its own reading, and its own definitions come first`() {
         // What the popup and notes ({reading}, {glossary}, {sentence-furigana}) get.
         val results = listOf(
