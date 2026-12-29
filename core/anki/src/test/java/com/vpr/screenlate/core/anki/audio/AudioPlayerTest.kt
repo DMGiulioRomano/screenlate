@@ -29,12 +29,40 @@ class AudioPlayerTest {
         val dispatcher = UnconfinedTestDispatcher(testScheduler)
         val player = AudioPlayer(folder.newFolder(), AudioSettingsRepository(MemoryDataStore()), playback,
             speech, { FakeOutput() }, dispatcher, dispatcher)
-        val request = async { player.play(speechRequest) }
+        var ended = 0
+        val request = async { player.play(speechRequest) { ended++ } }
         runCurrent()
         speech.preparation!!.complete(true)
         assertThat(request.await()).isTrue()
         assertThat(speech.liveStarts).isEqualTo(1)
+        assertThat(ended).isEqualTo(1)
         assertThat(playback.acquire { true }?.isCurrent).isTrue()
+    }
+
+    @Test
+    fun theEndIsToldOnceWhetherPlayedStoppedOrReplacedAndNotWhenNothingStarted() = runTest {
+        val playback = PlaybackCoordinator()
+        val dispatcher = UnconfinedTestDispatcher(testScheduler)
+        val outputs = mutableListOf<FakeOutput>()
+        val speech = FakeSpeech()
+        val clip = Pronunciation.Clip(AudioClip(folder.newFile("sound.wav").apply { writeBytes(byteArrayOf(1, 2)) }, "wav", "fixture"))
+        val player = AudioPlayer(folder.newFolder(), AudioSettingsRepository(MemoryDataStore()), playback,
+            speech, { FakeOutput().also(outputs::add) }, dispatcher, dispatcher)
+        val ended = mutableListOf<String>()
+        assertThat(player.play(clip) { ended += "played" }).isTrue()
+        outputs.last().ready()
+        assertThat(ended).isEmpty()
+        outputs.last().finished()
+        assertThat(ended).containsExactly("played")
+        assertThat(player.play(clip) { ended += "stopped" }).isTrue()
+        player.stop()
+        assertThat(ended).containsExactly("played", "stopped").inOrder()
+        assertThat(player.play(clip) { ended += "replaced" }).isTrue()
+        val next = checkNotNull(playback.acquire { true })
+        assertThat(ended).containsExactly("played", "stopped", "replaced").inOrder()
+        next.close()
+        assertThat(player.play(clip, { false }) { ended += "never" }).isFalse()
+        assertThat(ended).hasSize(3)
     }
 
     @Test

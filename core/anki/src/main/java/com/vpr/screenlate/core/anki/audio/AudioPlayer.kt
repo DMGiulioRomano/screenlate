@@ -48,9 +48,17 @@ class AudioPlayer internal constructor(
     private var cleaned = false
     private var active: Operation? = null
 
-    /** False if preparation, output ownership or private synthesis could not be submitted. */
-    suspend fun play(pronunciation: Pronunciation, canStart: () -> Boolean = { true }): Boolean = withContext(main) {
-        val op = Operation(canStart)
+    /**
+     * False if preparation, output ownership or private synthesis could not be submitted.
+     *
+     * @param onEnded called on the main thread once what was submitted has played to its end or was stopped.
+     */
+    suspend fun play(
+        pronunciation: Pronunciation,
+        canStart: () -> Boolean = { true },
+        onEnded: () -> Unit = {},
+    ): Boolean = withContext(main) {
+        val op = Operation(canStart, onEnded)
         op.lease = playback.acquire { stopOperation(op) } ?: return@withContext false
         active = op
         var submitted = false
@@ -58,6 +66,9 @@ class AudioPlayer internal constructor(
             val work = scope.async { prepareAndPlay(op, pronunciation) }
             op.job = work
             submitted = work.await()
+            op.submitted = submitted
+            // A very short one is over before this.
+            if (submitted && op.released) onEnded()
             submitted
         } catch (cancelled: CancellationException) {
             currentCoroutineContext().ensureActive()
@@ -137,16 +148,18 @@ class AudioPlayer internal constructor(
             op.released = true
             op.lease?.close()
             if (active === op) active = null
+            if (op.submitted) op.onEnded()
             true
         }
     }
 
-    private class Operation(val canStart: () -> Boolean) {
+    private class Operation(val canStart: () -> Boolean, val onEnded: () -> Unit) {
         var lease: PlaybackCoordinator.Lease? = null
         var job: Job? = null
         var output: FileAudioOutput? = null
         @Volatile var file: File? = null
         @Volatile var retired = false
+        var submitted = false
         var stopping = false
         var released = false
         var speechPending = false
