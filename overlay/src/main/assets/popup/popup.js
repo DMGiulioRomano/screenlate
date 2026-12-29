@@ -30,7 +30,7 @@ if (!Element.prototype.replaceChildren) {
  *   hasWholeSentence: boolean,     the button that opens the whole sentence (onWholeSentence); like ➕ it waits for the
  *                                  final text
  *   wholeSentence: { request, text }, the view of a whole sentence instead of results (whole-sentence.js);
- *                                  showWholeSentence and setSentenceListening bring the rest
+ *                                  showWholeSentence, showSentenceTranslation and setSentenceListening bring the rest
  *   compound: string,              a line above the entries of a word found only as its parts, empty otherwise
  *   rightToLeft: boolean,          the language is written right to left: the lookup text, headwords and readings run
  *                                  that way, the glossaries' blocks by their own first letters (an Arabic example
@@ -618,7 +618,9 @@ const Popup = (() => {
         copy.addEventListener('click', () => ScreenlateBridge.onCopy(copied));
         tools.append(copy);
         const text = element('div', 'translation-text');
-        text.append(tools, translation.text);
+        const words = element('span', null, translation.text);
+        setLang(words, translation.lang);
+        text.append(tools, words);
         translationBox.replaceChildren(text);
     }
 
@@ -676,7 +678,7 @@ const Popup = (() => {
     }
 
     /**
-     * The answer to onTranslate(request): { text, service, sentence } or { error }; an answer to an older request is
+     * The answer to onTranslate(request): { text, service, sentence, lang } or { error }; an answer to an older request is
      * dropped. The copy button copies the sentence and the translation on two lines.
      */
     function showTranslation(request, result) {
@@ -689,6 +691,7 @@ const Popup = (() => {
                 text: (result && result.text) || '',
                 service: (result && result.service) || '',
                 sentence: (result && result.sentence) || '',
+                lang: (result && result.lang) || '',
             };
         if (history.length === 0) drawTranslation(current);
     }
@@ -764,6 +767,14 @@ const Popup = (() => {
     function showWholeSentence(request, read) {
         const sentence = wholeSentenceOf(request);
         if (sentence) redrawWholeSentence(Object.assign(sentence, read));
+    }
+
+    /** The automatic translation of the view's sentence: { loading }, then { text, lang } or { error }. */
+    function showSentenceTranslation(request, translated) {
+        const sentence = wholeSentenceOf(request);
+        if (!sentence) return;
+        sentence.translation = translated;
+        if (current.wholeSentence === sentence) WholeSentenceView.drawTranslation(content, sentence, wholeSentencePage(current));
     }
 
     /** Whether the phone is reading the sentence of the view aloud. */
@@ -2471,6 +2482,7 @@ const Popup = (() => {
         setTranslation,
         showTranslation,
         showWholeSentence,
+        showSentenceTranslation,
         setSentenceListening,
         focusSourceHeader,
         allNoteData,

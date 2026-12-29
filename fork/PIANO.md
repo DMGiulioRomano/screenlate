@@ -9,8 +9,8 @@ merge e la prova sul telefono.
 | 1 | Prova sul telefono dell'app ancora com'è | in corso: provate le immagini generate, vedi sotto cosa resta |
 | 2 | Togliere ML Kit, servizi online e `INTERNET` | fatto, traffico misurato: 0 byte |
 | 2e | Aggiornamenti da un archivio F-Droid nostro | fatto: il telefono si aggiorna da lì |
-| 3 | Schermata "frase intera" | scritta, da provare sul telefono |
-| 4 | Traduzione della frase sul telefono | da fare |
+| 3 | Schermata "frase intera" | fatto: provata sul telefono, restano copia, condividi e note Anki |
+| 4 | Traduzione della frase sul telefono | scritta, da provare sul telefono |
 
 ## Cosa vuole l'utente
 
@@ -171,7 +171,7 @@ funziona anche dalla schermata Cerca. "Indietro" riporta al popup di prima. Comp
    parole.
 4. Dove due divisioni sono plausibili, sotto la prima c'è l'altra ("Oppure: …"); un tocco le scambia.
 
-La traduzione è il passo 4: la schermata non ne parla, e `SentenceTranslation` è rimasto com'era.
+La traduzione si è aggiunta con il passo 4.
 
 Com'è fatto (`overlay/.../wholesentence`, `whole-sentence.js`):
 
@@ -230,28 +230,67 @@ dizionari dell'APK in un emulatore, la schermata mostrava un'altra parola in 113
 
 **Fatto quando:** le frasi delle schermate di prova mostrano pinyin e parole corretti; almeno dieci espressioni idiomatiche
 comuni risultano come blocco unico; la schermata si usa sopra le altre app in verticale e in orizzontale; la frase compare
-entro circa un secondo sul telefono di prova. **Provati dall'utente il 29/12/2026** sul telefono (Android 11): apertura,
-ritorno, alternative, modi di dire, righe spezzate, testo verticale, ascolto, orizzontale e velocità vanno bene. Restano da
-provare le correzioni ai rimandi e alle maiuscole, e la rotazione in Cerca, che ora tiene aperta la frase.
+entro circa un secondo sul telefono di prova. **Fatto: provato dall'utente il 29/12/2026** sul telefono (Android 11).
+Apertura, ritorno, alternative, modi di dire, righe spezzate, testo verticale, ascolto, orizzontale e velocità vanno bene.
+Anche le correzioni ai rimandi, alle maiuscole e alla rotazione in Cerca: 77 parole comuni a rischio, tutte giuste. Restano
+da provare copia, condividi e note Anki.
 
 ## Passo 4: la traduzione sul telefono
 
-Prima versione: chiedere la traduzione a [Offline Translator](https://github.com/DavidVentura/offline-translator)
-(GPL-3.0, su F-Droid), che espone un servizio locale ad altre app: `ITranslationService.aidl`, con doppia licenza GPL e
-MIT, presente anche nella 0.8.8. Screenlate Offline resta senza `INTERNET`.
+La frase cinese si traduce in italiano o in inglese chiedendo a
+[Offline Translator](https://github.com/DavidVentura/offline-translator) (GPL-3.0, su F-Droid), installata sullo stesso
+telefono. Screenlate Offline resta senza `INTERNET`. Senza quell'app tutto resta come prima.
 
-- Si collega scrivendo un'altra implementazione di `SentenceTranslation` al posto di `NoSentenceTranslation`: quando
-  `available` è vero il popup mostra il pulsante, e la traduzione arriva anche nelle note. La frase non va nei log.
-- Usare `translateHtml` e indicare sempre la lingua di partenza. Nel codice attuale `translate` scrive il testo tradotto
-  nei log di sistema (`AidlTranslationService.kt`), `translateHtml` solo la lunghezza. Ricontrollarlo nella versione
-  installata.
-- Codifica l'HTML della frase prima di inviarla e decodifica il risultato.
-- Da Android 11 serve una voce `<queries>` nel manifest per vedere l'altra app.
-- Modelli da scaricare in Offline Translator: cinese-inglese 38 MB per i caratteri semplificati e 38 MB per i
-  tradizionali; inglese-italiano 27 MB. L'italiano passa dall'inglese, quindi è meno preciso.
-- Se l'app o il modello mancano, dirlo con parole chiare e continuare a mostrare parole e pinyin.
-- Un modello così piccolo può sbagliare proprio le espressioni idiomatiche: il significato del dizionario resta sempre
-  visibile accanto alla traduzione, e la traduzione è indicata come automatica.
+**Cosa si vede:**
+
+- In "Frase intera", sotto la frase e sopra le parole, un blocco **Traduzione automatica** che parte da solo e si può
+  copiare. Pinyin e parole non lo aspettano.
+- Nel popup il pulsante di traduzione, e nelle note Anki `{sentence-translation}` con lo stesso testo.
+- In Impostazioni la voce **Traduzione della frase**: acceso/spento, lingua di arrivo e stato (app non installata, firma non
+  riconosciuta, lingue mancanti, pronta), con cosa fare. La scelta entra nel backup, nella parte "Aspetto del popup".
+- I modi di dire restano spiegati dal dizionario accanto alla traduzione, perché un modello così piccolo può sbagliarli.
+
+**Cosa scaricare in Offline Translator:** cinese semplificato e, per l'italiano, italiano. Per ogni lingua l'app scarica i due
+versi e il riconoscimento dei caratteri: cinese e italiano insieme sono circa 154 MB, più 46 MB dell'app. L'inglese è compreso.
+Il cinese tradizionale non serve. L'italiano passa dall'inglese, quindi è meno preciso e la prima traduzione è più lenta.
+
+Com'è fatto (`overlay/.../translate`):
+
+- **Interfaccia:** `OfflineSentenceTranslation` prende il posto di `NoSentenceTranslation`. I quattro file AIDL sono copiati
+  dalla 0.9.0 (commit `cfd92e985fbcc33a02a3765e286e83ab9d2f5d79`), con la loro licenza e una voce in `NOTICE`.
+- **Firma** (`TranslatorApp`): la frase va solo all'app firmata con il certificato che F-Droid ammette (SHA-256
+  `2b3806e7…4db3e1fb`), ricontrollato dopo il collegamento. Se l'autore cambia chiave, qui va aggiornata.
+- **Collegamento** (`TranslatorClient`): si apre quando serve e si chiude dopo 30 secondi senza richieste. Tempo massimo 10
+  secondi per collegarsi e 30 per rispondere, perché il servizio in certi casi non risponde. Una frase alla volta; una
+  risposta in ritardo non finisce sotto un'altra frase.
+- **Solo `translateHtml`:** `translate` scrive il testo tradotto nei log di sistema, e un test fallisce se qualcuno la usa. La
+  lingua di partenza è sempre indicata; i caratteri speciali HTML si codificano e si decodificano.
+- **Tradizionale:** la frase si converte in semplificato con la tabella del progetto e si chiede `zh`. A schermo resta com'è.
+- **Log:** né la frase, né la traduzione, né i messaggi di errore ricevuti. Un test lo controlla.
+
+**Quanto è affidabile la conversione.** Misurata il 29/12/2026 su circa 66.000 frasi semplificate (recensioni e giornali del
+pacchetto `snownlp`), portate in tradizionale con OpenCC e riconvertite: tornano identiche il 98,5% con la grafia standard e
+di Taiwan, il 96,9% con quella di Hong Kong. Meno di 2 caratteri su mille sono diversi. Quasi sempre non cambia nulla: 著名
+diventa 着名 e si traduce bene. Alcuni caratteri però il modello non li riconosce e la parola sparisce dalla traduzione: 噁心
+diventa 𫫇心 e "nausea" si perde, 反覆 resta 覆 e "ripetutamente" si perde. Lo stesso può succedere con 藉口, 回覆 e con le
+grafie di Hong Kong 衞 e 閲. Si può correggere con un piccolo elenco di caratteri, da decidere.
+
+**Provato in un emulatore il 29/12/2026** con l'APK arm64 0.9.0 di F-Droid e i modelli veri, su Android 15 e 16: app
+assente, la stessa app firmata con un'altra chiave, installata mentre Screenlate è aperto, lingue mancanti, processo
+ucciso a metà, scollegamento, app tolta, "Frase intera", pulsante del popup sopra un'altra app e tutti gli stati nelle
+impostazioni. 26 frasi tradotte in italiano e in inglese; la prima ha richiesto 4,6 secondi, le altre da 0,3 a 3. Nei log
+di sistema di entrambe le app non c'era testo delle frasi o delle traduzioni. Negli emulatori di Android 11 e 14 il motore
+si chiude con un errore, quasi certamente perché lì il processore ARM è simulato: Android 11 va quindi provato sul
+telefono vero.
+
+**Com'è la traduzione:** buona sulle frasi semplici, sbagliata su molti modi di dire, come previsto. 他吃醋了 "Era geloso", ma
+你这样做是画蛇添足 "Lo fai dipingendo i serpenti", 昨天老板炒了他的鱿鱼 "Il capo ha sparato ieri i suoi calamari", 他骑在马上
+"Stava cavalcando subito". Tutti i risultati sono nella pull request del passo 4.
+
+**Da sapere:** usata direttamente, cioè scrivendo o condividendo testo nella sua schermata, Offline Translator scrive quel testo
+nei log di sistema (`LanguageDetector.kt`). Con le richieste di Screenlate non succede, perché la lingua è già indicata.
+
+**Resta da provare sul telefono:** Android 11 vero, velocità e memoria, note Anki, log delle due app.
 
 Dopo, se serve: includere il motore di traduzione nell'app, per non dipendere da un'altra app che ha accesso alla rete.
 

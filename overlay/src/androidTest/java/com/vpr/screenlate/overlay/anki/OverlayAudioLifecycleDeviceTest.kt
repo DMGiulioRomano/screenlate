@@ -52,6 +52,7 @@ import com.vpr.screenlate.dictionary.api.registry.DictionaryEntity
 import com.vpr.screenlate.dictionary.api.registry.DictionaryRepository
 import com.vpr.screenlate.dictionary.api.registry.DictionaryStorage
 import com.vpr.screenlate.dictionary.api.settings.LookupSettingsRepository
+import com.vpr.screenlate.overlay.R
 import com.vpr.screenlate.overlay.popup.PopupController
 import com.vpr.screenlate.overlay.translate.SentenceTranslation
 import com.vpr.screenlate.overlay.translate.TranslationResult
@@ -449,11 +450,11 @@ class OverlayAudioLifecycleDeviceTest {
         val collections = OfflineAudioCollections(context)
         val audioSettings = AudioSettingsRepository(Store(), collections)
         val sentenceTranslation = object : SentenceTranslation {
-            override val available = flowOf(true)
+            override fun available(language: Language) = flowOf(true)
             override suspend fun translate(sentence: String, language: Language): TranslationResult {
                 translationCalls.incrementAndGet()
                 delay(translationDelayMs)
-                return TranslationResult.Success("to eat", "Test")
+                return TranslationResult.Success("to eat", R.string.overlay_translation_source)
             }
         }
         val dictRepo = DictionaryRepository(

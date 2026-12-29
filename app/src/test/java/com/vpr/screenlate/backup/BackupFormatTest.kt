@@ -3,6 +3,7 @@ package com.vpr.screenlate.backup
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
@@ -10,12 +11,16 @@ import androidx.datastore.preferences.core.mutablePreferencesOf
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import com.google.common.truth.Truth.assertThat
+import com.vpr.screenlate.camera.MemoryStore
 import com.vpr.screenlate.core.common.Language
 import com.vpr.screenlate.dictionary.api.registry.DictionaryEntity
 import com.vpr.screenlate.dictionary.api.registry.DictionaryKind
 import com.vpr.screenlate.overlay.settings.OverlaySettings
 import com.vpr.screenlate.overlay.settings.OverlaySettingsRepository
 import com.vpr.screenlate.overlay.settings.TextSource
+import com.vpr.screenlate.overlay.translate.TranslationTarget
+import com.vpr.screenlate.overlay.translate.TranslatorChoice
+import com.vpr.screenlate.overlay.translate.TranslatorSettings
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
@@ -91,6 +96,20 @@ class BackupFormatTest {
         )
         val encoded = BackupPreferences.encode(prefs, setOf(BackupSection.GENERAL, BackupSection.POPUP))
         assertThat(encoded.keys).containsExactly("popup_font_size", "theme_mode")
+    }
+
+    @Test
+    fun `the sentence translation comes back as it was chosen, also over another choice`() = runTest {
+        val store = MemoryStore()
+        TranslatorSettings(store).setEnabled(false)
+        TranslatorSettings(store).setTarget(TranslationTarget.ENGLISH)
+        val backup = BackupPreferences.decode(BackupPreferences.encode(store.data.first()))
+
+        val other = MemoryStore()
+        TranslatorSettings(other).setTarget(TranslationTarget.ITALIAN)
+        other.edit { BackupPreferences.restore(it, backup, setOf(BackupSection.POPUP)) }
+
+        assertThat(TranslatorSettings(other).choice.first()).isEqualTo(TranslatorChoice(false, TranslationTarget.ENGLISH))
     }
 
     @Test

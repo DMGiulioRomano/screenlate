@@ -21,6 +21,7 @@ import com.vpr.screenlate.dictionary.api.registry.DictionaryEntity
 import com.vpr.screenlate.dictionary.api.registry.DictionaryKind
 import com.vpr.screenlate.dictionary.api.registry.dictionaryKey
 import com.vpr.screenlate.overlay.settings.OverlaySettingsRepository
+import com.vpr.screenlate.overlay.translate.TranslatorSettings
 import com.vpr.screenlate.settings.RemovedSettings
 import com.vpr.screenlate.settings.SHOW_SOURCE_TEXT_KEY
 import com.vpr.screenlate.settings.SettingsKeys
@@ -46,7 +47,7 @@ enum class BackupSection {
     BUBBLE,
     LOOKUP,
 
-    /** Popup font, text size and custom CSS. Backups of older versions have the installed fonts here too. */
+    /** Popup font, text size and custom CSS, and the sentence translation. Backups of older versions have the installed fonts here too. */
     POPUP,
 
     /** The installed fonts; a backup of an older version has them with [POPUP]. */
@@ -176,7 +177,7 @@ object BackupPreferences {
         key.startsWith("overlay_") || key.startsWith(OcrModelChoices.KEY) -> BackupSection.BUBBLE
         key.startsWith("lookup_") -> BackupSection.LOOKUP
         key == OverlaySettingsRepository.VIDEO_AUTO_RESUME_TOUCHED_KEY -> null
-        key.startsWith("popup_") -> BackupSection.POPUP
+        key.startsWith("popup_") || key.startsWith(TranslatorSettings.KEY_PREFIX) -> BackupSection.POPUP
         key == CropAreaRepository.REMEMBER_AREA_KEY || (key.startsWith("anki_settings") && SettingsKeys.languageOf(key) != null) -> BackupSection.ANKI
         key == RecordingSettingsRepository.RECORDING_ENABLED_KEY -> null
         key.startsWith("audio_") || key.startsWith("sentence_") -> BackupSection.AUDIO

@@ -12,6 +12,8 @@ import com.vpr.screenlate.core.ocr.TextLayout
 import com.vpr.screenlate.core.ocr.TextPosition
 import com.vpr.screenlate.dictionary.api.DictionaryLookup
 import com.vpr.screenlate.overlay.R
+import com.vpr.screenlate.overlay.translate.SentenceTranslation
+import com.vpr.screenlate.overlay.translate.forWholeSentence
 import com.vpr.screenlate.overlay.web.LookupPage
 import com.vpr.screenlate.overlay.web.PageState
 import com.vpr.screenlate.overlay.web.PageTheme
@@ -40,6 +42,8 @@ class WholeSentenceController(
     private val page: LookupPage,
     private val lookup: DictionaryLookup,
     player: AudioPlayer,
+    private val translation: SentenceTranslation,
+    private val onTranslated: (sentence: String, translation: String) -> Unit,
     isShowing: () -> Boolean,
 ) {
     private val listening = SentenceListening(
@@ -52,6 +56,7 @@ class WholeSentenceController(
     )
     private var requests = 0
     private var job: Job? = null
+    private var translationJob: Job? = null
 
     /** The page has the view, on top or under an entry opened from it. */
     var isOpen = false
@@ -79,6 +84,11 @@ class WholeSentenceController(
             }
             page.showWholeSentence(request, read)
         }
+        // On its own, so the words never wait for it.
+        translationJob = scope.launch {
+            translation.forWholeSentence(context::getString, text, language) { page.showSentenceTranslation(request, it) }
+                ?.let { onTranslated(text, it) }
+        }
     }
 
     private suspend fun read(text: String, language: Language, onProgress: suspend (JsonElement) -> Unit): JsonElement {
@@ -104,6 +114,8 @@ class WholeSentenceController(
         isOpen = false
         job?.cancel()
         job = null
+        translationJob?.cancel()
+        translationJob = null
         listening.cancel()
     }
 

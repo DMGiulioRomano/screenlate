@@ -68,6 +68,7 @@ private val SettingsSection.text: Int
         SettingsSection.ANKI -> R.string.reset_anki_text
         SettingsSection.AUDIO -> R.string.reset_audio_text
         SettingsSection.POPUP -> R.string.reset_popup_text
+        SettingsSection.TRANSLATION -> R.string.reset_translator_text
         SettingsSection.APPEARANCE -> R.string.reset_appearance_text
         SettingsSection.BACKGROUND -> R.string.reset_background_text
     }

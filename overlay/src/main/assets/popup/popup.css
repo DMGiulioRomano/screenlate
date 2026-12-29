@@ -420,13 +420,12 @@ a {
     display: none;
 }
 
-/* The service chip and the copy button, at the right of the first line. */
+/* The service chip and the copy button, on a line of their own: the chip is long, and next to it the text would break. */
 .translation-tools {
-    float: right;
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: 2px;
-    margin: 0 -6px 0 8px;
+    justify-content: space-between;
+    margin-inline-end: -6px;
 }
 
 .translation-tools .icon-button {

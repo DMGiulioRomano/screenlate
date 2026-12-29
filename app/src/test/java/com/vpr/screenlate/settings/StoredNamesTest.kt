@@ -12,6 +12,7 @@ import com.vpr.screenlate.overlay.settings.AimMode
 import com.vpr.screenlate.overlay.settings.DefinitionCopyMode
 import com.vpr.screenlate.overlay.settings.DockSide
 import com.vpr.screenlate.overlay.settings.TextSource
+import com.vpr.screenlate.overlay.translate.TranslationTarget
 import org.junit.Test
 
 /**
@@ -39,5 +40,7 @@ class StoredNamesTest {
         assertStillKnown(AudioSourceType.entries, "TEXT_TO_SPEECH")
         // The copy mode is stored by its page id.
         assertThat(DefinitionCopyMode.entries.map { it.id }).containsAtLeast("all", "meanings", "html")
+        // The language sentences are translated into is stored by its code.
+        assertThat(TranslationTarget.entries.map { it.code }).containsAtLeast("it", "en")
     }
 }

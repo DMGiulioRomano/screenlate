@@ -42,6 +42,7 @@ class SettingsKeysTest {
             "popup_collapsed_dictionaries", "popup_video_auto_pause", "popup_video_auto_resume",
             OverlaySettingsRepository.VIDEO_AUTO_RESUME_TOUCHED_KEY,
         ),
+        SettingsSection.TRANSLATION to listOf("translator_enabled", "translator_target"),
         SettingsSection.APPEARANCE to listOf(
             "theme_mode", "theme_colors", "theme_color_mode", "theme_color_preset", "theme_color_custom", "e_ink",
         ),
@@ -142,6 +143,8 @@ class SettingsKeysTest {
         assertThat(BackupPreferences.sectionOf("popup_hide_outside_tap")).isEqualTo(BackupSection.POPUP)
         assertThat(BackupPreferences.sectionOf("popup_video_auto_pause")).isEqualTo(BackupSection.POPUP)
         assertThat(BackupPreferences.sectionOf("popup_video_auto_resume")).isEqualTo(BackupSection.POPUP)
+        assertThat(BackupPreferences.sectionOf("translator_enabled")).isEqualTo(BackupSection.POPUP)
+        assertThat(BackupPreferences.sectionOf("translator_target")).isEqualTo(BackupSection.POPUP)
         assertThat(BackupPreferences.sectionOf(OverlaySettingsRepository.VIDEO_AUTO_RESUME_TOUCHED_KEY)).isNull()
         assertThat(SettingsKeys.languageOf("anki_remember_crop_area")).isNull()
     }

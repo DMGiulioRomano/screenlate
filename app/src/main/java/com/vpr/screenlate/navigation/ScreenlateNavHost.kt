@@ -73,6 +73,7 @@ import com.vpr.screenlate.settings.PopupSettingsScreen
 import com.vpr.screenlate.settings.SettingsPage
 import com.vpr.screenlate.settings.SettingsScreen
 import com.vpr.screenlate.settings.TipsScreen
+import com.vpr.screenlate.settings.TranslationSettingsScreen
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -126,6 +127,9 @@ private object LookupRoute
 
 @Serializable
 private object PopupRoute
+
+@Serializable
+private object TranslationRoute
 
 @Serializable
 private object BackgroundRoute
@@ -323,6 +327,7 @@ fun ScreenlateNavHost(
                                 SettingsPage.BACKGROUND -> BackgroundRoute
                                 SettingsPage.LOOKUP -> LookupRoute
                                 SettingsPage.POPUP -> PopupRoute
+                                SettingsPage.TRANSLATION -> TranslationRoute
                                 SettingsPage.CAMERA -> CameraSettingsRoute
                                 SettingsPage.DICTIONARIES -> DictionariesRoute()
                                 SettingsPage.ANKI -> AnkiRoute()
@@ -349,6 +354,7 @@ fun ScreenlateNavHost(
             }
             composable<LookupRoute> { LookupSettingsScreen(onBack = back) }
             composable<PopupRoute> { PopupSettingsScreen(onBack = back) }
+            composable<TranslationRoute> { TranslationSettingsScreen(onBack = back) }
             composable<BackgroundRoute> { BackgroundWorkScreen(onBack = back) }
             composable<AppearanceRoute> { AppearanceScreen(themeMode, onThemeModeChange, onBack = back) }
             composable<BackupRoute> { entry ->

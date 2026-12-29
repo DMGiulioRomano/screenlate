@@ -420,7 +420,7 @@ class OverlayController(
         }
     }
 
-    private val popupNotes = PopupNotes(
+    private val popupNotes: PopupNotes = PopupNotes(
         context = service,
         scope = scope,
         page = popup.page,
@@ -471,6 +471,9 @@ class OverlayController(
         page = popup.page,
         lookup = lookup,
         player = anki.player,
+        translation = translation,
+        // As with the translate button: a note of the same sentence takes the translation shown here.
+        onTranslated = popupNotes.translationSession::setTranslation,
         isShowing = { popup.isShowing && !popup.isAudioEditorActive },
     )
 
@@ -613,7 +616,9 @@ class OverlayController(
         scope.launch { scanLanguage.flatMapLatest { pageAppearance.json(it) }.collect { popup.page.setAppearance(it) } }
         // A model chosen in the settings, or one installed or deleted, is loaded before the next scan needs it.
         scope.launch { scanLanguage.flatMapLatest { ocr.deviceModelChanges(it) }.collect { if (onDeviceLoaded) ocr.warmUp(language) } }
-        scope.launch { translation.available.distinctUntilChanged().collect { popup.page.setTranslation(it) } }
+        scope.launch {
+            scanLanguage.flatMapLatest { translation.available(it) }.distinctUntilChanged().collect { popup.page.setTranslation(it) }
+        }
         scope.launch {
             appSettings.themeMode.collect {
                 themeMode = it

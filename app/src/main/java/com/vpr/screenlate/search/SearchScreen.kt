@@ -269,6 +269,8 @@ fun SearchScreen(
             page = page,
             lookup = viewModel.dictionaryLookup,
             player = viewModel.audioPlayer,
+            translation = viewModel.translation,
+            onTranslated = holder.notes.translationSession::setTranslation,
             isShowing = { page.container.isShown && currentPage() != null },
         ).also { holder.wholeSentence = it }
     }
