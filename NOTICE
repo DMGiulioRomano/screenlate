@@ -90,6 +90,12 @@ from source (git submodule core/ocr-mnn/src/main/cpp/MNN) with its CPU backend o
   models that read Chinese are part of the APK (see "Dictionaries and models in the APK" below); the others
   are files the user gets and imports.
 
+Offline Translator (https://github.com/DavidVentura/offline-translator), Copyright (C) 2025 dic1911,
+GPL-3.0-or-later or MIT License.
+  Only its public interface, the four files in overlay/src/main/aidl/dev/davidv/translator/ (commit
+  cfd92e985fbcc33a02a3765e286e83ab9d2f5d79), copied unchanged. The app itself is not part of the APK: the user
+  installs it separately, and Screenlate Offline asks it for the translation of a sentence.
+
 Libraries from Maven repositories (AndroidX with CameraX, Kotlin, Hilt and others) are listed
 with their licenses in the app under About → Open-source libraries; the list is generated at build time by
 AboutLibraries (https://github.com/mikepenz/AboutLibraries), Apache License 2.0.

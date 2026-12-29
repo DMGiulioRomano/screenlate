@@ -9,6 +9,9 @@ plugins {
 
 android {
     namespace = "com.vpr.screenlate.overlay"
+
+    // The interface of Offline Translator (src/main/aidl/dev/davidv/translator).
+    buildFeatures.aidl = true
 }
 
 allowReleaseDiagnosticsFromProperty()
