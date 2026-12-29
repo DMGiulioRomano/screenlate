@@ -85,6 +85,12 @@ interface LanguageSupport {
     fun ocrQuotes(lines: List<List<String>>): List<List<String>> = OcrQuotes.fix(lines, quotePairs)
 
     /**
+     * The indexes of [lines], those of one recognized paragraph as [ocrLines] writes them, where a text of its own
+     * starts: a subtitle's translation into another script. Empty where they are one text.
+     */
+    fun paragraphStarts(lines: List<String>): List<Int> = emptyList()
+
+    /**
      * How the lookup shortens the text after the aim when a longer match fails: by words for languages written with
      * spaces ("look up to" → "look up" → "look"), by characters otherwise (Yomitan's search resolution).
      */

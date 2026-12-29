@@ -1,6 +1,7 @@
 package com.vpr.screenlate.overlay.wholesentence
 
 import com.google.common.truth.Truth.assertThat
+import com.vpr.screenlate.core.anki.note.Sentence
 import com.vpr.screenlate.core.common.Language
 import com.vpr.screenlate.core.common.geometry.Box
 import com.vpr.screenlate.core.ocr.OcrEngineType
@@ -10,6 +11,7 @@ import com.vpr.screenlate.core.ocr.OcrParagraph
 import com.vpr.screenlate.core.ocr.OcrWord
 import com.vpr.screenlate.core.ocr.TextLayout
 import com.vpr.screenlate.core.ocr.TextPosition
+import com.vpr.screenlate.core.ocr.inLanguage
 import org.junit.Test
 
 class BrokenSentenceTest {
@@ -57,6 +59,48 @@ class BrokenSentenceTest {
     fun `lines of one paragraph are one text already`() {
         val lines = listOf(row("我在研", 0), row("究生命的", 1)).map { it.lines.single() }
         assertThat(sentence(listOf(OcrParagraph(lines)), 0)).isEqualTo("我在研究生命的")
+    }
+
+    /** Both lines in one paragraph, as recognition gives them when their margins are close. */
+    @Test
+    fun `a translation above or below stays out of the sentence and of the notes`() {
+        val chinese = "她以为这就结束了"
+        val english = "She thinks this is over."
+        for (lines in listOf(listOf(chinese, english), listOf(english, chinese))) {
+            val layout = paragraph(*lines.toTypedArray())
+            val aimed = layout.at("结束")
+            assertThat(BrokenSentence.around(layout, aimed, 2, Language.CHINESE)).isEqualTo(chinese)
+            assertThat(noteSentence(layout, aimed)).isEqualTo(chinese)
+        }
+        val two = paragraph("昨天晚上我在车站", "看见了你的哥哥", "Last night at the station", "I saw your brother")
+        assertThat(BrokenSentence.around(two, two.at("哥哥"), 2, Language.CHINESE)).isEqualTo("昨天晚上我在车站看见了你的哥哥")
+        assertThat(noteSentence(two, two.at("车站"))).isEqualTo("昨天晚上我在车站看见了你的哥哥")
+    }
+
+    @Test
+    fun `latin words and numbers inside the sentence stay, on a line of their own too`() {
+        for (lines in listOf(listOf("我用iPhone拍照"), listOf("我昨天买了一台", "iPhone 15 Pro", "然后就后悔了"), listOf("他出生在", "1998", "年的冬天"))) {
+            val layout = paragraph(*lines.toTypedArray())
+            val aimed = layout.at(lines.last().takeLast(2))
+            assertThat(BrokenSentence.around(layout, aimed, 1, Language.CHINESE)).isEqualTo(lines.joinToString(""))
+            assertThat(noteSentence(layout, aimed)).isEqualTo(lines.joinToString(""))
+        }
+    }
+
+    private fun noteSentence(layout: TextLayout, position: TextPosition): String {
+        val (text, start) = layout.paragraphText(position)
+        return Sentence.extract(text, start, 1, Language.CHINESE).text
+    }
+
+    private fun TextLayout.at(part: String): TextPosition {
+        val index = paragraphs.indexOfFirst { characters -> part in characters.joinToString("") { it.text } }
+        return TextPosition(index, paragraphs[index].joinToString("") { it.text }.indexOf(part))
+    }
+
+    /** [lines] as one paragraph, then as a page in Chinese has them. */
+    private fun paragraph(vararg lines: String): TextLayout {
+        val rows = lines.mapIndexed { index, line -> row(line, index).lines.single() }
+        return TextLayout(page(listOf(OcrParagraph(rows))).inLanguage(Language.CHINESE))
     }
 
     private fun sentence(paragraphs: List<OcrParagraph>, index: Int): String =
