@@ -12,12 +12,13 @@ import com.vpr.screenlate.core.common.Language
 import com.vpr.screenlate.core.common.settings.preferenceKey
 import com.vpr.screenlate.core.ocr.model.OcrModelChoices
 import com.vpr.screenlate.overlay.BubbleKeepAliveService
+import com.vpr.screenlate.overlay.translate.TranslatorSettings
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
 
 /** Settings pages with their own reset. */
-enum class SettingsSection { BUBBLE, RECOGNITION, LOOKUP, ANKI, AUDIO, POPUP, APPEARANCE, BACKGROUND }
+enum class SettingsSection { BUBBLE, RECOGNITION, LOOKUP, ANKI, AUDIO, POPUP, TRANSLATION, APPEARANCE, BACKGROUND }
 
 /**
  * Returns settings to their defaults by removing the stored values. The dictionaries, the bundled dictionary
@@ -143,6 +144,7 @@ object SettingsKeys {
         key in sharedAnkiKeys || (languageOf(key) != null && key.startsWith("anki_settings")) -> SettingsSection.ANKI
         key.startsWith("audio_") || key.startsWith("sentence_") -> SettingsSection.AUDIO
         key.startsWith("popup_") -> SettingsSection.POPUP
+        key.startsWith(TranslatorSettings.KEY_PREFIX) -> SettingsSection.TRANSLATION
         key == "theme_mode" || key.startsWith("theme_color") || key == "e_ink" -> SettingsSection.APPEARANCE
         // What e-ink's "Make larger" changed goes with the size it belongs to, so turning e-ink off later does not
         // change a size that was reset.

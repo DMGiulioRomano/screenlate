@@ -365,6 +365,16 @@ object SettingsIndex {
             keywords = listOf("font", "scale", "css"),
         ),
 
+        // Sentence translation
+        SettingsIndexItem(
+            page = SettingsPage.TRANSLATION,
+            titleRes = R.string.translator_switch,
+            summaryRes = R.string.translator_summary,
+            sectionRes = R.string.translator_title,
+            iconRes = R.drawable.ic_translate,
+            keywords = listOf("translate", "translation", "offline translator", "italian", "english"),
+        ),
+
         // Camera
         SettingsIndexItem(
             page = SettingsPage.CAMERA,
