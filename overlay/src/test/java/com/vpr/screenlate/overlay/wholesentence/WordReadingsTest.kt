@@ -1,0 +1,84 @@
+package com.vpr.screenlate.overlay.wholesentence
+
+import com.google.common.truth.Truth.assertThat
+import com.vpr.screenlate.core.common.language.ChineseSupport
+import com.vpr.screenlate.dictionary.api.model.Glossary
+import com.vpr.screenlate.dictionary.api.model.LookupResult
+import com.vpr.screenlate.dictionary.api.model.TermEntry
+import org.junit.Test
+
+class WordReadingsTest {
+    private val readings = WordReadings(ChineseSupport)
+
+    @Test
+    fun `得 follows a verb, or is one`() {
+        val de = word("得", "dé" to 12, "de" to 1, "děi" to 4)
+        assertThat(de(verb("跑"), other("很"))).isEqualTo("de")
+        assertThat(de(other("高兴"), verb("跳"))).isEqualTo("de")
+        assertThat(de(other("我们"), verb("走"))).isEqualTo("děi")
+        assertThat(de(other("他"), other("了"))).isEqualTo("dé")
+        assertThat(de(null, verb("走"))).isEqualTo("děi")
+    }
+
+    @Test
+    fun `particles need a word before them`() {
+        assertThat(word("着", "zhāo" to 5, "zháo" to 10, "zhe" to 2, "zhuó" to 5)(verb("看"), null)).isEqualTo("zhe")
+        assertThat(word("吧", "bā" to 4, "ba" to 4)(verb("走"), null)).isEqualTo("ba")
+        assertThat(word("啊", "à" to 5, "ā" to 3, "a" to 1)(null, null)).isEqualTo("ā")
+        assertThat(word("了", "le" to 3, "liǎo" to 5)(verb("来"), null)).isEqualTo("le")
+        assertThat(word("了", "le" to 3, "liǎo" to 5)(other("不"), null)).isEqualTo("liǎo")
+    }
+
+    @Test
+    fun `the words around decide 过, 地, 只 and 长`() {
+        val guo = word("过", "Guō" to 0, "guò" to 8, "guo" to 1)
+        assertThat(guo(verb("吃"), other("饭"))).isEqualTo("guo")
+        assertThat(guo(other("他"), other("马路"))).isEqualTo("guò")
+        val de = word("地", "de" to 2, "dì" to 6)
+        assertThat(de(other("慢慢"), verb("走"))).isEqualTo("de")
+        assertThat(de(other("块"), other("面积"))).isEqualTo("dì")
+        val zhi = word("只", "zhī" to 1, "zhǐ" to 5)
+        assertThat(zhi(other("三"), other("猫"))).isEqualTo("zhī")
+        assertThat(zhi(other("我"), verb("有"))).isEqualTo("zhǐ")
+        val chang = word("长", "cháng" to 6, "zhǎng" to 9)
+        assertThat(chang(other("很"), null)).isEqualTo("cháng")
+        assertThat(chang(other("草"), other("得"))).isEqualTo("zhǎng")
+    }
+
+    @Test
+    fun `a name is the last choice, the reading with more meanings the first`() {
+        assertThat(word("行", "háng" to 1, "xíng" to 5)(null, null)).isEqualTo("xíng")
+        assertThat(word("和", "Hé" to 3, "hé" to 2)(null, null)).isEqualTo("hé")
+        assertThat(word("李", "Lǐ" to 0)(null, null)).isEqualTo("Lǐ")
+    }
+
+    @Test
+    fun `the last syllable loses its tone where the dictionary has both`() {
+        assertThat(word("东西", "dōngxī" to 1, "dōngxi" to 4)(null, null)).isEqualTo("dōngxi")
+        assertThat(word("故事", "gùshì" to 1, "gùshi" to 1)(null, null)).isEqualTo("gùshi")
+        assertThat(word("精神", "jīngshén" to 9, "jīngshen" to 3)(null, null)).isEqualTo("jīngshén")
+        // Another reading, not the same one said lightly.
+        assertThat(word("结果", "jiēguǒ" to 1, "jiéguo" to 1)(null, null)).isEqualTo("jiéguo")
+        assertThat(word("大夫", "dàfū" to 1, "dàifu" to 1)(null, null)).isEqualTo("dàfū")
+    }
+
+    @Test
+    fun `the usual reading, however a dictionary spells it`() {
+        assertThat(word("教授", "jiāoshòu" to 1, "jiào shòu" to 1)(null, null)).isEqualTo("jiào shòu")
+        assertThat(word("没", "mò" to 5, "méi" to 1)(null, null)).isEqualTo("méi")
+        // Not among the dictionary's readings.
+        assertThat(word("没", "mò" to 5, "mú" to 1)(null, null)).isEqualTo("mò")
+    }
+
+    private fun word(text: String, vararg meanings: Pair<String, Int>): (NextWord?, NextWord?) -> String {
+        val given = meanings.map { (reading, count) ->
+            val glossary = Glossary("CC-CEDICT", cedict(*Array(count) { "[\"meaning $it\"]" }))
+            WordReading(LookupResult(text, text, term = TermEntry(text, reading)), Definitions(listOf(glossary)))
+        }
+        return { before, after -> readings.choose(text, given, before, after).reading }
+    }
+
+    private fun verb(text: String) = NextWord(text) { true }
+
+    private fun other(text: String) = NextWord(text) { false }
+}

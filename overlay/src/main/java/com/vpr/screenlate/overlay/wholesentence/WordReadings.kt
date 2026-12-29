@@ -1,0 +1,87 @@
+package com.vpr.screenlate.overlay.wholesentence
+
+import com.vpr.screenlate.core.common.language.LanguageSupport
+import com.vpr.screenlate.dictionary.api.model.LookupResult
+
+/** One reading of a word, with what the word's first dictionary says about it. */
+internal class WordReading(val result: LookupResult, val definitions: Definitions) {
+    val reading: String get() = result.term.reading
+}
+
+/** The word before or after another in the same clause. [isVerb] is asked only where it matters. */
+internal class NextWord(val text: String, isVerb: () -> Boolean) {
+    val isVerb: Boolean by lazy(LazyThreadSafetyMode.NONE, isVerb)
+}
+
+/**
+ * The reading of a word that has several (得 is dé, de and děi). A word of more characters settles the reading of each
+ * of them; these rules are for the word itself: the grammar around it, then the usual reading, then the reading the
+ * dictionary says most about.
+ */
+internal class WordReadings(private val support: LanguageSupport) {
+    /** One of [readings], which are not empty; [before] and [after] are null at the edge of a clause. */
+    fun choose(text: String, readings: List<WordReading>, before: NextWord?, after: NextWord?): WordReading {
+        val first = readings.first()
+        if (readings.all { it.reading == first.reading }) return first
+        val wanted = byGrammar(text, before, after) ?: USUAL[text]
+        wanted?.let { reading -> readings.firstOrNull { same(it.reading, reading) } }?.let { return it }
+        // A capital letter starts the reading of a name.
+        val common = readings.filterNot { it.reading.firstOrNull()?.isUpperCase() == true }.ifEmpty { readings }
+        val best = common.maxBy { it.definitions.own }
+        // 东西 is dōngxi, not dōngxī: speech drops the tone of the last syllable where the dictionary has both.
+        return common.filter { it.definitions.own >= best.definitions.own && sameLetters(it, best) }.minBy { tones(it.reading) }
+    }
+
+    private fun byGrammar(text: String, before: NextWord?, after: NextWord?): String? = when (text) {
+        "得" -> when {
+            before != null && before.text.last() !in BEFORE_MUST -> "de"
+            after?.isVerb == true && after.text.first() !in AFTER_VERB -> "děi"
+            else -> "dé"
+        }
+        "地" -> if (before != null && after?.isVerb == true) "de" else "dì"
+        "过", "過" -> if (before?.isVerb == true) "guo" else "guò"
+        "了" -> if (before != null && before.text.last() in "不得") "liǎo" else "le"
+        "只" -> if (before != null && before.text.last() in BEFORE_COUNTED) "zhī" else "zhǐ"
+        "长", "長" -> if (after != null && after.text.first() in "出得成") "zhǎng" else null
+        else -> if (before != null) PARTICLES[text] else null
+    }
+
+    private fun same(a: String, b: String) = support.normalizeReading(a) == support.normalizeReading(b)
+
+    private fun sameLetters(a: WordReading, b: WordReading) = support.readingKey(a.reading) == support.readingKey(b.reading)
+
+    /** The syllables of [reading] with a tone mark. */
+    private fun tones(reading: String): Int =
+        java.text.Normalizer.normalize(reading, java.text.Normalizer.Form.NFD).count { it in TONE_MARKS }
+
+    private companion object {
+        const val TONE_MARKS = "\u0304\u0301\u030C\u0300"
+
+        /** 得 after these is a verb of its own (我得走了): persons and adverbs. */
+        const val BEFORE_MUST = "我你您他她它咱们們谁誰人还還就也都又总總只可非必"
+
+        /** What follows a verb, so 得 before it is one (我得了奖). */
+        const val AFTER_VERB = "了到过過"
+        const val BEFORE_COUNTED = "一二三四五六七八九十百千两兩几幾这這那哪每半多0123456789"
+
+        /** Characters that lose their tone after a word. */
+        val PARTICLES = mapOf(
+            "的" to "de", "着" to "zhe", "著" to "zhe", "吗" to "ma", "嗎" to "ma", "吧" to "ba", "呢" to "ne", "啊" to "a",
+            "啦" to "la", "嘛" to "ma", "呀" to "ya", "哦" to "o", "喔" to "o", "哇" to "wa", "耶" to "ye", "哟" to "yo",
+            "喲" to "yo", "咯" to "lo", "呗" to "bei", "唄" to "bei", "啰" to "luo", "囉" to "luo", "喽" to "lou", "嘍" to "lou",
+            "哪" to "nǎ",
+        )
+
+        /**
+         * The usual reading of words the dictionaries say more about in another one (没 mò "to sink", 教授 jiāoshòu "to
+         * teach").
+         */
+        val USUAL = mapOf(
+            "的" to "de", "着" to "zhe", "著" to "zhe", "啊" to "ā", "吗" to "ma", "嗎" to "ma", "长" to "cháng", "長" to "cháng",
+            "为" to "wèi", "為" to "wèi", "没" to "méi", "沒" to "méi", "重" to "zhòng", "教" to "jiāo", "相" to "xiāng",
+            "空" to "kōng", "倒" to "dào", "数" to "shù", "數" to "shù", "处" to "chù", "處" to "chù", "尽" to "jǐn",
+            "几" to "jǐ", "幾" to "jǐ", "雨" to "yǔ", "教授" to "jiàoshòu", "教学" to "jiàoxué", "教學" to "jiàoxué",
+            "女人" to "nǚrén", "人家" to "rénjia", "老公" to "lǎogōng", "看好" to "kànhǎo",
+        )
+    }
+}
