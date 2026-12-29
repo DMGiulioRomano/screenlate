@@ -146,6 +146,22 @@ class WholeSentenceReaderTest {
     }
 
     @Test
+    fun `the reading that means must depends on more words than the next one`() = runTest {
+        commonWordsWithRedirects()
+        dictionary.word("得", "děi", "to have to", 60)
+        dictionary.word("好好", "hǎohǎo", "well", 1582)
+        dictionary.word("想想", "xiǎngxiǎng", "to think about it", 3000)
+        dictionary.word("早点", "zǎodiǎn", "breakfast", 3300)
+        dictionary.word("来", "lái", "to come", 30)
+        dictionary.word("奖", "jiǎng", "prize", 2700)
+        dictionary.word("跑", "pǎo", "to run", 800)
+        dictionary.word("快", "kuài", "fast", 200)
+        for ((sentence, reading) in mapOf("你得好好想想" to "děi", "你得早点来" to "děi", "我得了奖" to "dé", "跑得很快" to "de", "他长得很高" to "de")) {
+            assertThat(words(sentence).single { it.text == "得" }.reading).isEqualTo(reading)
+        }
+    }
+
+    @Test
     fun `a word that is a surname too is read and explained as the word`() = runTest {
         commonWordsWithRedirects()
         dictionary.surname("能", "Néng", "surname Neng")

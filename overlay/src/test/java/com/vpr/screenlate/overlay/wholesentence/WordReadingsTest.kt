@@ -21,6 +21,29 @@ class WordReadingsTest {
     }
 
     @Test
+    fun `得 means must before an adverb and its verb too`() {
+        val de = word("得", "dé" to 12, "de" to 1, "děi" to 4)
+        // 你得好好想想, 我得先走, 他得马上去, 我得把门关上, 你得跟他说: what follows cannot be had.
+        for (after in listOf("好好", "先", "马上", "馬上", "赶紧", "把", "跟", "在", "休息")) {
+            for (before in listOf("你", "妳", "他们")) assertThat(de(other(before), other(after))).isEqualTo("děi")
+        }
+        // 你得早点来, 我得多想想; CC-CEDICT's 早点 is "breakfast".
+        for (after in listOf("早点", "早點", "多", "快", "一起")) {
+            assertThat(de(other("你"), other(after, verb("来")))).isEqualTo("děi")
+            assertThat(de(other("你"), other(after, other("先", verb("来"))))).isEqualTo("děi")
+            assertThat(de(other("你"), other(after))).isEqualTo("dé")
+            assertThat(de(other("你"), other(after, other("了")))).isEqualTo("dé")
+        }
+        // 我得了奖, 他得第一名.
+        assertThat(de(other("我"), verb("了", other("奖")))).isEqualTo("dé")
+        assertThat(de(other("他"), other("第一", verb("名")))).isEqualTo("dé")
+        // 跑得很快, 他长得很高, 起得早来得快, 做得好好的.
+        assertThat(de(verb("跑"), other("很", other("快")))).isEqualTo("de")
+        assertThat(de(other("长"), other("很", other("高")))).isEqualTo("de")
+        for (after in listOf("早", "快", "好好", "多")) assertThat(de(verb("起"), other(after, verb("来")))).isEqualTo("de")
+    }
+
+    @Test
     fun `particles need a word before them`() {
         assertThat(word("着", "zhāo" to 5, "zháo" to 10, "zhe" to 2, "zhuó" to 5)(verb("看"), null)).isEqualTo("zhe")
         assertThat(word("吧", "bā" to 4, "ba" to 4)(verb("走"), null)).isEqualTo("ba")
@@ -88,7 +111,7 @@ class WordReadingsTest {
         return { before, after -> readings.choose(text, given, before, after).reading }
     }
 
-    private fun verb(text: String) = NextWord(text) { true }
+    private fun verb(text: String, next: NextWord? = null) = NextWord(text, { next }) { true }
 
-    private fun other(text: String) = NextWord(text) { false }
+    private fun other(text: String, next: NextWord? = null) = NextWord(text, { next }) { false }
 }

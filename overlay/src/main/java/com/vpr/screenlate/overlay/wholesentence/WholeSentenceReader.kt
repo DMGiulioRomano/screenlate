@@ -255,7 +255,8 @@ internal class WholeSentenceReader(
         private fun nextWord(place: Pair<Int, Int>): NextWord? {
             val entry = part.word(place.first, place.second)?.let(::described) ?: return null
             val text = sentence.substring(place.first, place.second)
-            return NextWord(text) { readings.choose(text, entry.readings, null, null).definitions.isVerb }
+            val next = { chosenEnds[place.second]?.let { nextWord(place.second to it) } }
+            return NextWord(text, next) { readings.choose(text, entry.readings, null, null).definitions.isVerb }
         }
 
         private fun described(found: Found): WordInDictionary? =
