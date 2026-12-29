@@ -359,7 +359,7 @@ class WholeSentenceReaderTest {
 }
 
 /** A few words in the form lookups give them, the longest first and those a redirect leads to last. */
-private class FakeDictionary {
+internal class FakeDictionary {
     private class Word(
         val text: String,
         val reading: String,

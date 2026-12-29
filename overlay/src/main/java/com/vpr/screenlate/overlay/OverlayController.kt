@@ -138,6 +138,7 @@ import com.vpr.screenlate.overlay.web.PageState
 import com.vpr.screenlate.overlay.web.PageTheme
 import com.vpr.screenlate.overlay.web.noResultsText
 import com.vpr.screenlate.overlay.wholesentence.WholeSentenceController
+import com.vpr.screenlate.overlay.wholesentence.WordAround
 import com.vpr.screenlate.overlay.install.LanguageInstallation
 import java.io.IOException
 import java.util.Locale
@@ -233,6 +234,8 @@ class OverlayController(
         val anchor: Box? = null,
         /** The text the lookup ran on; it starts before [text] where the words before the aimed one were looked up too. */
         val query: String = text,
+        /** UTF-16 index in [query] of the aimed word, in Chinese of the aimed character. */
+        val aimedAt: Int = 0,
         /** UTF-16 index in [query] of the aimed character. */
         val aimedCharAt: Int = 0,
         /** The aimed word was recognized in a screenshot rather than read from the app (`LookupOptions.fromOcr`). */
@@ -465,6 +468,7 @@ class OverlayController(
         },
     )
 
+    private val wordAround = WordAround(lookup)
     private val wholeSentence = WholeSentenceController(
         context = service,
         scope = scope,
@@ -2150,7 +2154,10 @@ class OverlayController(
 
     private fun showLookup(layout: TextLayout, aimed: TextPosition) {
         val word = wordStart(layout, aimed, language.support)
-        val earliest = earliestStart(layout, word, language.support)
+        // A Chinese character is looked up with those before it, for the word it is in.
+        val around = if (word == aimed) aroundStart(layout, aimed, language.support) else aimed
+        val inWord = around != aimed
+        val earliest = if (inWord) around else earliestStart(layout, word, language.support)
         val earlier = word.offset - earliest.offset
         val query = layout.textFrom(earliest, scanLength + earlier)
         val aimedAt = layout.textFrom(earliest, earlier).length
@@ -2161,9 +2168,10 @@ class OverlayController(
         lookupJob = scope.launch {
             previous?.cancelAndJoin()
             // Within the word shown the results stay, unless they came from inside it for another character or
-            // another part of a hyphenated word is aimed at.
+            // another part of a hyphenated word is aimed at. In Chinese every character has its own results.
             val cached = shownLookup?.takeIf { view ->
-                view.query == query && view.fromOcr == fromOcr && popup.isShowing && (
+                view.query == query && view.fromOcr == fromOcr && popup.isShowing &&
+                    (view.aimedAt == aimedAt || !language.support.hasChineseTools) && (
                     view.aimedCharAt == aimedCharAt ||
                         view.results.firstOrNull()?.covers(aimedCharAt) != false &&
                         language.support.partStarts(query, aimedAt, view.aimedCharAt) ==
@@ -2171,7 +2179,7 @@ class OverlayController(
                     )
             }
             val results = cached?.results
-                ?: lookupResults(query, aimedAt = aimedAt, aimedCharAt = aimedCharAt, fromOcr = fromOcr)
+                ?: lookupResults(query, aimedAt = aimedAt, aimedCharAt = aimedCharAt, fromOcr = fromOcr, inWord = inWord)
             // The first result may be a word that starts before the aimed one.
             val shownAt = results.firstOrNull()?.start ?: aimedAt
             val position = earliest.copy(offset = earliest.offset + query.codePointCount(0, shownAt))
@@ -2206,6 +2214,7 @@ class OverlayController(
                 kanji = kanji,
                 anchor = anchor,
                 query = query,
+                aimedAt = aimedAt,
                 aimedCharAt = aimedCharAt,
                 fromOcr = fromOcr,
                 noteSourceId = (++noteSourceSequence).toString(),
@@ -2240,6 +2249,7 @@ class OverlayController(
      * @param aimedAt where the aimed word starts in [text], after the words before it that the language looks up from.
      * @param aimedCharAt where the aimed character is in [text].
      * @param fromOcr [text] was recognized in a screenshot; a link's term never is.
+     * @param inWord the word around the aimed character comes first (Chinese).
      */
     private suspend fun lookupResults(
         text: String,
@@ -2248,11 +2258,14 @@ class OverlayController(
         aimedAt: Int = 0,
         aimedCharAt: Int = aimedAt,
         fromOcr: Boolean = false,
+        inWord: Boolean = false,
     ): List<LookupResult> = try {
         ProcessDiagnostics.setLifecycleState(OverlayLifecycleState.LOOKUP)
         val started = System.currentTimeMillis()
         val results = if (link) {
             lookup.lookupQuery(text, language, primaryReading)
+        } else if (inWord) {
+            wordAround.lookup(text, aimedAt, language, fromOcr)
         } else {
             lookup.lookup(
                 text,

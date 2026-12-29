@@ -94,7 +94,7 @@ class WholeSentenceController(
     private suspend fun read(text: String, language: Language, onProgress: suspend (JsonElement) -> Unit): JsonElement {
         lookup.noTermDictionary(language)?.let { return done(message = context.getString(noResultsText(it))) }
         val reader = WholeSentenceReader(language.support, lookup.termDictionaries(language), lookup.frequencyModes()) { start ->
-            lookup.lookup(start, language, scanLength = WholeSentenceReader.MAX_WORD_LENGTH, extraEntries = false, allResults = true)
+            lookup.wordsFrom(start, language)
         }
         return done(reader.read(text) { onProgress(json(it)) })
     }

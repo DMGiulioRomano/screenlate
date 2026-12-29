@@ -28,6 +28,16 @@ internal object ChineseText {
         return end < text.length && isHan(text.codePointAt(end))
     }
 
+    /** Where words of up to [length] characters that the one at [at] is in can begin: no word goes over punctuation. */
+    fun earliestStart(text: String, at: Int, length: Int): Int {
+        var start = at
+        repeat(length - 1) {
+            if (start == 0 || !isWordCharacter(text.codePointBefore(start))) return start
+            start -= Character.charCount(text.codePointBefore(start))
+        }
+        return start
+    }
+
     /** The end of the clause that starts at [offset] and has Chinese characters only; null inside or without one. */
     fun clauseEnd(text: String, offset: Int): Int? {
         if (offset > 0 && isWordCharacter(text.codePointBefore(offset))) return null
