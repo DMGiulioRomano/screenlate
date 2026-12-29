@@ -5,7 +5,8 @@
 > recognition, no telemetry. Every build is checked against [`fork/privacy-rules.json`](fork/privacy-rules.json); the plan
 > (in Italian) is in [`fork/PIANO.md`](fork/PIANO.md). The Chinese dictionaries and recognition models are part of the
 > app; [`NOTICE`](NOTICE) credits their authors. It downloads nothing: dictionaries, recognition models, fonts and audio
-> for other languages are imported from files.
+> for other languages are imported from files. Chinese sentences can be translated by the separate app
+> [Offline Translator](https://github.com/DavidVentura/offline-translator), when it is installed on the same phone.
 > The rest of this page describes the original app.
 
 <img src="docs/images/icon.svg" width="96" height="96" alt="">
