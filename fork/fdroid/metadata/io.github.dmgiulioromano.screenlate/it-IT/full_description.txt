@@ -10,6 +10,7 @@ Cosa fa:
 * importa da file altri dizionari Yomitan e modelli di riconoscimento, anche per altre lingue
 * pronuncia le parole con la voce del telefono
 * aggiunge schede ad AnkiDroid
+* se vuoi, traduce la frase in italiano o in inglese tramite Offline Translator, un'altra app libera da installare a parte
 
 La bolla sopra le altre app richiede il servizio di accessibilità, che attivi tu.
 

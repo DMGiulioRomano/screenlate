@@ -10,6 +10,7 @@ What it does:
 * imports more Yomitan dictionaries and recognition models from files, also for other languages
 * pronounces words with the voice of the phone
 * adds cards to AnkiDroid
+* if you want, translates the sentence into Italian or English through Offline Translator, another free app that you install separately
 
 The bubble over the other apps needs the accessibility service, which you turn on yourself.
 

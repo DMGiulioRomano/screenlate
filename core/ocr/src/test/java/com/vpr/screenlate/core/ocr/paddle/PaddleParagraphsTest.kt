@@ -1,9 +1,13 @@
 package com.vpr.screenlate.core.ocr.paddle
 
 import com.google.common.truth.Truth.assertThat
+import com.vpr.screenlate.core.common.Language
 import com.vpr.screenlate.core.common.geometry.Box
+import com.vpr.screenlate.core.ocr.OcrEngineType
 import com.vpr.screenlate.core.ocr.OcrLine
+import com.vpr.screenlate.core.ocr.OcrPage
 import com.vpr.screenlate.core.ocr.OcrWord
+import com.vpr.screenlate.core.ocr.inLanguage
 import org.junit.Test
 
 class PaddleParagraphsTest {
@@ -56,8 +60,23 @@ class PaddleParagraphsTest {
         assertThat(PaddleParagraphs.from(emptyList())).isEmpty()
     }
 
-    private fun row(left: Float, top: Float, right: Float, bottom: Float): OcrLine {
+    /** The boxes the detector gave for a subtitle in 54 and 40 pixels, centred on a 1080 pixel wide screen. */
+    @Test
+    fun `a chinese subtitle and its translation are close enough to join, so the language parts them`() {
+        val chinese = row(315.5f, 255.4f, 757.8f, 327.1f, "她以为这就结束了")
+        val english = row(325.3f, 327.5f, 751.3f, 380.5f, "She thinks this is over.")
+        val page = OcrPage(1080, 700, PaddleParagraphs.from(listOf(chinese, english)), OcrEngineType.DEVICE_MODEL)
+        assertThat(page.paragraphs).hasSize(1)
+        assertThat(page.inLanguage(Language.CHINESE).paragraphs.map { it.text })
+            .containsExactly("她以为这就结束了", "She thinks this is over.").inOrder()
+        // The other languages this model reads keep their paragraphs.
+        for (language in listOf(Language.JAPANESE, Language.ENGLISH)) {
+            assertThat(page.inLanguage(language)).isSameInstanceAs(page)
+        }
+    }
+
+    private fun row(left: Float, top: Float, right: Float, bottom: Float, text: String = "word"): OcrLine {
         val box = Box(left, top, right, bottom)
-        return OcrLine(listOf(OcrWord("word", "", box)), box, vertical = false)
+        return OcrLine(listOf(OcrWord(text, "", box)), box, vertical = false)
     }
 }

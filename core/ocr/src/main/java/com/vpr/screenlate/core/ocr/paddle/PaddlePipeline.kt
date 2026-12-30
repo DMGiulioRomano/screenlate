@@ -18,6 +18,8 @@ import com.vpr.screenlate.core.ocr.OcrPage
  *
  * @param detectionWidth the width the image is scaled down to for the detector.
  * @param thresholds how the detector's map becomes lines.
+ * @param spacesArePauses the text's language has spaces between characters only for pauses: those the recognizer misses
+ *   are added ([PrintedPauses]).
  */
 class PaddlePipeline(
     private val detector: PaddleModel,
@@ -25,6 +27,7 @@ class PaddlePipeline(
     private val dictionary: List<String>,
     private val detectionWidth: Int = DETECTION_WIDTH,
     private val thresholds: DetectionThresholds = DetectionThresholds(),
+    private val spacesArePauses: Boolean = false,
 ) {
     fun recognize(image: Bitmap): OcrPage {
         val (width, height) = TextDetection.inputSize(image.width, image.height, detectionWidth)
@@ -43,7 +46,7 @@ class PaddlePipeline(
         val (content, width) = TextRecognition.widths(area.length, area.thickness)
         val pixels = crop(image, area, content, TextRecognition.HEIGHT)
         val output = recognizer.run(TextRecognition.input(pixels, content, width))
-        val decoded = TextRecognition.decode(output, dictionary)
+        val decoded = TextRecognition.decode(output, dictionary).let { if (spacesArePauses) PrintedPauses.restore(it, output) else it }
         val words = TextRecognition.words(decoded, area, content.toFloat() / width, bounds)
         return if (words.isEmpty()) null else OcrLine(words, line.box, vertical)
     }

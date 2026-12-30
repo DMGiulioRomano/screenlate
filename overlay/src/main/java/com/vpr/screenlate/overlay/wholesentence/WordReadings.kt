@@ -12,9 +12,10 @@ internal class WordReading(val result: LookupResult, val definitions: Definition
     val reading: String get() = result.term.reading
 }
 
-/** The word before or after another in the same clause. [isVerb] is asked only where it matters. */
-internal class NextWord(val text: String, isVerb: () -> Boolean) {
+/** The word before or after another in the same clause; [next] is the one after it. Both are asked only where it matters. */
+internal class NextWord(val text: String, next: () -> NextWord? = { null }, isVerb: () -> Boolean) {
     val isVerb: Boolean by lazy(LazyThreadSafetyMode.NONE, isVerb)
+    val next: NextWord? by lazy(LazyThreadSafetyMode.NONE, next)
 }
 
 /**
@@ -40,7 +41,7 @@ internal class WordReadings(private val support: LanguageSupport) {
     private fun byGrammar(text: String, before: NextWord?, after: NextWord?): String? = when (text) {
         "得" -> when {
             before != null && before.text.last() !in BEFORE_MUST -> "de"
-            after?.isVerb == true && after.text.first() !in AFTER_VERB -> "děi"
+            after != null && startsAction(after) -> "děi"
             else -> "dé"
         }
         "地" -> if (before != null && after?.isVerb == true) "de" else "dì"
@@ -51,6 +52,13 @@ internal class WordReadings(private val support: LanguageSupport) {
         // 还了 is "paid back", but 还了解 "also understands".
         "还", "還" -> if (after != null && (after.text == "了" || after.text.first() in "钱錢书書债債给給")) "huán" else "hái"
         else -> if (before != null) PARTICLES[text] else null
+    }
+
+    /** Whether what has to be done begins with [word]: a verb, or an adverb or a preposition before it (得好好想想). */
+    private fun startsAction(word: NextWord): Boolean = when {
+        word.text.first() in AFTER_VERB -> false
+        word.isVerb || word.text in ACTION -> true
+        else -> word.text in MAYBE_ACTION && word.next?.let(::startsAction) == true
     }
 
     private fun same(a: String, b: String) = support.normalizeReading(a) == support.normalizeReading(b)
@@ -69,10 +77,27 @@ internal class WordReadings(private val support: LanguageSupport) {
 
     private companion object {
         /** 得 after these is a verb of its own (我得走了): persons and adverbs. */
-        const val BEFORE_MUST = "我你您他她它咱们們谁誰人还還就也都又总總只可非必"
+        const val BEFORE_MUST = "我你妳您他她它咱们們谁誰人还還就也都又总總只可非必"
 
         /** What follows a verb, so 得 before it is one (我得了奖). */
         const val AFTER_VERB = "了到过過"
+
+        /**
+         * What only an action begins with, not a thing to get (得 as dé): adverbs, prepositions, and verbs that the
+         * dictionary explains as nouns first (休息 "rest").
+         */
+        val ACTION = setOf(
+            "好好", "好好儿", "好好兒", "先", "再", "马上", "馬上", "赶紧", "趕緊", "赶快", "趕快", "赶忙", "趕忙", "立刻", "立即",
+            "尽快", "盡快", "尽量", "盡量", "亲自", "親自", "不停", "不断", "不斷", "把", "跟", "给", "給", "在", "对", "對", "从", "從", "向",
+            "为", "為", "替", "按", "休息", "慢慢来", "慢慢來",
+        )
+
+        /** What can stand alone after 得 or be a thing as well (早点 "breakfast"): the word after it tells. */
+        val MAYBE_ACTION = setOf(
+            "早", "早点", "早點", "早些", "晚", "晚点", "晚點", "多", "多多", "少", "快", "快点", "快點", "慢", "慢点", "慢點", "慢慢",
+            "一起", "自己", "重新", "认真", "認真", "仔细", "仔細", "也", "都", "就", "一直", "经常", "經常", "常", "常常", "每天", "今天",
+            "明天", "现在", "現在",
+        )
         const val BEFORE_COUNTED = "一二三四五六七八九十百千两兩几幾这這那哪每半多0123456789"
 
         /** Characters that lose their tone after a word. */

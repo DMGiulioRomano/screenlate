@@ -56,7 +56,8 @@ data class OcrPage(
 
 /**
  * The page with every word as [language] writes it ([LanguageSupport.ocrLines], [LanguageSupport.ocrQuotes]), a word
- * written with a space parted into words there; the same page when nothing changes.
+ * written with a space parted into words there, and every paragraph parted where another text starts
+ * ([LanguageSupport.paragraphStarts]); the same page when nothing changes.
  */
 fun OcrPage.inLanguage(language: Language): OcrPage {
     val support = language.support
@@ -86,7 +87,16 @@ fun OcrPage.inLanguage(language: Language): OcrPage {
             },
         )
     }
-    return if (changed) copy(paragraphs = fixed) else this
+    val parted = fixed.flatMap { it.partedBy(support) }
+    return if (changed || parted.size != fixed.size) copy(paragraphs = parted) else this
+}
+
+/** The paragraph, or one for each text in it; the columns of vertical text are one. */
+private fun OcrParagraph.partedBy(support: LanguageSupport): List<OcrParagraph> {
+    if (lines.size < 2 || lines.any { it.vertical }) return listOf(this)
+    val starts = support.paragraphStarts(lines.map { it.text })
+    if (starts.isEmpty()) return listOf(this)
+    return (listOf(0) + starts + lines.size).zipWithNext { from, to -> copy(lines = lines.subList(from, to)) }
 }
 
 /**

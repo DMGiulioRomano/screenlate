@@ -44,6 +44,12 @@ interface LanguageSupport {
      */
     val ocrSpaceGap: Float? get() = null
 
+    /**
+     * Whether a space between two characters of the script stands for a pause (Chinese subtitles, which have one for a
+     * comma), so that on-device recognition looks for those its model leaves out.
+     */
+    val spacesArePauses: Boolean get() = false
+
     /** On-device recognizer to use. */
     val ocrScript: OcrScript
 
@@ -83,6 +89,12 @@ interface LanguageSupport {
      * quote open as the first opening quote of [quotePairs]. Not one for one: two characters become one.
      */
     fun ocrQuotes(lines: List<List<String>>): List<List<String>> = OcrQuotes.fix(lines, quotePairs)
+
+    /**
+     * The indexes of [lines], those of one recognized paragraph as [ocrLines] writes them, where a text of its own
+     * starts: a subtitle's translation into another script. Empty where they are one text.
+     */
+    fun paragraphStarts(lines: List<String>): List<Int> = emptyList()
 
     /**
      * How the lookup shortens the text after the aim when a longer match fails: by words for languages written with

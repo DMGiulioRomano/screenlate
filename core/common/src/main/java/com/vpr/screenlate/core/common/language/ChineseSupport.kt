@@ -10,6 +10,7 @@ object ChineseSupport : LanguageSupport {
     override val glyph = "中"
     override val wordSeparator = ""
     override val ocrScript = OcrScript.CHINESE
+    override val spacesArePauses = true
     override val flagCountries = listOf("cn", "tw", "hk", "sg")
     override val searchResolution = SearchResolution.LETTER
     override val hasCharacterEntries = true
@@ -22,6 +23,8 @@ object ChineseSupport : LanguageSupport {
     )
 
     override fun endsSentence(text: String, index: Int): Boolean = CjkText.endsSentence(text, index, sentenceTerminators)
+
+    override fun paragraphStarts(lines: List<String>): List<Int> = BilingualLines.starts(lines)
 
     /** The word in Simplified and in Traditional characters, for note types with a field of each. */
     override val scriptMarkers = mapOf(

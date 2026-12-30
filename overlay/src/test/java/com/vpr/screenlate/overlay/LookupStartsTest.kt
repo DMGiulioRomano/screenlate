@@ -2,6 +2,8 @@ package com.vpr.screenlate.overlay
 
 import com.google.common.truth.Truth.assertThat
 import com.vpr.screenlate.core.common.geometry.Box
+import com.vpr.screenlate.core.common.language.CantoneseSupport
+import com.vpr.screenlate.core.common.language.ChineseSupport
 import com.vpr.screenlate.core.common.language.EnglishSupport
 import com.vpr.screenlate.core.common.language.GermanSupport
 import com.vpr.screenlate.core.common.language.JapaneseSupport
@@ -52,6 +54,22 @@ class LookupStartsTest {
         val text = layout(EnglishSupport, "the unhappy cat")
         assertThat(text.wordAt(text.at("unhappy", plus = 3), EnglishSupport)).isEqualTo("unha")
         assertThat(wordStart(text, text.at("cat"), EnglishSupport)).isEqualTo(text.at("cat"))
+    }
+
+    @Test
+    fun `a chinese character is looked up with those before it, back to punctuation or a space`() {
+        val text = layout(ChineseSupport, "你好，我不牺牲谁牺牲", "他穿T恤 真的𠮷祥")
+        fun around(part: String, plus: Int = 0) = aroundStart(text, text.at(part, plus), ChineseSupport)
+        assertThat(around("牺牲谁", plus = 1)).isEqualTo(text.at("我不"))
+        // Over the end of a line, as the words are.
+        assertThat(around("恤")).isEqualTo(text.at("牲谁"))
+        assertThat(around("祥")).isEqualTo(text.at("真的"))
+        // The first character of a clause, and what is no Chinese character.
+        for (part in listOf("你", "我不", "真的", "，", "T恤")) assertThat(around(part)).isEqualTo(text.at(part))
+        for (support in listOf(CantoneseSupport, JapaneseSupport)) {
+            val other = layout(support, "我不牺牲")
+            assertThat(aroundStart(other, other.at("牲"), support)).isEqualTo(other.at("牲"))
+        }
     }
 
     @Test

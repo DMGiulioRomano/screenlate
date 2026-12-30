@@ -4,6 +4,7 @@ import com.vpr.screenlate.core.common.Language
 import com.vpr.screenlate.core.common.language.MappedText
 import com.vpr.screenlate.core.common.language.support
 import com.vpr.screenlate.overlay.R
+import com.vpr.screenlate.overlay.wholesentence.ChineseText
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -72,7 +73,8 @@ class OfflineSentenceTranslation @Inject internal constructor(
     }
 
     private suspend fun ask(sentence: String, target: TranslationTarget): TranslatorAnswer {
-        val answer = client.translateHtml(HtmlText.encode(simplified(sentence)), CHINESE, target.code)
+        val request = ChineseText.withPausesWritten(SimplifiedSpelling.of(simplified(sentence)))
+        val answer = client.translateHtml(HtmlText.encode(request), CHINESE, target.code)
         // English is part of the app, so only the way from Chinese can be missing.
         val englishMissing = answer == TranslatorAnswer.TargetMissing && target == TranslationTarget.ENGLISH
         return if (englishMissing) TranslatorAnswer.SourceMissing else answer

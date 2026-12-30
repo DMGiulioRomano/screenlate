@@ -93,6 +93,13 @@ class WholeSentenceReaderTest {
             .containsExactly("银行" to "yínháng", "行长" to "hángzhǎng", "很" to "hěn", "行" to "xíng", "了" to "le").inOrder()
     }
 
+    @Test
+    fun `no word goes over a space`() = runTest {
+        dictionary.word("生的", "shēngde", "raw", 100)
+        assertThat(words("他在研究 生命").map { it.text }).containsExactly("他", "在", "研究", " ", "生命").inOrder()
+        assertThat(words("我在研究生 的行长").map { it.text }).containsExactly("我", "在", "研究生", " ", "的", "行长").inOrder()
+    }
+
     /** Rows of Wiktionary's: a lookup of 在 gives the entry of 再 too, which CC-CEDICT says more about. */
     private fun commonWordsWithRedirects() = dictionary.apply {
         word("能", "néng", "can", 48)
@@ -136,6 +143,22 @@ class WholeSentenceReaderTest {
             assertThat(words.map { it.expression }).isEqualTo(words.map { it.text })
         }
         assertThat(words("你能在这等").map { it.meaning }).containsExactly("you", "can", "at", "this", "to wait for").inOrder()
+    }
+
+    @Test
+    fun `the reading that means must depends on more words than the next one`() = runTest {
+        commonWordsWithRedirects()
+        dictionary.word("得", "děi", "to have to", 60)
+        dictionary.word("好好", "hǎohǎo", "well", 1582)
+        dictionary.word("想想", "xiǎngxiǎng", "to think about it", 3000)
+        dictionary.word("早点", "zǎodiǎn", "breakfast", 3300)
+        dictionary.word("来", "lái", "to come", 30)
+        dictionary.word("奖", "jiǎng", "prize", 2700)
+        dictionary.word("跑", "pǎo", "to run", 800)
+        dictionary.word("快", "kuài", "fast", 200)
+        for ((sentence, reading) in mapOf("你得好好想想" to "děi", "你得早点来" to "děi", "我得了奖" to "dé", "跑得很快" to "de", "他长得很高" to "de")) {
+            assertThat(words(sentence).single { it.text == "得" }.reading).isEqualTo(reading)
+        }
     }
 
     @Test
@@ -352,7 +375,7 @@ class WholeSentenceReaderTest {
 }
 
 /** A few words in the form lookups give them, the longest first and those a redirect leads to last. */
-private class FakeDictionary {
+internal class FakeDictionary {
     private class Word(
         val text: String,
         val reading: String,

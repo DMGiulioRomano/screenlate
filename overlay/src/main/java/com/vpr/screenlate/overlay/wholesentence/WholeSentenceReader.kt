@@ -37,20 +37,46 @@ internal class WholeSentenceReader(
             val part = findWords(text, start)
             val found = part.words
             val frequency = mainFrequency(found)
-            val divided = if (frequency == null) {
-                listOf(DividedStretch(listOf(longest(text, part))))
-            } else {
-                WordDivision.divide(text.substring(start, part.end), found.map { it.placed(start, frequency) })
-                    .map { stretch -> DividedStretch(stretch.divisions.map { places -> places.map { it + start } }) }
-            }
             result = WholeSentence(
-                sections = result.sections + PartReader(sentence, part, frequency).sections(divided),
+                sections = result.sections + PartReader(sentence, part, frequency).sections(divide(text, part, frequency)),
                 byLength = result.byLength || frequency == null && found.isNotEmpty(),
             )
             if (part.end < text.length) onProgress(result)
             start = part.end
         }
         return result
+    }
+
+    /**
+     * What the dictionaries have for the word that the character at [at] of [text] is in, when the word begins before
+     * it (牺牲 at 牲); empty otherwise. Where the text can be divided in several ways the likely one counts, as in
+     * [read]: in 研究生命, 命 is in 生命 and 生 begins its word. The results have their start in [text].
+     */
+    suspend fun wordAround(text: String, at: Int): List<LookupResult> {
+        val start = ChineseText.earliestStart(text, at, MAX_AROUND)
+        val limit = minOf(text.length, at + MAX_AROUND)
+        val words = mutableListOf<Found>()
+        var reach = at
+        var offset = start
+        // To the first place from [at] on that no word goes over: the text after it changes nothing before it.
+        while (offset < at || reach > at && offset < reach) {
+            words += wordsAt(text, offset, MAX_AROUND).filter { it.end <= limit }
+            reach = maxOf(reach, words.maxOfOrNull { it.end } ?: at)
+            offset += Character.charCount(text.codePointAt(offset))
+        }
+        if (reach == at) return emptyList()
+        val part = Part(start, reach, withoutFalseRedirects(text, words))
+        val word = divide(text, part, mainFrequency(part.words))
+            .flatMap { it.divisions.first().zipWithNext() }
+            .firstOrNull { (from, to) -> from < at && to > at }
+            ?: return emptyList()
+        return part.word(word.first, word.second)?.entries.orEmpty().map { it.copy(start = word.first) }
+    }
+
+    private fun divide(text: String, part: Part, frequency: String?): List<DividedStretch> {
+        if (frequency == null) return listOf(DividedStretch(listOf(longest(text, part))))
+        return WordDivision.divide(text.substring(part.start, part.end), part.words.map { it.placed(part.start, frequency) })
+            .map { stretch -> DividedStretch(stretch.divisions.map { places -> places.map { it + part.start } }) }
     }
 
     /** A word found at [start], with every entry the dictionaries have for it, or those they redirect it to. */
@@ -85,7 +111,7 @@ internal class WholeSentenceReader(
             val clause = offset > start && !ChineseText.isWordCharacter(text.codePointBefore(offset))
             val length = offset - start
             if (offset >= reach && (clause && length >= MIN_PART_LENGTH || length >= MAX_PART_LENGTH)) break
-            val found = wordsAt(text, offset)
+            val found = wordsOrClauseAt(text, offset)
             words += found
             reach = maxOf(reach, found.maxOfOrNull { it.end } ?: offset)
             offset += Character.charCount(text.codePointAt(offset))
@@ -105,13 +131,19 @@ internal class WholeSentenceReader(
         }
     }
 
-    private suspend fun wordsAt(text: String, offset: Int): List<Found> {
+    /** The words of up to [length] characters that begin at [offset]. */
+    private suspend fun wordsAt(text: String, offset: Int, length: Int = MAX_WORD_LENGTH): List<Found> {
         if (!ChineseText.startsWord(text, offset)) return emptyList()
-        val source = text.substring(offset, minOf(text.length, offset + MAX_WORD_LENGTH))
-        val found = entries(source)
+        val source = text.substring(offset, minOf(text.length, offset + length))
+        return entries(source)
             .filter { it.matched.isNotEmpty() && source.startsWith(it.matched) && ChineseText.hasHan(it.matched) }
             .groupBy { it.matched.length }
             .map { (length, entries) -> Found(offset, offset + length, entries) }
+    }
+
+    /** [wordsAt] with the whole clause that begins there, where a dictionary has it with a comma. */
+    private suspend fun wordsOrClauseAt(text: String, offset: Int): List<Found> {
+        val found = wordsAt(text, offset)
         val clause = ChineseText.clauseEnd(text, offset)
         if (clause == null || found.any { it.end >= clause && !it.isRedirect }) return found
         val expression = expressionWithComma(text, offset, clause) ?: return found
@@ -223,7 +255,8 @@ internal class WholeSentenceReader(
         private fun nextWord(place: Pair<Int, Int>): NextWord? {
             val entry = part.word(place.first, place.second)?.let(::described) ?: return null
             val text = sentence.substring(place.first, place.second)
-            return NextWord(text) { readings.choose(text, entry.readings, null, null).definitions.isVerb }
+            val next = { chosenEnds[place.second]?.let { nextWord(place.second to it) } }
+            return NextWord(text, next) { readings.choose(text, entry.readings, null, null).definitions.isVerb }
         }
 
         private fun described(found: Found): WordInDictionary? =
@@ -261,6 +294,9 @@ internal class WholeSentenceReader(
     companion object {
         /** The longest headwords have 19 characters (sayings of two halves). */
         const val MAX_WORD_LENGTH = 20
+
+        /** The longest words that [wordAround] finds, as each character they can begin at is looked up. */
+        const val MAX_AROUND = 8
 
         /** Clauses shorter than this are read together: the view changes less often. */
         private const val MIN_PART_LENGTH = 24

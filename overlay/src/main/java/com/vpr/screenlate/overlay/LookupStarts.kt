@@ -3,6 +3,8 @@ package com.vpr.screenlate.overlay
 import com.vpr.screenlate.core.common.language.LanguageSupport
 import com.vpr.screenlate.core.ocr.TextLayout
 import com.vpr.screenlate.core.ocr.TextPosition
+import com.vpr.screenlate.overlay.wholesentence.ChineseText
+import com.vpr.screenlate.overlay.wholesentence.WholeSentenceReader
 import kotlin.math.max
 
 /** Characters before the aim that may belong to the aimed word or to the words the lookup starts at as well. */
@@ -29,6 +31,18 @@ internal fun wordStart(layout: TextLayout, aimed: TextPosition, support: Languag
 internal fun earliestStart(layout: TextLayout, word: TextPosition, support: LanguageSupport): TextPosition {
     val back = support.earlierStartOffset(textBefore(layout, word), layout.textFrom(word, WORD_LOOKAHEAD))
     return if (back == 0) word else word.copy(offset = word.offset - back)
+}
+
+/**
+ * Where the word that has the Chinese character at [aimed] can begin (`WholeSentenceReader.wordAround`); [aimed] where
+ * no word can begin before it, and in languages the whole-sentence view does not read.
+ */
+internal fun aroundStart(layout: TextLayout, aimed: TextPosition, support: LanguageSupport): TextPosition {
+    val character = layout.paragraphs[aimed.paragraphIndex][aimed.offset].text
+    if (!support.hasChineseTools || !ChineseText.hasHan(character)) return aimed
+    val before = textBefore(layout, aimed)
+    val start = ChineseText.earliestStart(before, before.length, WholeSentenceReader.MAX_AROUND)
+    return aimed.copy(offset = aimed.offset - before.codePointCount(start, before.length))
 }
 
 /** Up to [WORD_LOOKBACK] characters (code points, as the language rules count them) before [position]. */

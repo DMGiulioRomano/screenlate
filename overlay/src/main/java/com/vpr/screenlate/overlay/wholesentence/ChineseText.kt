@@ -3,7 +3,9 @@ package com.vpr.screenlate.overlay.wholesentence
 /** Characters of a Chinese sentence. */
 internal object ChineseText {
     const val COMMA = '，'
-    private const val HALVES_PARTED_BY = " \u3000,"
+    private const val SPACES = " \u3000"
+    private const val HALVES_PARTED_BY = "$SPACES,"
+    private const val MIN_SET_APART = 3
 
     /** Chinese characters, 〇 and their look-alikes among radicals. */
     fun isHan(codePoint: Int): Boolean = Character.UnicodeScript.of(codePoint) == Character.UnicodeScript.HAN
@@ -24,6 +26,16 @@ internal object ChineseText {
             end += Character.charCount(text.codePointAt(end))
         }
         return end < text.length && isHan(text.codePointAt(end))
+    }
+
+    /** Where words of up to [length] characters that the one at [at] is in can begin: no word goes over punctuation. */
+    fun earliestStart(text: String, at: Int, length: Int): Int {
+        var start = at
+        repeat(length - 1) {
+            if (start == 0 || !isWordCharacter(text.codePointBefore(start))) return start
+            start -= Character.charCount(text.codePointBefore(start))
+        }
+        return start
     }
 
     /** The end of the clause that starts at [offset] and has Chinese characters only; null inside or without one. */
@@ -61,5 +73,36 @@ internal object ChineseText {
                 isHan(text.codePointBefore(index)) && isHan(text.codePointAt(index + 1))
             append(if (between) COMMA else c)
         }
+    }
+
+    /**
+     * [text] for a translator, which takes no notice of spaces: a comma in place of those between two Chinese
+     * characters, since subtitles part a sentence with them. Letters set apart (每 个 字 都 分 开) are one piece.
+     */
+    fun withPausesWritten(text: String): String {
+        val runs = runs(text)
+        return buildString(text.length) {
+            for ((index, run) in runs.withIndex()) {
+                val (part, isHan) = run
+                val between = !isHan && index > 0 && index < runs.lastIndex && part.all { it in SPACES }
+                append(if (!between) part else if (isInsideSetApart(runs, index)) "" else COMMA)
+            }
+        }
+    }
+
+    /**
+     * Whether the space at [index] of [runs] is one of those that set letters apart: three or more single characters
+     * in a row, and not one said again and again (不 不 不).
+     */
+    private fun isInsideSetApart(runs: List<Pair<String, Boolean>>, index: Int): Boolean {
+        fun isLetter(at: Int) = runs.getOrNull(at)?.let { (part, _) -> part.codePointCount(0, part.length) == 1 } == true
+        fun isSpace(at: Int) = runs.getOrNull(at)?.let { (part, isHan) -> !isHan && part.all { it in SPACES } } == true
+        if (!isLetter(index - 1) || !isLetter(index + 1)) return false
+        var first = index - 1
+        while (isSpace(first - 1) && isLetter(first - 2)) first -= 2
+        var last = index + 1
+        while (isSpace(last + 1) && isLetter(last + 2)) last += 2
+        val letters = (first..last step 2).map { runs[it].first }
+        return letters.size >= MIN_SET_APART && letters.distinct().size > 1
     }
 }
